@@ -108,10 +108,10 @@ THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars
 const LOW = `
  float lim=mix(900.,uBase+8.+max(0.,distance(aC.xy,uCut.xy)-aC.z)*uCut.z,uCut.w),hi=transformed.y; transformed.y=min(hi,lim+hi*.002);
 `;
-export function patch(mat, { vs = '', vb = '', pre = '', round = false, fs = '', color = '', emit = '', key }) {
+export function patch(mat, { vs = '', vb = '', pre = '', nb = '', round = false, fs = '', color = '', emit = '', key }) {
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, U);
-    s.vertexShader = 'varying vec3 vW;\n' + vs + s.vertexShader.replace('#include <project_vertex>', pre + '#include <project_vertex>\n vec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\n wq=instanceMatrix*wq;\n#endif\n vW=(modelMatrix*wq).xyz;\n' + vb);
+    s.vertexShader = 'varying vec3 vW;\n' + vs + s.vertexShader.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n' + nb).replace('#include <project_vertex>', pre + '#include <project_vertex>\n vec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\n wq=instanceMatrix*wq;\n#endif\n vW=(modelMatrix*wq).xyz;\n' + vb);
     s.fragmentShader = GLSL + fs + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n vec3 glow=vec3(0.);\n' + color).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance+=glow;\n' + emit).replace('#include <lights_fragment_begin>', LIT).replace('#include <fog_fragment>', HAZE);
   };
   if (round) { const f = mat.onBeforeCompile; mat.onBeforeCompile = s => { f(s); s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', THREE.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0')); }; }

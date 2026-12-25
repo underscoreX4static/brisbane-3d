@@ -8,7 +8,8 @@ import { makeCars, trafficBody, Drive } from './cars.js';
 import { Sound } from './audio.js';
 import { Assist } from './assist.js';
 import { Phone } from './phone.js';
-import { makeHero, Cine } from './hero.js';
+import { makeHero, crowdPoses, Cine } from './hero.js';
+import { Crowd } from './people.js';
 import { Play } from './play.js';
 import { buildSigns } from './signs.js';
 import { bakeMaterials, bakeHeights, bakeLight, skyMaterial, Probe } from './surface.js';
@@ -226,17 +227,11 @@ function buildThings() {
   const roads = ways.filter(w => CAR.has(w.c) && w.t === 'r' && w.len > 20 && hypot(w.p[0], w.p[1]) < 520);
   for (let i = 0; i < cars.n; i++) { const w = roads[floor(hash(i * 3 + 1) * roads.length)]; cars.a.push({ w, f: w.o ? 1 : hash(i) < .5 ? 1 : -1, s: hash(i + 40) * w.len, v: 7 + hash(i) * 3, lane: hash(i + 7) < .5 ? -1 : 1, a: null }); cars.m.setColorAt(i, col(cc[i % cc.length])); }
   taxi.box(0, 1.53, -.55, .62, .14, .2, col('#e4662c')); taxi.box(.94, .80, -.2, .012, .24, 1.5, col('#e4552a')); taxi.box(-.94, .80, -.2, .012, .24, 1.5, col('#e4552a')); const tm = inst(taxi, carMat, 2); [30, 36.5].forEach((s, i) => { const [x, z] = front.at(s, 11.7); place(tm, i, x, .02, z, atan2(-front.n[1], front.n[0]) + PI); });
-  const man = person('#ffffff'); peds.m = inst(man, walker, peds.n); const pc = ['#d98b4a', '#4a7fa8', '#7a9a63', '#c4574a', '#e6ddcc', '#5a5f78', '#caa03c', '#8a5c86'];
+  peds.crowd = new Crowd(scene, crowdPoses(), small ? 70 : 100);
   const feet = ways.filter(w => /footway|pedestrian|path/.test(w.c) && w.len > 8 && hypot(w.p[0], w.p[1]) < 420);
-  for (let i = 0; i < peds.n; i++) { const w = feet[floor(hash(i * 5 + 2) * feet.length)]; peds.a.push({ w, f: hash(i) < .5 ? 1 : -1, s: hash(i + 3) * w.len, v: 1 + hash(i) * .6, a: null, lane: (hash(i + 8) - .5) * 1.2 }); peds.m.setColorAt(i, col(pc[i % pc.length])); }
+  for (let i = 0; i < peds.n; i++) { const w = feet[floor(hash(i * 5 + 2) * feet.length)]; peds.a.push({ w, f: hash(i) < .5 ? 1 : -1, s: hash(i + 3) * w.len, v: 1 + hash(i) * .6, a: null, lane: (hash(i + 8) - .5) * 1.2 }); peds.a[i].look = Crowd.look(i); }
 }
-const cars = { n: small ? 36 : 60, a: [], m: null }, peds = { n: small ? 70 : 130, a: [], m: null };
-const walker = patch(lam(), { key: 'walker', vs: 'uniform float uTime;\n', pre: '\n#ifdef USE_INSTANCING\n float ph=uTime*6.5+float(gl_InstanceID)*2.1,sd=transformed.x>0.?1.:-1.;if(transformed.y<.9)transformed.z+=(.9-transformed.y)*.5*sd*sin(ph);else if(abs(transformed.x)>.2&&transformed.y<1.42)transformed.z-=(1.42-transformed.y)*.5*sd*sin(ph);\n#endif\n', color: '' });
-function person(shirt) {
-  const g = new Geo(), cap = (r, l, x, y, z, c, sx = 1, sz = 1) => g.add(new THREE.CapsuleGeometry(r, l, 4, 9).scale(sx, 1, sz).translate(x, y, z), col(c)), skin = '#c08d6c', jean = '#333b49';
-  for (const s of [-1, 1]) { cap(.075, .62, s * .095, .47, 0, jean); g.box(s * .095, .05, .045, .1, .09, .26, col('#e2ddd4')); cap(.05, .46, s * .255, 1.13, 0, shirt); g.add(new THREE.SphereGeometry(.05, 8, 6).translate(s * .26, .83, 0), col(skin)); }
-  cap(.15, .36, 0, 1.17, 0, shirt, 1.32, .82); cap(.13, .06, 0, .92, 0, jean, 1.25, .85); g.add(new THREE.CylinderGeometry(.055, .06, .12, 8).translate(0, 1.5, 0), col(skin)); g.add(new THREE.SphereGeometry(.115, 14, 10).scale(.92, 1.15, 1).translate(0, 1.64, .01), col(skin)); g.add(new THREE.SphereGeometry(.123, 14, 8, 0, 6.3, 0, 1.75).scale(.95, 1.1, 1.05).translate(0, 1.665, -.015), col('#2e221b')); return g;
-}
+const cars = { n: small ? 36 : 60, a: [], m: null }, peds = { n: small ? 100 : 170, a: [], still: [] };
 const P1 = new V3(), E1 = new THREE.Euler(), ONE = new V3(1, 1, 1), above = () => me.y - groundY(me.x, me.z);      // my height over the ground: more than 2 m means a bridge
 function traffic(dt, T) {
   const step = (o, i, G, car) => {
@@ -251,9 +246,15 @@ function traffic(dt, T) {
     o.a += atan2(sin(a - o.a), cos(a - o.a)) * min(1, dt * 5); let off = car ? (o.w.o ? (o.w.n === 'Felix Street' ? .9 : o.lane * o.w.w * .2) : o.w.w * .25) : o.lane; if (!car) { const d = hypot(o.x - me.x, o.z - me.z); o.dg = (o.dg || 0) + ((me.car && d < 7 && abs(drive.v) > 2 ? 2.4 * (((o.x - me.x) * sin(a) - (o.z - me.z) * cos(a)) > 0 ? 1 : -1) : 0) - (o.dg || 0)) * min(1, dt * 5); off += o.dg; }
     const x = p.x + sin(a) * off, z = p.z - cos(a) * off; if (o.x == null || hypot(x - o.x, z - o.z) > 15) { o.x = x; o.z = z; } const k = min(1, dt * 6); o.x += (x - o.x) * k; o.z += (z - o.z) * k;
     if (car) { const e = [cos(o.a) * 1.3, sin(o.a) * 1.3], a = groundY(o.x + e[0], o.z + e[1]), b = groundY(o.x - e[0], o.z - e[1]); G.m.setMatrixAt(i, M.compose(P1.set(o.x, (a + b) / 2 + .02, o.z), Q.setFromEuler(E1.set(-atan2(a - b, 2.6), PI / 2 - o.a, 0, 'YXZ')), ONE)); }
-    else place(G.m, i, o.x, (o.w.t === 'd' ? p.y : groundY(o.x, o.z) + PAVE) + abs(sin(T * 6 + i)) * .04, o.z, PI / 2 - o.a);
+    else {
+      const go = v > 2.4, L = o.look; o.ph = (o.ph ?? hash(i)) + v * dt / ((go ? 2.6 : 1.05 + .28 * v) * L.size);
+      if (seen(o.x, o.z)) peds.crowd.put(L, o.x, o.w.t === 'd' ? p.y : groundY(o.x, o.z) + (nearestRoad(o.x, o.z) ? .02 : PAVE), o.z, PI / 2 - o.a, v < .1 ? 'idle' : go ? 'run' : 'walk', v < .1 ? (T / 14 + hash(i)) % 1 : o.ph % 1);
+    }
   };
-  cars.a.forEach((o, i) => step(o, i, cars, true)); peds.a.forEach((o, i) => step(o, i, peds, false)); cars.m.instanceMatrix.needsUpdate = peds.m.instanceMatrix.needsUpdate = true;
+  cars.a.forEach((o, i) => step(o, i, cars, true)); cars.m.instanceMatrix.needsUpdate = true;
+  // only people in front of the camera and close enough to be more than a dot are drawn
+  const far = view.k > .3 ? 260 : 130, cx = cam.position.x, cz = cam.position.z, fx = -cam.matrixWorld.elements[8], fz = -cam.matrixWorld.elements[10], fl = hypot(fx, fz), seen = (x, z) => { const dx = x - cx, dz = z - cz, d = hypot(dx, dz); return d < far && (d < 12 || view.k > .1 || (dx * fx + dz * fz) / fl > d * .25); };
+  peds.crowd.begin(); peds.a.forEach((o, i) => step(o, i, peds, false)); for (const o of peds.still) if (seen(o.x, o.z)) peds.crowd.put(o.look, o.x, o.y, o.z, o.a, o.sit ? 'sit' : 'idle', (T / 14 + o.t) % 1); peds.crowd.end();
 }
 
 /* ---------- walking ---------- */
@@ -540,7 +541,7 @@ async function main(saved) {
     bake(); for (const l of [sun, amb]) l.layers.enable(1); probe = new Probe(renderer, scene, small);
     setLook(LOOK[saved?.look] ? saved.look : 'jour'); portraits(); wire(); window.claude?.hot?.snapshot?.(() => ({ me: { x: me.x, y: me.y, z: me.z, yaw: me.yaw }, look, sky: view.sky, dist: view.dist }));
     tip(phone ? innerWidth < innerHeight ? 'Tourne ton téléphone, c’est plus confortable en paysage' : 'Pouce gauche pour marcher, pouce droit pour regarder' : 'ZQSD pour marcher, majuscule pour courir, espace pour sauter, C pour la caméra, F pour la balade auto, E pour conduire', 8000);
-    window.city = { set, helper, snd, rails, unstick, play, signs, drag, groundY, setCam, toggleAuto, wander, jump, cam, avatar, cine, studio, enterCar, leaveCar, drive, garage, pedal, keys, stick, front, cars, chase, me, view, route, places, ways, update, go, setSky, setLook, setAuto, tryMove, plan, solidAt: (x, z) => !!solidAt(x, z), wet: (x, z) => wet(x, z), render: () => renderer.render(scene, cam), info: renderer.info };
+    window.city = { peds, set, helper, snd, rails, unstick, play, signs, drag, groundY, setCam, toggleAuto, wander, jump, cam, avatar, cine, studio, enterCar, leaveCar, drive, garage, pedal, keys, stick, front, cars, chase, me, view, route, places, ways, update, go, setSky, setLook, setAuto, tryMove, plan, solidAt: (x, z) => !!solidAt(x, z), wet: (x, z) => wet(x, z), render: () => renderer.render(scene, cam), info: renderer.info };
     Object.assign(window.city, { scene, renderer, tip, nearest, height: roadY, hooks, room: null });      // for online.js
     import('./online.js').then(m => m.start(window.city)).catch(e => console.info('Monde partagé indisponible', e));      // stays solo when there is no server
     tel = window.city.tel = new Phone({ D, ways, me, view, garage, route, onPath, places, nearest, go, enterCar, leaveCar, setCam, play, snd, pilot: () => route.path && !route.auto && toggleAuto(), online: () => window.city.online, heading: () => drive.h, speed: () => abs(drive.v) }); play.w.phoneOut = () => tel.open && !me.car;
