@@ -306,6 +306,7 @@ function unstick(I, dt) {
 const roadY = (x, z, y) => { let b = null; for (const d of decks.at(x, z)) { const p = project(x, z, d.s); if (p.d > d.w) continue; const h = d.y0 + (d.y1 - d.y0) * p.t; if (h <= y + 1.1 && (b === null || h > b)) b = h; } const g = groundAt(x, z); return b !== null && b > g - .3 ? b : g; };
 const groundAt = (x, z) => groundY(x, z) + (nearestRoad(x, z) ? .02 : PAVE + .01);
 function enterCar(k) {
+  const C = window.city, on = C?.online; if (on?.may && !on.may(k)) return on.refuse(k); if (!garage[k]) { if (!C?.fleet) return; tip('La voiture arrive', 1500); C.fleet.load(k).then(() => enterCar(k)).catch(() => tip('La voiture n’a pas pu charger. Réessaie.')); return; }
   if (me.car) leaveCar(true); if (route.path) { const t = route.to, roam = route.roam; stopRoute(); if (!roam) setTimeout(() => go(t), 50); } const c = garage[k], near = c.visible && hypot(c.position.x - me.x, c.position.z - me.z) < 25;
   if (near) drive.enter(c, c.position.x, c.position.z, c.rotation.y, c.position.y); else { const lev = w => w.drive && (w.t !== 'd' || abs(w.y[w.y.length >> 1] - me.y) < 4), n = nearest(me.x, me.z, 200, w => lev(w) && w.c !== 'service') || nearest(me.x, me.z, 500, w => w.drive && w.t !== 'd'), f = n.ang + (n.w.o || cos(n.ang + PI / 2 - me.yaw - PI) > 0 ? 0 : PI); drive.enter(c, n.x, n.z, PI / 2 - f, n.w.t === 'd' ? me.y : groundY(n.x, n.z) + .02); }
   glide(); helper.turn = null; snd.unlock(); snd.play('door', .8); setTimeout(() => snd.play('start', .9), 330); chase.rolled = false; for (const o in garage) if (o !== k && hypot(garage[o].position.x - drive.x, garage[o].position.z - drive.z) < 4.3) garage[o].visible = false;
@@ -325,7 +326,7 @@ function walk(dt) {
   if (me.car) return driving(dt); rescue(dt);
   const f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - stick.y, s = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0) + stick.x, l = hypot(f, s), run = me.run || keys.ShiftLeft || keys.ShiftRight;
   const turn = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0); me.yaw -= turn * dt * 1.9; let sp = 0;
-  if (l > .08) { if (route.auto) setAuto(false); sp = view.sky ? 9 : run ? 7.4 : l > .93 ? 4.4 : .8 + l * 2.4; }
+  if (l > .08) { if (route.auto) setAuto(false); sp = view.sky ? 9 : me.ride ? 2 + 8 * min(1, l) : run ? 7.4 : l > .93 ? 4.4 : .8 + l * 2.4; }
   const ux = l ? (-sin(me.yaw) * f + cos(me.yaw) * s) / l * sp : 0, uz = l ? (-cos(me.yaw) * f - sin(me.yaw) * s) / l * sp : 0, a = min(1, dt * (me.jy > 0 ? 1.5 : sp ? 8 : 11)); me.vx += (ux - me.vx) * a; me.vz += (uz - me.vz) * a;
   const v = hypot(me.vx, me.vz), ox = me.x, oz = me.z; let bend = 0;
   if (!route.auto && v > .05) {
@@ -334,7 +335,7 @@ function walk(dt) {
   }
   if (route.auto) { follow(dt); me.vx = (me.x - ox) / (dt || 1); me.vz = (me.z - oz) / (dt || 1); }
   if (play.mode === 'gun') me.face = me.yaw;
-  me.sp += (hypot(me.x - ox, me.z - oz) / (dt || 1) - me.sp) * min(1, dt * 12); me.go = me.sp > .3; me.bend = bend; if (me.jy <= 0 && me.sp > .5) { me.stride = (me.stride || 0) + me.sp * dt / (me.sp > 5 ? 1.45 : me.sp > 3 ? 1.05 : .72); if (me.stride > 1) { me.stride -= 1; snd.play('step', min(1, .35 + me.sp * .1)); } }
+  me.sp += (hypot(me.x - ox, me.z - oz) / (dt || 1) - me.sp) * min(1, dt * 12); me.go = me.sp > .3; me.bend = bend; if (me.jy <= 0 && me.sp > .5 && !me.ride) { me.stride = (me.stride || 0) + me.sp * dt / (me.sp > 5 ? 1.45 : me.sp > 3 ? 1.05 : .72); if (me.stride > 1) { me.stride -= 1; snd.play('step', min(1, .35 + me.sp * .1)); } }
   if (me.jy > 0 || me.vy > 0) { me.vy -= 12.5 * dt; me.jy = max(0, me.jy + me.vy * dt); if (me.jy === 0) { snd.play('land', .5); me.vy = 0; } }
   me.y += ((me.ty ?? me.y) - me.y) * min(1, dt * 10); me.y = max(me.y, groundY(me.x, me.z) - .2);
 }
@@ -354,8 +355,8 @@ function camera(T) {
   if (street) cam.position.y = max(cam.position.y, groundY(cam.position.x, cam.position.z) + .25);
   cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   const seat = me.car && !me.cockpit && garage[me.car].S.cock && street; avatar.visible = seat || (!me.car && !(eyes && k < .03) && (k > .03 || film || D > .55));
-  if (seat) { const g = garage[me.car].body; if (avatar.parent !== g) { g.add(avatar); avatar.scale.setScalar(.92); avatar.position.set(-.36, -.45, -.52); avatar.rotation.y = 0; } avatar.pose(DT, 0, null, -drive.steer); }
-  else { if (avatar.parent !== scene) scene.add(avatar); avatar.position.set(me.x, me.y + me.jy, me.z); avatar.rotation.y = (me.face ?? me.yaw) + PI; avatar.scale.setScalar(max(1, d / 38)); avatar.pose(DT, me.sp, me.jy, me.bend || 0, T); }
+  if (seat) { const g = garage[me.car].body; if (avatar.parent !== g) { g.add(avatar); avatar.scale.setScalar(.92); avatar.position.set(...garage[me.car].S.seat || [-.36, -.45, -.52]); avatar.rotation.y = 0; } avatar.pose(DT, 0, null, -drive.steer); }
+  else { if (avatar.parent !== scene) scene.add(avatar); avatar.position.set(me.x, me.y + me.jy, me.z); avatar.rotation.y = (me.face ?? me.yaw) + PI; avatar.scale.setScalar(max(1, d / 38)); avatar.pose(DT, me.ride ? 0 : me.sp, me.jy, me.bend || 0, T); }
   U.uBase.value = groundY(me.x, me.z); U.uCut.value.set(me.x, me.z, Math.tan(min(t, 1.45)) * .6, k); if (sm > 0 && sm < 1) shadowAt.x = 1e9; const f = scene.fog; f.near = 350 + d * 1.6; f.far = 1500 + d * 2.6; cam.near = d > 30 ? 2 : me.cockpit ? .06 : .12; dome.position.copy(cam.position);
 }
 
@@ -525,7 +526,7 @@ function studio(k, ang = .57, h = 1.9) {        // one car on a plain ground, fo
   if (!sc.children.length) { const l = new THREE.DirectionalLight('#fff', 3); l.position.set(3, 6, 4); sc.background = col('#e6e1d6'); sc.add(l, new THREE.HemisphereLight('#fff', '#998', 2.2)); const f = new THREE.Mesh(new THREE.PlaneGeometry(5, 6.4).rotateX(-PI / 2), new THREE.MeshBasicMaterial({ map: dot(), color: '#000', transparent: true, opacity: .55 })); f.position.y = .01; sc.add(f); }
   renderer.setPixelRatio(1); renderer.setSize(630, 360, false); c.position.set(sin(ang) * 8.8, h, cos(ang) * 8.8); c.lookAt(0, .58, 0); renderer.shadowMap.enabled = false; sc.add(g); g.position.set(0, 0, 0); g.rotation.y = 0; renderer.render(sc, c); scene.add(g); g.position.copy(p); g.rotation.y = y; renderer.shadowMap.enabled = sh; U.uLitOn.value = lit;
 }
-function portraits() { for (const k in garage) { studio(k); document.querySelector(`[data-car=${k}] img`).src = canvas.toDataURL('image/jpeg', .85); } }
+function portraits() { for (const k of ['mx5', 'gr']) { studio(k); document.querySelector(`[data-car=${k}] img`).src = canvas.toDataURL('image/jpeg', .85); } }
 async function main(saved) {
   try {
     [D] = await Promise.all([load(), document.fonts?.load('700 52px Figtree').catch(() => 0)]); $('msg').textContent = 'Construction des rues'; await new Promise(r => setTimeout(r, 30));
@@ -542,8 +543,8 @@ async function main(saved) {
     tip(phone ? innerWidth < innerHeight ? 'Tourne ton téléphone, c’est plus confortable en paysage' : 'Pouce gauche pour marcher, pouce droit pour regarder' : 'ZQSD pour marcher, majuscule pour courir, espace pour sauter, C pour la caméra, F pour la balade auto, E pour conduire', 8000);
     window.city = { set, helper, snd, rails, unstick, play, signs, drag, groundY, setCam, toggleAuto, wander, jump, cam, avatar, cine, studio, enterCar, leaveCar, drive, garage, pedal, keys, stick, front, cars, chase, me, view, route, places, ways, update, go, setSky, setLook, setAuto, tryMove, plan, solidAt: (x, z) => !!solidAt(x, z), wet: (x, z) => wet(x, z), render: () => renderer.render(scene, cam), info: renderer.info };
     Object.assign(window.city, { scene, renderer, tip, nearest, height: roadY, hooks, room: null });      // for online.js
-    import('./online.js').then(m => m.start(window.city)).catch(e => console.info('Monde partagé indisponible', e));      // stays solo when there is no server
-    tel = window.city.tel = new Phone({ D, ways, me, view, garage, route, onPath, places, nearest, go, enterCar, leaveCar, setCam, play, snd, pilot: () => route.path && !route.auto && toggleAuto(), online: () => window.city.online, heading: () => drive.h, speed: () => abs(drive.v) }); play.w.phoneOut = () => tel.open && !me.car;
+    import('./garage.js').then(m => m.start(window.city)).catch(e => console.error(e)).then(() => import('./online.js')).then(m => m.start(window.city)).catch(e => console.info('Monde partagé indisponible', e));      // stays solo when there is no server
+    tel = window.city.tel = new Phone({ D, ways, me, view, garage, route, onPath, places, nearest, go, enterCar, leaveCar, setCam, play, snd, fleet: () => window.city.fleet, pilot: () => route.path && !route.auto && toggleAuto(), online: () => window.city.online, heading: () => drive.h, speed: () => abs(drive.v) }); play.w.phoneOut = () => tel.open && !me.car;
     if (!window.__still) requestAnimationFrame(frame); $('load').classList.add('off'); setTimeout(() => $('load').remove(), 700);
   } catch (e) { console.error(e); $('msg').textContent = "Le quartier n'a pas pu se charger"; window.again?.(); }
 }
