@@ -17,7 +17,7 @@ export class Assist {
     const id = f > 0 ? w.b : w.a, n = this.api.nodes.get(id), k = w.p.length, h = f > 0 ? atan2(w.p[k - 2] - w.p[k - 4], w.p[k - 1] - w.p[k - 3]) : atan2(w.p[0] - w.p[2], w.p[1] - w.p[3]), out = [];
     for (const e of n.e) { if (e === w || !road(e)) continue; const g = e.a === id ? 1 : -1; if (e.o && g < 0) continue; const m = e.p.length, j = min(3, m / 2 - 1), a = g > 0 ? atan2(e.p[j * 2] - e.p[0], e.p[j * 2 + 1] - e.p[1]) : atan2(e.p[m - 2 - j * 2] - e.p[m - 2], e.p[m - 1 - j * 2] - e.p[m - 1]); out.push({ w: e, f: g, a: -wrap(a - h), id }); } return out;
   }
-  straight(L, w) { let b = null; for (const e of L) { const s = abs(e.a) - (e.w.n && e.w.n === w.n ? .5 : 0) + (e.w.c === 'service' && w.c !== 'service' ? .5 : 0); if (abs(e.a) < 1.25 && (!b || s < b.s)) b = { ...e, s }; } return b; }
+  straight(L, w) { let b = null; for (const e of L) { const s = abs(e.a) - (e.w.n && e.w.n === w.n ? .5 : 0) + (e.w.c === 'service' && w.c !== 'service' ? .5 : 0); if (abs(e.a) < 1.25 && (!b || s < b.s)) b = { ...e, s }; } return b && b.w.c === 'service' && w.c !== 'service' && L.some(e => e.w.c !== 'service' && abs(e.a) < 2.5) ? null : b; }
   // walk d metres along the road ahead; sees the chosen turn
   walk(L, d) {
     let w = L.w, f = L.f, i = L.i, x = L.x, z = L.z, left = d, lat = 0; for (let k = 0; k < 60; k++) {
@@ -28,14 +28,14 @@ export class Assist {
   }
   pick(L, side, reach) {                                                     // first street on that side within reach
     let w = L.w, f = L.f, d = 0; { let x = L.x, z = L.z; for (let j = f > 0 ? L.i + 2 : L.i; j >= 0 && j < w.p.length; j += 2 * f) { d += hypot(w.p[j] - x, w.p[j + 1] - z); x = w.p[j]; z = w.p[j + 1]; } }
-    for (let k = 0; k < 12 && d < reach; k++) { const N = this.next(w, f), s = this.straight(N, w), hi = HIGH.has(w.c); let b = null; for (const e of N) { const a = e.a * side; if (s && e.w === s.w && !hi) continue; if (hi ? N.length > 1 && !(N.some(o => o.a * side > a + .01)) : a > .4 && a < 2.5) { const q = abs(a - 1.4) + (e.w.c === 'service' ? .8 : 0); if (!b || q < b.q) b = { ...e, q, d }; } } if (b) return b; if (!s) return null; w = s.w; f = s.f; d += w.len; } return null;
+    for (let k = 0; k < 12 && d < reach; k++) { const N = this.next(w, f), s = this.straight(N, w), hi = HIGH.has(w.c); let b = null; for (const e of N) { const a = e.a * side; if (s && e.w === s.w && !hi) continue; if (hi ? N.length > 1 && !(N.some(o => o.a * side > a + .01)) : a > .4 && a < 2.5) { const q = abs(a - 1.4) + (e.w.c === 'service' ? .8 : 0); if (!b || q < b.q) b = { ...e, q, d }; } } if (b && d > (this.api.drive().v ** 2 - 90) / 22) return b; if (!s) return null; w = s.w; f = s.f; d += w.len; } return null;
   }
   steer(I, dt) {
     const D = this.api.drive(), S = D.car.S, v = D.v, m = abs(I.steer), side = sign(I.steer), L = this.lane(); this.w = L?.w; this.t = (this.t || 0) + dt; if (!L || v < .8 || I.hand) { this.turn = null; this.name = ''; return; }
     if (this.latch && (m < .3 || side !== this.latch || this.t - this.done > 1.1)) this.latch = 0;
-    if (this.turn) { const T = this.turn; if (m > .4 && side !== T.side || this.t - T.t > 9) this.turn = null; else if (L.w === T.w && abs(wrap(L.h - D.h)) < .3) { this.turn = null; this.latch = m > .3 ? side : 0; this.done = this.t; } }
+    if (this.turn) { const T = this.turn; if (m > .4 && side !== T.side && !T.only || this.t - T.t > 9) this.turn = null; else if (L.w === T.w && abs(wrap(L.h - D.h)) < .3) { this.turn = null; this.latch = m > .3 ? side : 0; this.done = this.t; } }
     else if (m > .45 && !this.latch) { const b = this.pick(L, side, 7 + v * 1.5); if (b) this.turn = { ...b, side, t: this.t }; }
-    if (!this.turn && m < .45) { const F = this.walk(L, 12 + v * 1.6); if (F.end !== undefined) { const b = this.next(F.w, F.f).filter(e => abs(e.a) < 2.7).sort((p, q) => abs(p.a) - abs(q.a) + (p.w.c === 'service' ? 1.5 : 0) - (q.w.c === 'service' ? 1.5 : 0))[0]; if (b) this.turn = { ...b, side: sign(b.a) || 1, t: this.t }; } }      // the street ends: take whichever way goes on
+    if (!this.turn && !this.latch) { const F = this.walk(L, 12 + v * 1.6); if (F.end !== undefined) { const b = this.next(F.w, F.f).filter(e => abs(e.a) < 2.7).sort((p, q) => abs(p.a) - abs(q.a) + (p.w.c === 'service' ? 1.5 : 0) - (q.w.c === 'service' ? 1.5 : 0))[0]; if (b) this.turn = { ...b, side: sign(b.a) || 1, t: this.t, only: 1 }; } }      // the street ends: take whichever way goes on
     this.name = this.turn ? this.turn.w.n || '' : ''; const off = wrap(L.h - D.h), T = this.turn; if (abs(off) > 1 && !T) return;
     const manual = T || this.latch ? 0 : clamp((m - .10) / .22, 0, 1), Ld = T ? clamp(v * .6, 5, 8) : clamp(v * .62, 6, 24), P = this.walk(L, Ld), w = P.w, rx = -cos(P.h), rz = sin(P.h);
     const cx = -cos(L.h), cz = sin(L.h), cur = (D.x - L.x) * cx + (D.z - L.z) * cz; let o;                                     // our place across the road, right positive
