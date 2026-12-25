@@ -1,9 +1,9 @@
 // The shared world, seen from the player's side: other players, hideouts, places a friend opens for you, loot.
 // main.js calls start(city) once the city is built. Without a server the game simply stays solo.
+import { leanOf } from './moto.js';
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { col, clamp, Geo, pbr } from './kit.js';
 import { makeHero } from './hero.js';
-import { makeParking } from './parking.js';
 const { hypot, sin, cos, atan2, min, max, abs, PI, round } = Math;
 const JACKETS = ['#2b3440', '#b3261e', '#1f5fa8', '#2f7d4f', '#e3a81c', '#7a3f8f', '#e9e4d8', '#d9578a'], GOLD = '#d4a017', KEY = 'brisbane.token', LATE = 160;
 const el = (t, p = {}, ...kids) => { const e = Object.assign(document.createElement(t), p); e.append(...kids); return e; };
@@ -35,8 +35,8 @@ export async function start(city) {
       if (first && m.pos && !me.car) { if (!city.solidAt(m.pos[0], m.pos[2])) teleport(m.pos[0], m.pos[1], m.pos[2], m.pos[3]); } first = false; badge(); if (crew.open && crew.querySelector('.perso')) crew.close(); if (!back) tip(players.size ? `Tu es en ligne avec ${[...players.values()].map(p => p.name).join(', ')}` : 'Tu es en ligne. Invite un pote avec le bouton « Potes ».');
     },
     no(m) { stopped = true; ws.close(); if (m.why === 'token') { token = null; keep.set(null); } draft = null; form(); err.textContent = { token: 'Ce perso n’existe plus. Crée-en un nouveau.', name: 'Choisis un pseudo.', code: 'Il faut le lien d’invitation pour entrer.', full: 'La ville est pleine pour l’instant.' }[m.why] ?? 'Impossible d’entrer.'; if (!crew.open) openCrew(); },
-    me(m) { const old = mine; mine = m; dress(); if (crew.open && !crew.querySelector('form')) home(); if (old && m.ibis.length === world.ibis.length && old.ibis.length < m.ibis.length) tip('Tous les ibis trouvés. La veste dorée est à toi, dans « Mon perso ».', 9000); },
-    in(m) { const fresh = !players.has(m.o.id); join(m.o); if (fresh) tip(`${m.o.name} arrive en ville`); badge(); }, out(m) { const p = players.get(m.i); if (p) tip(`${p.name} est parti`); drop(m.i); badge(); },
+    me(m) { const old = mine; mine = m; dress(); sortCars(); if (crew.open && !crew.querySelector('form')) home(); if (old && m.ibis.length === world.ibis.length && old.ibis.length < m.ibis.length) tip('Tous les ibis trouvés. La veste dorée est à toi, dans « Mon perso ».', 9000); },
+    in(m) { const fresh = !players.has(m.o.id); join(m.o); if (fresh) tip(`${m.o.name} arrive en ville`); badge(); setTimeout(() => tellCars(), 400); }, out(m) { const p = players.get(m.i); if (p) tip(`${p.name} est parti`); drop(m.i); badge(); },
     s(m) { const p = players.get(m.i); if (p) heardAt(p, m.p); }, x(m) { const p = players.get(m.i); if (p) for (const f of heard.get(m.k) ?? []) try { f(m.d, p); } catch (e) { console.info('message ignoré', m.k, e); } },
     open(m) { tip(`${m.by} t’a ouvert ${m.name}. Tu peux y revenir quand tu veux.`, 8000); }, opened(m) { tip(`Tu as fait entrer ${m.to} : ${m.name}`, 6000); },
     taken(m) { taken.set(m.id, performance.now() + m.ms); }, got(m) { tip(m.k === 'ibis' ? `Ibis doré, ${m.n} sur ${m.of}` : `+${m.n} jetons`, 3000); },
@@ -50,18 +50,18 @@ export async function start(city) {
     Object.assign(p, { name: o.name, role: o.role, look: o.look, body: makeHero(o.look) }); p.body.visible = false; scene.add(p.body); if (o.p && !p.q.length) heardAt(p, o.p);
   }
   function heardAt(p, s) { const now = performance.now(), l = p.q.at(-1); if (l && (now - l.at > 1000 || hypot(s[0] - l.s[0], s[2] - l.s[2]) > 40)) p.q = hypot(s[0] - l.s[0], s[2] - l.s[2]) > 40 ? [] : [{ at: now - 100, s: l.s }]; p.q.push({ at: now, s }); if (p.q.length > 12) p.q.shift(); }
-  function drop(k) { const p = players.get(k); if (!p) return; p.body.removeFromParent(); for (const c in p.cars) scene.remove(p.cars[c]); p.tag.remove(); players.delete(k); }
+  function drop(k) { const p = players.get(k); if (!p) return; p.body.removeFromParent(); for (const c in p.cars) scene.remove(p.cars[c]); p.lime?.removeFromParent(); p.tag.remove(); players.delete(k); }
   function carOf(p, k) {                             // same model as in the garage, sharing its geometry
-    if (p.cars[k]) return p.cars[k]; const src = city.garage[k]; if (!src) return null; const c = src.clone(true); c.shell = c.children[src.children.indexOf(src.body)]; c.rims = src.wheels.map(w => c.children[src.children.indexOf(w)]); c.S = src.S; for (const o of [...c.shell.children]) if (o.userData.hero) c.shell.remove(o); scene.add(c); return p.cars[k] = c;
+    if (p.cars[k]) return p.cars[k]; const src = city.garage[k]; if (!src) { if (F.all[k]) F.load(k).catch(() => 0); return null; } const c = src.clone(true); c.shell = c.children[src.children.indexOf(src.body)]; c.rims = src.wheels.map(w => c.children[src.children.indexOf(w)]); c.S = src.S; c.visible = true; for (const o of [...c.shell.children]) if (o.userData.hero) c.shell.remove(o); scene.add(c); return p.cars[k] = c;
   }
   function show(p, dt, T) {
     const now = performance.now() - LATE, q = p.q; if (!q.length) return; while (q.length > 2 && q[1].at <= now) q.shift(); const a = q[0], b = q[1] ?? a, t = b === a ? 1 : clamp((now - a.at) / (b.at - a.at || 1), 0, 1), L = i => a.s[i] + (b.s[i] - a.s[i]) * t;
     const ox = p.x, oz = p.z; p.x = L(0); p.y = L(1); p.z = L(2); p.h = turn(a.s[3], b.s[3], t); p.v = L(4); p.car = b.s[5]; const jy = max(0, L(6)), st = L(7), v = ox === undefined ? 0 : hypot(p.x - ox, p.z - oz) / (dt || 1); p.sp += (min(v, 60) - p.sp) * min(1, dt * 10);
-    const c = p.car ? carOf(p, p.car) : null; for (const k in p.cars) p.cars[k].visible = p.cars[k] === c;
+    const lime = p.car === 'lime', c = p.car && !lime ? carOf(p, p.car) : null; if (c) c.visible = true;
     if (c) {
-      const f = 1.2, up = atan2(city.height(p.x + sin(p.h) * f, p.z + cos(p.h) * f, p.y) - city.height(p.x - sin(p.h) * f, p.z - cos(p.h) * f, p.y), 2 * f); c.position.set(p.x, p.y, p.z); c.rotation.set(-up, p.h, 0, 'YXZ'); c.rims.forEach((w, i) => { w.rotation.y = i < 2 ? -st : 0; w.children[0].rotation.x += p.v * dt / c.S.R; });
-      const seat = !!c.S.cock; p.body.visible = seat; if (seat) { if (p.body.parent !== c.shell) c.shell.add(p.body); p.body.scale.setScalar(.92); p.body.position.set(-.36, -.45, -.52); p.body.rotation.y = 0; p.body.pose(dt, 0, null, -st); }
-    } else { if (p.body.parent !== scene) scene.add(p.body); p.body.visible = true; p.body.scale.setScalar(1); p.body.position.set(p.x, p.y + jy, p.z); p.body.rotation.y = p.h; p.body.pose(dt, p.sp, jy, 0, T); }
+      const f = 1.2, up = atan2(city.height(p.x + sin(p.h) * f, p.z + cos(p.h) * f, p.y) - city.height(p.x - sin(p.h) * f, p.z - cos(p.h) * f, p.y), 2 * f); c.position.set(p.x, p.y, p.z); p.lean = (p.lean || 0) + ((c.S.moto && Math.abs(p.v) > .6 ? leanOf(c.S, Math.abs(p.v), st) : 0) - (p.lean || 0)) * min(1, dt * 7); c.rotation.set(-up, p.h, p.lean, 'YXZ'); c.rims.forEach((w, i) => { w.rotation.y = i < 2 ? -st : 0; w.children[0].rotation.x += p.v * dt / c.S.R; });
+      const seat = !!c.S.cock; p.body.visible = seat || !!c.S.moto; if (c.S.moto) { if (p.body.parent !== c.shell) c.shell.add(p.body); p.body.scale.setScalar(1); p.body.position.set(...c.S.seat); p.body.rotation.y = 0; p.body.ride(st, Math.abs(p.v) < 1.2 ? 1 : 0); } else if (seat) { if (p.body.parent !== c.shell) c.shell.add(p.body); p.body.scale.setScalar(.92); p.body.position.set(...c.S.seat || [-.36, -.45, -.52]); p.body.rotation.y = 0; p.body.pose(dt, 0, null, -st); }
+    } else { if (p.body.parent !== scene) scene.add(p.body); p.body.visible = true; p.body.scale.setScalar(1); p.body.position.set(p.x, p.y + jy, p.z); p.body.rotation.y = p.h; p.body.pose(dt, lime ? 0 : p.sp, jy, 0, T); if (lime) F.pose(p.body, p.lime ??= F.makeScooter(), p.x, p.y, p.z, p.h); } if (!lime && p.lime) p.lime.visible = false;
     label(p.tag, p.x, p.y + jy + (c ? 1.9 : 2.05), p.z, p.name, 600);
   }
   function label(e, x, y, z, name, reach) {
@@ -72,10 +72,10 @@ export async function start(city) {
   /* ---------- where I am ---------- */
   let sent = null, sentAt = 0;
   function tell(now) {
-    if (!id || city.room || now - sentAt < 100) return; const car = me.car || '', d = city.drive, r = v => Math.round(v * 100) / 100, s = [r(me.x), r(me.y), r(me.z), r(car ? d.h : (me.face ?? me.yaw) + PI), r(car ? d.v : me.sp), car, r(car ? 0 : me.jy), r(car ? d.steer : 0)];
+    if (!id || city.room || now - sentAt < 100) return; const car = me.car || (me.ride ? 'lime' : ''), d = city.drive, r = v => Math.round(v * 100) / 100, s = [r(me.x), r(me.y), r(me.z), r(me.car ? d.h : (me.face ?? me.yaw) + PI), r(me.car ? d.v : me.sp), car, r(me.car ? 0 : me.jy), r(me.car ? d.steer : 0)];
     if (sent && s.every((v, i) => typeof v === 'string' ? v === sent[i] : abs(v - sent[i]) < .015)) return; sent = s; sentAt = now; say({ t: 's', p: s });
   }
-  function teleport(x, y, z, h) { if (me.car) city.leaveCar(true); if (city.route.path) document.getElementById('stop').click(); for (let k = 0; k < 8 && [...players.values()].some(p => hypot(p.x - x, p.z - z) < .9); k++) { const a = x + sin(k * .785) * 1.4, b = z + cos(k * .785) * 1.4; if (!city.solidAt(a, b) && !city.wet(a, b) && ![...players.values()].some(p => hypot(p.x - a, p.z - b) < .9)) { x = a; z = b; } } me.x = x; me.z = z; me.y = me.ty = city.height(x, z, y); me.vx = me.vz = me.vy = me.jy = me.sp = 0; if (h !== undefined) { me.face = h - PI; me.yaw = h - PI; } city.setSky(false); }
+  function teleport(x, y, z, h) { if (me.car) city.leaveCar(true); if (city.route.path) document.getElementById('stop').click(); for (let k = 0; k < 8 && [...players.values()].some(p => hypot(p.x - x, p.z - z) < .9); k++) { const a = x + sin(k * .785) * 1.4, b = z + cos(k * .785) * 1.4; if (!city.solidAt(a, b) && !city.wet(a, b) && ![...players.values()].some(p => hypot(p.x - a, p.z - b) < .9)) { x = a; z = b; } } me.x = x; me.z = z; me.y = me.ty = city.height(x, z, y); F.ride(false); me.vx = me.vz = me.vy = me.jy = me.sp = 0; if (h !== undefined) { me.face = h - PI; me.yaw = h - PI; } city.setSky(false); }
   function joinFriend(p) { if (p.x === undefined) return; for (const [a, b] of [[1.6, 0], [-1.6, 0], [0, 1.6], [0, -1.6], [0, 0]]) if (!city.solidAt(p.x + a, p.z + b) && !city.wet(p.x + a, p.z + b)) return teleport(p.x + a, p.y, p.z + b, atan2(-a, -b)); }
   let dressed = '';
   function dress() { const k = JSON.stringify(mine.look); if (k === dressed) return; dressed = k; const n = makeHero(mine.look), old = city.avatar; for (const c of [...old.children]) old.remove(c); old.add(...n.children); old.pose = n.pose; old.J = n.J; if (city.play?.mode === 'gun') old.J[-1].el.add(city.play.gun); if (city.play?.cell) old.J[1].el.add(city.play.cell); }
@@ -97,14 +97,36 @@ export async function start(city) {
     }
   }
   const tellNow = () => { sentAt = 0; tell(performance.now()); };
-  const ctx = el('button', { id: 'ctx', hidden: true }); document.body.append(ctx); let act = null, parking, hint = {};
-  ctx.onclick = () => act?.();
+  const hint = {}; let what = null; const F = city.fleet; F.near.unshift(() => me.ride ? null : what);
   function nearby(T, now) {
-    let what = null; for (const s of places) { s.m.material = open(s) ? ringM.yes : ringM.no; s.m.visible = !!id; s.m.scale.setScalar(1 + sin(T * 2) * .05); if (!id) { s.tag.hidden = true; continue; } label(s.tag, s.x, s.y + 2.6, s.z, s.n, 90); if (hypot(s.x - me.x, s.z - me.z) > (me.car ? 7 : 4)) continue;
+    what = null; for (const s of places) { s.m.material = open(s) ? ringM.yes : ringM.no; s.m.visible = !!id; s.m.scale.setScalar(1 + sin(T * 2) * .05); if (!id) { s.tag.hidden = true; continue; } label(s.tag, s.x, s.y + 2.6, s.z, s.n, 90); if (hypot(s.x - me.x, s.z - me.z) > (me.car ? 7 : 4)) continue;
       if (!open(s)) { if (now > (hint[s.id] ?? 0)) { hint[s.id] = now + 30000; tip(s.k === 'cercle' ? 'Cercle privé. Reviens avec un pote qui y a ses entrées, il te l’ouvrira.' : 'Parking privé. Reviens avec un pote qui y a sa place.', 6000); } } else if (s.k === 'parking') what = ['Entrer au parking', enter]; else if (now > (hint[s.id] ?? 0)) { hint[s.id] = now + 60000; tip(`${s.n} : tu as tes entrées. Amène un pote pour lui ouvrir.`, 5000); } }
-    act = what?.[1]; ctx.hidden = !what; if (what && ctx.textContent !== what[0]) ctx.textContent = what[0];
+    if (!what && !me.car && mine && !owner() && !mine.loan) for (const p of players.values()) for (const k in p.cars) { const c = p.cars[k]; if (c.visible && k !== p.car && hypot(c.position.x - me.x, c.position.z - me.z) < 3.6) what = [`Demander la ${F.short(k)} à ${p.name}`, () => ask(p, k)]; }
   }
-  function enter() { if (me.car) city.leaveCar(true); tellNow(); parking ??= makeParking(city, { onLeave: k => { if (k) { const s = places.find(s => s.k === 'parking'); me.x = s.x; me.z = s.z; const c = city.garage[k]; if (hypot(c.position.x - me.x, c.position.z - me.z) > 25) c.visible = false; city.enterCar(k); } } }); ctx.hidden = true; parking.open(); }
+  const enter = () => { tellNow(); F.enter(); };
+
+  /* ---------- whose car is it ---------- */
+  const owner = () => mine?.role === 'pilote', the = k => F.name(k);
+  Object.assign(online, {
+    owns: k => !id && !mine || owner() || mine.loan?.car === k, may: k => !id && !mine || (owner() ? !mine.lent[k] : mine.loan?.car === k), lentTo: k => owner() && mine.lent[k]?.n || '',
+    refuse(k) { if (owner()) return tip(`Ta ${the(k)} est prêtée à ${mine.lent[k].n}. Reprends-la dans le téléphone, à « Voitures ».`, 5000); if (mine.loan) return tip(`Rends d’abord la ${the(mine.loan.car)} de ${mine.loan.n}.`, 4000); const p = [...players.values()].find(p => p.role === 'pilote'); p ? ask(p, k) : tip('Tu n’as pas de voiture. Demande à un pote pilote quand il est en ligne, ou prends une trottinette.', 6000); },
+    stow: k => say({ t: 'x', k: 'stow', d: k }), ask: (i, k) => ask(players.get(i), k), back: k => say({ t: 'back', car: k }),
+  });
+  const ask = (p, k) => { if (!p) return; tellNow(); say({ t: 'ask', to: p.id, car: k }); tip(`Tu demandes la ${the(k)} à ${p.name}`, 4000); };
+  online.on('stow', (k, p) => { if (p.cars[k]) p.cars[k].visible = false; });
+  // where my cars stand: told when I leave one and when somebody arrives, so that friends see them even if they were not there
+  const parked = () => Object.keys(city.garage).filter(k => k !== me.car && city.garage[k].visible && online.may(k) && !city.room).map(k => { const c = city.garage[k]; return [k, ...[c.position.x, c.position.y, c.position.z, c.rotation.y, c.rotation.x].map(v => Math.round(v * 100) / 100)]; });
+  let wasIn = null; const tellCars = () => { if (id) say({ t: 'x', k: 'cars', d: parked() }); };
+  city.hooks.push(() => { if (wasIn !== me.car) { const left = wasIn && !me.car; wasIn = me.car; if (left) tellCars(); } });
+  online.on('cars', (list, p) => { if (Array.isArray(list)) for (const [k, x, y, z, h, up] of list.slice(0, 12)) if (F.all[k] && [x, y, z, h, up].every(Number.isFinite)) F.load(k).then(() => { const c = players.get(p.id) === p && p.car !== k && carOf(p, k); if (!c) return; c.visible = true; c.position.set(x, y, z); c.rotation.set(up, h, 0, 'YXZ'); }).catch(() => 0); });
+  const card = el('div', { id: 'ask', hidden: true }); document.body.append(card); const asks = []; const nextAsk = () => { const m = asks[0]; card.hidden = !m; if (!m) return; const done = f => () => { f(); asks.shift(); nextAsk(); }; card.replaceChildren(el('p', {}, el('b', {}, m.name), ` te demande ta ${the(m.car)}`), button('Prêter', done(() => { if (me.car === m.car) city.leaveCar(); say({ t: 'lend', to: m.i, car: m.car }); }), 'go'), button('Non', done(() => say({ t: 'deny', to: m.i })))); city.snd.play('good', 1); };
+  Object.assign(HEAR, {
+    ask(m) { if (asks.some(a => a.i === m.i)) asks.splice(asks.findIndex(a => a.i === m.i), 1); asks.push(m); nextAsk(); }, deny(m) { tip(`${m.by} garde sa voiture`, 4000); }, cant(m) { tip({ away: 'Ce pote n’est plus en ligne.', one: 'Rends d’abord la voiture que tu as.', lent: 'Elle est déjà prêtée.' }[m.why], 4000); },
+    lent(m) { tip(`${m.by} te prête sa ${the(m.car)}. Elle t’attend, touche « Conduire ».`, 7000); city.snd.play('good', 1); F.load(m.car).then(c => { if (mine.loan?.car !== m.car || me.car) return; const n = city.nearest(me.x, me.z, 120, w => w.drive && w.c !== 'service'); if (!n) return; c.position.set(n.x, city.groundY(n.x, n.z) + .02, n.z); c.rotation.set(0, PI / 2 - n.ang, 0, 'YXZ'); c.visible = true; }).catch(() => 0); },
+    back(m) { tip(m.mine ? `${m.by} reprend sa ${the(m.car)}` : `${m.by} t’a rendu ta ${the(m.car)}`, 5000); },
+  });
+  // cars that are not mine to drive are not in my streets either
+  function sortCars() { if (!mine) return; for (const k in city.garage) if (!online.may(k)) { if (me.car === k) city.leaveCar(); if (!city.room) city.garage[k].visible = false; } const d = document.getElementById('garage'); for (const b of d.querySelectorAll('[data-car]')) b.classList.toggle('no', !online.may(b.dataset.car)); }
 
   /* ---------- the "Potes" panel ---------- */
   const badgeN = el('b'), friends = el('button', { id: 'friends' }); friends.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.300.8 3.500 2.700 3.500 5.500"/></svg>'; friends.append(el('span', {}, 'Potes '), badgeN); friends.setAttribute('aria-label', 'Potes'); document.getElementById('drive').after(friends);
@@ -117,9 +139,9 @@ export async function start(city) {
     const now = mine && id, look = { ...(now ? mine.look : { jacket: JACKETS[Math.floor(Math.random() * JACKETS.length)] }) }; let role = now ? mine.role : 'pilote';
     const name = el('input', { type: 'text', maxLength: 16, value: now ? mine.name : '', autocomplete: 'off', placeholder: 'Ton pseudo' }), dots = el('div', { className: 'dots' }), roles = el('fieldset', {}, el('legend', {}, 'Ton profil'));
     const colours = [...JACKETS, ...(now && mine.ibis.length === world.ibis.length ? [GOLD] : [])]; for (const c of colours) { const b = button('', () => { look.jacket = c; mark(); }); b.style.setProperty('--c', c); b.dataset.c = c; b.setAttribute('aria-label', `Veste ${colours.indexOf(c) + 1}`); dots.append(b); }
-    for (const [k, t, s] of [['pilote', 'Pilote', 'Sa place au parking souterrain, avec les voitures'], ['joueur', 'Joueur', 'Ses entrées dans tous les cercles de jeu']]) { const b = button('', () => { role = k; mark(); }, 'role'); b.dataset.r = k; b.append(el('b', {}, t), el('small', {}, s)); roles.append(b); }
+    for (const [k, t, s] of [['pilote', 'Pilote', 'Sa place au parking souterrain et sa collection de voitures'], ['joueur', 'Joueur', 'Ses entrées dans les cercles de jeu. En voiture seulement si un pote prête la sienne']]) { const b = button('', () => { role = k; mark(); }, 'role'); b.dataset.r = k; b.append(el('b', {}, t), el('small', {}, s)); roles.append(b); }
     const mark = () => { for (const b of dots.children) b.setAttribute('aria-pressed', b.dataset.c === look.jacket); for (const b of roles.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.r === role); }; mark();
-    const f = el('form', { className: 'perso', onsubmit: e => { e.preventDefault(); const n = name.value.trim(); if (!n) { err.textContent = 'Choisis un pseudo.'; return name.focus(); } const o = { name: n, role, look }; if (now) { say({ t: 'look', ...o }); crew.close(); } else { draft = o; wait = 1000; connect(); } } }, el('label', {}, 'Pseudo', name), el('div', {}, el('b', {}, 'Veste'), dots), roles, err, el('button', { className: 'go' }, now ? 'Enregistrer' : 'Entrer en ville'));
+    if (now) roles.hidden = true; const f = el('form', { className: 'perso', onsubmit: e => { e.preventDefault(); const n = name.value.trim(); if (!n) { err.textContent = 'Choisis un pseudo.'; return name.focus(); } const o = { name: n, role, look }; if (now) { say({ t: 'look', ...o }); crew.close(); } else { draft = o; wait = 1000; connect(); } } }, el('label', {}, 'Pseudo', name), el('div', {}, el('b', {}, 'Veste'), dots), roles, err, el('button', { className: 'go' }, now ? 'Enregistrer' : 'Entrer en ville'));
     const extra = el('div', { className: 'row' }, button(now ? 'Retour' : 'Jouer seul', () => now ? home() : crew.close(), 'quiet')); if (now) extra.append(button('Effacer mon perso', e => { const b = e.currentTarget; if (b.sure) { say({ t: 'forget' }); token = null; keep.set(null); mine = null; stopped = true; crew.close(); tip('Perso effacé'); } else { b.sure = true; b.textContent = 'Toucher encore pour tout effacer'; } }, 'quiet'));
     crew.replaceChildren(el('h2', {}, now ? 'Mon perso' : 'Rejoins la ville'), el('p', {}, now ? 'Tout le monde voit les changements tout de suite.' : 'Tu croises tes potes en direct dans les mêmes rues.'), f, extra);
   }
@@ -137,7 +159,7 @@ export async function start(city) {
   /* What a phone or a menu needs, ready to display; every action is a function to call on tap.
      online.on('change', f) calls f whenever something here moved on. */
   online.phone = () => id && mine ? {
-    me: { name: mine.name, role: mine.role, jetons: mine.inv.jetons ?? 0, ibis: mine.ibis.length, ibisTotal: world.ibis.length },
+    me: { name: mine.name, role: mine.role, jetons: mine.inv.jetons ?? 0, ibis: mine.ibis.length, ibisTotal: world.ibis.length }, loan: mine.loan,
     friends: [...players.values()].map(o => ({ id: o.id, name: o.name, role: o.role, car: o.car || null, x: o.x, z: o.z, metres: o.x === undefined ? null : round(hypot(o.x - me.x, o.z - me.z)), join: () => joinFriend(o), route: () => city.go({ x: o.x, z: o.z, n: o.name }) })),
     hideouts: [...mine.hide.map(h => [h, null]), ...mine.guest.map(h => [h, h.of])].map(([h, of]) => ({ id: h.id, name: h.n, owner: of, x: h.x, z: h.z, go: () => teleport(h.x, h.y, h.z, h.h), route: () => city.go({ x: h.x, z: h.z, n: h.n }), remove: of ? null : () => say({ t: 'unhide', id: h.id }) })),
     places: places.map(s => ({ id: s.id, name: s.n, kind: s.k, open: !!open(s), x: s.x, z: s.z, go: open(s) ? () => teleport(s.x, s.y, s.z) : null, route: () => city.go({ x: s.x, z: s.z, n: s.n }) })),
