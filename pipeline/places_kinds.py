@@ -71,7 +71,7 @@ t('hotel', 'hotel hostel motel resort service_apartment'); t('cinema', 'movie_th
 t('gallery', 'art_gallery'); t('casino', 'casino'); t('library', 'library'); t('university', 'college_university'); t('hospital', 'hospital'); t('post', 'post_office'); t('parking', 'parking'); t('park', 'park')
 # Chains: pattern on the name -> (shown name, kind, background, text)
 BRANDS = [
-    (r'ez+y ?-?mart', 'EzyMart', 'convenience', '#d71920', '#ffffff'), (r'7.?eleven', '7-Eleven', 'convenience', '#ffffff', '#00703c'), (r'night ?owl', 'NightOwl', 'convenience', '#ffcc00', '#1b1b1b'),
+    (r'ez+y ?-?mart', 'EzyMart', 'convenience', '#121314', '#f58a2c'), (r'7.?eleven', '7-Eleven', 'convenience', '#ffffff', '#00703c'), (r'night ?owl', 'NightOwl', 'convenience', '#ffcc00', '#1b1b1b'),
     (r'^bws\b', 'BWS', 'liquor', '#f26522', '#ffffff'), (r'^liquorland', 'Liquorland', 'liquor', '#e2231a', '#ffffff'), (r"dan murphy", "Dan Murphy's", 'liquor', '#00512d', '#ffffff'),
     (r'^woolworths', 'Woolworths', 'supermarket', '#178841', '#ffffff'), (r'^coles\b', 'Coles', 'supermarket', '#e01a22', '#ffffff'), (r'^aldi\b', 'ALDI', 'supermarket', '#00205b', '#ffffff'), (r'\biga\b', 'IGA', 'supermarket', '#d50032', '#ffffff'),
     (r"^mc ?donald", "McDonald's", 'fastfood', '#c8102e', '#ffc72c'), (r"hungry jack", "Hungry Jack's", 'fastfood', '#d62300', '#ffffff'), (r'^kfc\b', 'KFC', 'fastfood', '#c8102e', '#ffffff'), (r'^subway\b', 'Subway', 'fastfood', '#008938', '#ffc20d'),
