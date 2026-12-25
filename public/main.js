@@ -1,7 +1,7 @@
 // Brisbane à pied : a walkable 3D quarter built from open map data (city.json).
 // Units are metres, x = east, z = south, origin = Felix Street.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
-import { V3, col, clamp, PAVE, WATER, EYE, CAR, NOWALK, hash, Geo, pts, area, inside, inPoly, Grid, project, U, LOOK, GLSL, patch, lam, facade, facadeShadow, ground, river, plain, lamps, leaves, reflective, pbr, setRelief, groundY } from './kit.js';
+import { MAP, onMap, V3, col, clamp, PAVE, WATER, EYE, CAR, NOWALK, hash, Geo, pts, area, inside, inPoly, Grid, project, U, LOOK, GLSL, patch, lam, facade, facadeShadow, ground, river, plain, lamps, leaves, reflective, pbr, setRelief, groundY } from './kit.js';
 import { buildFelix, HAND, SHOPS } from './felix.js';
 import { buildLandmarks, FACADE, STORY, night, dot } from './landmarks.js';
 import { makeCars, trafficBody, Drive } from './cars.js';
@@ -70,8 +70,8 @@ function buildGround() {
   const K = { aK: 1 }, g = new Geo(K), x = k => ({ aK: [k] }), asphalt = col('#66645f'), pave = col('#b9b1a5');
   const tar = new Geo(K); for (const o of D.a) tar.poly(o.p, o.h, 0, asphalt, x(0)); mesh(tar.drape(.035, 4).build(), ground, false).layers.enable(1);
   for (const o of D.g) g.poly(o.p, o.h, PAVE, pave, x(1));
-  const F = 4000, X = 800, N = -1030, S = 800, out = col('#9aa58f');
-  const far = new Geo(K); for (const r of [[-F, -F, F, N], [-F, S, F, F], [-F, N, -X, S], [X, N, F, S]]) far.poly([r[0], r[1], r[2], r[1], r[2], r[3], r[0], r[3]], null, 0, out, x(9)); mesh(far.drape(2, 60, 500).build(), ground, false).layers.enable(1);
+  const F = 4000, X = MAP.x1, Xw = MAP.x0, N = MAP.z0, S = MAP.z1, out = col('#9aa58f');
+  const far = new Geo(K); for (const r of [[-F, -F, F, N], [-F, S, F, F], [-F, N, Xw, S], [X, N, F, S]]) far.poly([r[0], r[1], r[2], r[1], r[2], r[3], r[0], r[3]], null, 0, out, x(9)); mesh(far.drape(2, 60, 500).build(), ground, false).layers.enable(1);
   const kc = col('#d3cdc2');
   const side = (p, lo, hi, c, k) => { for (let i = 0; i + 3 < p.length; i += 2) { const [a, b, d, e] = p.slice(i, i + 4), l = hypot(d - a, e - b); if (l < .02) continue; for (const s of [1, -1]) g.quad([a, lo, b], [d, lo, e], [d, hi, e], [a, hi, b], [(e - b) / l * s, 0, -(d - a) / l * s], c, [x(k), x(k), x(k), x(k)]); } };
   for (const o of D.k) side(o.p, 0, PAVE, kc, 9);
@@ -179,7 +179,7 @@ function buildBuildings() {
         if (!base && !roof && o.lo < G - .02) g.quad([a, o.lo - .3, b], [d, o.lo - .3, e], [d, G, e], [a, G, b], n, col('#8b867c'), [rs, rs, rs, rs]); g.quad([a, y0 + G, b], [d, y0 + G, e], [d, H + G, e], [a, H + G, b], n, c, [X(u, y0), X(u + l, y0), X(u + l, H), X(u, H)]); u += l;
         const seg = { s: [a, b, d, e], y: H + G, g: G, f: roof ? null : { s: sg, c, u: u - l, y: G } }; if (base < 2.4 && !roof) walls.add(a, b, d, e, seg);
         if (pitched) { const h = min(4, min(cx - bx, cz - bz) * .3), t = [mx, H + h + G, mz], N = new V3(d - a, 0, e - b).cross(new V3(mx - a, h, mz - b)).normalize(); if (N.y < 0) N.negate(); g.tri([a, H + G, b], [d, H + G, e], t, N.toArray(), col('#8d5a49'), [rs, rs, rs]); }
-        if (gr && !hi && l > 6 && hash(o.s + i) < .62 && hypot(a, b) < 620) {       // street awnings
+        if (gr && !hi && l > 6 && hash(o.s + i) < .62 ) {       // street awnings
           const px = (a + d) / 2 + n[0] * 2.8, pz = (b + e) / 2 + n[2] * 2.8;
           if (!solidAt(px, pz) && nearest(px, pz, 11, w => CAR.has(w.c) || w.c === 'pedestrian')) { seg.aw = 1; const A = -atan2(e - b, d - a), kx = (a + d) / 2 + n[0] * 1.25, kz = (b + e) / 2 + n[2] * 1.25; awn.box(kx, 3.62 + G, kz, l - .4, .26, 2.5, col(pick(awC)), A); }
         }
@@ -219,7 +219,7 @@ function buildThings() {
   const carMat = pbr({ roughness: .32, metalness: .25, envMapIntensity: 1 }), taxi = trafficBody(); taxi.box(0, 1.53, -.55, .62, .14, .2, col('#e4662c')); taxi.box(.94, .80, -.2, .012, .24, 1.5, col('#e4552a')); taxi.box(-.94, .80, -.2, .012, .24, 1.5, col('#e4552a')); const tm = inst(taxi, carMat, 2); [30, 36.5].forEach((s, i) => { const [x, z] = front.at(s, 11.7); place(tm, i, x, .02, z, atan2(-front.n[1], front.n[0]) + PI); });
   flow = new Traffic({ cars, peds, ways, nodes, me, view, drive: () => drive, along, groundY, roadY, nearest, inst, mat: carMat, small, snd, D, U, CAR, PAVE, scene });
   peds.crowd = new Crowd(scene, crowdPoses(), small ? 60 : 90);
-  const feet = peds.on = ways.filter(w => /footway|pedestrian|path/.test(w.c) && w.len > 8 && hypot(w.p[0], w.p[1]) < 420);
+  const feet = peds.on = ways.filter(w => /footway|pedestrian|path/.test(w.c) && w.len > 8 );
   for (let i = 0; i < peds.n; i++) { const w = feet[floor(hash(i * 5 + 2) * feet.length)]; peds.a.push({ w, f: hash(i) < .5 ? 1 : -1, s: hash(i + 3) * w.len, v: 1 + hash(i) * .6, a: null, lane: (hash(i + 8) - .5) * 1.2 }); peds.a[i].look = Crowd.look(i); }
 }
 let flow; const cars = { n: 0, a: [], m: null }, peds = { n: small ? 100 : 170, a: [], still: [] };
@@ -262,7 +262,7 @@ function tryMove(dx, dz) {
   for (const k in garage || {}) { const o = garage[k]; if (!o.visible || k === me.car || abs(o.position.y - me.y) > 1.2) continue; const a = o.rotation.y, dx = x - o.position.x, dz = z - o.position.z, u = dx * cos(a) - dz * sin(a), v = dx * sin(a) + dz * cos(a), W = o.S.hw + .3, L = o.S.L / 2 + .3; if (abs(u) < W && abs(v) < L) { let nu = u, nv = v; W - abs(u) < L - abs(v) ? nu = Math.sign(u || 1) * W : nv = Math.sign(v) * L; x = o.position.x + nu * cos(a) + nv * sin(a); z = o.position.z - nu * sin(a) + nv * cos(a); } }
   const h = deckAt(x, z, me.y);
   if (h === null && (me.y - groundY(x, z) > 1.2 || wet(x, z))) return false; if (low && solidAt(x, z) && !solidAt(me.x, me.z)) return false;
-  if (h === null && (abs(x) > 780 || z > 780 || z < -1000)) return false;
+  if (h === null && !onMap(x, z)) return false;
   me.x = x; me.z = z; me.ty = h ?? groundY(x, z) + (nearestRoad(x, z) ? 0 : PAVE); return true;
 }
 const nearestRoad = (x, z) => { const n = nearest(x, z, 7, w => CAR.has(w.c)); return n && n.d < n.w.w / 2; };
@@ -286,7 +286,7 @@ function driving(dt) {
   if (tick % 4 === 0) { $('kmh').textContent = round(abs(drive.v) * 3.6); $('gear').textContent = drive.gear; }
 }
 // the edge of the map: come back on the other side of the road
-const LIM = [-772, 772, -992, 772], edgeAhead = () => { const f = 9 + abs(drive.v) * .25, x = drive.x + sin(drive.h) * f, z = drive.z + cos(drive.h) * f; if (drive.v < 1) return false; for (const q of rails.at(x, z, 4)) if (q.end && drive.y < q.y && project(x, z, q.s).d < 4) return true; return deckAt(drive.x, drive.z, drive.y) === null && (x < LIM[0] || x > LIM[1] || z < LIM[2] || z > LIM[3]); };
+const LIM = [MAP.x0 + 28, MAP.x1 - 28, MAP.z0 + 38, MAP.z1 - 28], edgeAhead = () => { const f = 9 + abs(drive.v) * .25, x = drive.x + sin(drive.h) * f, z = drive.z + cos(drive.h) * f; if (drive.v < 1) return false; for (const q of rails.at(x, z, 4)) if (q.end && drive.y < q.y && project(x, z, q.s).d < 4) return true; return deckAt(drive.x, drive.z, drive.y) === null && (x < LIM[0] || x > LIM[1] || z < LIM[2] || z > LIM[3]); };
 function turnBack() {
   chase.turns = T - (chase.turned ?? -99) < 12 ? (chase.turns || 0) + 1 : 0; chase.turned = T; const R = 28 + 45 * min(4, chase.turns), hx = sin(drive.h), hz = cos(drive.h), away = deckAt(drive.x, drive.z, drive.y) !== null, l = hypot(drive.x, drive.z) || 1, ux = away ? -hx : -drive.x / l, uz = away ? -hz : -drive.z / l, X = drive.x + ux * R, Z = drive.z + uz * R; let b = null;
   for (const q of wayGrid.at(X, Z, 60)) { const w = q.w; if (!CAR.has(w.c) && !HIGH.has(w.c)) continue; const p = project(X, Z, q.s), y = w.t === 'd' ? w.y[q.i / 2] + (w.y[q.i / 2 + 1] - w.y[q.i / 2]) * p.t : groundY(p.x, p.z); if (abs(y - drive.y) > (away ? 6 : 14) || solidAt(p.x, p.z)) continue; let a = atan2(q.s[2] - q.s[0], q.s[3] - q.s[1]); if (!w.o && sin(a) * ux + cos(a) * uz < 0) a += PI; const c = sin(a) * ux + cos(a) * uz, ex = p.x + sin(a) * 45, ez = p.z + cos(a) * 45, s = p.d + (c < .3 ? 60 : 0) + (!away && (ex < LIM[0] || ex > LIM[1] || ez < LIM[2] || ez > LIM[3]) ? 200 : 0); if (!b || s < b.s) b = { s, x: p.x, z: p.z, y, a, w }; }
@@ -373,7 +373,7 @@ function carCam() {
 /* ---------- route ---------- */
 const route = { path: null, auto: false, to: null, mesh: null };
 const footOK = w => !NOWALK.has(w.c);
-function mainNet() { const seen = new Map(); let best = 0, id = 0, size = []; for (const s of nodes.keys()) { if (seen.has(s)) continue; let n = 0; const st = [s]; seen.set(s, id); while (st.length) { const v = st.pop(); n++; for (const e of nodes.get(v).e) if (footOK(e)) { const w = e.a === v ? e.b : e.a; if (!seen.has(w)) { seen.set(w, id); st.push(w); } } } size.push(n); if (n > size[best]) best = id; id++; } for (const w of ways) { w.net = seen.get(w.a) === best && footOK(w); w.drive = CAR.has(w.c) || w.c === 'service' || NOWALK.has(w.c); }
+function mainNet() { const seen = new Map(); let best = 0, id = 0, size = []; for (const s of nodes.keys()) { if (seen.has(s)) continue; let n = 0; const st = [s]; seen.set(s, id); while (st.length) { const v = st.pop(); n++; for (const e of nodes.get(v).e) if (footOK(e)) { const w = e.a === v ? e.b : e.a; if (!seen.has(w)) { seen.set(w, id); st.push(w); } } } size.push(n); if (n > size[best]) best = id; id++; } for (const w of ways) { w.net = seen.get(w.a) === best && footOK(w); w.drive = (CAR.has(w.c) || w.c === 'service' || NOWALK.has(w.c)) && onMap(w.p[0], w.p[1], 32) && onMap(w.p.at(-2), w.p.at(-1), 32); }
   // keep only streets a car can both reach and leave (one-way systems)
   const reach = back => { const st = [nodes.get(ways.find(w => w.n === 'Felix Street').a)], ok = new Set(st); while (st.length) for (const e of st.pop().e) if (e.drive) for (const [p, q] of [[e.a, e.b], [e.b, e.a]]) { if (e.o && (back ? p !== e.b : p !== e.a)) continue; const u = nodes.get(p), v = nodes.get(q); if (ok.has(u) && !ok.has(v)) { ok.add(v); st.push(v); } } return ok; }, A = reach(false), B = reach(true); for (const w of ways) w.cnet = w.drive && [w.a, w.b].every(n => A.has(nodes.get(n)) && B.has(nodes.get(n))); }
 function plan(ax, az, bx, bz, car = false) {
@@ -547,7 +547,7 @@ async function main(saved) {
     glare = new Glare(scene); glare.fixed = street.lights; rain = makeRain(scene, small ? 900 : 1600); finish = new Finish(renderer);
     avatar = makeHero(); scene.add(avatar); tyres = new Tyres(scene, U); play = new Play({ flee: (x, z) => flow.scare(x, z), scene, cam, me, avatar, cars, peds, walls, garage: () => garage, onRoad: (x, z) => !!nearestRoad(x, z), facade, groundY, solidAt: (x, z) => solidAt(x, z), wet: (x, z) => wet(x, z), clear: (a, b, c, d) => ray(a, b, c, d) === 1, floor: (x, z, y) => deckAt(x, z, y) ?? groundY(x, z) + (nearestRoad(x, z) ? .02 : PAVE), tip, jump, phone, sound: snd, look: (dx, dy) => { me.yaw -= dx * .0040; me.pitch = clamp(me.pitch - dy * .0032, -1.2, 1.35); }, online: () => window.city?.online }); cine = new Cine((x, y, z, a, b, c) => ray(x, z, a, c) > .985 && (!solidAt(x, z) || y > 60) || y > groundY(x, z) + 14 && !solidAt(x, z) && ray(x, z, a, c) > .8, groundY);
     beacon = new THREE.Group(); const pin = new Geo().add(new THREE.ConeGeometry(1.1, 2.6, 20).rotateX(PI).translate(0, -1.5, 0), col('#e8432e')).add(new THREE.SphereGeometry(1.45, 20, 14).translate(0, .5, 0), col('#e8432e')).add(new THREE.SphereGeometry(.62, 14, 10).translate(0, .5, 1.1), col('#fff')).add(new THREE.SphereGeometry(.62, 14, 10).translate(0, .5, -1.1), col('#fff')); beacon.add(new THREE.Mesh(pin.build(), lam())); beacon.visible = false; scene.add(beacon);
-    garage = makeCars(); helper = new Assist({ drive: () => drive, wayGrid, nodes, groundY, ahead: () => ahead(), onRoute: (x, z) => { const p = route.path; if (!p || route.roam) return false; for (let i = 1; i < p.length; i++) { if (p[i].s < route.at - 5) continue; if (p[i - 1].s > route.at + 260) break; if (project(x, z, [p[i - 1].x, p[i - 1].z, p[i].x, p[i].z]).d < 2.5) return true; } return false; } }); drive = new Drive({ walls, rails, solid: (x, z) => !!solidAt(x, z), ok: (x, z, y) => { const h = deckAt(x, z, y); if (h === null && (abs(x) > 780 || z > 780 || z < -1000)) return false; return !(h === null && (y - groundY(x, z) > 1.2 || wet(x, z))); }, alt: (x, z, y) => y - groundY(x, z), height: roadY, others: bumpOthers });
+    garage = makeCars(); helper = new Assist({ drive: () => drive, wayGrid, nodes, groundY, ahead: () => ahead(), onRoute: (x, z) => { const p = route.path; if (!p || route.roam) return false; for (let i = 1; i < p.length; i++) { if (p[i].s < route.at - 5) continue; if (p[i - 1].s > route.at + 260) break; if (project(x, z, [p[i - 1].x, p[i - 1].z, p[i].x, p[i].z]).d < 2.5) return true; } return false; } }); drive = new Drive({ walls, rails, solid: (x, z) => !!solidAt(x, z), ok: (x, z, y) => { const h = deckAt(x, z, y); if (h === null && !onMap(x, z)) return false; return !(h === null && (y - groundY(x, z) > 1.2 || wet(x, z))); }, alt: (x, z, y) => y - groundY(x, z), height: roadY, others: bumpOthers });
     for (const [k, s] of [['mx5', 11], ['gr', 24.2], ['moto', 7.4]]) { const c = garage[k], [x, z] = front.at(s, 11.55); c.position.set(x, .02, z); c.rotation.y = atan2(-.664, -.748); scene.add(c); }
     { const [x, z] = front.at(17.5, 14.6), [tx, tz] = front.at(7, 2); me.x = x; me.z = z; me.yaw = atan2(-(tx - x), -(tz - z)); } if (saved?.me) { Object.assign(me, saved.me); view.dist = saved.dist; if (saved.sky) setSky(true); } if (above() < 0) me.y = groundY(me.x, me.z) + PAVE;
     bake(); for (const l of [sun, amb]) l.layers.enable(1); probe = new Probe(renderer, scene, small);

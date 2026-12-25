@@ -1,6 +1,6 @@
 // Real shops and landmarks (places.json) on the buildings: fascias, hanging signs, props, bus stops and street name signs.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
-import { col, clamp, hash, Geo, Grid, CAR, PAVE, U, groundY, project, lam, plain } from './kit.js';
+import { onMap, col, clamp, hash, Geo, Grid, CAR, PAVE, U, groundY, project, lam, plain } from './kit.js';
 import { trafficBody } from './cars.js';
 const { sin, cos, max, min, abs, PI, hypot, atan2, round, floor } = Math;
 const W = 2048, H = 4096, CH = 33;                                           // text atlas and height of one line of it
@@ -31,7 +31,7 @@ export function buildSigns(w, data) {
 
   const bus = A.text('BUS', '#1d4f91', '#ffffff', FONTS[0]); for (const n of new Set(ways.filter(o => CAR.has(o.c) && o.n).map(o => o.n))) A.text(n, '#ffffff', '#14263f', FONTS[3]);      // these first: they matter most
   for (const p of [...data.places].sort((a, b) => a.r - b.r)) {
-    if (abs(p.x) > 780 || p.z > 780 || p.z < -1000 || names.has(p.n) && hypot(p.x - w.home[0], p.z - w.home[1]) < 60) continue;
+    if (!onMap(p.x, p.z) || names.has(p.n) && hypot(p.x - w.home[0], p.z - w.home[1]) < 60) continue;
     const kind = data.kinds[p.k] || {}, brand = data.brands[p.b]; let x = p.x, z = p.z, hit = null;
     if (p.a !== undefined) for (const g of walls.at(x, z, 3)) { const q = project(x, z, g.s); if (q.d > 3) continue; const l = hypot(g.s[2] - g.s[0], g.s[3] - g.s[1]), al = abs((g.s[2] - g.s[0]) / l * sin(p.a) + (g.s[3] - g.s[1]) / l * cos(p.a)); if (al < .35 && (!hit || q.d < hit.d)) hit = { ...q, g, l }; }
     const it = { n: p.n, c: p.k, label: kind.label, x, z, shop: 1, r: p.r, inn: p.in, b: p.b }; list.push(it); if (!hit) { if (p.a === undefined && solidAt(x, z)) { const r = nearest(x, z, 60, o => CAR.has(o.c) || o.c === 'pedestrian'); if (r) it.x = r.x + (x - r.x) * .3, it.z = r.z + (z - r.z) * .3; } continue; }
@@ -61,7 +61,7 @@ export function buildSigns(w, data) {
 
   const seen = [];                       // bus stops, turned to face the traffic
   for (const s of data.stops) {
-    if (abs(s.x) > 780 || s.z > 780 || s.z < -1000 || wet(s.x, s.z)) continue; const r = nearest(s.x, s.z, 25, o => CAR.has(o.c)); if (!r || deckAt(r.x, r.z, groundY(r.x, r.z)) !== null) continue; const dx = s.x - r.x, dz = s.z - r.z, l = hypot(dx, dz) || 1, D = r.w.w / 2 + .5, x = r.x + dx / l * D, z = r.z + dz / l * D; if (solidAt(x, z) || seen.some(q => hypot(q[0] - x, q[1] - z) < 6)) continue; seen.push([x, z]);
+    if (!onMap(s.x, s.z) || wet(s.x, s.z)) continue; const r = nearest(s.x, s.z, 25, o => CAR.has(o.c)); if (!r || deckAt(r.x, r.z, groundY(r.x, r.z)) !== null) continue; const dx = s.x - r.x, dz = s.z - r.z, l = hypot(dx, dz) || 1, D = r.w.w / 2 + .5, x = r.x + dx / l * D, z = r.z + dz / l * D; if (solidAt(x, z) || seen.some(q => hypot(q[0] - x, q[1] - z) < 6)) continue; seen.push([x, z]);
     const g = groundY(x, z) + PAVE, a = atan2(dx, dz) + PI / 2; P.box(x, g + 1.35, z, .07, 2.7, .07, steel); slab(x, g + 2.55, z, a, .62, .5, .05, dark); const nm = A.text(s.n, '#ffffff', '#1d2b3a', FONTS[3]); for (const q of [a, a + PI]) { board(x + sin(q) * .04, g + 2.62, z + cos(q) * .04, q, .56, .26, bus); if (nm) board(x + sin(q) * .04, g + 2.39, z + cos(q) * .04, q, .56, min(.13, .56 / nm.k), nm); }
   }
 
