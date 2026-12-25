@@ -68,26 +68,35 @@ let last = 50; function betBar(S, label, start, least = 5, step = 5) {
   S.bar.replaceChildren(el('span', { className: 'bet' }, 'Mise ', show), ...[5, 25, 100, 500, 1000].map(v => el('button', { className: 'chip', style: `--c:${CHIPS.find(c => c[0] === v)[1]}`, ariaLabel: `Ajouter ${v} $`, onclick() { S.snd.chip(); set(last + v); } }, String(v))), el('button', { onclick() { set(0); } }, 'Effacer'), go); set(max(last, least));
 }
 
-/* ---------- blackjack ---------- */
-async function blackjack(city, o) {
-  const S = seat(city, o, 'Blackjack'), { scene, cam } = S, snd = S.snd = sounds(city.snd), money = city.money; around(city, scene, o.place ?? 'star'); const R = 1.05, Z = -.5, green = o.place === 'ezy' ? '#12502f' : '#5e0e19';
+/* ---------- a half-round card table: felt with its print, rail, shoe, tray of chips, dealer ---------- */
+const R = 1.05, Z = -.5;
+function cardTable(S, place, print) {
+  const { scene, city } = S; around(city, scene, place); const green = place === 'ezy' ? '#12502f' : '#5e0e19';
   const felt = paint(2048, 1072, (x, w, h) => {
     x.fillStyle = green; x.fillRect(0, 0, w, h); for (let i = 0; i < 26000; i++) { x.fillStyle = random() < .5 ? 'rgba(0,0,0,.07)' : 'rgba(255,255,255,.045)'; x.fillRect(random() * w, random() * h, 3, 1.5); } const X = a => (a + 1.1) / 2.2 * w, Y = b => (b + .55) / 1.15 * h, k = w / 2.2; x.textAlign = 'center'; x.textBaseline = 'middle';
     const arc = (s, r, size, c, sp) => { x.font = `700 ${size}px Georgia,serif`; x.fillStyle = c; const W = [...s].map(q => x.measureText(q).width + sp), all = W.reduce((a, b) => a + b); let a = all / 2 / (r * k); [...s].forEach((q, i) => { a -= W[i] / 2 / (r * k); x.save(); x.translate(X(0) + sin(-a) * r * k, Y(Z) + cos(a) * r * k); x.rotate(a); x.fillText(q, 0, 0); x.restore(); a -= W[i] / 2 / (r * k); }); };
-    arc('LE BLACKJACK PAIE 3 POUR 2', .40, 40, '#f1d28a', 5); arc('Le croupier reste à 17', .448, 22, '#f7ecd6cc', 2); x.strokeStyle = '#f1d28a'; x.lineWidth = 4; for (const r of [.36, .48]) { x.beginPath(); x.arc(X(0), Y(Z), r * k, PI * .2, PI * .8); x.stroke(); }
-    for (const a of [-.95, -.5, 0, .5, .95]) { x.beginPath(); x.arc(X(sin(a) * .905), Y(Z + cos(a) * .905), .052 * k, 0, 7); x.lineWidth = a ? 3 : 6; x.stroke(); }
+    print(x, X, Y, k, arc);
   });
   const s = new THREE.Shape(); s.moveTo(-R, .06); s.lineTo(R, .06); s.lineTo(R, 0); s.absarc(0, 0, R, 0, -PI, true); s.lineTo(-R, .06); const top = new THREE.ShapeGeometry(s, 64), P = top.attributes.position, u = top.attributes.uv; for (let i = 0; i < P.count; i++) u.setXY(i, (P.getX(i) + 1.1) / 2.2, 1 - (Z - P.getY(i) + .55) / 1.15); const T = new THREE.Mesh(top, std({ map: felt, roughness: .95, envMapIntensity: .35 })); T.rotation.x = -PI / 2; T.position.z = Z; T.receiveShadow = true; scene.add(T);
   const leather = std({ color: '#1c1210', roughness: .38 }), brass = std({ color: '#d2a24c', roughness: .25, metalness: 1 }), wood = std({ color: '#3a1d10', roughness: .3 }), ring = (r, w, y, m) => { const q = new THREE.Mesh(new THREE.TorusGeometry(r, w, 18, 90, PI), m); q.rotation.x = PI / 2; q.position.set(0, y, Z); q.castShadow = q.receiveShadow = true; scene.add(q); }; ring(R + .045, .055, .004, leather); ring(R - .012, .006, .004, brass); { const b = new THREE.Mesh(new THREE.BoxGeometry(2 * R + .2, .06, .05), wood); b.position.set(0, -.012, Z - .085); scene.add(b); }
   const box = (w, h, d, m, x, y, z, ry = 0) => { const q = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); q.position.set(x, y, z); q.rotation.y = ry; q.castShadow = q.receiveShadow = true; scene.add(q); return q; }, black = std({ color: '#121315', roughness: .22 });
   box(.13, .085, .24, black, .62, .0425, -.36, -.5); box(.10, .012, .02, std({ color: '#fdfcf8', roughness: .5 }), .565, .02, -.262, -.5); box(.11, .02, .15, std({ color: '#26292c', roughness: .3 }), -.62, .01, -.36, .4); box(.62, .014, .115, black, 0, .007, -.47); CHIPS.forEach(([v], i) => { for (const side of [0, 1]) for (let k = 0; k < 14; k++) { const c = chip(v); c.rotation.set(PI / 2, 0, random() * 7); c.rotation.order = 'YXZ'; c.rotation.set(0, 0, PI / 2); c.position.set(-.27 + (i + side * .5) * .118 * 1, .024, -.515 + 0); c.position.x += k * CT - .028; c.position.z = -.47; if (side) continue; scene.add(c); } });
-  const dealer = makeHero({ jacket: '#15161a', jean: '#15161a', hair: '#2a1c14' }); dealer.position.set(0, -.93, -.93); scene.add(dealer); const bow = new THREE.Mesh(new THREE.BoxGeometry(.09, .03, .02), std({ color: '#7a1420', roughness: .5 })); bow.position.set(0, 1.47, .115); dealer.add(bow); let reach = 0;
-  S.ticks.push((dt, t) => { dealer.pose(dt, 0, 0, 0, t); reach = max(0, reach - dt * 1.6); for (const q of [-1, 1]) { const J = dealer.J[q]; J.sh.rotation.set(-.62 - (q > 0 ? .5 * reach : 0), 0, q * .14); J.el.rotation.set(-.95 + (q > 0 ? .5 * reach : 0), 0, 0); } });
+  const dealer = makeHero({ jacket: '#15161a', jean: '#15161a', hair: '#2a1c14' }); dealer.position.set(0, -.93, -.93); scene.add(dealer); const bow = new THREE.Mesh(new THREE.BoxGeometry(.09, .03, .02), std({ color: '#7a1420', roughness: .5 })); bow.position.set(0, 1.47, .115); dealer.add(bow); S.reach = 0;
+  S.ticks.push((dt, t) => { dealer.pose(dt, 0, 0, 0, t); const reach = S.reach = max(0, S.reach - dt * 1.6); for (const q of [-1, 1]) { const J = dealer.J[q]; J.sh.rotation.set(-.62 - (q > 0 ? .5 * reach : 0), 0, q * .14); J.el.rotation.set(-.95 + (q > 0 ? .5 * reach : 0), 0, 0); } });
+}
+
+/* ---------- blackjack ---------- */
+async function blackjack(city, o) {
+  const S = seat(city, o, 'Blackjack'), { scene, cam } = S, snd = S.snd = sounds(city.snd), money = city.money;
+  cardTable(S, o.place ?? 'star', (x, X, Y, k, arc) => {
+    arc('LE BLACKJACK PAIE 3 POUR 2', .40, 40, '#f1d28a', 5); arc('Le croupier reste à 17', .448, 22, '#f7ecd6cc', 2); x.strokeStyle = '#f1d28a'; x.lineWidth = 4; for (const r of [.36, .48]) { x.beginPath(); x.arc(X(0), Y(Z), r * k, PI * .2, PI * .8); x.stroke(); }
+    for (const a of [-.95, -.5, 0, .5, .95]) { x.beginPath(); x.arc(X(sin(a) * .905), Y(Z + cos(a) * .905), .052 * k, 0, 7); x.lineWidth = a ? 3 : 6; x.stroke(); }
+  });
   S.look = (tall, t) => { cam.fov = tall ? 68 : 50; cam.position.set(sin(t * .3) * .012, tall ? .74 : .60, tall ? .66 : .60); cam.lookAt(0, tall ? .02 : -.05, tall ? -.16 : -.2); };
 
   const SHOE = new V3(.55, .035, -.25), GONE = new V3(-.62, .03, -.36), BANK = new V3(0, .03, -.45); let hands = [], bank = [], stacks = [], hole = null, busy = false;
   const handAt = (i, n, j) => new V3((n > 1 ? (i ? .22 : -.24) : -.03) + j * .046, .002 + j * .0016, .10 - j * .014), bankAt = j => new V3(-.07 + j * .135, .002 + j * .0012, -.25), pileAt = (i, n) => new V3((n > 1 ? (i ? .22 : -.24) : -.03) + .17, 0, .13);
-  const throwCard = (c, to, hidden) => { const m = card(c); m.position.copy(SHOE); m.rotation.set(0, -.5, PI); scene.add(m); reach = 1; snd.card(); const p = S.go(m, to, .42, { y: (random() - .5) * .07, z: hidden ? PI : 0 }); m.arrive = p; return m; };
+  const throwCard = (c, to, hidden) => { const m = card(c); m.position.copy(SHOE); m.rotation.set(0, -.5, PI); scene.add(m); S.reach = 1; snd.card(); const p = S.go(m, to, .42, { y: (random() - .5) * .07, z: hidden ? PI : 0 }); m.arrive = p; return m; };
   const sums = v => { for (const e of [...S.marks.querySelectorAll('.sum')]) e.remove(); v.hands.forEach((h, i) => { if (h.c.length) S.mark(`${h.soft && h.n < 21 && !h.res ? `${h.n - 10} ou ` : ''}${h.n}`, handAt(i, v.hands.length, -2.2).add(new V3(0, .01, .0)), 'sum' + (!v.over && i === v.at ? ' on' : '')); }); if (bank.length) S.mark(String(v.dn), bankAt(-.85).add(new V3(0, .01, 0)), 'sum'); };
   const clear = async () => { const all = [...hands.flat(), ...bank]; hands = []; bank = []; hole = null; for (const e of [...S.marks.children]) e.remove(); S.say(''); for (const s of stacks) s.removeFromParent(); stacks = []; await Promise.all(all.map((m, i) => S.go(m, GONE, .35, { z: PI, up: .05 }).then(() => m.removeFromParent()))); };
   const stake = (i, n, bet, from) => { const s = stackOf(bet); s.position.copy(from ?? new V3(.1, .02, .72)); scene.add(s); snd.chip(); S.go(s, pileAt(i, n), .35, { up: .05 }); return s; };
@@ -149,5 +158,30 @@ async function slots(city, o) {
   reels.forEach((r, i) => { r.a = angle([4, 9, 1][i]); r.rotation.x = r.a; }); betBar(S, 'Lancer', spin, o.min ?? 5); S.spin = spin; S.angle = angle; S.reels = reels; Object.defineProperty(S, 'view', { get: () => view }); Object.defineProperty(S, 'busy', { get: () => busy }); return S.done;
 }
 
-const OPEN = { blackjack, slots };
+/* ---------- baccarat: bet on the player, the banker or a tie; the cards do the rest ---------- */
+async function baccarat(city, o) {
+  const S = seat(city, o, 'Baccarat'), { scene, cam } = S, snd = S.snd = sounds(city.snd), money = city.money, SPOT = { p: [-.33, .12], t: [0, .20], b: [.33, .12] }, NAME = { p: 'Joueur', t: 'Égalité', b: 'Banque' };
+  cardTable(S, o.place ?? 'ezy', (x, X, Y, k) => { x.strokeStyle = '#f1d28a'; x.fillStyle = '#f1d28a'; for (const [q, a, b] of [['p', 'JOUEUR', 'paie 1 pour 1'], ['t', 'ÉGALITÉ', 'paie 8 pour 1'], ['b', 'BANQUE', 'paie 19 pour 20']]) { const [cx, cz] = SPOT[q]; x.lineWidth = 5; x.beginPath(); x.roundRect(X(cx) - .148 * k, Y(cz) - .062 * k, .296 * k, .15 * k, 22); x.stroke(); x.font = '700 44px Georgia,serif'; x.fillText(a, X(cx), Y(cz) - .036 * k); x.font = '24px Georgia,serif'; x.fillText(b, X(cx), Y(cz) + .072 * k); } x.lineWidth = 3; for (const s of [-1, 1]) { x.beginPath(); x.roundRect(X(s * .27) - .235 * k, Y(-.33), .47 * k, .235 * k, 14); x.stroke(); } });
+  S.look = (tall, t) => { cam.fov = tall ? 78 : 50; cam.position.set(sin(t * .3) * .012, tall ? 1.06 : .60, tall ? .60 : .60); cam.lookAt(0, tall ? .04 : -.05, tall ? -.08 : -.2); };
+  const SHOE = new V3(.55, .035, -.25), GONE = new V3(-.62, .03, -.36), BANK = new V3(0, .03, -.45), at = (side, j) => new V3((side === 'p' ? -.40 : .14) + j * .132, .002 + j * .0012, -.212); let cards = [], stacks = {}, extra = [], bets = { p: 0, t: 0, b: 0 }, pick = 'p', busy = false, chosen = 25, view = null;
+  const sum = () => bets.p + bets.t + bets.b, pt = c => c.reduce((n, k) => n + (k % 13 > 8 ? 0 : k % 13 + 1), 0) % 10, pile = q => new V3(SPOT[q][0], 0, SPOT[q][1] + .018), restack = q => { stacks[q]?.removeFromParent(); stacks[q] = null; if (bets[q]) { stacks[q] = stackOf(bets[q]); stacks[q].position.copy(pile(q)); scene.add(stacks[q]); } };
+  const sweep = async () => { for (const e of [...S.marks.children]) e.remove(); S.say(''); for (const s of extra.splice(0)) s.removeFromParent(); await Promise.all(cards.splice(0).map(m => S.go(m, GONE, .35, { z: PI, up: .05 }).then(() => m.removeFromParent()))); };
+  const deal = async (c, side, j) => { const m = card(c); m.position.copy(SHOE); m.rotation.set(0, -.5, PI); scene.add(m); cards.push(m); S.reach = 1; snd.card(); await S.go(m, at(side, j), .45, { y: (random() - .5) * .05, z: 0, up: .10 }); };
+  async function go() {
+    if (busy || S.closed || !sum()) return; busy = true; const put = sum(); if (cards.length) await sweep(); for (const q in bets) restack(q); buttons(); S.quit.disabled = true; money.hold(money.balance - put); const r = await money.play('baccarat', { do: 'deal', ...bets }); if (S.closed) return;
+    if (!r.ok) { money.free(); S.say(WHY[r.why] ?? 'Ça n’a pas marché, réessaie.'); } else {
+      const v = view = r.v, tell = { p: null, b: null }, show = (side, c) => { tell[side]?.remove(); tell[side] = S.mark(`${NAME[side]} ${pt(c)}`, new V3(side === 'p' ? -.27 : .27, .01, -.365), 'sum'); };
+      for (const j of [0, 1]) for (const [side, c] of [['p', v.P], ['b', v.B]]) { await deal(c[j], side, j); show(side, c.slice(0, j + 1)); await S.wait(.12); } for (const [side, c] of [['p', v.P], ['b', v.B]]) if (c[2] !== undefined) { await S.wait(.45); await deal(c[2], side, 2); show(side, c); } await S.wait(.35); tell[v.won]?.classList.add('on');
+      for (const q in bets) if (bets[q]) { if (q === v.won) { const w = stackOf(q === 't' ? bets.t * 8 : q === 'b' ? floor(bets.b * .95) : bets.p); w.position.copy(BANK); scene.add(w); extra.push(w); snd.chip(); S.go(w, pile(q).add(new V3(.08, 0, 0)), .45); } else if (v.won !== 't') S.go(stacks[q], BANK, .45); }
+      const net = v.pay - v.bet, who = v.won === 't' ? 'Égalité' : `${NAME[v.won]} gagne, ${max(v.p, v.b)} à ${min(v.p, v.b)}`; S.say(net > 0 ? `+${money.text(net)}` : who, net > 0 ? 'won' : ''); if (net > 0) snd.win(); money.free(); await S.wait(.5);
+    } busy = false; if (S.closed) return; S.quit.disabled = false; while (sum() > money.balance) { const q = ['t', 'b', 'p'].find(q => bets[q]); bets[q] = 0; } buttons();
+  }
+  function buttons() {
+    const add = v => { if (sum() + v > money.balance) return S.say(WHY.money); if (cards.length) sweep().then(() => { for (const q in bets) restack(q); }); bets[pick] += v; snd.chip(); restack(pick); buttons(); }, all = el('div', { className: 'spots' }, ...['p', 't', 'b'].map(q => el('button', { className: q === pick ? 'pick' : '', ariaPressed: q === pick, onclick() { pick = q; buttons(); } }, NAME[q], el('small', {}, bets[q] ? money.text(bets[q]) : '')))), go_ = el('button', { className: 'hot', onclick: go }, 'Distribuer'); go_.disabled = sum() < (o.min ?? 5);
+    S.bar.replaceChildren(all, ...[5, 25, 100, 500, 1000].map(v => el('button', { className: 'chip', style: `--c:${CHIPS.find(c => c[0] === v)[1]}`, ariaLabel: `Miser ${v} $`, onclick: () => add(v) }, String(v))), el('button', { onclick() { bets = { p: 0, t: 0, b: 0 }; for (const q in bets) restack(q); buttons(); } }, 'Effacer'), go_); if (busy) for (const b of S.bar.querySelectorAll('button')) b.disabled = true;
+  }
+  buttons(); Object.defineProperty(S, 'view', { get: () => view }); Object.defineProperty(S, 'busy', { get: () => busy }); return S.done;
+}
+
+const OPEN = { blackjack, slots, baccarat };
 export const open = (city, g, o = {}) => OPEN[g] ? OPEN[g](city, o) : Promise.resolve();
