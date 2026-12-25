@@ -12,6 +12,7 @@ const SNACKS = [['Chips Sel et Vinaigre', 'Sachet 90 g', 5, '#5b2a82', '#f2d43a'
 const HOT = [['Tourte à la viande', 'Sortie du four', 7, '#b9772f', 60], ['Friand saucisse', 'Sauce tomate comprise', 6, '#c48a45', 55], ['Café flat white', 'Double dose', 5, '#6b4630', 60], ['Granité framboise', 'Taille moyenne', 5, '#c4204f', 40]].map(([n, s, price, a, e], i) => ({ n, s, price, a, e, t: i > 1 ? 'drink' : 'food' }));
 const ICE = [['Esquimau vanille', 'Enrobé de chocolat', 5, '#5a3420', 35], ['Glace à l’eau', 'Citron vert', 3, '#58b04c', 25], ['Cornet macadamia', 'Le classique', 6, '#e2bf7f', 40]].map(([n, s, price, a, e]) => ({ n, s, price, a, e, t: 'food' }));
 
+export const SOUTH = [-667.6, 1144.6];      // the South Bank shop, where one of the three characters works
 export const buy = (title, sub, list, place) => () => panel(title, sub, list.map(q => ({ n: q.n, s: q.s, price: q.price, pic: q.a, act: async b => {
   if (bag.a.length >= 12) { rooms.city.tip('Ton sac est plein, mange ou bois quelque chose', 2500); return true; } if (!await pay(q.price, q.n)) return false; bag.put({ n: q.n, t: q.t, c: q.a, e: q.e }); rooms.city.snd.play('good', .5); const s = b.querySelector('small'); s.textContent = 'Dans ton sac'; return false;
 } })), bag.a.length ? [Object.assign(document.createElement('button'), { type: 'button', textContent: 'Ouvrir le sac', onclick: () => bag.open() })] : []);
@@ -121,7 +122,8 @@ function build(city) {
   /* the same shop, another address */
   const maps = FLOORS.map(([a, d], i) => { const t = tiles(a, d, i); t.repeat.set(9 / 2.4, 12 / 2.4); return t; }), LOOKS = [['#b3261e', '#17120e'], ['#1f5fa8', '#2a1f18'], ['#2f7d4f', '#17120e'], ['#d71920', '#6b4a2c'], ['#23272e', '#8a8378'], ['#e3a81c', '#17120e']];
   r.dress = d => {
-    const s = hash(d.x * .013 + d.z * .029 + 3), k = floor(s * 5), look = LOOKS[floor(hash(s * 97) * LOOKS.length)]; floorM.map = maps[k]; floorM.needsUpdate = true; top.color.set(['#fff8ee', '#ffffff', '#fff1dc', '#f3f8ff', '#fff6e8'][k]); const h = makeHero({ jacket: look[0], hair: look[1], jean: '#24282d' }), o = r.clerk; for (const c of [...o.children]) o.remove(c); o.add(...h.children); o.pose = h.pose; o.J = h.J;
+    const s = hash(d.x * .013 + d.z * .029 + 3), k = floor(s * 5), look = LOOKS[floor(hash(s * 97) * LOOKS.length)]; floorM.map = maps[k]; floorM.needsUpdate = true; top.color.set(['#fff8ee', '#ffffff', '#fff1dc', '#f3f8ff', '#fff6e8'][k]); const south = Math.hypot((d.place?.x ?? 0) - SOUTH[0], (d.place?.z ?? 0) - SOUTH[1]) < 30, o = r.clerk, h = south && city.cast ? city.cast('epicier') : makeHero({ jacket: look[0], hair: look[1], jean: '#24282d' });      // null: a player is the shopkeeper right now
+    o.visible = !!h; if (h) { for (const c of [...o.children]) o.remove(c); o.add(...h.children); o.pose = h.pose; o.J = h.J; }
     r.let = pass(); r.solids = r.solids.filter(q => q !== r.lock); if (!r.let) r.solids.push(r.lock); swing = r.let ? 1 : 0; r.shot?.dispose(); r.shot = outside(city, d); view.map = r.shot.texture; const L = city.renderer.toneMappingExposure; view.color.setScalar(L / r.exposure); view.needsUpdate = true;
   };
   return r;
