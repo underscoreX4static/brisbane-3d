@@ -57,7 +57,7 @@ export class Phone {
   }
   offline(t) { const o = this.w.online(); return [el('p', { className: 'say', textContent: o ? t : 'Le jeu à plusieurs marche sur l’adresse en ligne. Ici tu joues seul.' }), ...(o ? [this.row('Mon perso', 'Créer ou reprendre ton personnage', ['Ouvrir', this.leave(() => o.open()), 1])] : [])]; }
   potes() {
-    const o = this.w.online(), on = o?.phone?.(); if (!on) return this.offline('Crée ton personnage pour voir tes potes et jouer avec eux.'); const out = [this.row(on.me.name, `${on.me.role}, ${on.me.jetons} jetons, ${on.me.ibis} ibis sur ${on.me.ibisTotal}`, ['Mon perso', this.leave(() => o.open())])];
+    const o = this.w.online(), on = o?.phone?.(); if (!on) return this.offline('Crée ton personnage pour voir tes potes et jouer avec eux.'); const out = [this.row(on.me.name, `${on.me.role}, ${on.me.jetons.toLocaleString('fr')} $, ${on.me.ibis} ibis sur ${on.me.ibisTotal}`, ['Mon perso', this.leave(() => o.open())])];
     for (const f of on.friends) out.push(this.row(f.name, `${f.role}${f.car ? ', en voiture' : ''}${f.metres === null ? '' : `, à ${f.metres} m`}`, ['Itinéraire', this.leave(() => f.route())], ['Rejoindre', this.leave(() => f.join()), 1])); if (!on.friends.length) out.push(el('p', { className: 'say', textContent: 'Aucun pote en ligne. Envoie-leur le lien d’invitation depuis « Mon perso ».' })); return out;
   }
   planques() {

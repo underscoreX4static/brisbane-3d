@@ -1,6 +1,7 @@
 // The shared world: one Durable Object holds everyone who is connected, and remembers characters, hideouts, unlocks and loot.
 import { DurableObject } from 'cloudflare:workers';
 import world from '../public/world.json';
+import { RICH, START, play } from '../public/rules.js';
 import { v as VERSION } from '../dist/version.json';
 
 const MAX_ONLINE = 24, MAX_PLAYERS = 500, MAX_HIDEOUTS = 3, NEAR = 6, PICK = 6, RESPAWN = 10 * 60e3;
@@ -58,6 +59,8 @@ export class World extends DurableObject {
     if (!o || o.ws !== ws) return;
     if (m.t === 's') return this.moved(o, m.p, now);
     if (m.t === 'x') { if (TOPICS.has(m.k)) this.all({ t: 'x', i: id, k: m.k, d: m.d }, id); return; }
+    if (m.t === 'pay' || m.t === 'add') { const n = m.n, ok = Number.isInteger(n) && n > 0 && n <= 1e6 && (m.t === 'add' || n <= this.money(o)); if (ok) { this.gain(o, m.t === 'add' ? n : -n); this.save(o); } return this.send(ws, { t: 'cash', r: m.r, ok, m: this.money(o) }); }
+    if (m.t === 'play') { const g = String(m.g), r = play(g, o.data.play?.[g] ?? null, m.a, this.money(o)); if (!r.why && (r.delta || m.a.do !== 'look')) { this.gain(o, r.delta); (o.data.play ??= {})[g] = r.state; this.save(o); } return this.send(ws, { t: 'cash', r: m.r, ok: !r.why, why: r.why, v: r.view, m: this.money(o) }); }
     if (m.t === 'pick') return this.pick(o, String(m.id), now);
     if (m.t === 'hide') return this.hide(o, m);
     if (m.t === 'unhide') { o.data.hide = o.data.hide.filter(h => h.id !== m.id); this.save(o); this.send(ws, this.mine(o)); for (const q of this.live.values()) if (q.data.keys.includes(`h:${id}:${m.id}`)) this.send(q.ws, this.mine(q)); return; }
@@ -76,7 +79,7 @@ export class World extends DurableObject {
       if (this.env.INVITE && m.code !== this.env.INVITE) return this.send(ws, { t: 'no', why: 'code' });
       if (this.sql.exec('SELECT COUNT(*) n FROM players').one().n >= MAX_PLAYERS) return this.send(ws, { t: 'no', why: 'full' });
       token = secret(20); const th = await digest(token), role = ROLES.has(m.role) ? m.role : 'pilote'; row = { id: secret(5) };
-      this.sql.exec('INSERT INTO players VALUES (?, ?, ?, ?, ?)', row.id, th, name, JSON.stringify({ role, look: cleanLook(m.look), hide: [], keys: [], inv: { jetons: 0 }, ibis: [], pos: null }), Date.now());
+      this.sql.exec('INSERT INTO players VALUES (?, ?, ?, ?, ?)', row.id, th, name, JSON.stringify({ role, look: cleanLook(m.look), hide: [], keys: [], inv: { jetons: START }, ibis: [], pos: null }), Date.now());
     }
     const old = this.live.get(row.id); if (!old && this.live.size >= MAX_ONLINE) return this.send(ws, { t: 'no', why: 'full' });
     if (old) { this.live.delete(row.id); this.save(old); old.ws.close(4001, 'ouvert ailleurs'); }
@@ -95,6 +98,9 @@ export class World extends DurableObject {
   /* Cars belong to a Pilote. Anyone else drives one only while its owner lends it; e-scooters are for everyone. */
   may(o, k) { return !k || k === SCOOTER || (o.data.role === 'pilote' ? !o.data.lent?.[k] : o.data.loan?.car === k); }
   person(id) { const o = this.live.get(id); if (o) return o; const d = this.load(id); return d && { id, ...d }; }
+  /* Play money: whole dollars. For now a player may create as much as they like ('add'); the games are decided here. */
+  money(o) { return o.data.inv.jetons ?? 0; }
+  gain(o, n) { o.data.inv.jetons = Math.max(0, Math.min(RICH, this.money(o) + n)); }
   tellMine(o) { if (o.ws) this.send(o.ws, this.mine(o)); }
   ask(o, m) {
     const q = this.live.get(m.to), no = why => this.send(o.ws, { t: 'cant', why }); if (typeof m.car !== 'string' || !CAR.test(m.car) || m.car === SCOOTER || o.data.role === 'pilote') return; if (!q || q.data.role !== 'pilote') return no('away'); if (o.data.loan) return no('one'); if (q.data.lent?.[m.car]) return no('lent');
