@@ -35,7 +35,7 @@ export async function start(city) {
     },
     no(m) { stopped = true; ws.close(); if (m.why === 'token') { token = null; keep.set(null); } draft = null; form(); err.textContent = { token: 'Ce perso n’existe plus. Crée-en un nouveau.', name: 'Choisis un pseudo.', code: 'Il faut le lien d’invitation pour entrer.', full: 'La ville est pleine pour l’instant.' }[m.why] ?? 'Impossible d’entrer.'; if (!crew.open) openCrew(); },
     me(m) { const old = mine; mine = m; dress(); sortCars(); if (crew.open && !crew.querySelector('form')) home(); if (old && m.ibis.length === world.ibis.length && old.ibis.length < m.ibis.length) tip('Tous les ibis trouvés. La veste dorée est à toi, dans « Mon perso ».', 9000); },
-    in(m) { const fresh = !players.has(m.o.id); join(m.o); if (fresh) tip(`${m.o.name} arrive en ville`); badge(); }, out(m) { const p = players.get(m.i); if (p) tip(`${p.name} est parti`); drop(m.i); badge(); },
+    in(m) { const fresh = !players.has(m.o.id); join(m.o); if (fresh) tip(`${m.o.name} arrive en ville`); badge(); setTimeout(() => tellCars(), 400); }, out(m) { const p = players.get(m.i); if (p) tip(`${p.name} est parti`); drop(m.i); badge(); },
     s(m) { const p = players.get(m.i); if (p) heardAt(p, m.p); }, x(m) { const p = players.get(m.i); if (p) for (const f of heard.get(m.k) ?? []) try { f(m.d, p); } catch (e) { console.info('message ignoré', m.k, e); } },
     open(m) { tip(`${m.by} t’a ouvert ${m.name}. Tu peux y revenir quand tu veux.`, 8000); }, opened(m) { tip(`Tu as fait entrer ${m.to} : ${m.name}`, 6000); },
     taken(m) { taken.set(m.id, performance.now() + m.ms); }, got(m) { tip(m.k === 'ibis' ? `Ibis doré, ${m.n} sur ${m.of}` : `+${m.n} jetons`, 3000); },
@@ -56,7 +56,7 @@ export async function start(city) {
   function show(p, dt, T) {
     const now = performance.now() - LATE, q = p.q; if (!q.length) return; while (q.length > 2 && q[1].at <= now) q.shift(); const a = q[0], b = q[1] ?? a, t = b === a ? 1 : clamp((now - a.at) / (b.at - a.at || 1), 0, 1), L = i => a.s[i] + (b.s[i] - a.s[i]) * t;
     const ox = p.x, oz = p.z; p.x = L(0); p.y = L(1); p.z = L(2); p.h = turn(a.s[3], b.s[3], t); p.v = L(4); p.car = b.s[5]; const jy = max(0, L(6)), st = L(7), v = ox === undefined ? 0 : hypot(p.x - ox, p.z - oz) / (dt || 1); p.sp += (min(v, 60) - p.sp) * min(1, dt * 10);
-    const lime = p.car === 'lime', c = p.car && !lime ? carOf(p, p.car) : null; if (c) { c.visible = true; p.stowed = null; }
+    const lime = p.car === 'lime', c = p.car && !lime ? carOf(p, p.car) : null; if (c) c.visible = true;
     if (c) {
       const f = 1.2, up = atan2(city.height(p.x + sin(p.h) * f, p.z + cos(p.h) * f, p.y) - city.height(p.x - sin(p.h) * f, p.z - cos(p.h) * f, p.y), 2 * f); c.position.set(p.x, p.y, p.z); c.rotation.set(-up, p.h, 0, 'YXZ'); c.rims.forEach((w, i) => { w.rotation.y = i < 2 ? -st : 0; w.children[0].rotation.x += p.v * dt / c.S.R; });
       const seat = !!c.S.cock; p.body.visible = seat; if (seat) { if (p.body.parent !== c.shell) c.shell.add(p.body); p.body.scale.setScalar(.92); p.body.position.set(...c.S.seat || [-.36, -.45, -.52]); p.body.rotation.y = 0; p.body.pose(dt, 0, null, -st); }
@@ -96,7 +96,7 @@ export async function start(city) {
     }
   }
   const tellNow = () => { sentAt = 0; tell(performance.now()); };
-  const hint = {}; let what = null; const F = city.fleet; F.near.unshift(() => what);
+  const hint = {}; let what = null; const F = city.fleet; F.near.unshift(() => me.ride ? null : what);
   function nearby(T, now) {
     what = null; for (const s of places) { s.m.material = open(s) ? ringM.yes : ringM.no; s.m.visible = !!id; s.m.scale.setScalar(1 + sin(T * 2) * .05); if (!id) { s.tag.hidden = true; continue; } label(s.tag, s.x, s.y + 2.6, s.z, s.n, 90); if (hypot(s.x - me.x, s.z - me.z) > (me.car ? 7 : 4)) continue;
       if (!open(s)) { if (now > (hint[s.id] ?? 0)) { hint[s.id] = now + 30000; tip(s.k === 'cercle' ? 'Cercle privé. Reviens avec un pote qui y a ses entrées, il te l’ouvrira.' : 'Parking privé. Reviens avec un pote qui y a sa place.', 6000); } } else if (s.k === 'parking') what = ['Entrer au parking', enter]; else if (now > (hint[s.id] ?? 0)) { hint[s.id] = now + 60000; tip(`${s.n} : tu as tes entrées. Amène un pote pour lui ouvrir.`, 5000); } }
@@ -112,7 +112,12 @@ export async function start(city) {
     stow: k => say({ t: 'x', k: 'stow', d: k }), ask: (i, k) => ask(players.get(i), k), back: k => say({ t: 'back', car: k }),
   });
   const ask = (p, k) => { if (!p) return; tellNow(); say({ t: 'ask', to: p.id, car: k }); tip(`Tu demandes la ${the(k)} à ${p.name}`, 4000); };
-  online.on('stow', (k, p) => { if (p.cars[k]) p.cars[k].visible = false; p.stowed = k; });
+  online.on('stow', (k, p) => { if (p.cars[k]) p.cars[k].visible = false; });
+  // where my cars stand: told when I leave one and when somebody arrives, so that friends see them even if they were not there
+  const parked = () => Object.keys(city.garage).filter(k => k !== me.car && city.garage[k].visible && online.may(k) && !city.room).map(k => { const c = city.garage[k]; return [k, ...[c.position.x, c.position.y, c.position.z, c.rotation.y, c.rotation.x].map(v => Math.round(v * 100) / 100)]; });
+  let wasIn = null; const tellCars = () => { if (id) say({ t: 'x', k: 'cars', d: parked() }); };
+  city.hooks.push(() => { if (wasIn !== me.car) { const left = wasIn && !me.car; wasIn = me.car; if (left) tellCars(); } });
+  online.on('cars', (list, p) => { if (Array.isArray(list)) for (const [k, x, y, z, h, up] of list.slice(0, 12)) if (F.all[k] && [x, y, z, h, up].every(Number.isFinite)) F.load(k).then(() => { const c = players.get(p.id) === p && p.car !== k && carOf(p, k); if (!c) return; c.visible = true; c.position.set(x, y, z); c.rotation.set(up, h, 0, 'YXZ'); }).catch(() => 0); });
   const card = el('div', { id: 'ask', hidden: true }); document.body.append(card); const asks = []; const nextAsk = () => { const m = asks[0]; card.hidden = !m; if (!m) return; const done = f => () => { f(); asks.shift(); nextAsk(); }; card.replaceChildren(el('p', {}, el('b', {}, m.name), ` te demande ta ${the(m.car)}`), button('Prêter', done(() => { if (me.car === m.car) city.leaveCar(); say({ t: 'lend', to: m.i, car: m.car }); }), 'go'), button('Non', done(() => say({ t: 'deny', to: m.i })))); city.snd.play('good', 1); };
   Object.assign(HEAR, {
     ask(m) { if (asks.some(a => a.i === m.i)) asks.splice(asks.findIndex(a => a.i === m.i), 1); asks.push(m); nextAsk(); }, deny(m) { tip(`${m.by} garde sa voiture`, 4000); }, cant(m) { tip({ away: 'Ce pote n’est plus en ligne.', one: 'Rends d’abord la voiture que tu as.', lent: 'Elle est déjà prêtée.' }[m.why], 4000); },

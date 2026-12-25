@@ -4,15 +4,15 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 import { pbr, lam, patch, col } from './kit.js';
 const { min, PI } = Math;
 
-// eye: the driver's eyes; acc, vmax (m/s), grip and red (rev limit) are how it drives; price in game money, 0 for the ones Pilote starts with
+// eye: the view over the bonnet, in front of the windscreen; acc, vmax (m/s), grip and red (rev limit) are how it drives; price in game money, 0 for the ones Pilote starts with
 export const CARS = {
-  m4: { name: 'BMW M4 Competition', sub: 'Six cylindres, 510 ch', color: '#1d4f91', plate: 'M4-BNE', eye: [-.37, 1.13, -.12], acc: 8.6, vmax: 70, grip: 20, red: 7200 },
-  amg: { name: 'Mercedes-AMG GT3', sub: 'V8 de course', color: '#b9bec3', plate: 'AMG-01', eye: [-.36, 1.02, -.32], acc: 9.4, vmax: 74, grip: 24, red: 7500 },
-  sls: { name: 'Mercedes SLS AMG GT3', sub: 'V8 atmosphérique', color: '#e2b21b', plate: 'SLS-63', eye: [-.36, .98, -.32], acc: 9, vmax: 74, grip: 23, red: 7800 },
-  r8: { name: 'Audi R8 LMS', sub: 'V10 de course', color: '#d8dadc', plate: 'R8-LMS', eye: [-.36, .96, .42], acc: 9.4, vmax: 75, grip: 24, red: 8400 },
-  r8evo: { name: 'Audi R8 LMS Evo', sub: 'V10, la plus collée à la route', color: '#23272c', plate: 'R8-EVO', eye: [-.36, .94, .44], acc: 9.6, vmax: 75, grip: 25, red: 8500 },
-  f458: { name: 'Ferrari 458 Spider', sub: 'V8 qui hurle à 9 000 tours', color: '#a50f12', plate: 'F458-IT', seat: [-.36, -.52, -.22], eye: [-.36, 1.0, .02], acc: 9.8, vmax: 82, grip: 21, red: 9000 },
-  huracan: { name: 'Lamborghini Huracán GT3', sub: 'V10, large et basse', color: '#3f9b2e', plate: 'LAMBO', eye: [-.36, .9, .53], acc: 10, vmax: 78, grip: 25, red: 8500 },
+  m4: { name: 'BMW M4 Competition', sub: 'Six cylindres, 510 ch', color: '#1d4f91', plate: 'M4-BNE', eye: [0, 1.26, .78], acc: 8.6, vmax: 70, grip: 20, red: 7200 },
+  amg: { name: 'Mercedes-AMG GT3', sub: 'V8 de course', color: '#b9bec3', plate: 'AMG-01', eye: [0, 1.12, .42], acc: 9.4, vmax: 74, grip: 24, red: 7500 },
+  sls: { name: 'Mercedes SLS AMG GT3', sub: 'V8 atmosphérique', color: '#e2b21b', plate: 'SLS-63', eye: [0, 1.1, .32], acc: 9, vmax: 74, grip: 23, red: 7800 },
+  r8: { name: 'Audi R8 LMS', sub: 'V10 de course', color: '#d8dadc', plate: 'R8-LMS', eye: [0, 1.14, .85], acc: 9.4, vmax: 75, grip: 24, red: 8400 },
+  r8evo: { name: 'Audi R8 LMS Evo', sub: 'V10, la plus collée à la route', color: '#23272c', plate: 'R8-EVO', eye: [0, 1.14, .85], acc: 9.6, vmax: 75, grip: 25, red: 8500 },
+  f458: { name: 'Ferrari 458 Spider', sub: 'V8 qui hurle à 9 000 tours', color: '#a50f12', plate: 'F458-IT', seat: [-.36, -.52, -.22], eye: [0, 1.12, .85], acc: 9.8, vmax: 82, grip: 21, red: 9000 },
+  huracan: { name: 'Lamborghini Huracán GT3', sub: 'V10, large et basse', color: '#3f9b2e', plate: 'LAMBO', eye: [0, 1.1, .78], acc: 10, vmax: 78, grip: 25, red: 8500 },
 };
 const lamp = (key, k) => patch(lam(), { key, color: `glow=diffuseColor.rgb*mix(${k},uNight);` });
 let M; const mats = () => M ??= { dark: pbr({ roughness: .62, metalness: .1, side: THREE.DoubleSide }), chrome: pbr({ roughness: .22, metalness: .9, envMapIntensity: 1.2, side: THREE.DoubleSide }), inside: pbr({ roughness: .85, side: THREE.DoubleSide }), glass: pbr({ vertexColors: false, color: '#0c1115', roughness: .03, metalness: .1, transparent: true, opacity: .62, envMapIntensity: 1.6, side: THREE.DoubleSide, depthWrite: false }), head: lamp('head2', '.45,3.'), tail: lamp('tail2', '.30,1.5'), wheel: pbr({ roughness: .5, metalness: .35, side: THREE.DoubleSide }) };
@@ -36,7 +36,7 @@ function build(key, { head, geo }) {
   const D = CARS[key], { hub } = head, root = new THREE.Group(), body = new THREE.Group(), part = {}, m = { ...mats(), paint: paintOf(D.color) }; root.add(body);
   root.S = { L: head.L, hw: min(1, head.W / 2), front: hub.front.z, rear: hub.rear.z, R: hub.rear.R, track: hub.front.x, eye: D.eye, acc: D.acc, vmax: D.vmax, grip: D.grip, red: D.red, seat: D.seat, cock: D.seat };
   for (const k in geo) if (!k.startsWith('wheel')) { const o = part[k] = new THREE.Mesh(geo[k], m[k]); o.castShadow = k !== 'glass' && k !== 'inside'; o.receiveShadow = k !== 'glass'; if (k === 'glass') o.renderOrder = 6; body.add(o); }
-  root.cockpit = on => { if (part.glass) part.glass.visible = !on; };
+  root.cockpit = () => {};                                                   // the view is over the bonnet: nothing to hide
   const t = new THREE.MeshLambertMaterial({ map: plate(D.plate) }); for (const [z, a, y] of [[-head.L / 2 - .012, PI, .42]]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(.37, .115), t); p.rotation.y = a; p.position.set(0, y, z); body.add(p); }
   root.wheels = [['front', 1], ['front', -1], ['rear', 1], ['rear', -1]].map(([k, s]) => { const h = hub[k], g = new THREE.Group(), spin = new THREE.Group(), w = new THREE.Mesh(geo['wheel_' + k], m.wheel); w.scale.x = s; w.castShadow = true; spin.add(w); g.add(spin); g.spin = spin; g.position.set(s * h.x, h.R, h.z); root.add(g); return g; }).sort((a, b) => b.position.z - a.position.z || a.position.x - b.position.x);
   root.body = body; root.paint = m.paint; root.key = key; root.triangles = head.parts.reduce((s, p) => s + p.t * (p.k.startsWith('wheel') ? 2 : 1), 0); return root;
