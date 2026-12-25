@@ -16,21 +16,23 @@ export async function start(city) {
   document.head.append(el('link', { rel: 'stylesheet', href: 'online.css' }));
 
   /* ---------- connection ---------- */
-  const players = new Map(), heard = new Map(), taken = new Map(); let ws, id = null, mine = null, token = keep.get(), draft = null, wait = 1000, retry, stopped = false, code = null, first = true;
+  const players = new Map(), heard = new Map(), taken = new Map(); let ws, id = null, mine = null, token = keep.get(), draft = null, wait = 1000, retry, stopped = false, code = null, first = true, lostAt = -1e9, alive = 0;
   const online = city.online = { players, get id() { return id; }, get me() { return mine; }, on: (k, f) => { (heard.get(k) ?? heard.set(k, []).get(k)).push(f); }, send: (k, d) => say({ t: 'x', k, d }) };
   const say = m => { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); };
   { const h = new URLSearchParams(location.hash.slice(1)); if (h.has('invite')) code = h.get('invite'); if (h.has('perso')) { token = h.get('perso'); keep.set(token); } if (h.has('invite') || h.has('perso')) history.replaceState(null, '', location.pathname + location.search); }
   function connect() {
-    clearTimeout(retry); stopped = false; const s = ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/api/live`);
-    s.onopen = () => say({ t: 'join', token: token ?? undefined, code, ...draft }); s.onmessage = e => { if (e.data !== 'pong' && s === ws) hear(JSON.parse(e.data)); };
-    s.onclose = e => { if (s !== ws) return; const was = id; id = null; for (const k of [...players.keys()]) drop(k); badge(); if (e.code === 4001) { stopped = true; tip('Ton perso joue sur un autre appareil. Touche « Potes » pour le reprendre ici.'); } if (stopped || !(token || draft)) return; if (was) tip('Connexion perdue, je réessaie'); retry = setTimeout(connect, wait); wait = min(20000, wait * 1.7); };
+    clearTimeout(retry); stopped = false; const old = ws, s = ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/api/live`); if (old?.readyState < 2) old.close();
+    s.onopen = () => say({ t: 'join', token: token ?? undefined, code, ...draft }); s.onmessage = e => { alive = performance.now(); if (e.data !== 'pong' && s === ws) hear(JSON.parse(e.data)); };
+    s.onclose = e => { if (s !== ws) return; const was = id; id = null; for (const k of [...players.keys()]) drop(k); badge(); if (e.code === 4001) { stopped = true; tip('Ton perso joue sur un autre appareil. Touche « Potes » pour le reprendre ici.'); } if (stopped || !(token || draft)) return; if (was) { lostAt = performance.now(); setTimeout(() => { if (!id && !stopped) tip('Connexion perdue, je réessaie'); }, 6000); } retry = setTimeout(connect, wait); wait = min(20000, wait * 1.7); };
   }
-  setInterval(() => { if (ws?.readyState === 1) ws.send('ping'); }, 25000);
+  setInterval(() => { if (ws?.readyState !== 1) return; const at = performance.now(), s = ws; s.send('ping'); setTimeout(() => { if (s === ws && alive < at && s.readyState === 1 && !document.hidden) { s.onclose({ code: 1006 }); s.close(); } }, 8000); }, 25000);      // a phone that changes network can keep a dead connection open
   addEventListener('visibilitychange', () => { if (!document.hidden && !stopped && (token || draft) && ws?.readyState > 1) { wait = 1000; connect(); } });
+  const VERSION = document.querySelector('base')?.dataset.version, fresh = el('button', { id: 'fresh', hidden: true, onclick: () => location.reload() }, 'Nouvelle version, toucher pour recharger'); document.body.append(fresh);
   const HEAR = {
     welcome(m) {
+      if (VERSION && m.v && m.v !== VERSION) fresh.hidden = false; const back = !first && performance.now() - lostAt < 15000;
       id = m.id; wait = 1000; if (m.token) { token = m.token; keep.set(token); } draft = null; for (const p of m.players) join(p); taken.clear(); for (const [k, ms] of m.taken) taken.set(k, performance.now() + ms); sent = null;
-      if (first && m.pos && !me.car) teleport(m.pos[0], m.pos[1], m.pos[2], m.pos[3]); first = false; badge(); if (crew.open) crew.close(); tip(players.size ? `Tu es en ligne avec ${[...players.values()].map(p => p.name).join(', ')}` : 'Tu es en ligne. Invite un pote avec le bouton « Potes ».');
+      if (first && m.pos && !me.car) { if (!city.solidAt(m.pos[0], m.pos[2])) teleport(m.pos[0], m.pos[1], m.pos[2], m.pos[3]); } first = false; badge(); if (crew.open && crew.querySelector('.perso')) crew.close(); if (!back) tip(players.size ? `Tu es en ligne avec ${[...players.values()].map(p => p.name).join(', ')}` : 'Tu es en ligne. Invite un pote avec le bouton « Potes ».');
     },
     no(m) { stopped = true; ws.close(); if (m.why === 'token') { token = null; keep.set(null); } draft = null; form(); err.textContent = { token: 'Ce perso n’existe plus. Crée-en un nouveau.', name: 'Choisis un pseudo.', code: 'Il faut le lien d’invitation pour entrer.', full: 'La ville est pleine pour l’instant.' }[m.why] ?? 'Impossible d’entrer.'; if (!crew.open) openCrew(); },
     me(m) { const old = mine; mine = m; dress(); if (crew.open && !crew.querySelector('form')) home(); if (old && m.ibis.length === world.ibis.length && old.ibis.length < m.ibis.length) tip('Tous les ibis trouvés. La veste dorée est à toi, dans « Mon perso ».', 9000); },
@@ -50,7 +52,7 @@ export async function start(city) {
   function heardAt(p, s) { const now = performance.now(), l = p.q.at(-1); if (l && (now - l.at > 1000 || hypot(s[0] - l.s[0], s[2] - l.s[2]) > 40)) p.q = hypot(s[0] - l.s[0], s[2] - l.s[2]) > 40 ? [] : [{ at: now - 100, s: l.s }]; p.q.push({ at: now, s }); if (p.q.length > 12) p.q.shift(); }
   function drop(k) { const p = players.get(k); if (!p) return; p.body.removeFromParent(); for (const c in p.cars) scene.remove(p.cars[c]); p.tag.remove(); players.delete(k); }
   function carOf(p, k) {                             // same model as in the garage, sharing its geometry
-    if (p.cars[k]) return p.cars[k]; const src = city.garage[k]; if (!src) return null; const c = src.clone(true); c.shell = c.children[src.children.indexOf(src.body)]; c.rims = src.wheels.map(w => c.children[src.children.indexOf(w)]); c.S = src.S; for (const o of c.shell.children) if (o.children?.length > 8) c.shell.remove(o); scene.add(c); return p.cars[k] = c;
+    if (p.cars[k]) return p.cars[k]; const src = city.garage[k]; if (!src) return null; const c = src.clone(true); c.shell = c.children[src.children.indexOf(src.body)]; c.rims = src.wheels.map(w => c.children[src.children.indexOf(w)]); c.S = src.S; for (const o of [...c.shell.children]) if (o.userData.hero) c.shell.remove(o); scene.add(c); return p.cars[k] = c;
   }
   function show(p, dt, T) {
     const now = performance.now() - LATE, q = p.q; if (!q.length) return; while (q.length > 2 && q[1].at <= now) q.shift(); const a = q[0], b = q[1] ?? a, t = b === a ? 1 : clamp((now - a.at) / (b.at - a.at || 1), 0, 1), L = i => a.s[i] + (b.s[i] - a.s[i]) * t;
@@ -63,7 +65,7 @@ export async function start(city) {
     label(p.tag, p.x, p.y + jy + (c ? 1.9 : 2.05), p.z, p.name, 600);
   }
   function label(e, x, y, z, name, reach) {
-    const d = hypot(x - me.x, z - me.z); V.set(x, y, z).project(cam); const on = d < reach && V.z < 1 && abs(V.x) < 1.05 && abs(V.y) < 1.05; e.hidden = !on; if (!on) return;
+    const d = hypot(x - me.x, z - me.z); V.set(x, y, z).project(cam); const on = d < reach && V.z < 1 && abs(V.x) < 1.05 && V.y > -1.05 && (1 - V.y) / 2 * innerHeight > 88; e.hidden = !on; if (!on) return;
     const s = d > 40 ? `${name}, ${round(d / 10) * 10} m` : name; if (e.textContent !== s) e.textContent = s; e.style.transform = `translate(${((V.x + 1) / 2 * innerWidth).toFixed(1)}px,${((1 - V.y) / 2 * innerHeight).toFixed(1)}px) translate(-50%,-100%)`;
   }
 
@@ -73,10 +75,10 @@ export async function start(city) {
     if (!id || city.room || now - sentAt < 100) return; const car = me.car || '', d = city.drive, r = v => Math.round(v * 100) / 100, s = [r(me.x), r(me.y), r(me.z), r(car ? d.h : (me.face ?? me.yaw) + PI), r(car ? d.v : me.sp), car, r(car ? 0 : me.jy), r(car ? d.steer : 0)];
     if (sent && s.every((v, i) => typeof v === 'string' ? v === sent[i] : abs(v - sent[i]) < .015)) return; sent = s; sentAt = now; say({ t: 's', p: s });
   }
-  function teleport(x, y, z, h) { if (me.car) city.leaveCar(true); if (city.route.path) document.getElementById('stop').click(); me.x = x; me.z = z; me.y = me.ty = city.height(x, z, y); me.vx = me.vz = me.vy = me.jy = me.sp = 0; if (h !== undefined) { me.face = h - PI; me.yaw = h - PI; } city.setSky(false); }
+  function teleport(x, y, z, h) { if (me.car) city.leaveCar(true); if (city.route.path) document.getElementById('stop').click(); for (let k = 0; k < 8 && [...players.values()].some(p => hypot(p.x - x, p.z - z) < .9); k++) { const a = x + sin(k * .785) * 1.4, b = z + cos(k * .785) * 1.4; if (!city.solidAt(a, b) && !city.wet(a, b) && ![...players.values()].some(p => hypot(p.x - a, p.z - b) < .9)) { x = a; z = b; } } me.x = x; me.z = z; me.y = me.ty = city.height(x, z, y); me.vx = me.vz = me.vy = me.jy = me.sp = 0; if (h !== undefined) { me.face = h - PI; me.yaw = h - PI; } city.setSky(false); }
   function joinFriend(p) { if (p.x === undefined) return; for (const [a, b] of [[1.6, 0], [-1.6, 0], [0, 1.6], [0, -1.6], [0, 0]]) if (!city.solidAt(p.x + a, p.z + b) && !city.wet(p.x + a, p.z + b)) return teleport(p.x + a, p.y, p.z + b, atan2(-a, -b)); }
   let dressed = '';
-  function dress() { const k = JSON.stringify(mine.look); if (k === dressed) return; dressed = k; const n = makeHero(mine.look), old = city.avatar; for (const c of [...old.children]) old.remove(c); old.add(...n.children); old.pose = n.pose; old.J = n.J; if (city.play?.mode === 'gun') old.J[-1].el.add(city.play.gun); }
+  function dress() { const k = JSON.stringify(mine.look); if (k === dressed) return; dressed = k; const n = makeHero(mine.look), old = city.avatar; for (const c of [...old.children]) old.remove(c); old.add(...n.children); old.pose = n.pose; old.J = n.J; if (city.play?.mode === 'gun') old.J[-1].el.add(city.play.gun); if (city.play?.cell) old.J[1].el.add(city.play.cell); }
 
   /* ---------- places, loot and ibises ---------- */
   const spot = p => ({ x: p[0], z: p[1], y: city.groundY(p[0], p[1]) + .15 });
@@ -102,7 +104,7 @@ export async function start(city) {
       if (!open(s)) { if (now > (hint[s.id] ?? 0)) { hint[s.id] = now + 30000; tip(s.k === 'cercle' ? 'Cercle privé. Reviens avec un pote qui y a ses entrées, il te l’ouvrira.' : 'Parking privé. Reviens avec un pote qui y a sa place.', 6000); } } else if (s.k === 'parking') what = ['Entrer au parking', enter]; else if (now > (hint[s.id] ?? 0)) { hint[s.id] = now + 60000; tip(`${s.n} : tu as tes entrées. Amène un pote pour lui ouvrir.`, 5000); } }
     act = what?.[1]; ctx.hidden = !what; if (what && ctx.textContent !== what[0]) ctx.textContent = what[0];
   }
-  function enter() { if (me.car) city.leaveCar(true); tellNow(); parking ??= makeParking(city, { onLeave: k => { if (k) { const s = places.find(s => s.k === 'parking'); me.x = s.x; me.z = s.z; for (const c of Object.values(city.garage)) if (hypot(c.position.x - me.x, c.position.z - me.z) > 25) c.visible = false; city.enterCar(k); } } }); ctx.hidden = true; parking.open(); }
+  function enter() { if (me.car) city.leaveCar(true); tellNow(); parking ??= makeParking(city, { onLeave: k => { if (k) { const s = places.find(s => s.k === 'parking'); me.x = s.x; me.z = s.z; const c = city.garage[k]; if (hypot(c.position.x - me.x, c.position.z - me.z) > 25) c.visible = false; city.enterCar(k); } } }); ctx.hidden = true; parking.open(); }
 
   /* ---------- the "Potes" panel ---------- */
   const badgeN = el('b'), friends = el('button', { id: 'friends' }); friends.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.300.8 3.500 2.700 3.500 5.500"/></svg>'; friends.append(el('span', {}, 'Potes '), badgeN); friends.setAttribute('aria-label', 'Potes'); document.getElementById('drive').after(friends);
@@ -141,7 +143,7 @@ export async function start(city) {
     places: places.map(s => ({ id: s.id, name: s.n, kind: s.k, open: !!open(s), x: s.x, z: s.z, go: open(s) ? () => teleport(s.x, s.y, s.z) : null, route: () => city.go({ x: s.x, z: s.z, n: s.n }) })),
     canHide: mine.hide.length < 3, hide: n => { tellNow(); say({ t: 'hide', n }); },
   } : null;
-  online.open = () => friends.onclick(); online.enterParking = enter;
+  online.open = () => friends.onclick(); online.enterParking = () => open(places.find(s => s.k === 'parking')) ? enter() : tip('Parking privé. Va à l’entrée avec un pote qui y a sa place.', 6000);
 
   city.hooks.push((dt, T) => { const now = performance.now(); tell(now); if (city.room) return; for (const p of players.values()) show(p, dt, T); items(T, now); nearby(T, now); });
   badge(); if (token) connect(); else { form(); openCrew(); }
