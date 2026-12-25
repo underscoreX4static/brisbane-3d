@@ -24,4 +24,9 @@
 @media(max-width:759px) and (min-height:521px){#table .big{top:22%}#cash{top:calc(184px + var(--safe-t))}.car #dash{top:calc(226px + var(--safe-t))}#table .bet{width:100%;text-align:center;margin:0}#table .title{max-width:60%;line-height:1.25}}
 @media(min-width:760px) and (min-height:521px){#cash{top:calc(178px + var(--safe-t))}.attable #cash{top:calc(56px + var(--safe-t))}}
 @media(max-width:759px) and (min-height:521px){.attable #cash{top:calc(56px + var(--safe-t))}}
+#table .bet.low b{color:#ff9d8a}
+#table.slots .big{top:40%;left:2%;right:78%;font-size:34px}@media(max-width:759px) and (min-height:521px){#table.slots .big{top:70%;left:0;right:0}}
+#table .spots{display:flex;gap:6px;margin-right:6px}#table .spots button{flex-direction:column;gap:0;line-height:1.1;padding:0 14px;background:#0b0c0eb0;color:#fff}#table .spots button.pick{outline:3px solid #ffd76a}#table .spots small{font-size:13px;color:#ffd76a}#table .spots small:empty{display:none}
+@media(max-width:759px) and (min-height:521px){#table .spots{width:100%;justify-content:center;margin:0}}
+@media(max-height:520px){#table .spots button{padding:0 10px;font-size:14px}}
 @media(max-height:345px){#cash{font-size:16px;line-height:20px;padding:0;top:calc(126px + var(--safe-t))}.attable #cash{top:calc(56px + var(--safe-t))}}

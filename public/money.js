@@ -18,5 +18,5 @@ export function start(city) {
   const box = document.createElement('dialog'); box.id = 'bank'; box.setAttribute('aria-label', 'Ton argent'); box.innerHTML = '<h2></h2><p>Argent du jeu, pour jouer seulement. Pour l’instant tu peux en créer autant que tu veux.</p><div><button data-n="1000">+ 1 000 $</button><button data-n="10000">+ 10 000 $</button><button data-n="100000">+ 100 000 $</button></div><button class="quiet">Fermer</button>';
   const title = () => { box.querySelector('h2').textContent = text(real()); }; box.onclick = e => { const n = +e.target.dataset?.n; if (n) money.add(n).then(title); else if (e.target === box || e.target.className === 'quiet') box.close(); }; document.body.append(box); pill.onclick = () => { if (document.body.classList.contains('attable') && held !== null) return; title(); box.showModal(); };
   let had = null; city.hooks.push(() => { if (had !== city.online) { had = city.online; had?.on('change', paint); } }); paint();
-  city.tables = { has: g => ['blackjack', 'slots'].includes(g), open: (g, o) => import('./tables.js').then(m => m.open(city, g, o)) };
+  city.tables = { has: g => ['blackjack', 'slots', 'baccarat'].includes(g), open: (g, o) => import('./tables.js').then(m => m.open(city, g, o)) };
 }
