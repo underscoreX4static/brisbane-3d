@@ -1,0 +1,120 @@
+// Things to do on foot: a football you can dribble, kick and keep up with two mates, and a small pistol.
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+import { col, clamp, Geo, project, pbr } from './kit.js';
+import { makeHero } from './hero.js';
+const { sin, cos, max, min, abs, PI, hypot, exp, sqrt, floor, random, atan2 } = Math, V3 = THREE.Vector3, $ = id => document.getElementById(id);
+const BR = .125, G = 9.8, MAG = 12;
+
+function ballMesh() {                                                        // white leather, dark pentagons, drawn on the sphere itself
+  const c = document.createElement('canvas'); c.width = 512; c.height = 256; const x = c.getContext('2d'), im = x.createImageData(512, 256), t = (1 + sqrt(5)) / 2, P = [];
+  for (const a of [-1, 1]) for (const b of [-t, t]) P.push(new V3(0, a, b).normalize(), new V3(a, b, 0).normalize(), new V3(b, 0, a).normalize());
+  for (let j = 0; j < 256; j++) for (let i = 0; i < 512; i++) { const u = i / 512 * 2 * PI, v = j / 256 * PI, d = new V3(-cos(u) * sin(v), cos(v), sin(u) * sin(v)), s = P.map(p => p.dot(d)).sort((a, b) => b - a), k = (j * 512 + i) * 4, dark = s[0] > .935, seam = !dark && (s[0] - s[1] < .018); im.data.set(dark ? [28, 30, 34, 255] : seam ? [150, 150, 146, 255] : [240, 239, 233, 255], k); }
+  x.putImageData(im, 0, 0); const m = new THREE.CanvasTexture(c); m.colorSpace = THREE.SRGBColorSpace; const o = new THREE.Mesh(new THREE.SphereGeometry(BR, 24, 18), pbr({ map: m, vertexColors: false, roughness: .45 })); o.castShadow = true; o.visible = false; return o;
+}
+function pistol() {                                                          // barrel along +z, grip down
+  const g = new Geo(), d = col('#1c1e21'), k = col('#2b2e33'); g.box(0, .028, .055, .026, .034, .185, d); g.box(0, .004, .045, .022, .02, .15, k); g.add(new THREE.BoxGeometry(.024, .10, .042).rotateX(.22).translate(0, -.045, -.018), k); g.box(0, .05, -.03, .006, .01, .008, d); g.box(0, .05, .14, .005, .01, .006, d); g.add(new THREE.TorusGeometry(.017, .003, 6, 12).rotateY(PI / 2).translate(0, -.012, .03), d);
+  const o = new THREE.Mesh(g.build(), pbr({ roughness: .38, metalness: .6 })); o.castShadow = true; return o;
+}
+export class Play {
+  constructor(w) {                                                           // w: the world, as main.js sees it
+    this.w = w; this.mode = null; this.t = 0; this.ammo = MAG; this.b = { p: new V3(), v: new V3(), on: false, spin: new V3() }; this.best = 0; try { this.best = +localStorage.getItem('jonglage') || 0; } catch { }
+    this.ball = ballMesh(); this.gun = pistol(); w.scene.add(this.ball); this.act = { kick: 0, leg: -1, recoil: 0 }; this.bits = []; this.holes = []; this.parts = null;
+    const s = this.sparks = new THREE.InstancedMesh(new THREE.BoxGeometry(.03, .03, .03), new THREE.MeshBasicMaterial(), 60); s.frustumCulled = false; s.count = 0; w.scene.add(s);
+    const h = this.marks = new THREE.InstancedMesh(new THREE.CircleGeometry(.045, 10), new THREE.MeshBasicMaterial({ color: '#0d0d0e', polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -30 }), 40); h.count = 0; h.frustumCulled = false; w.scene.add(h);
+    this.flash = new THREE.Mesh(new THREE.ConeGeometry(.05, .22, 8, 1, true).rotateX(PI / 2).translate(0, .028, .26), new THREE.MeshBasicMaterial({ color: '#ffd68a', transparent: true, opacity: .9, side: THREE.DoubleSide })); this.flash.visible = false; this.gun.add(this.flash);
+    this.trace = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new V3(), new V3()]), new THREE.LineBasicMaterial({ color: '#ffe9b8', transparent: true, opacity: .8 })); this.trace.visible = false; this.trace.frustumCulled = false; w.scene.add(this.trace); this.wire();
+  }
+  get net() { return this.w.online?.(); }
+  wire() {
+    $('ball').onclick = () => this.set(this.mode === 'ball' ? null : 'ball'); $('gun').onclick = () => this.set(this.mode === 'gun' ? null : 'gun'); $('round').onclick = () => this.ring ? this.endRing() : this.startRing();
+    const b = $('jump'); b.onpointerdown = e => { e.preventDefault(); b.setPointerCapture(e.pointerId); b.last = [e.clientX, e.clientY]; this.down(); }; b.onpointermove = e => { if (!b.last || this.mode !== 'gun') return; this.w.look((e.clientX - b.last[0]) * .8, (e.clientY - b.last[1]) * .8); b.last = [e.clientX, e.clientY]; }; b.onpointerup = b.onpointercancel = () => { b.last = null; this.up(); };
+  }
+  set(m) {
+    if (this.ring) this.endRing(true); this.mode = m; this.hold = false; const c = document.body.classList; c.toggle('gun', m === 'gun'); c.toggle('ball', m === 'ball'); $('ball').setAttribute('aria-pressed', m === 'ball'); $('gun').setAttribute('aria-pressed', m === 'gun'); $('jump').textContent = m === 'ball' ? 'Frapper' : m === 'gun' ? 'Tirer' : 'Sauter';
+    const { me, avatar } = this.w; if (m === 'gun') { avatar.J[-1].el.add(this.gun); this.gun.position.set(0, -.30, .03); this.gun.rotation.set(PI / 2, 0, 0); this.hud(); } else this.gun.removeFromParent();
+    if (m === 'ball') { const f = me.yaw + PI; this.drop(me.x + sin(f) * .8, me.z + cos(f) * .8); this.w.tip(this.w.phone ? 'Cours dans le ballon pour dribbler. Reste appuyé sur « Frapper » pour tirer plus fort.' : 'Cours dans le ballon pour dribbler. R pour frapper, garde appuyé pour tirer plus fort.', 4500); } else $('score').textContent = m === 'gun' ? this.ammo : '';
+  }
+  down() { if (this.w.me.car) return; if (!this.mode) return this.w.jump(); this.hold = this.t; if (this.mode === 'gun') this.shoot(); else if (this.ring) this.tap(); }
+  up() { if (this.mode === 'ball' && this.hold !== false && !this.ring) this.kick(clamp((this.t - this.hold) / .7, 0, 1)); this.hold = false; }
+
+  /* ---------- football ---------- */
+  floor(x, z, y) { return this.w.floor(x, z, y); }
+  drop(x, z) { const b = this.b, me = this.w.me; if (this.w.solidAt(x, z)) { x = me.x; z = me.z; } b.on = this.ball.visible = true; b.p.set(x, this.floor(x, z, me.y) + BR + .25, z); b.v.set(0, 0, 0); b.mine = true; }
+  kick(power) {
+    const { me } = this.w, b = this.b, d = hypot(b.p.x - me.x, b.p.z - me.z); this.act.kick = 1; if (d > 60) { this.drop(me.x - sin(me.yaw) * .8, me.z - cos(me.yaw) * .8); return; } if (d > 1.7 || b.p.y > me.y + 1.5) return;
+    const v = 7 + 17 * power, up = 1.5 + 5.5 * power + max(0, me.pitch) * 9; b.v.set(-sin(me.yaw) * v, up, -cos(me.yaw) * v); b.mine = true; me.face = me.yaw; this.sound('kick', .25 + .5 * power); this.send();
+  }
+  send() { const b = this.b, r = v => +v.toFixed(2); this.net?.send('ball', { p: b.p.toArray().map(r), v: b.v.toArray().map(r) }); this.sent = this.t; }
+  listen() { const n = this.net; if (!n || this.hears) return; this.hears = true; n.on('ball', d => { if (this.ring) return; const b = this.b; b.mine = false; b.on = this.ball.visible = true; b.p.fromArray(d.p); b.v.fromArray(d.v); }); n.on('shot', d => { this.tracer(new V3(...d.a), new V3(...d.b)); this.sound('shot', .25 * exp(-hypot(d.a[0] - this.w.me.x, d.a[2] - this.w.me.z) / 60)); }); }
+  roll(dt) {
+    const b = this.b, w = this.w, me = w.me, n = max(1, Math.ceil(b.v.length() * dt / .1)), h = dt / n; let f = this.floor(b.p.x, b.p.z, b.p.y);
+    for (let k = 0; k < n; k++) {
+      b.v.y -= G * h; b.v.multiplyScalar(1 - .10 * h); b.p.addScaledVector(b.v, h); f = this.floor(b.p.x, b.p.z, b.p.y);
+      if (b.p.y < f + BR) { b.p.y = f + BR; if (b.v.y < -1.2) { if (b.v.y < -2) this.sound('kick', min(.25, -b.v.y * .03)); b.v.y *= -.62; } else { b.v.y = 0; const e = .5, sx = this.floor(b.p.x + e, b.p.z, b.p.y) - this.floor(b.p.x - e, b.p.z, b.p.y), sz = this.floor(b.p.x, b.p.z + e, b.p.y) - this.floor(b.p.x, b.p.z - e, b.p.y), s = hypot(b.v.x, b.v.z), q = max(0, 1 - (1.1 + .12 * s) * h / max(.05, s) * (s > .05 ? 1 : 0)); if (abs(sx) < .12 && abs(sz) < .12) { b.v.x -= sx * G * .7 * h; b.v.z -= sz * G * .7 * h; } b.v.x *= q; b.v.z *= q; if (s < .08) b.v.x = b.v.z = 0; } }
+      for (const s of w.walls.at(b.p.x, b.p.z, .4)) { if (s.y < b.p.y) continue; const q = project(b.p.x, b.p.z, s.s); if (q.d >= BR || q.d < 1e-4) continue; const nx = (b.p.x - q.x) / q.d, nz = (b.p.z - q.z) / q.d, v = b.v.x * nx + b.v.z * nz; b.p.x = q.x + nx * BR; b.p.z = q.z + nz * BR; if (v < 0) { b.v.x -= 1.65 * v * nx; b.v.z -= 1.65 * v * nz; if (v < -2) this.sound('kick', min(.3, -v * .02)); } }
+    }
+    for (const o of w.cars.a) { if (o.x == null) continue; const dx = b.p.x - o.x, dz = b.p.z - o.z, d = hypot(dx, dz); if (d < 1.5 && b.p.y < f + 1.5) { b.v.set(dx / d * 6, 2.5, dz / d * 6); b.p.x = o.x + dx / d * 1.5; b.p.z = o.z + dz / d * 1.5; b.mine = true; } }
+    if (w.wet(b.p.x, b.p.z) && b.p.y < -1.5) { this.drop(me.x, me.z); w.tip('Ballon à l’eau ! Je t’en rends un.', 2500); }
+    const dx = b.p.x - me.x, dz = b.p.z - me.z, d = hypot(dx, dz) || .01, sp = hypot(me.vx, me.vz);      // dribbling: every stride nudges it ahead
+    if (!me.car && d < .62 && b.p.y - me.y < .7 && me.jy < .4 && sp > .4 && this.t - (this.touch || 0) > .12) { const along = (b.v.x * me.vx + b.v.z * me.vz) / sp; if (along < sp * 1.15) { b.v.x = me.vx * 1.35 + dx / d * .25; b.v.z = me.vz * 1.35 + dz / d * .25; b.v.y = max(b.v.y, .5); b.mine = true; this.touch = this.t; this.act.leg *= -1; if (sp > 2) this.sound('kick', .07); } }
+    if (b.mine && b.v.lengthSq() > .05 && this.t - (this.sent || 0) > .12) this.send(); this.turnBall(dt);
+  }
+  turnBall(dt) { const b = this.b, s = b.v.length(); if (s > .05) { const a = new V3(b.v.z, 0, -b.v.x); if (a.lengthSq() > 1e-4) this.ball.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(a.normalize(), min(.6, s * dt / BR * .6))); } this.ball.position.copy(b.p); }
+
+  /* ---------- brésilienne: keep it up with two mates ---------- */
+  startRing() {
+    const w = this.w, me = w.me; if (me.car) return; if (this.mode !== 'ball') this.set('ball'); if (!this.mates) this.mates = [makeHero({ jacket: '#b8432f', jean: '#23272e', hair: '#17120e' }), makeHero({ jacket: '#e0ddd3', jean: '#5b6470', hair: '#6b4a2c' })];
+    let spot = null; for (let k = 0; k < 12 && !spot; k++) { const a = me.yaw + PI + (k % 2 ? -1 : 1) * Math.ceil(k / 2) * .52, c = [me.x + sin(a) * 1.35, me.z + cos(a) * 1.35], s = [2.094, -2.094].map(o => [c[0] + sin(a + PI + o) * 1.5, c[1] + cos(a + PI + o) * 1.5]); if (s.every(([x, z]) => !w.solidAt(x, z) && !w.wet(x, z) && w.clear(me.x, me.z, x, z))) spot = { c, s, a }; }
+    if (!spot) { w.tip('Pas assez de place ici, va dans un endroit plus dégagé', 2500); return; }
+    this.mates.forEach((m, i) => { const [x, z] = spot.s[i]; m.position.set(x, this.floor(x, z, me.y), z); m.rotation.y = atan2(spot.c[0] - x, spot.c[1] - z); m.k = 0; w.scene.add(m); }); me.face = spot.a + PI; me.yaw = me.face + .8; me.pitch = -.22; this.b.on = this.ball.visible = true;
+    this.ring = { ...spot, x: me.x, z: me.z, n: 0, from: 1, to: 0, u: 0, T: 2.2, state: 'air', own: 0, hit: false }; $('score').textContent = '0'; $('round').textContent = 'Arrêter'; document.body.classList.add('ring'); w.tip('Appuie sur « Frapper » quand le cercle se referme sur le bouton', 4000);
+  }
+  foot(i) { const m = i ? this.mates[i - 1] : { position: { x: this.ring.x, y: this.w.me.y, z: this.ring.z } }, c = this.ring.c, dx = c[0] - m.position.x, dz = c[1] - m.position.z, l = hypot(dx, dz); return new V3(m.position.x + dx / l * .42, m.position.y + .52, m.position.z + dz / l * .42); }
+  tap() { const r = this.ring; this.act.kick = 1; if (r.state !== 'air' || r.to !== 0) return; const late = (r.u - 1) * r.T; if (late > -.26) { r.hit = true; r.good = abs(late) < .09; } else r.early = true; }
+  pass(from) { const r = this.ring; r.n++; r.from = from; r.own = from && random() < .3 && !r.own ? 1 : 0; r.to = r.own ? from : from === 0 ? (random() < .5 ? 1 : 2) : (random() < .55 ? 0 : 3 - from); r.u = 0; r.T = max(.78, 1.25 - r.n * .009); r.hit = r.early = false; $('score').textContent = r.n; if (from) this.mates[from - 1].k = 1; this.sound('kick', .16); if (r.n > this.best) { this.best = r.n; try { localStorage.setItem('jonglage', r.n); } catch { } r.record = true; } }
+  keepUp(dt) {
+    const r = this.ring, me = this.w.me, b = this.b; if (hypot(me.x - r.x, me.z - r.z) > .9 || me.car) return this.endRing(); r.u += dt / r.T;
+    if (r.state === 'air') { const A = this.foot(r.from), B = this.foot(r.to), u = r.u, H = r.own ? .9 : 1.35, o = b.p.clone(); b.p.lerpVectors(A, B, min(1.25, u)); b.p.y += 4 * H * u * (1 - u); b.v.copy(b.p).sub(o).divideScalar(dt || 1); if (r.to !== 0 && u >= 1) this.pass(r.to); else if (r.to === 0) { if (r.hit && u >= .97) { if (r.good) this.w.tip('Parfait !', 500); this.pass(0); } else if (u > 1 + .20 / r.T) { r.state = 'lost'; r.over = this.t; this.w.tip(r.record && r.n > 3 ? `Raté ! ${r.n} touches, ton record` : `Raté ! ${r.n} touches. Record : ${this.best}`, 2600); } } }
+    else { this.roll(dt); if (this.t - r.over > 2.4) { r.state = 'air'; r.n = 0; r.record = false; r.from = 1; r.to = 0; r.u = 0; r.T = 1.6; r.hit = false; $('score').textContent = '0'; } }
+    this.turnBall(dt); const near = r.state === 'air' && r.to === 0 ? clamp(1 - r.u, 0, 1) : 1; $('jump').style.setProperty('--ring', (1 + near * .9).toFixed(3)); $('jump').style.setProperty('--on', r.state === 'air' && r.to === 0 ? 1 : 0);
+  }
+  endRing(quiet) { this.ring = null; this.mates.forEach(m => m.removeFromParent()); $('round').textContent = 'Brésilienne'; $('score').textContent = ''; document.body.classList.remove('ring'); $('jump').style.setProperty('--on', 0); if (!quiet) this.w.tip(`Record : ${this.best} touches`, 2000); }
+
+  /* ---------- pistol ---------- */
+  hud() { $('score').textContent = this.reload ? '…' : this.ammo; }
+  shoot() {
+    if (this.reload || this.t - (this.shot || -1) < .17) return; this.shot = this.t; if (!this.ammo) return this.refill(); this.ammo--; this.hud(); const w = this.w, c = w.cam, d = new V3(0, 0, -1).applyQuaternion(c.quaternion), o = c.position.clone().addScaledVector(d, hypot(c.position.x - w.me.x, c.position.z - w.me.z) + .3), h = this.cast(o, d); this.act.recoil = 1; w.look(0, -5);
+    this.gun.updateWorldMatrix(true, false); const a = this.gun.localToWorld(new V3(0, .03, .16)); this.tracer(a, h.p); this.flash.visible = true; this.flash.rotation.z = random() * 6; this.sound('shot', .5); this.spray(h.p, h.n, h.k === 'car' ? '#ffd27a' : '#c9c2b4', h.k === 'none' ? 0 : 9); if (h.k === 'wall') this.mark(h.p, h.n);
+    if (h.k === 'car') h.o.stun = 2.5; if (h.k === 'ball') { this.b.v.addScaledVector(d, 13).y += 3; this.b.mine = true; } this.scare(); this.net?.send('shot', { a: a.toArray().map(v => +v.toFixed(1)), b: h.p.toArray().map(v => +v.toFixed(1)) }); if (h.k === 'player') this.net?.send('hit', { to: h.id }); if (!this.ammo) this.refill();
+  }
+  refill() { this.reload = this.t; this.hud(); this.sound('click', .3); }
+  cast(o, d) {
+    let best = { t: 140, k: 'none', n: new V3(0, 1, 0) }; const w = this.w, seen = new Set(), L = hypot(d.x, d.z), try_ = (t, k, n, x) => { if (t > .05 && t < best.t) best = { t, k, n, ...x }; };
+    for (let s = 0; s < best.t; s += 5) for (const g of w.walls.at(o.x + d.x * s, o.z + d.z * s, 4)) { if (seen.has(g)) continue; seen.add(g); const [ax, az, bx, bz] = g.s, sx = bx - ax, sz = bz - az, q = d.x * sz - d.z * sx; if (abs(q) < 1e-6) continue; const t = ((ax - o.x) * sz - (az - o.z) * sx) / q, u = ((ax - o.x) * d.z - (az - o.z) * d.x) / q; if (t > 0 && u >= 0 && u <= 1 && o.y + d.y * t < g.y) { const l = hypot(sx, sz), f = Math.sign(q); try_(t, 'wall', new V3(-sz / l * f, 0, sx / l * f)); } }
+    for (let s = 1; s < best.t; s += s < 20 ? .5 : 1.5) if (o.y + d.y * s < this.floor(o.x + d.x * s, o.z + d.z * s, o.y + d.y * s)) { try_(s, 'ground', new V3(0, 1, 0)); break; }
+    const ball = (x, y, z, r, k, e) => { const px = x - o.x, py = y - o.y, pz = z - o.z, t = px * d.x + py * d.y + pz * d.z, m = px * px + py * py + pz * pz - t * t; if (t > 0 && m < r * r) try_(t - sqrt(r * r - m), k, d.clone().negate(), e); };
+    for (const c of w.cars.a) if (c.x != null && abs(c.x - o.x) < 140) for (const q of [-1.3, 0, 1.3]) ball(c.x + cos(c.a) * q, w.groundY(c.x, c.z) + .75, c.z + sin(c.a) * q, .85, 'car', { o: c });
+    if (this.b.on) ball(this.b.p.x, this.b.p.y, this.b.p.z, BR * 1.8, 'ball'); const P = this.net?.players; if (P) for (const [id, p] of P instanceof Map ? P : Object.entries(P)) if (p.x !== undefined) ball(p.x, p.y + 1, p.z, .5, 'player', { id }); best.p = o.clone().addScaledVector(d, best.t); return best;
+  }
+  scare() { const { me, peds } = this.w; for (const o of peds.a) if (o.x != null && hypot(o.x - me.x, o.z - me.z) < 45) { if (!o.calm) o.calm = o.v; o.v = 3.6 + random(); o.fear = 7; if (cos(o.a) * (o.x - me.x) + sin(o.a) * (o.z - me.z) < 0) { o.f = -o.f; o.s = o.w.len - o.s; } } }
+  tracer(a, b) { this.trace.geometry.setFromPoints([a, b]); this.trace.visible = true; this.trace.t = .05; }
+  mark(p, n) { const i = (this.nm = (this.nm ?? -1) + 1) % 40, m = new THREE.Matrix4(); m.lookAt(p.clone().add(n), p, new V3(0, 1, 0)); m.setPosition(p.x + n.x * .02, p.y, p.z + n.z * .02); this.marks.setMatrixAt(i, m); this.marks.count = min(40, this.nm + 1); this.marks.instanceMatrix.needsUpdate = true; }
+  spray(p, n, c, k) { for (let i = 0; i < k; i++) { if (this.bits.length > 58) this.bits.shift(); this.bits.push({ p: p.clone(), v: n.clone().multiplyScalar(1.5 + 2 * random()).add(new V3(random() - .5, random(), random() - .5).multiplyScalar(3)), c: col(c), t: .5 + .3 * random() }); } }
+  sound(k, v) {
+    if (this.w.me.mute || v < .01) return; const A = window.AudioContext || window.webkitAudioContext; if (!A) return; const c = this.ac ??= new A(); if (c.state === 'suspended') c.resume(); const t = c.currentTime, g = c.createGain(); g.connect(c.destination);
+    if (k === 'kick') { const o = c.createOscillator(); o.frequency.setValueAtTime(190, t); o.frequency.exponentialRampToValueAtTime(65, t + .09); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + .13); o.connect(g); o.start(t); o.stop(t + .14); return; }
+    if (!this.noise) { this.noise = c.createBuffer(1, c.sampleRate * .5, c.sampleRate); const d = this.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = random() * 2 - 1; } const n = c.createBufferSource(), f = c.createBiquadFilter(), L = k === 'shot' ? .28 : .05; n.buffer = this.noise; f.type = k === 'shot' ? 'lowpass' : 'highpass'; f.frequency.setValueAtTime(k === 'shot' ? 5200 : 2500, t); if (k === 'shot') f.frequency.exponentialRampToValueAtTime(300, t + L); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + L); n.connect(f).connect(g); n.start(t); n.stop(t + L);
+  }
+
+  update(dt) {
+    this.t += dt; const { me, avatar, peds } = this.w, a = this.act; this.listen(); if (me.car && this.mode) { this.set(null); }
+    if (this.b.on) { if (this.ring) this.keepUp(dt); else this.roll(dt); }
+    a.kick = max(0, a.kick - dt * 3.2); a.recoil = max(0, a.recoil - dt * 8); if (a.recoil < .6) this.flash.visible = false; if (this.trace.visible && (this.trace.t -= dt) < 0) this.trace.visible = false;
+    if (this.reload && this.t - this.reload > 1.1) { this.reload = 0; this.ammo = MAG; if (this.mode === 'gun') this.hud(); this.sound('click', .3); } if (this.mode === 'gun' && this.hold !== false && this.t - this.shot > .2) this.shoot();
+    for (const o of peds.a) if (o.fear > 0 && (o.fear -= dt) <= 0) o.v = o.calm;
+    const J = avatar.J, swing = (j, k) => { if (k > 0) { const u = sin((1 - k) * PI); j.hp.rotation.x = -.95 * u + .35 * (k > .75 ? (k - .75) * 4 : 0); j.kn.rotation.x = .55 * u; j.an.rotation.x = .25; } };
+    if (!me.car) { swing(J[-1], a.kick); if (this.mode === 'gun') { const p = clamp(me.pitch, -1, .7); J[-1].sh.rotation.set(-PI / 2 - p - .05 - a.recoil * .16, .10, 0); J[-1].el.rotation.set(-.04 - a.recoil * .1, 0, 0); J[1].sh.rotation.set(-1.32 - p, -.62, 0); J[1].el.rotation.set(-.42, 0, 0); if (this.reload) { J[-1].el.rotation.x = -.7; J[1].el.rotation.x = -1.1; } } }
+    if (this.ring) this.mates.forEach((m, i) => { m.k = max(0, m.k - dt * 3.2); m.pose(dt, 0, 0, 0, this.t + i * 2); swing(m.J[i ? 1 : -1], m.k); });
+    this.bits = this.bits.filter(b => (b.t -= dt) > 0); const M = new THREE.Matrix4(); this.bits.forEach((b, i) => { b.v.y -= 9 * dt; b.p.addScaledVector(b.v, dt); this.sparks.setMatrixAt(i, M.makeScale(b.t, b.t, b.t).setPosition(b.p)); this.sparks.setColorAt(i, b.c); }); this.sparks.count = this.bits.length; if (this.bits.length) { this.sparks.instanceMatrix.needsUpdate = true; this.sparks.instanceColor.needsUpdate = true; }
+  }
+}
