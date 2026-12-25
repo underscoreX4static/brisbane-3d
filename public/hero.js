@@ -41,7 +41,7 @@ export function makeHero(look = {}) {
       j.sh.rotation.set((k * (.42 + .5 * run)) * mv * (1 - air) - .1 * run - .5 * air + .02 * br, 0, s * (.085 + .06 * run + .5 * air)); j.el.rotation.set(-(.16 + (.22 + .1 * -k) * mv + 1.15 * run * mv + .35 * air), 0, 0);
     }
   };
-  root.J = J; root.pose(0, 0, 0); return root;
+  root.userData.hero = true; root.J = J; root.pose(0, 0, 0); return root;
 }
 
 /* ---------- film cameras: each shot sees the subject, or it is not used ---------- */

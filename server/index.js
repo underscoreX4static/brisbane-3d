@@ -1,6 +1,7 @@
 // The shared world: one Durable Object holds everyone who is connected, and remembers characters, hideouts, unlocks and loot.
 import { DurableObject } from 'cloudflare:workers';
 import world from '../public/world.json';
+import { v as VERSION } from '../dist/version.json';
 
 const MAX_ONLINE = 24, MAX_PLAYERS = 500, MAX_HIDEOUTS = 3, NEAR = 6, PICK = 6, RESPAWN = 10 * 60e3;
 const ROLES = new Set(['pilote', 'joueur']), TOPICS = new Set(['ball', 'shot', 'hit']);
@@ -31,7 +32,7 @@ export class World extends DurableObject {
     this.sql.exec('CREATE TABLE IF NOT EXISTS players (id TEXT PRIMARY KEY, tok TEXT UNIQUE, name TEXT, data TEXT, seen INTEGER)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS taken (id TEXT PRIMARY KEY, until INTEGER)');
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
-    for (const ws of ctx.getWebSockets()) { const a = ws.deserializeAttachment(); if (a) this.live.set(a.id, { ws, id: a.id, p: a.p, at: 0, ...this.load(a.id) }); }   // back from hibernation
+    for (const ws of ctx.getWebSockets()) { const a = ws.deserializeAttachment(), kept = a && this.load(a.id); if (kept) this.live.set(a.id, { ws, id: a.id, p: a.p, at: 0, ...kept }); }   // back from hibernation
   }
   load(id) { const r = this.sql.exec('SELECT name, data FROM players WHERE id = ?', id).toArray()[0]; return r && { name: r.name, data: JSON.parse(r.data) }; }
   save(o) { o.data.pos = o.p?.slice(0, 4) ?? o.data.pos; this.sql.exec('UPDATE players SET name = ?, data = ?, seen = ? WHERE id = ?', o.name, JSON.stringify(o.data), Date.now(), o.id); }
@@ -77,7 +78,7 @@ export class World extends DurableObject {
     if (old) { this.live.delete(row.id); this.save(old); old.ws.close(4001, 'ouvert ailleurs'); }
     const o = { ws, id: row.id, p: null, at: 0, ...this.load(row.id) }; o.p = o.data.pos ? [...o.data.pos, 0, '', 0, 0] : null; ws.serializeAttachment({ id: o.id, p: o.p }); this.live.set(o.id, o);
     const now = Date.now(); this.sql.exec('DELETE FROM taken WHERE until < ?', now);
-    this.send(ws, { t: 'welcome', id: o.id, token, pos: o.data.pos, players: [...this.live.values()].filter(q => q !== o).map(q => this.card(q)), taken: this.sql.exec('SELECT id, until FROM taken').toArray().map(r => [r.id, r.until - now]) });
+    this.send(ws, { t: 'welcome', v: VERSION, id: o.id, token, pos: o.data.pos, players: [...this.live.values()].filter(q => q !== o).map(q => this.card(q)), taken: this.sql.exec('SELECT id, until FROM taken').toArray().map(r => [r.id, r.until - now]) });
     this.send(ws, this.mine(o)); this.all({ t: 'in', o: this.card(o) }, o.id);
   }
   // p = [x, y, z, heading, speed, car, jump, steer]
@@ -105,7 +106,7 @@ export class World extends DurableObject {
   }
   hide(o, m) {
     if (!o.p || o.data.hide.length >= MAX_HIDEOUTS) return; const [x, y, z, h] = o.p;
-    o.data.hide.push({ id: secret(3), n: text(m.n, 24) || 'Planque', x, y, z, h }); this.save(o); this.send(o.ws, this.mine(o));
+    o.data.hide.push({ id: secret(3), n: text(m.n, 24) || 'Planque', x, y, z, h }); this.save(o); this.send(o.ws, this.mine(o)); this.together(o);
   }
   gone(ws) { const id = ws.deserializeAttachment()?.id, o = this.live.get(id); if (!o || o.ws !== ws) return; this.save(o); this.live.delete(id); this.all({ t: 'out', i: id }); }
   webSocketClose(ws) { this.gone(ws); }
