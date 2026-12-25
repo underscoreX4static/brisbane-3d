@@ -1,5 +1,5 @@
 // Two clients talk to a running server (npm run dev): presence, unlocks, hideouts, loot, persistence.
-// node tests/online.mjs [http://localhost:8787]
+// node tests/online.mjs [http://localhost:8787]  Needs a world where nobody has played yet: delete .wrangler/state first.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const base = process.argv[2] || 'http://localhost:8787', world = JSON.parse(readFileSync(new URL('../public/world.json', import.meta.url))), sleep = ms => new Promise(r => setTimeout(r, ms));

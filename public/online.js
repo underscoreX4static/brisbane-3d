@@ -142,10 +142,10 @@ export async function start(city) {
   let chosen = false, cast = null, redo = null; const CAST = online.cast = {
     chauffeur: { t: 'Le chauffeur', s: 'Toute la collection de voitures, au parking de Felix Street', from: () => F.enter() },
     serveur: { t: 'Le serveur', s: 'Au resto de The Star. Ses entrées dans tous les cercles de jeu', from: () => at(/the star/i) },
-    epicier: { t: 'L’épicier', s: 'À l’EzyMart de South Bank. Il se sert gratis, et la réserve lui est ouverte', from: () => at(/^ezy ?mart/i, [-430, 560]) },
+    epicier: { t: 'L’épicier', s: 'Il tient un EzyMart. Il se sert gratis, et la réserve lui est ouverte', from: () => at(/^ezy ?mart/i, [-430, 560]) },
   };
   // in front of a door of inside.js: the nearest one to a point, or the only one
-  const at = (name, near = [0, 0]) => { const d = (city.inside?.doors ?? []).filter(d => name.test(d.place?.n ?? '')).sort((a, b) => hypot(a.x - near[0], a.z - near[1]) - hypot(b.x - near[0], b.z - near[1]))[0]; if (d) teleport(d.x + d.nx * 1.6, city.height(d.x, d.z, 9), d.z + d.nz * 1.6, atan2(-d.nx, -d.nz) + PI); };
+  const at = (name, near = [0, 0]) => { const d = (city.inside?.doors ?? []).filter(d => name.test(d.place?.n ?? '')).sort((a, b) => hypot(a.x - near[0], a.z - near[1]) - hypot(b.x - near[0], b.z - near[1]))[0]; if (d) teleport(d.x + d.nx * 1.6, city.height(d.x, d.z, 9), d.z + d.nz * 1.6, atan2(d.nx, d.nz) + PI); };
   city.cast = k => mine?.who === k || [...players.values()].some(p => p.who === k) ? null : makeHero({ who: k }); online.who = () => mine?.who ?? null;
   const begin = k => { const c = CAST[k]; if (!c) return; if (city.room) return; c.from(); tip({ chauffeur: 'Choisis ta voiture, puis remonte la rampe.', serveur: 'Ton service commence. The Star est devant toi.', epicier: 'Ton EzyMart est devant toi.' }[k], 6000); };
   function form() {                                  // create or change the character
