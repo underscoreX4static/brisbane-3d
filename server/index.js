@@ -85,7 +85,7 @@ export class World extends DurableObject {
       if (this.sql.exec('SELECT COUNT(*) n FROM players').one().n >= MAX_PLAYERS) return this.send(ws, { t: 'no', why: 'full' });
       const who = CAST.includes(m.who) ? m.who : null; if (who && !this.claim(who)) { this.send(ws, { t: 'cast', c: this.cast(m.code) }); return this.send(ws, { t: 'no', why: 'taken' }); }
       token = secret(20); const th = await digest(token); row = { id: secret(5) };
-      this.sql.exec('INSERT INTO players VALUES (?, ?, ?, ?, ?)', row.id, th, name, JSON.stringify({ role: roleOf(who), who, look: cleanLook(m.look), hide: [], keys: [], inv: { jetons: START }, ibis: [], pos: null }), Date.now());
+      this.sql.exec('INSERT INTO players VALUES (?, ?, ?, ?, ?)', row.id, th, name, JSON.stringify({ role: roleOf(who), who, born: Date.now(), look: cleanLook(m.look), hide: [], keys: [], inv: { jetons: START }, ibis: [], pos: null }), Date.now());
     }
     const old = this.live.get(row.id); if (!old && this.live.size >= MAX_ONLINE) return this.send(ws, { t: 'no', why: 'full' });
     if (old) { this.live.delete(row.id); this.save(old); old.ws.close(4001, 'ouvert ailleurs'); }
@@ -94,8 +94,8 @@ export class World extends DurableObject {
     this.send(ws, { t: 'welcome', v: VERSION, id: o.id, token, pos: o.data.pos, players: [...this.live.values()].filter(q => q !== o).map(q => this.card(q)), taken: this.sql.exec('SELECT id, until FROM taken').toArray().map(r => [r.id, r.until - now]) });
     this.send(ws, this.mine(o)); this.send(ws, { t: 'cast', c: this.cast(this.env.INVITE) }); this.all({ t: 'in', o: this.card(o) }, o.id);
   }
-  // who has a character: whoever plays it now, or did in the last three days
-  holder(who) { for (const r of this.sql.exec("SELECT id, seen FROM players WHERE json_extract(data, '$.who') = ? ORDER BY seen DESC", who)) if (this.live.has(r.id) || r.seen > Date.now() - KEPT) return r.id; return null; }
+  // who has a character: whoever plays it now, or did in the last three days; someone who only had a look gives it back after a quarter of an hour
+  holder(who) { for (const r of this.sql.exec("SELECT id, seen, json_extract(data, '$.born') born FROM players WHERE json_extract(data, '$.who') = ? ORDER BY seen DESC", who)) if (this.live.has(r.id) || r.seen > Date.now() - (r.seen - (r.born ?? 0) > 6e5 ? KEPT : 9e5)) return r.id; return null; }
   claim(who, me) { const h = this.holder(who); if (h && h !== me) return false; for (const r of this.sql.exec("SELECT id, data FROM players WHERE json_extract(data, '$.who') = ?", who).toArray()) if (r.id !== me) this.sql.exec('UPDATE players SET data = ? WHERE id = ?', JSON.stringify({ ...JSON.parse(r.data), who: null, role: 'joueur', lent: {} }), r.id); return true; }
   cast(code) { let names = {}; if (this.env.INVITE && code === this.env.INVITE) try { names = JSON.parse(this.env.CAST ?? '{}'); } catch { /* badly written secret */ } return Object.fromEntries(CAST.map(k => { const h = this.holder(k); return [k, { by: h, on: this.live.has(h), n: text(names[k], 16) || undefined }]; })); }
   become(o, who) {
