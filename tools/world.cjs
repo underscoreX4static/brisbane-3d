@@ -13,7 +13,7 @@ const { chromium } = require('playwright'), fs = require('fs'), path = require('
     // the pavement next to a named street, close to a wished point
     const by = (name, x, z) => { let best = null; for (const w of walk) for (let i = 0; i < w.p.length; i += 2) { const a = w.p[i], d = w.p[i + 1], n = c.nearest(a, d, 14, q => q.n === name); if (!n || !free(a, d)) continue; const l = Math.hypot(a - x, d - z); if (!best || l < best.l) best = { l, p: [+a.toFixed(1), +d.toFixed(1)] }; } if (!best) throw Error(name); used.push(best.p); return best.p; };
     const [px, pz] = c.front.at(24, 8.5), places = [{ id: 'parking', n: 'Parking souterrain', k: 'parking', for: 'pilote', p: [+px.toFixed(1), +pz.toFixed(1)] }, { id: 'c1', n: 'Cercle du Fleuve', k: 'cercle', for: 'joueur', p: by('Eagle Street', 60, -160) }, { id: 'c2', n: 'Cercle Charlotte', k: 'cercle', for: 'joueur', p: by('Charlotte Street', -170, 60) }, { id: 'c3', n: 'Cercle du Botanique', k: 'cercle', for: 'joueur', p: by('Alice Street', -150, 330) }];
-    const loot = []; for (let i = 0; i < 44; i++) { const k = i < 4 ? 'pistolet' : 'jetons'; loot.push({ id: 'l' + i, k, n: k === 'jetons' ? [10, 10, 25, 50][i % 4] : 1, p: spot(28, i < 12 ? 220 : 700) }); }
+    const loot = []; for (let i = 0; i < 44; i++) { loot.push({ id: 'l' + i, k: 'jetons', n: i < 4 ? 100 : [10, 10, 25, 50][i % 4], p: spot(28, i < 12 ? 220 : 700) }); }
     const ibis = []; for (let i = 0; i < 12; i++) ibis.push({ id: 'i' + i, p: spot(60, i < 3 ? 250 : 750) });
     return { places, loot, ibis, ok: places.map(q => free(...q.p)) };
   });

@@ -78,3 +78,16 @@ header{left:calc(12px + env(safe-area-inset-left,0px));right:auto}
 #route,.car #route{bottom:64px;max-width:min(360px,calc(100% - 560px));padding:6px 6px 6px 14px}#route span{font-size:13px}.car footer{display:none}
 #sheet{height:100%}
 }
+
+/* ball and pistol */
+#tools{position:fixed;right:18px;bottom:calc(150px + var(--safe-b));display:flex;gap:8px}#tools button{font-size:15px;font-weight:600;padding:0 14px}body:not(.ball) #round{display:none}
+#score{position:fixed;left:50%;top:calc(16px + var(--safe-t));transform:translateX(-50%);margin:0;font-size:52px;font-weight:700;line-height:1;color:#fff;text-shadow:0 1px 5px #000a;font-variant-numeric:tabular-nums;pointer-events:none}
+#aim{display:none;position:fixed;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #0007}.gun #aim{display:block}
+#acts #jump{position:relative}#jump::after{content:"";position:absolute;inset:0;border-radius:50%;border:5px solid var(--hot);transform:scale(var(--ring,2));opacity:var(--on,0);pointer-events:none}
+.gun #jump,.ball #jump{background:var(--hot)!important;color:#fff}
+.ring #run{display:none!important}
+@media(max-width:759px){#score{top:auto;bottom:calc(270px + var(--safe-b))}}
+@media(min-width:760px){#tools{right:calc(30px + env(safe-area-inset-right,0px));bottom:calc(176px + var(--safe-b))}#score{top:calc(120px + var(--safe-t))}}
+@media(max-height:520px){#tools{right:calc(24px + env(safe-area-inset-right,0px));bottom:136px}#tools button{min-height:40px;font-size:14px;padding:0 12px}#score{top:108px;font-size:40px}}
+.cine #tools,.cine #score{display:none}
+@media(pointer:fine){#tools{bottom:40px}}

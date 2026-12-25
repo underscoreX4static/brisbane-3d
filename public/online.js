@@ -35,11 +35,11 @@ export async function start(city) {
     no(m) { stopped = true; ws.close(); if (m.why === 'token') { token = null; keep.set(null); } draft = null; form(); err.textContent = { token: 'Ce perso n’existe plus. Crée-en un nouveau.', name: 'Choisis un pseudo.', code: 'Il faut le lien d’invitation pour entrer.', full: 'La ville est pleine pour l’instant.' }[m.why] ?? 'Impossible d’entrer.'; if (!crew.open) openCrew(); },
     me(m) { const old = mine; mine = m; dress(); if (crew.open && !crew.querySelector('form')) home(); if (old && m.ibis.length === world.ibis.length && old.ibis.length < m.ibis.length) tip('Tous les ibis trouvés. La veste dorée est à toi, dans « Mon perso ».', 9000); },
     in(m) { const fresh = !players.has(m.o.id); join(m.o); if (fresh) tip(`${m.o.name} arrive en ville`); badge(); }, out(m) { const p = players.get(m.i); if (p) tip(`${p.name} est parti`); drop(m.i); badge(); },
-    s(m) { const p = players.get(m.i); if (p) heardAt(p, m.p); }, x(m) { const p = players.get(m.i); if (p) for (const f of heard.get(m.k) ?? []) f(m.d, p); },
+    s(m) { const p = players.get(m.i); if (p) heardAt(p, m.p); }, x(m) { const p = players.get(m.i); if (p) for (const f of heard.get(m.k) ?? []) try { f(m.d, p); } catch (e) { console.info('message ignoré', m.k, e); } },
     open(m) { tip(`${m.by} t’a ouvert ${m.name}. Tu peux y revenir quand tu veux.`, 8000); }, opened(m) { tip(`Tu as fait entrer ${m.to} : ${m.name}`, 6000); },
-    taken(m) { taken.set(m.id, performance.now() + m.ms); }, got(m) { tip(m.k === 'ibis' ? `Ibis doré, ${m.n} sur ${m.of}` : m.k === 'pistolet' ? 'Pistolet trouvé' : `+${m.n} jetons`, 3000); },
+    taken(m) { taken.set(m.id, performance.now() + m.ms); }, got(m) { tip(m.k === 'ibis' ? `Ibis doré, ${m.n} sur ${m.of}` : `+${m.n} jetons`, 3000); },
   };
-  const hear = m => HEAR[m.t]?.(m);
+  const changed = () => { for (const f of heard.get('change') ?? []) f(); }, hear = m => { HEAR[m.t]?.(m); if (['welcome', 'me', 'in', 'out'].includes(m.t)) changed(); };
 
   /* ---------- the others ---------- */
   const tags = el('div', { id: 'tags' }); document.getElementById('labels').after(tags); const tag = c => { const s = el('span', { className: c, hidden: true }); tags.append(s); return s; };
@@ -76,17 +76,16 @@ export async function start(city) {
   function teleport(x, y, z, h) { if (me.car) city.leaveCar(true); if (city.route.path) document.getElementById('stop').click(); me.x = x; me.z = z; me.y = me.ty = city.height(x, z, y); me.vx = me.vz = me.vy = me.jy = me.sp = 0; if (h !== undefined) { me.face = h - PI; me.yaw = h - PI; } city.setSky(false); }
   function joinFriend(p) { if (p.x === undefined) return; for (const [a, b] of [[1.6, 0], [-1.6, 0], [0, 1.6], [0, -1.6], [0, 0]]) if (!city.solidAt(p.x + a, p.z + b) && !city.wet(p.x + a, p.z + b)) return teleport(p.x + a, p.y, p.z + b, atan2(-a, -b)); }
   let dressed = '';
-  function dress() { const k = JSON.stringify(mine.look); if (k === dressed) return; dressed = k; const n = makeHero(mine.look), old = city.avatar; for (const c of [...old.children]) old.remove(c); old.add(...n.children); old.pose = n.pose; }
+  function dress() { const k = JSON.stringify(mine.look); if (k === dressed) return; dressed = k; const n = makeHero(mine.look), old = city.avatar; for (const c of [...old.children]) old.remove(c); old.add(...n.children); old.pose = n.pose; old.J = n.J; if (city.play?.mode === 'gun') old.J[-1].el.add(city.play.gun); }
 
   /* ---------- places, loot and ibises ---------- */
   const spot = p => ({ x: p[0], z: p[1], y: city.groundY(p[0], p[1]) + .15 });
   const ring = new THREE.RingGeometry(1.25, 1.5, 48).rotateX(-PI / 2), ringM = { yes: new THREE.MeshBasicMaterial({ color: '#35c46a', transparent: true, opacity: .85, depthWrite: false }), no: new THREE.MeshBasicMaterial({ color: '#e3a81c', transparent: true, opacity: .8, depthWrite: false }) };
   const places = world.places.map(s => { const o = { ...s, ...spot(s.p), tag: tag('place'), m: new THREE.Mesh(ring, ringM.no) }; o.m.position.set(o.x, o.y + .05, o.z); scene.add(o.m); return o; }), open = s => mine && (mine.role === s.for || mine.keys.includes(s.id));
   const chip = new Geo(); chip.add(new THREE.CylinderGeometry(.24, .24, .06, 28).rotateX(PI / 2), col('#b3261e')); chip.add(new THREE.CylinderGeometry(.15, .15, .066, 24).rotateX(PI / 2), col('#f4efe2')); for (let i = 0; i < 8; i++) chip.add(new THREE.BoxGeometry(.07, .05, .064).translate(0, .21, 0).rotateZ(i * PI / 4), col('#f4efe2'));
-  const gun = new Geo(); gun.box(0, .06, 0, .05, .09, .42, col('#2a2d31')); gun.box(0, -.07, -.12, .045, .2, .1, col('#17181a')); gun.box(0, -.015, .02, .03, .02, .12, col('#17181a'));
   const bird = new Geo(), w = '#ffffff'; bird.add(new THREE.SphereGeometry(.17, 18, 12).scale(.85, .8, 1.5).rotateX(-.25).translate(0, .5, 0), col(w)); bird.add(new THREE.ConeGeometry(.09, .22, 10).rotateX(-PI / 2 - .3).translate(0, .46, -.3), col(w)); for (const s of [-1, 1]) { bird.add(new THREE.CylinderGeometry(.013, .013, .4, 6).translate(s * .06, .2, 0), col(w)); bird.box(s * .06, .008, .04, .05, .015, .13, col(w)); }
   bird.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0, .56, .19], [0, .7, .29], [0, .82, .27], [0, .9, .32]].map(p => new THREE.Vector3(...p))), 14, .035, 8), col(w)); bird.add(new THREE.SphereGeometry(.058, 12, 10).scale(.85, .9, 1.15).translate(0, .91, .34), col(w)); bird.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0, .91, .38], [0, .89, .5], [0, .81, .6], [0, .71, .64]].map(p => new THREE.Vector3(...p))), 14, .013, 6), col('#6b5210'));
-  const shape = { jetons: [chip.build(), pbr({ roughness: .5 })], pistolet: [gun.build(), pbr({ roughness: .35, metalness: .7 })], ibis: [bird.build(), pbr({ color: '#ffc53d', roughness: .3, metalness: .45, emissive: '#7a4a00', emissiveIntensity: .55 })] };
+  const shape = { jetons: [chip.build(), pbr({ roughness: .5 })], ibis: [bird.build(), pbr({ color: '#ffc53d', roughness: .3, metalness: .45, emissive: '#7a4a00', emissiveIntensity: .55 })] };
   const things = [...world.loot, ...world.ibis.map(q => ({ ...q, k: 'ibis' }))].map((q, i) => { const m = new THREE.Mesh(...shape[q.k]); m.castShadow = true; m.visible = false; scene.add(m); return { ...q, ...spot(q.p), m, i, ask: 0 }; });
   function items(T, now) {
     for (const o of things) {
@@ -125,13 +124,24 @@ export async function start(city) {
   const copy = async (s, done) => { try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ url: s }); else { await navigator.clipboard.writeText(s); tip(done); crew.close(); } } catch (e) { if (e.name !== 'AbortError') prompt('Copie ce lien', s); } };
   function home() {
     const list = (...x) => el('ul', {}, ...x), others = [...players.values()], p = (s) => el('p', {}, s);
-    crew.replaceChildren(el('h2', {}, mine.name), p(`${mine.inv.jetons ?? 0} jetons, ${mine.ibis.length} ibis dorés sur ${world.ibis.length}${mine.inv.pistolet ? ', un pistolet' : ''}`),
+    crew.replaceChildren(el('h2', {}, mine.name), p(`${mine.inv.jetons ?? 0} jetons, ${mine.ibis.length} ibis dorés sur ${world.ibis.length}`),
       el('h3', {}, 'En ville maintenant'), others.length ? list(...others.map(o => row(o.name, o.role === 'joueur' ? 'Joueur' : 'Pilote', button('Rejoindre', () => { joinFriend(o); crew.close(); })))) : p('Personne d’autre pour l’instant.'), button('Inviter un pote', () => copy(location.origin + location.pathname + (code ? `#invite=${encodeURIComponent(code)}` : ''), 'Lien copié'), 'go'),
       el('h3', {}, 'Planques'), list(...mine.hide.map(h => row(h.n, 'À toi', button('Y aller', () => { teleport(h.x, h.y, h.z, h.h); crew.close(); }), button('Retirer', () => say({ t: 'unhide', id: h.id })))), ...mine.guest.map(h => row(h.n, `Planque de ${h.of}`, button('Y aller', () => { teleport(h.x, h.y, h.z, h.h); crew.close(); })))));
     if (mine.hide.length < 3) { const n = el('input', { type: 'text', maxLength: 24, placeholder: 'Nom de la planque', autocomplete: 'off' }); n.setAttribute('aria-label', 'Nom de la planque'); crew.append(el('form', { onsubmit: e => { e.preventDefault(); if (me.car || city.view.sky) { err.textContent = 'Descends d’abord dans la rue, à pied.'; return; } tellNow(); say({ t: 'hide', n: n.value }); } }, n, el('button', { className: 'go' }, 'Planque ici, où je suis'), err), el('p', { style: 'margin-top:12px' }, 'Personne ne voit tes planques, sauf les potes que tu y amènes. Évite de donner ta vraie adresse.')); }
     crew.append(el('h3', {}, 'Lieux'), list(...places.map(s => row(s.n, open(s) ? 'Ouvert pour toi' : s.k === 'cercle' ? 'Il faut un pote joueur' : 'Il faut un pote pilote', button(open(s) ? 'Y aller' : 'Itinéraire', () => { crew.close(); open(s) ? teleport(s.x, s.y, s.z) : city.go({ x: s.x, z: s.z, n: s.n }); })))),
       el('div', { className: 'row' }, button('Mon perso', () => form(), 'quiet'), button('Continuer sur un autre appareil', () => copy(`${location.origin}${location.pathname}#perso=${token}`, 'Lien copié. Garde-le pour toi, il ouvre ton perso.'), 'quiet'), button('Fermer', () => crew.close(), 'quiet')));
   }
+
+  /* What a phone or a menu needs, ready to display; every action is a function to call on tap.
+     online.on('change', f) calls f whenever something here moved on. */
+  online.phone = () => id && mine ? {
+    me: { name: mine.name, role: mine.role, jetons: mine.inv.jetons ?? 0, ibis: mine.ibis.length, ibisTotal: world.ibis.length },
+    friends: [...players.values()].map(o => ({ id: o.id, name: o.name, role: o.role, car: o.car || null, x: o.x, z: o.z, metres: o.x === undefined ? null : round(hypot(o.x - me.x, o.z - me.z)), join: () => joinFriend(o), route: () => city.go({ x: o.x, z: o.z, n: o.name }) })),
+    hideouts: [...mine.hide.map(h => [h, null]), ...mine.guest.map(h => [h, h.of])].map(([h, of]) => ({ id: h.id, name: h.n, owner: of, x: h.x, z: h.z, go: () => teleport(h.x, h.y, h.z, h.h), route: () => city.go({ x: h.x, z: h.z, n: h.n }), remove: of ? null : () => say({ t: 'unhide', id: h.id }) })),
+    places: places.map(s => ({ id: s.id, name: s.n, kind: s.k, open: !!open(s), x: s.x, z: s.z, go: open(s) ? () => teleport(s.x, s.y, s.z) : null, route: () => city.go({ x: s.x, z: s.z, n: s.n }) })),
+    canHide: mine.hide.length < 3, hide: n => { tellNow(); say({ t: 'hide', n }); },
+  } : null;
+  online.open = () => friends.onclick(); online.enterParking = enter;
 
   city.hooks.push((dt, T) => { const now = performance.now(); tell(now); if (city.room) return; for (const p of players.values()) show(p, dt, T); items(T, now); nearby(T, now); });
   badge(); if (token) connect(); else { form(); openCrew(); }

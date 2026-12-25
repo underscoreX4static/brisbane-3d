@@ -3,7 +3,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 import { col, clamp, Geo, pbr } from './kit.js';
 const { sin, cos, max, min, abs, PI, hypot, exp } = Math;
 
-const SKIN = '#c98f6c', SHIRT = '#d9d4c8', SHOE = '#ece9e2', SOLE = '#c9c4b8';
+const SKIN = '#c98f6c', SHOE = '#ece9e2', SOLE = '#c9c4b8';
 const cloth = pbr({ roughness: .86 }), skin = pbr({ roughness: .55 });
 // a limb: rounded tube from y=0 down to y=-L, radius a at the top and b at the bottom
 const limb = (g, L, a, b, c, sx = 1, sz = 1, bulge = 0) => { const P = []; for (let i = 0; i <= 4; i++) { const t = i / 4 * PI / 2; P.push([b * sin(t), -L - b * cos(t) * .6]); } for (let i = 1; i < 6; i++) { const t = i / 6; P.push([b + (a - b) * t + bulge * sin(PI * t), -L + L * t]); } for (let i = 0; i <= 4; i++) { const t = i / 4 * PI / 2; P.push([a * cos(t), a * sin(t) * .7]); } return g.add(new THREE.LatheGeometry(P.map(p => new THREE.Vector2(max(1e-4, p[0]), p[1])), 14).scale(sx, 1, sz), col(c)); };
@@ -41,7 +41,7 @@ export function makeHero(look = {}) {
       j.sh.rotation.set((k * (.42 + .5 * run)) * mv * (1 - air) - .1 * run - .5 * air + .02 * br, 0, s * (.085 + .06 * run + .5 * air)); j.el.rotation.set(-(.16 + (.22 + .1 * -k) * mv + 1.15 * run * mv + .35 * air), 0, 0);
     }
   };
-  root.pose(0, 0, 0); return root;
+  root.J = J; root.pose(0, 0, 0); return root;
 }
 
 /* ---------- film cameras: each shot sees the subject, or it is not used ---------- */
