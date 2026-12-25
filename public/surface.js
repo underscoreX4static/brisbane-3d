@@ -64,7 +64,7 @@ void main(){vec2 px=S/vec2(textureSize(tH,0)),p=vUv*S;float h0=hy(p),lo=h0;vec2 
  vec2 s=normalize(uSun.xz);float ta=uSun.y/length(uSun.xz),t=px.x*1.2,sh=-20.;for(int i=0;i<110;i++){float h=hy(b+s*t);sh=max(sh,h-t*ta);t+=max(px.x*.9,t*.028);if(t*ta>290.)break;}
  float v=0.,tall=0.;for(int k=0;k<16;k++){float a=(float(k)+.5)*.3927;vec2 d=vec2(cos(a),sin(a));float m=0.,e=px.x*1.1;for(int i=0;i<11;i++){float h=hy(b+d*e)-lo;m=max(m,h/e);if(e<30.)tall=max(tall,h*(1.-e/45.));e*=1.48;}v+=1./(1.+m*m);}
  gl_FragColor=vec4(sh,v/16.,tall,lo);}` });
-  march.uniforms.tH.value = heights.texture; pass(r, lit, march); U.uLit.value = lit.texture; U.uLitOn.value = 1;
+  march.uniforms.tH.value = heights.texture; pass(r, lit, march); U.uLit.value = lit.texture; U.uTall.value = heights.texture; U.uLitOn.value = 1;
 }
 
 /* ---------- 3. what glass, water and wet ground mirror: six small pictures around the player, one per call, swapped in when all are done ---------- */
@@ -75,7 +75,7 @@ export class Probe {
   }
   start(x, y, z) { this.at.set(x, y, z); this.cam.position.set(x, y, z); this.cam.updateMatrixWorld(true); this.face = 0; }
   step() {
-    if (this.face < 0) return; const r = this.r, t = this.rt[this.k], old = r.getRenderTarget(), nu = r.shadowMap.needsUpdate, fog = this.scene.fog; r.shadowMap.needsUpdate = false; t.texture.generateMipmaps = this.face === 5; r.setRenderTarget(t, this.face); r.render(this.scene, this.cam.children[this.face]); r.setRenderTarget(old); r.shadowMap.needsUpdate = nu; void fog;
+    if (this.face < 0) return; const r = this.r, t = this.rt[this.k], old = r.getRenderTarget(), nu = r.shadowMap.needsUpdate, fog = this.scene.fog, so = U.uScrOn.value; U.uScrOn.value = 0; r.shadowMap.needsUpdate = false; t.texture.generateMipmaps = this.face === 5; r.setRenderTarget(t, this.face); r.render(this.scene, this.cam.children[this.face]); r.setRenderTarget(old); r.shadowMap.needsUpdate = nu; U.uScrOn.value = so; void fog;
     if (++this.face === 6) { this.face = -1; U.uEnv.value = t.texture; U.uEnvOn.value = 1; this.k ^= 1; this.done?.(t.texture); }
   }
   all(x, y, z) { this.start(x, y, z); while (this.face >= 0) this.step(); }
