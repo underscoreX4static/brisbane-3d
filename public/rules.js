@@ -88,6 +88,16 @@ function poker(st, a, bal) {
   if (!st) return { state: null, delta: 0, view: { over: true } }; const q = S()[0], turn = !st.over;
   return { state: st, delta, view: { over: !!st.over, bb: st.bb, btn: st.btn, board: st.board, pot: pot(), log, shown: !!st.shown, s: S().map((p, i) => ({ c: !i || st.shown && !p.out ? p.c : null, n: p.n, bet: p.bet, out: !!p.out, win: p.win ?? 0, kind: p.v === undefined ? null : kindOf(p.v) })), put: q.put, ...(turn ? { need: min(q.n, st.top - q.bet), least: min(st.top + st.up, q.bet + q.n), most: q.bet + q.n } : {}) } };
 }
-const GAMES = { blackjack, baccarat, slots, keno, poker };
+/* ---------- greyhounds: eight runners of uneven strength; to win, or to finish in the first three ---------- */
+export const DOGS = ['Turbo Mango', 'Ibis Express', 'Jacaranda', 'Poubelle Royale', 'Le Facteur', 'Sieste', 'Bitume', 'Tonnerre'];
+export function odds(w) {                                                    // chances if each place goes to a dog in proportion to its strength, less the share of the house
+  const all = w.reduce((a, b) => a + b, 0), o = p => max(1.05, floor(9.2 / p) / 10); return w.map((x, i) => { let three = x / all; w.forEach((y, j) => { if (j === i) return; three += y / all * x / (all - y); w.forEach((z, k) => { if (k !== i && k !== j) three += y / all * z / (all - y) * x / (all - y - z); }); }); return { win: min(80, o(x / all)), top: min(30, o(three)) }; });
+}
+function dogs(st, a, bal) {
+  const card = () => { const bag = [30, 22, 16, 11, 8, 6, 4, 3], w = []; while (bag.length) w.push(bag.splice(dice(bag.length), 1)[0]); return { w }; }, show = s => odds(s.w); if (!st?.w) st = card(); if (a.do === 'look') return { state: st, delta: 0, view: { over: true, odds: show(st) } };
+  if (a.do !== 'race' || !whole(a.dog + 1) || a.dog > 7 || !['win', 'top'].includes(a.kind)) return { why: 'bet' }; const why = stake(a.bet, bal); if (why) return { why }; const pool = st.w.map((w, i) => ({ w, i })), order = []; while (pool.length) { let n = dice(pool.reduce((t, q) => t + q.w, 0)), k = 0; while (n >= pool[k].w) n -= pool[k++].w; order.push(pool.splice(k, 1)[0].i); }
+  const was = show(st), at = order.indexOf(a.dog), won = a.kind === 'win' ? at === 0 : at < 3, pay = won ? floor(a.bet * was[a.dog][a.kind] + 1e-9) : 0, next = card(); return { state: next, delta: pay - a.bet, view: { over: true, order, dog: a.dog, kind: a.kind, bet: a.bet, pay, odds: was, next: show(next) } };
+}
+const GAMES = { blackjack, baccarat, slots, keno, poker, dogs };
 export const known = g => Object.hasOwn(GAMES, g);
 export const play = (g, st, a, bal) => known(g) && a && typeof a === 'object' ? GAMES[g](st && structuredClone(st), a, bal) : { why: 'game' };
