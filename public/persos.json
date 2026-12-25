@@ -1,0 +1,5 @@
+{
+  "pilote": { "n": "Drice", "titre": "Le pilote", "sub": "Toute la collection, sa place au parking et le garage Hertz", "cars": "*", "planques": ["felix"], "look": { "jacket": "#2b3440", "jean": "#3d4d63", "hair": "#2a1f18", "peau": "#d09a74", "coupe": 1, "barbe": 1, "haut": 0, "bas": 0, "pieds": 0, "carrure": 0.6 } },
+  "joueur": { "n": "Gas", "titre": "Le joueur", "sub": "Membre des trois cercles de jeu, grosses mises aux tables", "cars": [], "planques": ["sky", "mary"], "look": { "jacket": "#1c2026", "jean": "#16191e", "hair": "#15110f", "peau": "#c98f6c", "coupe": 3, "barbe": 2, "haut": 4, "bas": 3, "pieds": 2, "shoe": "#17181a", "carrure": 0.5 } },
+  "gerant": { "n": "Mo", "titre": "Le gérant", "sub": "Trois EzyMart à faire tourner, trois voitures à lui", "cars": ["a45", "s4", "x3"], "planques": ["felix"], "bientot": ["Entrepôt de West End", "Deuxième planque"], "look": { "jacket": "#2f7d4f", "jean": "#24344d", "hair": "#15110f", "peau": "#b97f58", "coupe": 2, "barbe": 3, "haut": 2, "bas": 1, "pieds": 1, "carrure": 0.7, "poids": 0.45 } }
+}

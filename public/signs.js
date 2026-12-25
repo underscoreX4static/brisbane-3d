@@ -1,7 +1,7 @@
 // Real shops and landmarks (places.json) on the buildings: fascias, hanging signs, props, bus stops and street name signs.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { col, clamp, hash, Geo, Grid, CAR, PAVE, U, groundY, project, lam, plain } from './kit.js';
-import { trafficBody } from './cars.js';
+import { trafficSedan } from './berlines.js';
 const { sin, cos, max, min, abs, PI, hypot, atan2, round, floor } = Math;
 const W = 2048, H = 4096, CH = 33;                                           // text atlas and height of one line of it
 const FONTS = ['800 21px "Avenir Next", "Segoe UI", Inter, sans-serif', '700 21px Futura, "Century Gothic", sans-serif', 'italic 700 22px Georgia, serif', '700 22px "Avenir Next Condensed", "Arial Narrow", sans-serif', '600 22px Didot, "Playfair Display", Georgia, serif'];
@@ -54,7 +54,7 @@ export function buildSigns(w, data) {
     if (p.k === 'police') {
       for (let i = 0; i < 24; i++) for (let j = 0; j < 2; j++) { const s = (i - 11.5) * .25; if (abs(s) * 2 < min(room, p.w)) { const [qx, qz] = X(off + .03, s); slab(qx, y - .52 - j * .14, qz, a, .25, .14, .04, col((i + j) % 2 ? '#ffffff' : '#1c4fa3')); } }
       const [lx, lz] = X(.4, -min(room, p.w) / 2 + .3); P.add(new THREE.CylinderGeometry(.13, .1, .4, 8).translate(lx, base + 2.6, lz), col('#2a6bff'));
-      if (road) { const D = road.w.w / 2 - 1.15, l = hypot(it.x - road.x, it.z - road.z) || 1, cx = road.x + (it.x - road.x) / l * D, cz = road.z + (it.z - road.z) / l * D, g = groundY(cx, cz), car = new THREE.Mesh(trafficBody().build(), w.carMat); car.position.set(cx, g, cz); car.rotation.y = a + PI / 2 + (w.carTurn || 0); car.castShadow = true; scene.add(car); const q = a; slab(cx, g + 1.56, cz, q, .3, .1, 1.1, col('#1c4fff')); for (let i = 0; i < 12; i++) for (const s of [-1, 1]) slab(cx + tx * (i - 5.5) * .28 + nx * s * .93, g + .72, cz + tz * (i - 5.5) * .28 + nz * s * .93, q, .28, .16, .02, col(i % 2 ? '#ffffff' : '#1c4fa3')); }
+      if (road) { const D = road.w.w / 2 - 1.15, l = hypot(it.x - road.x, it.z - road.z) || 1, cx = road.x + (it.x - road.x) / l * D, cz = road.z + (it.z - road.z) / l * D, g = groundY(cx, cz), car = new THREE.Mesh(trafficSedan('s4').build(), w.carMat); car.position.set(cx, g, cz); car.rotation.y = a + PI / 2 + (w.carTurn || 0); car.castShadow = true; scene.add(car); const q = a; slab(cx, g + 1.56, cz, q, .3, .1, 1.1, col('#1c4fff')); for (let i = 0; i < 12; i++) for (const s of [-1, 1]) slab(cx + tx * (i - 5.5) * .28 + nx * s * .93, g + .72, cz + tz * (i - 5.5) * .28 + nz * s * .93, q, .28, .16, .02, col(i % 2 ? '#ffffff' : '#1c4fa3')); }
     }
     if (p.k === 'post') { const [cx, cz] = X(.6, 1.6), g0 = groundY(cx, cz) + PAVE; if (!solidAt(cx, cz)) { slab(cx, g0 + .62, cz, a, .5, 1.1, .5, col('#dc1928')); slab(cx, g0 + 1.2, cz, a, .54, .08, .54, col('#a5121e')); } }
   }

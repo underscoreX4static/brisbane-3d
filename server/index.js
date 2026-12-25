@@ -1,17 +1,19 @@
 // The shared world: one Durable Object holds everyone who is connected, and remembers characters, hideouts, unlocks and loot.
 import { DurableObject } from 'cloudflare:workers';
 import world from '../public/world.json';
+import persos from '../public/persos.json';
+import { cleanLook } from '../public/look.js';
+import { has, owns, play } from '../public/regles.js';
 import { v as VERSION } from '../dist/version.json';
 
 const MAX_ONLINE = 24, MAX_PLAYERS = 500, MAX_HIDEOUTS = 3, NEAR = 6, PICK = 6, RESPAWN = 10 * 60e3;
-const ROLES = new Set(['pilote', 'joueur']), TOPICS = new Set(['ball', 'shot', 'hit', 'stow', 'cars']), CAR = /^[a-z0-9]{1,12}$/, SCOOTER = 'lime';
-const LOOKS = { jacket: /^#[0-9a-f]{6}$/i, jean: /^#[0-9a-f]{6}$/i, hair: /^#[0-9a-f]{6}$/i };
+const ROLES = new Set(Object.keys(persos)), TOPICS = new Set(['ball', 'shot', 'hit', 'stow', 'cars']), CAR = /^[a-z0-9]{1,12}$/, SCOOTER = 'lime';
 const num = v => typeof v === 'number' && Number.isFinite(v), dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const text = (v, n) => String(v ?? '').replace(/[\p{C}<>]/gu, '').replace(/\s+/g, ' ').trim().slice(0, n);
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 const secret = n => hex(crypto.getRandomValues(new Uint8Array(n)).buffer);
 const digest = async t => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
-const cleanLook = l => Object.fromEntries(Object.entries(LOOKS).filter(([k, r]) => r.test(l?.[k])).map(([k]) => [k, l[k]]));
+const rnd = n => { const a = new Uint32Array(1), top = Math.floor(2 ** 32 / n) * n; do crypto.getRandomValues(a); while (a[0] >= top); return a[0] % n; };
 
 export default {
   async fetch(req, env) {
@@ -59,6 +61,7 @@ export class World extends DurableObject {
     if (m.t === 's') return this.moved(o, m.p, now);
     if (m.t === 'x') { if (TOPICS.has(m.k)) this.all({ t: 'x', i: id, k: m.k, d: m.d }, id); return; }
     if (m.t === 'pick') return this.pick(o, String(m.id), now);
+    if (m.t === 'jeu' || m.t === 'caisse') return this.play(o, m, now);
     if (m.t === 'hide') return this.hide(o, m);
     if (m.t === 'unhide') { o.data.hide = o.data.hide.filter(h => h.id !== m.id); this.save(o); this.send(ws, this.mine(o)); for (const q of this.live.values()) if (q.data.keys.includes(`h:${id}:${m.id}`)) this.send(q.ws, this.mine(q)); return; }
     if (m.t === 'look') { o.name = text(m.name, 16) || o.name; o.data.look = cleanLook(m.look); this.save(o); this.send(ws, this.mine(o)); return this.all({ t: 'in', o: this.card(o) }, id); }
@@ -92,16 +95,20 @@ export class World extends DurableObject {
     o.p = p; o.ws.serializeAttachment({ id: o.id, p }); this.all({ t: 's', i: o.id, p }, o.id);
     if (now - o.at < 1000) return; o.at = now; this.together(o); if (now - (o.saved ?? 0) > 60e3) { o.saved = now; this.save(o); }
   }
-  /* Cars belong to a Pilote. Anyone else drives one only while its owner lends it; e-scooters are for everyone. */
-  may(o, k) { return !k || k === SCOOTER || (o.data.role === 'pilote' ? !o.data.lent?.[k] : o.data.loan?.car === k); }
+  /* Each character has their own cars (persos.json). Anyone else drives one only while its owner lends it; e-scooters are for everyone. */
+  may(o, k) { return !k || k === SCOOTER || (owns(persos, o.data.role, k) ? !o.data.lent?.[k] : o.data.loan?.car === k); }
+  play(o, m, now) {
+    const at = o.p && [o.p[0], o.p[2]], place = at && world.places.find(p => dist(p.p, at) < NEAR * 1.5), r = play(o.data, m, { place, now, rnd }); if (!r) return;
+    this.save(o); this.send(o.ws, r); this.send(o.ws, this.mine(o));
+  }
   person(id) { const o = this.live.get(id); if (o) return o; const d = this.load(id); return d && { id, ...d }; }
   tellMine(o) { if (o.ws) this.send(o.ws, this.mine(o)); }
   ask(o, m) {
-    const q = this.live.get(m.to), no = why => this.send(o.ws, { t: 'cant', why }); if (typeof m.car !== 'string' || !CAR.test(m.car) || m.car === SCOOTER || o.data.role === 'pilote') return; if (!q || q.data.role !== 'pilote') return no('away'); if (o.data.loan) return no('one'); if (q.data.lent?.[m.car]) return no('lent');
+    const q = this.live.get(m.to), no = why => this.send(o.ws, { t: 'cant', why }); if (typeof m.car !== 'string' || !CAR.test(m.car) || m.car === SCOOTER || owns(persos, o.data.role, m.car)) return; if (!q || !owns(persos, q.data.role, m.car)) return no('away'); if (o.data.loan) return no('one'); if (q.data.lent?.[m.car]) return no('lent');
     o.data.asked = { of: q.id, car: m.car }; this.save(o); this.send(q.ws, { t: 'ask', i: o.id, name: o.name, car: m.car });
   }
   lend(o, m) {
-    const q = this.live.get(m.to), a = q?.data.asked; if (!a || a.of !== o.id || a.car !== m.car || q.data.loan || o.data.role !== 'pilote' || o.data.lent?.[a.car]) return;
+    const q = this.live.get(m.to), a = q?.data.asked; if (!a || a.of !== o.id || a.car !== m.car || q.data.loan || !owns(persos, o.data.role, m.car) || o.data.lent?.[a.car]) return;
     q.data.asked = null; q.data.loan = { of: o.id, n: o.name, car: a.car }; o.data.lent = { ...o.data.lent, [a.car]: { id: q.id, n: q.name } }; this.save(o); this.save(q); this.tellMine(o); this.tellMine(q); this.send(q.ws, { t: 'lent', by: o.name, car: a.car });
   }
   back(o, k) {                                                               // the owner takes it back, or the friend returns it
@@ -109,13 +116,12 @@ export class World extends DurableObject {
     if (owner?.data.lent) { const { [k]: _, ...rest } = owner.data.lent; owner.data.lent = rest; this.save(owner); this.tellMine(owner); } if (friend?.data.loan?.car === k) { friend.data.loan = null; this.save(friend); this.tellMine(friend); }
     if (other?.ws) this.send(other.ws, { t: 'back', by: o.name, car: k, mine: !mine });
   }
-  has(o, place) { return place.for === o.data.role || o.data.keys.includes(place.id); }
   // Being at a place together with someone who has access opens it for good. A hideout only opens with its owner.
   together(o) {
     const at = q => q.p && [q.p[0], q.p[2]], near = [...this.live.values()].filter(q => q !== o && q.p && dist(at(q), at(o)) < NEAR * 2);
     const open = (q, by, key, name) => { if (q.data.keys.includes(key)) return; q.data.keys.push(key); this.save(q); this.send(q.ws, this.mine(q)); this.send(q.ws, { t: 'open', by: by.name, name }); this.send(by.ws, { t: 'opened', to: q.name, name }); };
     for (const q of near) for (const [a, b] of [[o, q], [q, o]]) {
-      for (const s of world.places) if (this.has(a, s) && !this.has(b, s) && dist(at(a), s.p) < NEAR && dist(at(b), s.p) < NEAR) open(b, a, s.id, s.n);
+      for (const s of world.places) if (s.k !== 'ezymart' && has(a.data, s) && !has(b.data, s) && dist(at(a), s.p) < NEAR && dist(at(b), s.p) < NEAR) open(b, a, s.id, s.n);
       for (const h of a.data.hide) if (dist(at(a), [h.x, h.z]) < NEAR && dist(at(b), [h.x, h.z]) < NEAR) open(b, a, `h:${a.id}:${h.id}`, h.n);
     }
   }

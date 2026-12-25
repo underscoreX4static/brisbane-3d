@@ -104,7 +104,7 @@ const HAZE = '#ifdef USE_FOG\n vec3 fv=vW-cameraPosition;float fd=length(fv),fk=
 // film-like response: soft highlights, deep but open shadows, a little richer colour (used through CustomToneMapping)
 THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }', `vec3 CustomToneMapping( vec3 color ) {
   color*=toneMappingExposure; float l=dot(color,vec3(.2126,.7152,.0722)); color=max(vec3(0.),mix(vec3(l),color,1.10));
-  vec3 x=color*.92; x=(x*(2.51*x+.03))/(x*(2.43*x+.59)+.14); float m=dot(x,vec3(.2126,.7152,.0722)); x=mix(vec3(m),x,1.03); return clamp(x+vec3(-.004,.0,.006)*(1.-m),0.,1.); }`);
+  vec3 x=color*.92; x=(x*(2.51*x+.085))/(x*(2.43*x+.62)+.14); float m=dot(x,vec3(.2126,.7152,.0722)); x=mix(vec3(m),x,1.03); return clamp(x+vec3(-.001,.0,.002)*(1.-m),0.,1.); }`);
 const LOW = `
  float lim=mix(900.,uBase+8.+max(0.,distance(aC.xy,uCut.xy)-aC.z)*uCut.z,uCut.w),hi=transformed.y; transformed.y=min(hi,lim+hi*.002);
 `;

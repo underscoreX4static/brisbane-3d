@@ -22,6 +22,30 @@ npx serve public
 
 Pas d'étape de compilation : `public/` est le site tel quel. three.js est chargé depuis jsDelivr.
 
+## Les persos et leurs lieux
+
+Au premier lancement, on choisit qui on joue. Chaque perso garde sa propre progression, en ligne comme en solo (sans serveur, `public/solo.js` tient le monde dans le navigateur). Noms, tenue de départ, voitures et planques : `public/persos.json`.
+
+| Perso | À lui |
+| --- | --- |
+| Drice | Toute la collection, le garage Hertz de Charlotte Street et ses trois voitures de location, planque Felix Street |
+| Gas | Membre des trois cercles (mises jusqu'à 500), planques Skytower et Mary Street |
+| Mo | Trois EzyMart dont il relève la caisse, A 45, Série 4 Gran Coupé et X3, planque Felix Street |
+
+Le parking et les cercles sont ouverts à tout le monde : un visiteur mise jusqu'à 100. Les jetons se ramassent en ville et ne s'achètent pas. Aucune adresse n'est écrite dans le jeu : garde-la ainsi si les persos ressemblent à de vraies personnes.
+
+Déplacer une porte ou en ajouter une : la liste `WISH` de `tools/lieux.cjs`, puis `node tools/lieux.cjs`.
+
+## Le standard, à suivre pour la suite
+
+- **Un seul geste à la fois.** Un bouton chaud (`#ctx`) dit ce qu'on peut faire ici. Le reste est dans le téléphone ou derrière les trois points. Tout le style est dans `public/hud.css`.
+- **On entre vraiment.** Un nouvel intérieur est une `Room` (`public/interieur.js`) : mêmes pouces, même corps, mêmes murs qu'ailleurs.
+- **Un seul corps.** Joueur, potes, passants et croupiers viennent de `public/corps.js`, réglés par `public/look.js`.
+- **Le poids ne monte pas.** Les passants et voitures trop loin reviennent près du joueur, au lieu d'être dessinés partout.
+- **Rien de décisif côté page.** Les règles et les mises sont dans `public/regles.js`, exécutées par le serveur.
+
+Tests : `node tests/lieux.cjs` (solo, de la porte au tapis vert), `npm test` (à plusieurs), `node tests/build.mjs`.
+
 ## Fichiers
 
 | Fichier | Rôle |
@@ -31,7 +55,11 @@ Pas d'étape de compilation : `public/` est le site tel quel. three.js est charg
 | `public/car-*.bin` | Modèles allégés par `tools/cars.mjs`, auteurs dans `public/credits.html` |
 | `public/felix.js` | Felix Street refaite à la main |
 | `public/landmarks.js` | Riparian Plaza, ponts, chantier du Waterfront |
-| `public/hero.js` | Personnage animé et caméras cinéma |
+| `public/corps.js`, `public/look.js`, `public/hero.js` | Corps, visage et vêtements, apparence, animation et caméras cinéma |
+| `public/berlines.js` | A 45, Série 4, X3 et les voitures de la circulation |
+| `public/interieur.js`, `public/cercle.js`, `public/planque.js` | Marcher à l'intérieur, cercles de jeu, planques et miroir |
+| `public/lieux.js`, `tools/lieux.cjs` | Les portes en ville |
+| `public/regles.js`, `public/solo.js` | Règles communes, monde sans serveur |
 | `public/cars.js` | Voitures, conduite, son du moteur |
 | `public/online.js` | Potes en direct, planques, lieux à débloquer, loot |
 | `public/parking.js` | Parking souterrain |

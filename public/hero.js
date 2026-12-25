@@ -1,32 +1,20 @@
 // The character: a jointed body moved by code (idle, walk, jog, sprint, jump, sit), and the film cameras.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
-import { col, clamp, Geo, pbr } from './kit.js';
+import { clamp, pbr } from './kit.js';
+import { flesh, BONES } from './corps.js';
 const { sin, cos, max, min, abs, PI, hypot, exp } = Math;
 
-const SKIN = '#c98f6c', SHOE = '#ece9e2', SOLE = '#c9c4b8';
-const cloth = pbr({ roughness: .86 }), skin = pbr({ roughness: .55 });
-// a limb: rounded tube from y=0 down to y=-L, radius a at the top and b at the bottom
-const limb = (g, L, a, b, c, sx = 1, sz = 1, bulge = 0) => { const P = []; for (let i = 0; i <= 4; i++) { const t = i / 4 * PI / 2; P.push([b * sin(t), -L - b * cos(t) * .6]); } for (let i = 1; i < 6; i++) { const t = i / 6; P.push([b + (a - b) * t + bulge * sin(PI * t), -L + L * t]); } for (let i = 0; i <= 4; i++) { const t = i / 4 * PI / 2; P.push([a * cos(t), a * sin(t) * .7]); } return g.add(new THREE.LatheGeometry(P.map(p => new THREE.Vector2(max(1e-4, p[0]), p[1])), 14).scale(sx, 1, sz), col(c)); };
-const mesh = (g, m = cloth) => { const o = new THREE.Mesh(g.build(), m); o.castShadow = o.receiveShadow = true; return o; };
-const joint = (parent, x, y, z) => { const o = new THREE.Group(); o.position.set(x, y, z); parent.add(o); return o; };
+const cloth = pbr({ roughness: .88 }), skin = pbr({ roughness: .52 });
+const joint = (parent, x, y, z) => { const o = new THREE.Bone(); o.position.set(x, y, z); parent.add(o); return o; };
 
-export function makeHero(look = {}) {
-  const JACKET = look.jacket || '#2b3440', JEAN = look.jean || '#3d4d63', HAIR = look.hair || '#2a1f18';
-  const root = new THREE.Group(), hips = joint(root, 0, .93, 0), spine = joint(hips, 0, .06, 0), chest = joint(spine, 0, .22, 0), head = joint(chest, 0, .335, .005), J = {};
-  const ring = (g, rows, c) => g.add(new THREE.LatheGeometry(rows.map(([r, y]) => new THREE.Vector2(r, y)), 20).scale(1, 1, .64), col(c));
-  let g = new Geo(); ring(g, [[.001, -.10], [.10, -.09], [.150, -.03], [.158, .04], [.150, .11], [.001, .12]], JEAN); ring(g, [[.153, .075], [.157, .08], [.157, .11], [.150, .115]], '#241a14'); hips.add(mesh(g));
-  g = new Geo(); ring(g, [[.001, -.02], [.158, -.015], [.163, .02], [.158, .12], [.168, .24], [.001, .26]], JACKET); spine.add(mesh(g));
-  g = new Geo(); ring(g, [[.001, -.06], [.160, -.04], [.178, .06], [.190, .15], [.180, .215], [.125, .262], [.062, .282], [.001, .285]], JACKET);
-  g.add(new THREE.TorusGeometry(.066, .024, 8, 20).rotateX(PI / 2 - .25).scale(1, 1, .95).translate(0, .272, .004), col('#232b35')); g.add(new THREE.BoxGeometry(.012, .42, .01).translate(0, .06, .118), col('#aab0b5')); g.add(new THREE.CapsuleGeometry(.07, .05, 4, 12).scale(1.15, .8, .55).translate(0, .235, -.075), col('#232b35')); chest.add(mesh(g));
-  g = new Geo(); g.add(new THREE.CylinderGeometry(.050, .056, .12, 14).translate(0, -.045, 0), col(SKIN)); g.add(new THREE.SphereGeometry(.098, 22, 18).scale(.86, 1.16, 1).translate(0, .105, .008), col(SKIN)); g.add(new THREE.SphereGeometry(.062, 14, 10).scale(.95, .75, .9).translate(0, .025, .038), col(SKIN)); g.add(new THREE.ConeGeometry(.015, .042, 8).rotateX(.35).translate(0, .095, .108), col(SKIN));
-  for (const s of [-1, 1]) { g.add(new THREE.SphereGeometry(.021, 8, 8).scale(.45, 1.1, .8).translate(s * .086, .10, 0), col(SKIN)); g.add(new THREE.SphereGeometry(.0105, 10, 8).translate(s * .033, .118, .094), col('#1b1512')); g.add(new THREE.BoxGeometry(.03, .006, .01).rotateZ(-s * .08).translate(s * .033, .140, .099), col(HAIR)); }
-  g.add(new THREE.BoxGeometry(.030, .004, .006).translate(0, .053, .096), col('#a56a55')); head.add(mesh(g, skin));
-  g = new Geo(); g.add(new THREE.SphereGeometry(.106, 22, 14, 0, 2 * PI, 0, PI * .5).scale(.90, 1.10, 1.02).rotateX(-.30).translate(0, .118, -.004), col(HAIR)); g.add(new THREE.SphereGeometry(.096, 18, 12).scale(.90, .92, .72).translate(0, .105, -.036), col(HAIR)); g.add(new THREE.SphereGeometry(.05, 12, 8).scale(1.45, .5, 1).translate(.006, .215, .045), col(HAIR)); head.add(mesh(g));
-  for (const s of [-1, 1]) {
-    const sh = joint(chest, s * .195, .195, 0); g = new Geo(); limb(g, .28, .062, .046, JACKET); sh.add(mesh(g)); const el = joint(sh, 0, -.28, 0); g = new Geo(); limb(g, .22, .046, .036, JACKET); g.add(new THREE.CylinderGeometry(.039, .037, .035, 14).translate(0, -.225, 0), col('#232b35')); el.add(mesh(g)); g = new Geo(); g.add(new THREE.CapsuleGeometry(.030, .055, 5, 10).scale(.62, 1, 1.1).translate(0, -.285, .006), col(SKIN)); g.add(new THREE.CapsuleGeometry(.012, .035, 4, 8).rotateX(-.5).translate(-s * .012, -.265, .036), col(SKIN)); el.add(mesh(g, skin));
-    const hp = joint(hips, s * .088, -.03, 0); g = new Geo(); limb(g, .42, .088, .060, JEAN, 1, 1.06, .004); hp.add(mesh(g)); const kn = joint(hp, 0, -.42, 0); g = new Geo(); limb(g, .37, .060, .050, JEAN, 1, 1.08, .008); kn.add(mesh(g));
-    const an = joint(kn, 0, -.40, 0); g = new Geo(); g.add(new THREE.CapsuleGeometry(.046, .15, 6, 14).rotateX(PI / 2).scale(.92, .95, 1).translate(0, -.026, .045), col(SHOE)); g.add(new THREE.CapsuleGeometry(.047, .155, 4, 14).rotateX(PI / 2).scale(1, .32, 1.02).translate(0, -.066, .045), col(SOLE)); g.add(new THREE.CylinderGeometry(.045, .048, .06, 12).translate(0, .012, -.012), col(SHOE)); an.add(mesh(g)); J[s] = { sh, el, hp, kn, an };
-  }
+// look: see look.js; detail: 1 for the player, less for people seen from further away
+export function makeHero(look = {}, detail = 1) {
+  const F = flesh(look, detail), root = new THREE.Group(), rig = new THREE.Group(), hips = joint(rig, 0, .93, 0), spine = joint(hips, 0, .06, 0), chest = joint(spine, 0, .22, 0), head = joint(chest, 0, .335, .005), J = {}; root.add(rig);
+  for (const s of [-1, 1]) { const sh = joint(chest, s * .195, .195, 0), el = joint(sh, 0, -.28, 0), hp = joint(hips, s * .088, -.03, 0), kn = joint(hp, 0, -.42, 0), an = joint(kn, 0, -.40, 0); J[s] = { sh, el, hp, kn, an }; }
+  const by = { hips, spine, chest, head, shL: J[1].sh, elL: J[1].el, shR: J[-1].sh, elR: J[-1].el, hpL: J[1].hp, knL: J[1].kn, anL: J[1].an, hpR: J[-1].hp, knR: J[-1].kn, anR: J[-1].an };
+  rig.updateMatrixWorld(true); const sk = new THREE.Skeleton(BONES.map(k => by[k]));
+  for (const [f, m] of [[F.cloth, cloth], [F.skin, skin]]) { const o = new THREE.SkinnedMesh(f.build(), m); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; rig.add(o); o.bind(sk, new THREE.Matrix4()); }
+  rig.scale.setScalar(.94 + F.L.taille * .12); root.head = head; root.free = () => rig.traverse(o => o.geometry?.dispose());
   let ph = 0, run = 0, mv = 0, air = 0, lean = 0;
   root.pose = (dt, speed, up, turn = 0, T = 0) => {                 // up: height above the ground, or null when sitting
     if (up === null) { hips.position.set(0, .93, 0); hips.rotation.set(-.30, 0, 0); spine.rotation.set(.04, 0, 0); chest.rotation.set(.02, 0, 0); head.rotation.set(.22, clamp(turn, -.5, .5), 0); for (const s of [-1, 1]) { const j = J[s]; j.hp.rotation.set(-1.22, 0, s * .07); j.kn.rotation.x = .30; j.an.rotation.x = -.15; j.sh.rotation.set(-.98 - s * turn * .35, 0, s * .06); j.el.rotation.set(-.42, 0, -s * .22); } return; }
@@ -46,6 +34,13 @@ export function makeHero(look = {}) {
     hips.position.set(0, .93, 0); hips.rotation.set(.40, 0, 0); spine.rotation.set(.12, 0, 0); chest.rotation.set(.06, 0, 0); head.rotation.set(-.42, clamp(-steer, -.5, .5), 0);
     for (const s of [-1, 1]) { const j = J[s], d = s > 0 ? k : 0; j.hp.rotation.set(-1.55 + 1.02 * d, 0, s * (.30 + .06 * d)); j.kn.rotation.x = 1.72 - 1.55 * d; j.an.rotation.x = -.30 + .22 * d; j.sh.rotation.set(-1.42, 0, s * .30); j.el.rotation.set(-.30, 0, -s * .16); }
   };
+  // on a chair, forearms on a table in front; lean: 0 upright .. 1 towards the table
+  root.sit = (T = 0, lean = .4) => {
+    hips.position.set(0, .50, 0); hips.rotation.set(.04 + .14 * lean, 0, 0); spine.rotation.set(.06 + .08 * lean + .010 * sin(T * 1.6), 0, 0); chest.rotation.set(.05, sin(T * .31) * .05, 0); head.rotation.set(.10 + .05 * sin(T * .23), sin(T * .41) * .32, 0);
+    for (const s of [-1, 1]) { const j = J[s]; j.hp.rotation.set(-1.50, 0, s * .12); j.kn.rotation.x = 1.45; j.an.rotation.x = 0; j.sh.rotation.set(-.72 - .22 * lean, 0, s * .10); j.el.rotation.set(-.88, 0, -s * .28); }
+  };
+  // standing with a hand gesture, for a dealer or somebody at the bar; k: 0 at rest .. 1 dealing
+  root.deal = (T = 0, k = 0) => { root.pose(.016, 0, 0, 0, T); const u = sin(T * 9) * .12 * k; J[-1].sh.rotation.set(-.62 - .35 * k, 0, -.10 - u); J[-1].el.rotation.set(-.95 + .30 * k, 0, .30); J[1].sh.rotation.set(-.62, 0, .10); J[1].el.rotation.set(-.98, 0, -.34); };
   root.userData.hero = true; root.J = J; root.pose(0, 0, 0); return root;
 }
 

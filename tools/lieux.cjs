@@ -1,0 +1,32 @@
+// Puts every door (car park, clubs, hideouts, shops) on a real wall that can be reached from the pavement, and writes "places" in public/world.json.
+// Run it again after the map changes: node tools/lieux.cjs
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), { serve, local } = require('../tests/serve.cjs');
+const F = path.join(__dirname, '../public/world.json');
+const WISH = [
+  { id: 'parking', n: 'Parking souterrain', k: 'parking', for: 'pilote', at: [-62, 8], r: 60, car: 1 },
+  { id: 'hertz', n: 'Hertz Charlotte Street', k: 'hertz', for: 'pilote', at: [-384, 131], r: 45, car: 1 },      // 55 Charlotte Street: no such number in the data, so between 45 and 89, on their side
+  { id: 'c1', n: 'Cercle du Fleuve', k: 'cercle', for: 'joueur', at: [-45, -150], r: 60 }, { id: 'c2', n: 'Cercle Charlotte', k: 'cercle', for: 'joueur', at: [-215, -10], r: 50 }, { id: 'c3', n: 'Cercle du Botanique', k: 'cercle', for: 'joueur', at: [-140, 315], r: 60 },
+  { id: 'felix', n: 'Planque Felix Street', k: 'planque', style: 'loft', haut: 46, for: ['pilote', 'gerant'], at: [-44, -20], r: 40 },
+  { id: 'sky', n: 'Planque Skytower', k: 'planque', style: 'tour', haut: 190, for: 'joueur', at: [-157, 148], r: 40 }, { id: 'mary', n: 'Planque Mary Street', k: 'planque', style: 'brique', haut: 24, for: 'joueur', at: [-205, 110], r: 40 },
+];
+(async () => {
+  const { url, close } = await serve(), b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage(); p.on('pageerror', e => console.log(e.message));
+  await p.addInitScript(() => { window.__still = true; }); await local(p); await p.goto(url); await p.waitForFunction(() => window.city, null, { timeout: 180000 });
+  const out = await p.evaluate(WISH => {
+    const c = window.city, r1 = v => Math.round(v * 10) / 10, r3 = v => Math.round(v * 1000) / 1000, done = [];
+    for (const { at, r, car, ...w } of WISH) {
+      let best = null; for (const g of c.walls.at(at[0], at[1], r)) { const [ax, az, bx, bz] = g.s, l = Math.hypot(bx - ax, bz - az), need = car ? 6 : 2.6; if (l < need || g.hand && w.id !== 'felix' || g.y < c.groundY(ax, az) + 4) continue;
+        for (let t = need / 2; t <= l - need / 2; t += .7) for (const s of [1, -1]) {
+          const X0 = ax + (bx - ax) * t / l; if (X0 > 0 && az < 40 && az > -260) continue;      // the building site by the river
+          const x = ax + (bx - ax) * t / l, z = az + (bz - az) * t / l, nx = -(bz - az) / l * s, nz = (bx - ax) / l * s, X = x + nx * 1.5, Z = z + nz * 1.5, tx = (bx - ax) / l, tz = (bz - az) / l; if (c.solidAt(X, Z) || c.wet(X, Z) || !c.solidAt(x - nx * .6, z - nz * .6)) continue;
+          if (![-1, 0, 1].every(e => [.5, 1.5, 3].every(d => !c.solidAt(x + nx * d + tx * e * need * .4, z + nz * d + tz * e * need * .4)))) continue;
+          if (c.places.some(q => q.shop && Math.hypot(q.x - X, q.z - Z) < (car ? 5 : 4)) || done.some(q => Math.hypot(q.p[0] - X, q.p[1] - Z) < 9) || Math.abs(c.groundY(x, z) - c.groundY(x + nx * 2, z + nz * 2)) > .35) continue;
+          const way = c.nearest(X, Z, 9, q => q.net && q.t !== 'd'), road = c.nearest(X, Z, car ? 12 : 26, q => q.cnet && q.c !== 'service' && q.t !== 'd'); if (!way || !road) continue; if (c.plan(X, Z, -5, -10) === null) continue;
+          const d = Math.hypot(x - at[0], z - at[1]) + road.d * .3; if (!best || d < best.d) best = { d, x, z, a: Math.atan2(nx, nz), p: [r1(X), r1(Z)] };
+        } } if (!best) throw Error(w.id); done.push({ ...w, p: best.p, door: [r3(best.x), r3(best.z), r3(best.a)] });
+    }
+    const E = c.places.filter(q => /^ezymart$/i.test(q.n) && q.shop).sort((a, b) => Math.hypot(a.x, a.z) - Math.hypot(b.x, b.z)), L = []; for (const e of E) if (!L.some(q => Math.hypot(q.x - e.x, q.z - e.z) < 60) && L.length < 3) L.push(e);
+    L.forEach((e, i) => done.push({ id: 'e' + (i + 1), n: `EzyMart ${i + 1}`, k: 'ezymart', for: 'gerant', p: [r1(e.x), r1(e.z)] })); return done;
+  }, WISH);
+  const W = JSON.parse(fs.readFileSync(F)); W.places = out; fs.writeFileSync(F, JSON.stringify(W)); console.log(out); await b.close(); close();
+})().catch(e => { console.error(e); process.exit(1); });
