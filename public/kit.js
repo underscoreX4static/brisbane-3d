@@ -91,7 +91,8 @@ vec3 skyC(vec3 d){float y=clamp(d.y,0.,1.),m=max(dot(d,uSun),0.);vec3 c=mix(uHor
 vec3 mirror(vec3 d,float lod){return uEnvOn>.5?textureLod(uEnv,vec3(-d.x,d.y,d.z),lod).rgb:skyC(vec3(d.x,abs(d.y),d.z));}
 // city light map: x = in the sun (1) or in the shadow of a building (0), y = share of open sky, z = height above the street
 vec3 cityLight(vec3 p,vec3 n){if(uLitOn<.5)return vec3(1.,1.,40.);vec2 u=(p.xz+n.xz*2.2-uLitB.xy)*uLitB.zw;if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)return vec3(1.,1.,40.);vec4 t=texture2D(uLit,u);float h=max(0.,p.y-t.a),un=smoothstep(3.,6.,t.a-p.y)*step(.0,n.y+.5);      // un: under a bridge
- return vec3((1.-smoothstep(-.4,1.6,t.r-p.y))*(1.-un),(1.-.55*un)*mix(t.g,1.,smoothstep(0.,max(8.,t.b*1.05),h))*mix(.80,1.,smoothstep(0.,2.2,h+3.*step(.5,n.y))),h);}
+ vec2 o=vec2(.9,.35)*uLitB.zw*1.3,o2=vec2(-o.y,o.x); vec4 e=vec4(texture2D(uLit,u+o).r,texture2D(uLit,u-o).r,texture2D(uLit,u+o2).r,texture2D(uLit,u-o2).r)-p.y; float sh=dot(smoothstep(vec4(-.8),vec4(2.4),e),vec4(.25));      // four taps round off the steps of the map
+ return vec3((1.-sh)*(1.-un),(1.-.55*un)*mix(t.g,1.,smoothstep(0.,max(8.,t.b*1.05),h))*mix(.80,1.,smoothstep(0.,2.2,h+3.*step(.5,n.y))),h);}
 // 1 inside [a,b] of the unit cell x, softened by the pixel size
 float band(float x,float a,float b){float f=fwidth(x)*.75+1e-4;x=fract(x);return smoothstep(a-f,a+f,x)*(1.-smoothstep(b-f,b+f,x));}
 `;
@@ -197,9 +198,9 @@ export const ground = patch(lam(), {
   key: 'ground', vs: 'attribute float aK;varying float vK;\n', vb: 'vK=aK;\n', fs: 'varying float vK;uniform sampler2D tAsph,tPave,tGrass,tConc;\n',
   color: `
   vec2 q=vW.xz; float px=max(fwidth(q.x),fwidth(q.y)),near=smoothstep(.30,.03,px); vec3 g=diffuseColor.rgb,V=normalize(vW-cameraPosition); vec2 so=normalize(uSun.xz)*.010; float shine=0.;
-  if(vK<.5){ vec4 a=texture2D(tAsph,q*.25); float h2=texture2D(tAsph,q*.25+so*.6).a; vec2 c=floor(q/11.),o=q-(c+.2+.6*vec2(h1(c),h1(c+3.)))*11.,s=vec2(.6+2.4*h1(c+5.),.5+1.6*h1(c+7.)); vec2 d=abs(mat2(.777,.629,-.629,.777)*o)-s; float pt=step(.55,h1(c+9.))*smoothstep(.04,-.04,max(d.x,d.y));
+  if(vK<.5){ vec4 a=texture2D(tAsph,q*.25); a.rgb=mix(a.rgb,vec3(.44),smoothstep(.02,.16,px)); float h2=texture2D(tAsph,q*.25+so*.6).a; vec2 c=floor(q/11.),o=q-(c+.2+.6*vec2(h1(c),h1(c+3.)))*11.,s=vec2(.6+2.4*h1(c+5.),.5+1.6*h1(c+7.)); vec2 d=abs(mat2(.777,.629,-.629,.777)*o)-s; float pt=step(.55,h1(c+9.))*smoothstep(.04,-.04,max(d.x,d.y));
     g*=a.rgb*2.*(.70+.42*ns(q*.06)+.20*ns(q*.5))*(1.+(a.a-h2)*1.6*near)*(1.-.30*pt); g*=1.-.10*smoothstep(.62,.8,ns(q*.31+7.)); shine=.20+.10*pt; }
-  else if(vK<1.5){ vec2 r=mat2(.777,.629,-.629,.777)*q/3.6; vec4 a=texture2D(tPave,r); float h2=texture2D(tPave,r+mat2(.777,.629,-.629,.777)*so*.35).a; g*=a.rgb*2.*(.74+.24*ns(q*.09)+.16*ns(q*.7))*(1.+(a.a-h2)*1.3*near); shine=.16+.10*a.a; }
+  else if(vK<1.5){ vec2 r=mat2(.777,.629,-.629,.777)*q/3.6; vec4 a=texture2D(tPave,r); a.rgb=mix(a.rgb,vec3(.46),smoothstep(.03,.18,px)); float h2=texture2D(tPave,r+mat2(.777,.629,-.629,.777)*so*.35).a; g*=a.rgb*2.*(.74+.24*ns(q*.09)+.16*ns(q*.7))*(1.+(a.a-h2)*1.3*near); shine=.16+.10*a.a; }
   else if(vK<2.5){ vec4 a=texture2D(tGrass,q/3.),b=texture2D(tGrass,q.yx/7.3); float l=dot(g,vec3(.3,.6,.1)); g=mix(vec3(l),g,.55)*vec3(.62,.55,.56)*a.rgb*2.0*(.6+.8*b.g)*(.70+.5*ns(q*.13)); g=mix(g,g*vec3(1.5,1.22,.95),smoothstep(.55,.85,ns(q*.21+4.))*.6); }
   else if(vK<3.5){ g*=(.72+.4*h1(vec2(floor(q.x/.16),3.)))*mix(1.,.55+.45*band(q.x/.16,.06,.94),near)*(.8+.35*ns(q*vec2(9.,1.1))); shine=.12; }
   else g*=texture2D(tConc,vec2(q.x+q.y,vW.y)*.25).rgb*2.*(.8+.3*ns(q*.4));

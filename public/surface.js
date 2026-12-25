@@ -47,7 +47,7 @@ export function bakeMaterials(r, small) {
 /* ---------- 2. light. One map of the city from above: r = height the shadow reaches, g = share of sky seen from the ground, b = height of what stands around, a = height of the ground or roof ---------- */
 const X0 = -860, Z0 = -1090, W = 1720, H = 1950; let heights, lit, march;
 export function bakeHeights(r, scene, skip, small) {
-  const w = small ? 1024 : 1536, h = Math.round(w * H / W), o = { type: THREE.HalfFloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter };
+  const w = small ? 1024 : 1536, h = Math.round(w * H / W), o = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };
   heights ??= new THREE.WebGLRenderTarget(w, h, o); lit ??= new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
   const c = new THREE.OrthographicCamera(-W / 2, W / 2, H / 2, -H / 2, 1, 700); c.position.set(X0 + W / 2, 500, Z0 + H / 2); c.up.set(0, 0, -1); c.lookAt(c.position.x, 0, c.position.z); c.updateMatrixWorld();
   const mat = new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexShader: 'varying float y;void main(){vec4 p=modelMatrix*vec4(position,1.);y=p.y;gl_Position=projectionMatrix*viewMatrix*p;}', fragmentShader: 'varying float y;void main(){gl_FragColor=vec4(y,0.,0.,1.);}' });
