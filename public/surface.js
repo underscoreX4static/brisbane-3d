@@ -17,8 +17,8 @@ vec4 bond(vec2 p,vec2 n,float gap,float off){float r=floor(p.y);p.x+=off*mod(r,2
 void main(){vec2 u=vUv;vec3 c=vec3(.5);float h=.5;
  if(uK<.5){            // asphalt, 4 m
   vec3 a=vo(u*230.,230.),b=vo(u*96.,96.);float st=smoothstep(.62,.12,a.x),g=.40+.24*(a.z-.5)*st+.05*st;g=mix(g,.52+.34*(b.z-.5),smoothstep(.36,.18,b.x)*step(.62,b.z));
-  float w=fb(u,3.);g*=.80+.42*w;vec2 q=u+.035*vec2(fb(u+.3,8.),fb(u+.7,8.));vec3 k=vo(q*3.,3.);float cr=smoothstep(.016,.0,abs(k.y-k.x)*.5+.012*step(fb(u+.5,5.),.52));g*=1.-.45*cr;
-  g*=1.+.16*(fb(u+.11,24.)-.5);c=vec3(g*1.01,g,g*.985);h=.45+.4*st*a.z-.5*cr;
+  float w=fb(u,3.);g*=.80+.42*w;vec2 q=u+.035*vec2(fb(u+.3,8.),fb(u+.7,8.));vec3 k=vo(q*3.,3.);float cr=smoothstep(.011,.0,abs(k.y-k.x)*.5+.03*smoothstep(.40,.46,fb(u+.5,3.)));g*=1.-.30*cr;
+  g*=1.+.16*(fb(u+.11,24.)-.5);c=vec3(g*1.01,g,g*.985);h=.45+.4*st*a.z-.25*cr;
  }else if(uK<1.5){     // granite pavers 600x300 in stretcher bond, 3.6 m
   vec2 n=vec2(6.,12.);vec4 t=bond(u*n,n,.0,.5);float e=min(t.x*.6,t.y*.3),j=smoothstep(.0025,.006,e),id=h1(t.zw+2.),i2=h1(t.zw+9.);
   float g=.50+.13*(id-.5);vec3 s=vo(u*300.,300.);float fl=(s.z-.5)*.17+(vn(u*150.,150.)-.5)*.10;g+=fl;float st=fb(u+.2,4.);g*=.86+.28*st;
@@ -91,7 +91,7 @@ export const skyMaterial = () => new THREE.ShaderMaterial({
    l=clamp(.62+(n-n2)*4.2,0.,1.)*(1.-.45*smoothstep(.52,.80,n)),v=max(dot(d,uSun),0.);
    vec3 k=mix(mix(uTop,uHor,.72)*.86,uCloud*mix(1.35,.22,uNight),l)+uSunC*pow(v,9.)*.35*(1.-m)*(1.-.8*uNight);c=mix(c,k,m*.94);
    float ci=smoothstep(.50,.85,fbm(vec2(q.x*.35+q.y*.2,q.y*1.5)+20.))*smoothstep(.10,.5,d.y);c=mix(c,uCloud*mix(.95,.1,uNight),ci*.22*(1.-m));
-   c+=uSunC*smoothstep(.99955,.99985,dot(d,uSun))*(14.-12.*uNight)*(1.-m*.9);c+=step(.9975,h1(floor(d.xz/(d.y+.2)*190.)))*smoothstep(.7,1.,uNight)*(1.-m)*.7*smoothstep(.05,.3,d.y);}
+   c+=uSunC*smoothstep(.99955,.99985,dot(d,uSun))*(14.-12.*uNight)*(1.-m*.9);c+=step(.9988,h1(floor(d.xz/(d.y+.2)*420.)))*smoothstep(.7,1.,uNight)*(1.-m)*.7*smoothstep(.05,.3,d.y);}
   gl_FragColor=vec4(c,1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
