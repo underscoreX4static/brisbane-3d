@@ -14,7 +14,7 @@ body>header #find{width:auto;max-width:min(300px,100%);padding:0 20px 0 16px;bor
 #stick{background:#12181e4d;border-color:#ffffff59}#stick i{background:#fffdf9e6}
 #acts button{width:92px;height:92px}#acts #run{width:76px;height:76px;font-size:15px}
 /* ball and pistol come from the phone; their buttons only show while they are out */
-body:not(.ball):not(.gun) #tools{display:none!important}.gun #ball,.ball #gun{display:none}
+.gun #ball,.ball #gun{display:none}
 #labels button{background:#fffdf9ee;box-shadow:0 1px 5px #1d273359;min-height:26px;padding:0 10px;font-size:13px}
 #tags span.place{background:var(--ink);color:#fff}
 footer{font-size:10.5px;opacity:.75;max-width:calc(100% - 24px);line-height:1.3}
