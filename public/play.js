@@ -2,8 +2,9 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { col, clamp, Geo, project, pbr } from './kit.js';
 import { makeHero } from './hero.js';
+import { Impacts, facadeAt, matKind } from './impacts.js';
 const { sin, cos, max, min, abs, PI, hypot, exp, sqrt, floor, random, atan2 } = Math, V3 = THREE.Vector3, $ = id => document.getElementById(id);
-const BR = .125, G = 9.8, MAG = 12;
+const KINDS = new Set(['metal', 'glass', 'brick', 'stone', 'tar', 'open']), BR = .125, G = 9.8, MAG = 12;
 
 function ballMesh() {                                                        // white leather, dark pentagons, drawn on the sphere itself
   const c = document.createElement('canvas'); c.width = 512; c.height = 256; const x = c.getContext('2d'), im = x.createImageData(512, 256), t = (1 + sqrt(5)) / 2, P = [];
@@ -18,9 +19,7 @@ function pistol() {                                                          // 
 export class Play {
   constructor(w) {                                                           // w: the world, as main.js sees it
     this.w = w; this.mode = null; this.t = 0; this.ammo = MAG; this.b = { p: new V3(), v: new V3(), on: false, spin: new V3() }; this.best = 0; try { this.best = +localStorage.getItem('jonglage') || 0; } catch { }
-    this.ball = ballMesh(); this.gun = pistol(); w.scene.add(this.ball); this.act = { kick: 0, leg: -1, recoil: 0 }; this.bits = []; this.holes = []; this.parts = null;
-    const s = this.sparks = new THREE.InstancedMesh(new THREE.BoxGeometry(.03, .03, .03), new THREE.MeshBasicMaterial(), 60); s.frustumCulled = false; s.count = 0; w.scene.add(s);
-    const h = this.marks = new THREE.InstancedMesh(new THREE.CircleGeometry(.045, 10), new THREE.MeshBasicMaterial({ color: '#0d0d0e', polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -30 }), 40); h.count = 0; h.frustumCulled = false; w.scene.add(h);
+    this.ball = ballMesh(); this.gun = pistol(); w.scene.add(this.ball); this.act = { kick: 0, leg: -1, recoil: 0 }; this.fx = new Impacts(w.scene); this.rc = new THREE.Raycaster();
     this.flash = new THREE.Mesh(new THREE.ConeGeometry(.05, .22, 8, 1, true).rotateX(PI / 2).translate(0, .028, .26), new THREE.MeshBasicMaterial({ color: '#ffd68a', transparent: true, opacity: .9, side: THREE.DoubleSide })); this.flash.visible = false; this.gun.add(this.flash);
     this.trace = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new V3(), new V3()]), new THREE.LineBasicMaterial({ color: '#ffe9b8', transparent: true, opacity: .8 })); this.trace.visible = false; this.trace.frustumCulled = false; w.scene.add(this.trace); this.wire();
   }
@@ -45,7 +44,7 @@ export class Play {
     const v = 7 + 17 * power, up = 1.5 + 5.5 * power + max(0, me.pitch) * 9; b.v.set(-sin(me.yaw) * v, up, -cos(me.yaw) * v); b.mine = true; me.face = me.yaw; this.sound('kick', .25 + .5 * power); this.send();
   }
   send() { const b = this.b, r = v => +v.toFixed(2); this.net?.send('ball', { p: b.p.toArray().map(r), v: b.v.toArray().map(r) }); this.sent = this.t; }
-  listen() { const n = this.net; if (!n || this.hears) return; this.hears = true; n.on('ball', d => { if (this.ring) return; const b = this.b; b.mine = false; b.on = this.ball.visible = true; b.p.fromArray(d.p); b.v.fromArray(d.v); }); n.on('shot', d => { this.tracer(new V3(...d.a), new V3(...d.b)); this.sound('shot', .25 * exp(-hypot(d.a[0] - this.w.me.x, d.a[2] - this.w.me.z) / 60)); }); }
+  listen() { const n = this.net; if (!n || this.hears) return; this.hears = true; n.on('ball', d => { if (this.ring) return; const b = this.b; b.mine = false; b.on = this.ball.visible = true; b.p.fromArray(d.p); b.v.fromArray(d.v); }); n.on('shot', d => { const A = new V3(...d.a), B = new V3(...d.b); this.tracer(A, B); if (KINDS.has(d.m) && d.n) this.land({ p: B, n: new V3(...d.n).normalize(), m: d.m, away: !!d.h }, B.clone().sub(A).normalize()); this.sound('shot', .25 * exp(-hypot(d.a[0] - this.w.me.x, d.a[2] - this.w.me.z) / 60)); }); }
   roll(dt) {
     const b = this.b, w = this.w, me = w.me, n = max(1, Math.ceil(b.v.length() * dt / .1)), h = dt / n; let f = this.floor(b.p.x, b.p.z, b.p.y);
     for (let k = 0; k < n; k++) {
@@ -84,22 +83,28 @@ export class Play {
   hud() { $('score').textContent = this.reload ? '…' : this.ammo; }
   shoot() {
     if (this.reload || this.t - (this.shot || -1) < .17) return; this.shot = this.t; if (!this.ammo) return this.refill(); this.ammo--; this.hud(); const w = this.w, c = w.cam, d = new V3(0, 0, -1).applyQuaternion(c.quaternion), o = c.position.clone().addScaledVector(d, hypot(c.position.x - w.me.x, c.position.z - w.me.z) + .3), h = this.cast(o, d); this.act.recoil = 1; w.look(0, -5);
-    this.gun.updateWorldMatrix(true, false); const a = this.gun.localToWorld(new V3(0, .03, .16)); this.tracer(a, h.p); this.flash.visible = true; this.flash.rotation.z = random() * 6; this.sound('shot', .5); this.spray(h.p, h.n, h.k === 'car' ? '#ffd27a' : '#c9c2b4', h.k === 'none' ? 0 : 9); if (h.k === 'wall') this.mark(h.p, h.n);
-    if (h.k === 'car') h.o.stun = 2.5; if (h.k === 'ball') { this.b.v.addScaledVector(d, 13).y += 3; this.b.mine = true; } this.scare(); this.net?.send('shot', { a: a.toArray().map(v => +v.toFixed(1)), b: h.p.toArray().map(v => +v.toFixed(1)) }); if (h.k === 'player') this.net?.send('hit', { to: h.id }); if (!this.ammo) this.refill();
+    this.gun.updateWorldMatrix(true, false); const a = this.gun.localToWorld(new V3(0, .03, .16)); this.tracer(a, h.p); this.flash.visible = true; this.flash.rotation.z = random() * 6; this.sound('shot', .5); this.land(h, d);
+    if (h.o) h.o.stun = 2.5; if (h.k === 'ball') { this.b.v.addScaledVector(d, 13).y += 3; this.b.mine = true; } this.scare(); this.net?.send('shot', { a: a.toArray().map(v => +v.toFixed(1)), b: h.p.toArray().map(v => +v.toFixed(2)), m: h.m, n: h.n.toArray().map(v => +v.toFixed(2)), h: h.host ? 1 : 0 }); if (h.k === 'player') this.net?.send('hit', { to: h.id }); if (!this.ammo) this.refill();
   }
   refill() { this.reload = this.t; this.hud(); this.sound('click', .3); }
   cast(o, d) {
     let best = { t: 140, k: 'none', n: new V3(0, 1, 0) }; const w = this.w, seen = new Set(), L = hypot(d.x, d.z), try_ = (t, k, n, x) => { if (t > .05 && t < best.t) best = { t, k, n, ...x }; };
-    for (let s = 0; s < best.t; s += 5) for (const g of w.walls.at(o.x + d.x * s, o.z + d.z * s, 4)) { if (seen.has(g)) continue; seen.add(g); const [ax, az, bx, bz] = g.s, sx = bx - ax, sz = bz - az, q = d.x * sz - d.z * sx; if (abs(q) < 1e-6) continue; const t = ((ax - o.x) * sz - (az - o.z) * sx) / q, u = ((ax - o.x) * d.z - (az - o.z) * d.x) / q; if (t > 0 && u >= 0 && u <= 1 && o.y + d.y * t < g.y) { const l = hypot(sx, sz), f = Math.sign(q); try_(t, 'wall', new V3(-sz / l * f, 0, sx / l * f)); } }
-    for (let s = 1; s < best.t; s += s < 20 ? .5 : 1.5) if (o.y + d.y * s < this.floor(o.x + d.x * s, o.z + d.z * s, o.y + d.y * s)) { try_(s, 'ground', new V3(0, 1, 0)); break; }
+    for (let s = 0; s < best.t; s += 5) for (const g of w.walls.at(o.x + d.x * s, o.z + d.z * s, 4)) { if (seen.has(g)) continue; seen.add(g); const [ax, az, bx, bz] = g.s, sx = bx - ax, sz = bz - az, q = d.x * sz - d.z * sx; if (abs(q) < 1e-6) continue; const t = ((ax - o.x) * sz - (az - o.z) * sx) / q, u = ((ax - o.x) * d.z - (az - o.z) * d.x) / q; if (t > 0 && u >= 0 && u <= 1 && o.y + d.y * t < g.y) { const l = hypot(sx, sz), f = Math.sign(q); try_(t, 'wall', new V3(-sz / l * f, 0, sx / l * f), { g, m: g.f ? facadeAt(g.f, g.f.u + u * l, o.y + d.y * t - g.f.y) : 'stone' }); } }
+    for (let s = 1; s < best.t; s += s < 20 ? .5 : 1.5) if (o.y + d.y * s < this.floor(o.x + d.x * s, o.z + d.z * s, o.y + d.y * s)) { let a = s - (s < 20 ? .5 : 1.5), b = s; for (let i = 0; i < 8; i++) { const m = (a + b) / 2; o.y + d.y * m < this.floor(o.x + d.x * m, o.z + d.z * m, o.y + d.y * m) ? b = m : a = m; } const x = o.x + d.x * a, z = o.z + d.z * a; if (!w.wet(x, z)) try_(a, 'ground', new V3(0, 1, 0), { m: w.onRoad(x, z) ? 'tar' : 'stone' }); break; }
     const ball = (x, y, z, r, k, e) => { const px = x - o.x, py = y - o.y, pz = z - o.z, t = px * d.x + py * d.y + pz * d.z, m = px * px + py * py + pz * pz - t * t; if (t > 0 && m < r * r) try_(t - sqrt(r * r - m), k, d.clone().negate(), e); };
-    for (const c of w.cars.a) if (c.x != null && abs(c.x - o.x) < 140) for (const q of [-1.3, 0, 1.3]) ball(c.x + cos(c.a) * q, w.groundY(c.x, c.z) + .75, c.z + sin(c.a) * q, .85, 'car', { o: c });
+    const rc = this.rc, near = (x, y, z, r) => { const px = x - o.x, py = y - o.y, pz = z - o.z, t = px * d.x + py * d.y + pz * d.z; return t > -r && t - r < best.t && px * px + py * py + pz * pz - t * t < r * r; }, turn = (h, m) => { const n = h.face.normal.clone().transformDirection(m); return n.dot(d) > 0 ? n.negate() : n; }; rc.set(o, d);
+    { const m = w.cars.m, P = this.probe ??= new THREE.Mesh(m.geometry, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })); w.cars.a.forEach((c, i) => { if (c.x == null || !near(c.x, w.groundY(c.x, c.z) + .7, c.z, 2.5)) return; m.getMatrixAt(i, P.matrixWorld); rc.far = best.t; const h = rc.intersectObject(P, false)[0]; if (h) try_(h.distance, 'car', turn(h, P.matrixWorld), { o: c, host: { m, i }, m: (m.geometry.userData.part?.find(q => h.faceIndex < q[1])?.[0] ?? 'dark') === 'glass' ? 'glass' : 'metal' }); }); }
+    const cars = Object.values(w.garage?.() || {}), PL = this.net?.players; if (PL instanceof Map) for (const p of PL.values()) cars.push(...Object.values(p.cars || {}));
+    for (const c of cars) { if (!c?.visible || !near(c.position.x, c.position.y + .7, c.position.z, 2.6)) continue; c.updateMatrixWorld(true); rc.far = best.t; const h = rc.intersectObject(c, true).find(h => h.face && h.object.visible); if (h) try_(h.distance, 'parked', turn(h, h.object.matrixWorld), { host: { o: c }, m: matKind(h.object.material) === 'glass' ? 'glass' : 'metal' }); }
+    if (hypot(o.x, o.z) < 170) {                                              // Felix Street is modelled by hand: ask the real shapes
+      const A = this.hand ??= w.scene.children.filter(m => m.isMesh && !m.isInstancedMesh && m.material !== w.facade && m.geometry.attributes.position?.count < 240000 && m.geometry.boundingSphere?.radius !== 0 && !m.material.isShaderMaterial && (m.geometry.computeBoundingSphere(), hypot(m.geometry.boundingSphere.center.x + m.position.x, m.geometry.boundingSphere.center.z + m.position.z) < 150 && m.geometry.boundingSphere.radius < 150)); rc.far = best.t + (best.g && !best.g.f ? 3 : 0);
+      const h = rc.intersectObjects(A, false).find(h => h.face && h.object.visible && h.distance > .05); if (h) { const k = best.g && !best.g.f && h.distance > best.t; if (k) best.t = h.distance + .01; try_(h.distance, 'wall', turn(h, h.object.matrixWorld), { m: abs(h.face.normal.y) > .9 && best.m === 'tar' ? 'tar' : matKind(h.object.material) }); }
+    }
     if (this.b.on) ball(this.b.p.x, this.b.p.y, this.b.p.z, BR * 1.8, 'ball'); const P = this.net?.players; if (P) for (const [id, p] of P instanceof Map ? P : Object.entries(P)) if (p.x !== undefined) ball(p.x, p.y + 1, p.z, .5, 'player', { id }); best.p = o.clone().addScaledVector(d, best.t); return best;
   }
   scare() { const { me, peds } = this.w; for (const o of peds.a) if (o.x != null && hypot(o.x - me.x, o.z - me.z) < 45) { if (!o.calm) o.calm = o.v; o.v = 3.6 + random(); o.fear = 7; if (cos(o.a) * (o.x - me.x) + sin(o.a) * (o.z - me.z) < 0) { o.f = -o.f; o.s = o.w.len - o.s; } } }
   tracer(a, b) { this.trace.geometry.setFromPoints([a, b]); this.trace.visible = true; this.trace.t = .05; }
-  mark(p, n) { const i = (this.nm = (this.nm ?? -1) + 1) % 40, m = new THREE.Matrix4(); m.lookAt(p.clone().add(n), p, new V3(0, 1, 0)); m.setPosition(p.x + n.x * .02, p.y, p.z + n.z * .02); this.marks.setMatrixAt(i, m); this.marks.count = min(40, this.nm + 1); this.marks.instanceMatrix.needsUpdate = true; }
-  spray(p, n, c, k) { for (let i = 0; i < k; i++) { if (this.bits.length > 58) this.bits.shift(); this.bits.push({ p: p.clone(), v: n.clone().multiplyScalar(1.5 + 2 * random()).add(new V3(random() - .5, random(), random() - .5).multiplyScalar(3)), c: col(c), t: .5 + .3 * random() }); } }
+  land(h, d) { if (!h.m) return; this.fx.burst(h.m === 'open' ? 'stone' : h.m, h.p, h.n, d); if (h.m !== 'open' && !h.away) this.fx.hole(h.m, h.p, h.n, h.host); const l = h.p.distanceTo(this.w.cam.position); this.sound(h.m === 'metal' || h.m === 'glass' ? h.m : 'chip', .5 / (1 + l / 9)); }
   sound(k, v) { this.w.sound.play(k, v); }
 
   update(dt) {
@@ -112,6 +117,6 @@ export class Play {
     if (!me.car) { swing(J[-1], a.kick); if (this.mode === 'gun') { const p = clamp(me.pitch, -1, .7); J[-1].sh.rotation.set(-PI / 2 - p - .05 - a.recoil * .16, .10, 0); J[-1].el.rotation.set(-.04 - a.recoil * .1, 0, 0); J[1].sh.rotation.set(-1.32 - p, -.62, 0); J[1].el.rotation.set(-.42, 0, 0); if (this.reload) { J[-1].el.rotation.x = -.7; J[1].el.rotation.x = -1.1; } } }
     if (this.w.phoneOut?.()) { J[1].sh.rotation.set(-.72, -.28, 0); J[1].el.rotation.set(-1.55, 0, 0); if (!this.cell) { this.cell = new THREE.Mesh(new THREE.BoxGeometry(.075, .15, .01), pbr({ vertexColors: false, color: '#0d0f12', roughness: .2, emissive: '#7fb7ff', emissiveIntensity: .25 })); J[1].el.add(this.cell); this.cell.position.set(0, -.30, .03); this.cell.rotation.x = 1.1; } this.cell.visible = true; } else if (this.cell) this.cell.visible = false;
     if (this.ring) this.mates.forEach((m, i) => { m.k = max(0, m.k - dt * 3.2); m.pose(dt, 0, 0, 0, this.t + i * 2); swing(m.J[i ? 1 : -1], m.k); });
-    this.bits = this.bits.filter(b => (b.t -= dt) > 0); const M = new THREE.Matrix4(); this.bits.forEach((b, i) => { b.v.y -= 9 * dt; b.p.addScaledVector(b.v, dt); this.sparks.setMatrixAt(i, M.makeScale(b.t, b.t, b.t).setPosition(b.p)); this.sparks.setColorAt(i, b.c); }); this.sparks.count = this.bits.length; if (this.bits.length) { this.sparks.instanceMatrix.needsUpdate = true; this.sparks.instanceColor.needsUpdate = true; }
+    this.fx.update(dt);
   }
 }
