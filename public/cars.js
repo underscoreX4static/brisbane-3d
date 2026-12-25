@@ -115,7 +115,7 @@ export class Drive {
     this.steer += (I.steer * lim - this.steer) * min(1, dt * (abs(I.steer) > .05 ? 10 : 13));
     for (let k = 0, t = dt / n; k < n; k++) {
       let fx = sin(this.h), fz = cos(this.h), f = this.vx * fx + this.vz * fz, l = this.vx * fz - this.vz * fx;
-      if (I.gas && !(I.hand && abs(f) < 1.5)) f += I.gas * S.acc * max(0, 1 - f / S.vmax) * (f < 0 ? 2 : 1) * t; if (I.brake) f = f > .4 ? max(0, f - 13 * I.brake * t) : max(-7, f - 4.5 * I.brake * t);
+      if (I.gas && !(I.hand && abs(f) < 1.5)) f += I.gas * S.acc * max(0, 1 - f / (S.vmax * (this.power ?? 1))) * (f < 0 ? 2 : 1) * t; if (I.brake) f = f > .4 ? max(0, f - 13 * I.brake * t) : max(-7, f - 4.5 * I.brake * t);
       f -= f * (.05 + .003 * abs(f)) * t; if (!I.gas && !I.brake) f -= sign(f) * min(abs(f), (abs(f) < 3 ? 3 : 1.1) * t); if (abs(I.steer) > .4 && f > 9) f -= (abs(I.steer) - .4) * (f - 9) * 1.1 * t; if (I.hand) f -= sign(f) * min(abs(f), 7 * t);
       l *= exp(-(I.hand ? 1.6 : 7.5) * t); let yr = f * Math.tan(this.steer) / (S.front - S.rear); const cap = (I.hand ? 1.7 : 1) * S.grip / max(2, abs(f)); yr = clamp(yr, -cap, cap); this.h -= yr * t;      // steering right turns clockwise seen from above
       const gx = sin(this.h), gz = cos(this.h), fo = fx * gx + fz * gz, si = fx * gz - fz * gx, F = f, keep = l + F * si * .55; f = F * fo + abs(F) * 0; l = keep; this.vx = gx * f + gz * l; this.vz = gz * f - gx * l; this.yr = yr; this.v = f; this.lat = l;
