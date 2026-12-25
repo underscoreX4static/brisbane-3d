@@ -18,6 +18,8 @@
 #parkui{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:16px 16px calc(20px + var(--safe-b));color:#fff;touch-action:none;text-shadow:0 1px 6px #000}
 #parkui p{position:absolute;top:calc(16px + var(--safe-t));margin:0;font-weight:600}#parkui strong{font-size:30px;line-height:1.1}#parkui div{display:flex;gap:10px}#parkui button{font-weight:700;text-shadow:none;color:var(--ink)}#parkui [data-a=take]{background:var(--hot);color:#fff;padding:0 26px}#parkui [data-a=prev],#parkui [data-a=next]{font-size:26px;width:56px;justify-content:center;padding:0 0 4px}
 #parkui [data-a=walk]{background:none;box-shadow:none;color:#fff;text-shadow:0 1px 6px #000}
-.inroom header,.inroom nav,.inroom #labels,.inroom #tags,.inroom #stick,.inroom #acts,.inroom #pedals,.inroom #dash,.inroom #route,.inroom footer,.inroom #ctx{display:none!important}
+.inroom header:not(#phone *),.inroom nav,.inroom #tools,.inroom #score,.inroom #aim,.inroom #arrows,.inroom #labels,.inroom #tags,.inroom #stick,.inroom #acts,.inroom #pedals,.inroom #dash,.inroom #route,.inroom footer,.inroom #ctx{display:none!important}
 .cine #tags,.cine #ctx{display:none}
 @media(max-height:520px){#crew{width:min(760px,calc(100% - 24px));padding:16px 20px}#crew h2{font-size:24px}#crew form.perso{grid-template-columns:2fr 3fr;gap:10px 18px;margin-top:0}#crew .perso>:nth-child(n+3){grid-column:1/-1}#crew .perso .dots{gap:6px}#crew .perso .dots button{width:40px;height:40px}#crew .role{padding:8px 14px}#ctx{bottom:72px}#parkui{gap:6px;padding-bottom:10px}#parkui strong{font-size:22px}}
+#fresh{position:fixed;left:50%;top:calc(66px + var(--safe-t));transform:translateX(-50%);z-index:2;background:var(--ink);color:#fff;font-weight:600;white-space:nowrap}.cine #fresh{display:none}
+@media(max-width:759px) and (min-height:521px){#ctx{bottom:calc(276px + var(--safe-b))}.menu nav{gap:6px;z-index:1}}

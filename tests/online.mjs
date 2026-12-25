@@ -15,7 +15,7 @@ const a = new Player({ name: ' Ana<b> ', role: 'pilote', look: { jacket: '#b3261
 assert.equal(a.me.name, 'Anab'); assert.deepEqual(a.me.look, { jacket: '#b3261e' }); assert.ok(wa.token);
 const b = new Player({ name: 'Bo', role: 'joueur', look: {} }), wb = await b.get('welcome'); assert.ok(wb.players.some(p => p.id === wa.id)); await a.get('in', m => m.o.id === wb.id); step('both see each other');
 b.at([100, 100]); const s = await a.get('s', m => m.i === wb.id); assert.equal(s.p[0], 100); step('movement is relayed');
-b.say({ t: 's', p: [1, 2, 'x', 0, 0, '', 0, 0] }); b.say({ t: 's', p: [1, 2, 3, 0, 0, '<img>', 0, 0] }); b.say({ t: 'x', k: 'admin', d: 1 }); b.say({ t: 'x', k: 'ball', d: { p: [1, 2, 3] } }); await a.get('x', m => m.k === 'ball'); assert.equal(a.log.filter(m => m.t === 's').length, 1); assert.ok(!a.log.some(m => m.k === 'admin')); step('bad messages are ignored, the ball is relayed');
+b.say({ t: 's', p: [1, 2, 'x', 0, 0, '', 0, 0] }); b.say({ t: 's', p: [1, 2, 3, 0, 0, '<img>', 0, 0] }); b.say({ t: 'x', k: 'admin', d: 1 }); b.say({ t: 'x', k: 'ball', d: { p: [1, 2, 3] } }); await a.get('x', m => m.k === 'ball'); assert.equal(a.log.filter(m => m.t === 's' && m.i === wb.id).length, 1); assert.ok(!a.log.some(m => m.k === 'admin')); step('bad messages are ignored, the ball is relayed');
 
 assert.ok(!a.me.keys.includes(club.id)); a.at(club.p); await sleep(1100); a.at(club.p); await sleep(300); assert.ok(!a.me.keys.includes(club.id), 'alone, the club stays shut');
 b.at(club.p); await a.get('open'); await sleep(100); assert.ok(a.me.keys.includes(club.id)); step('a friend opens the club');

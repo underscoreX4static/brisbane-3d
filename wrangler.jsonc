@@ -5,7 +5,9 @@
   "workers_dev": true,
   "preview_urls": false,
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  // copie public/ dans dist/, une version par dossier
+  "build": { "command": "node tools/build.mjs", "watch_dir": "public" },
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
   "durable_objects": { "bindings": [{ "name": "WORLD", "class_name": "World" }] },
   // new_sqlite_classes : le seul stockage disponible sur l'offre gratuite de Cloudflare
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["World"] }]

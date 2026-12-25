@@ -2,7 +2,11 @@
 <html lang="fr"><head><meta charset="utf-8">
 <title>Brisbane en 3D</title>
 <meta name="claude:search" content="Ville 3D navigable autour de Felix Street, dans le centre de Brisbane. On s'y balade à pied ou vu du ciel avec un personnage qui marche, court et saute, on conduit un cabriolet Mazda MX-5 ou une Toyota GR Corolla, caméras cinéma et balade automatique, on cherche un lieu ou une rue et on suit un itinéraire tracé au sol. Alternative à Google Maps, ambiance jeu vidéo façon Pokémon Go, avec jour, soir et nuit.">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<script>
+// a file that will not load (an update going online right now, a weak signal): try again by itself once, only before the game has started
+addEventListener('error', e => { if (window.city || !/SCRIPT|LINK/.test(e.target?.tagName) || /fonts/.test(e.target.href)) return; let n = 0; try { n = +sessionStorage.again || 0; sessionStorage.again = n + 1; } catch { n = 1; } if (!n) return setTimeout(() => location.reload(), 1500); const m = document.getElementById('msg'); if (m) { m.innerHTML = '<button onclick="location.reload()">Le jeu n’a pas fini de charger. Réessayer</button>'; } }, true);
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body>
 <canvas id="view" aria-label="Vue 3D de la ville"></canvas>
