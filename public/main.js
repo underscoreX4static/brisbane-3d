@@ -4,10 +4,13 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 import { V3, col, clamp, PAVE, WATER, EYE, CAR, NOWALK, hash, Geo, pts, area, inside, inPoly, Grid, project, U, LOOK, GLSL, patch, lam, facade, facadeShadow, ground, river, plain, lamps, leaves, reflective, pbr, setRelief, groundY } from './kit.js';
 import { buildFelix, HAND, SHOPS } from './felix.js';
 import { buildLandmarks, FACADE, STORY, night, dot } from './landmarks.js';
-import { makeCars, trafficBody, Drive, Engine } from './cars.js';
+import { makeCars, trafficBody, Drive } from './cars.js';
+import { Sound } from './audio.js';
+import { Assist } from './assist.js';
 import { makeHero, Cine } from './hero.js';
 import { Play } from './play.js';
 import { buildSigns } from './signs.js';
+import { buildCarDecks, carDeck, HIGH } from './decks.js';
 
 const $ = id => document.getElementById(id), { hypot, sin, cos, atan2, min, max, abs, PI, floor, round, random, exp } = Math;
 /* ---------- data ---------- */
@@ -86,7 +89,7 @@ function strip(g, p, w, y, c, off = 0) {     // flat ribbon along a 2D line
 }
 function buildRoads() {
   const paint = new Geo(), white = col('#ece9e0'), path = new Geo({ aK: 1 }), named = new Map();
-  const seg = o => { const p = [], y = []; if (o.t === 'd') for (let i = 0; i < o.p.length; i += 3) { p.push(o.p[i], o.p[i + 1]); y.push(o.p[i + 2]); } else { p.push(...o.p); for (let i = 0; i < p.length; i += 2) y.push(groundY(p[i], p[i + 1]) + PAVE); } return [p, y]; };
+  const seg = o => { const p = [], y = []; if (o.c === 'motorway' && !o.n) o.w = 7.4; if (o.t === 'd' && o.c === 'service') o.w = 6; if (carDeck(o)) { for (let i = 0; i < o.p.length; i += 3) { if (i) { const [a, b, c, d, e, f] = o.p.slice(i - 3, i + 3), n = Math.ceil(hypot(d - a, e - b) / 5); for (let k = 1; k < n; k++) { p.push(a + (d - a) * k / n, b + (e - b) * k / n); y.push(c + (f - c) * k / n); } } p.push(o.p[i], o.p[i + 1]); y.push(o.p[i + 2]); } } else if (o.t === 'd') for (let i = 0; i < o.p.length; i += 3) { p.push(o.p[i], o.p[i + 1]); y.push(o.p[i + 2]); } else { p.push(...o.p); for (let i = 0; i < p.length; i += 2) y.push(groundY(p[i], p[i + 1]) + PAVE); } return [p, y]; };
   for (const o of [...D.r, ...D.d]) {
     const [p, y] = seg(o); let len = 0; for (let i = 0; i + 3 < p.length; i += 2) len += hypot(p[i + 2] - p[i], p[i + 3] - p[i + 1]);
     const w = { ...o, p, y, len, id: ways.length }; ways.push(w);
@@ -125,7 +128,8 @@ function liftDecks() {
 function buildDecks() {
   liftDecks();
   const g = new Geo(), con = col('#bdb8ae'), top = col('#6b6d70'), wood = col('#b3aa9a'), steel = col('#8b959c');
-  for (const w of ways) if (w.t === 'd') {
+  rails = buildCarDecks({ ways, nodes, decks, nearest, scene, g });
+  for (const w of ways) if (w.t === 'd' && !carDeck(w)) {
     const big = w.w > 4, W2 = w.w / 2 + .3, p = w.p, y = w.y; let run = 12;
     for (let i = 0; i + 3 < p.length; i += 2) {
       const [a, b, d, e] = p.slice(i, i + 4), l = hypot(d - a, e - b); if (l < .05) continue; const nx = (e - b) / l, nz = -(d - a) / l, y0 = y[i / 2] + .02, y1 = y[i / 2 + 1] + .02, th = big ? 1.3 : .4, h0 = y0 - groundY(a, b), h1 = y1 - groundY(d, e);
@@ -135,7 +139,7 @@ function buildDecks() {
       if (max(y0, y1) > .6 || true) { const lo = max(-th, .01 - min(h0, h1)); const A = q(-W2, lo, 0), B = q(W2, lo, 0); if (min(h0, h1) > 1.5) g.quad(A[0], A[1], B[1], B[0], [0, -1, 0], con); }
       if (max(h0, h1) > .9) for (const s of [-W2, W2]) for (const m of [1, -1]) { g.quad(...q(s, -min(th, max(.05, min(h0, h1))), big ? .9 : .06), [nx * m, 0, nz * m], con); if (!big) g.quad(...q(s, 1.0, 1.1), [nx * m, 0, nz * m], steel); }
       if (!big && h0 > .9) for (const s of [-W2, W2]) g.box(a + nx * s, y0 + .5, b + nz * s, .08, 1.1, .08, steel);
-      run += l; if (run > (big ? 32 : 40) && h0 > 4) { run = 0; g.box(a, y0 - th - (h0 - th + 5) / 2, b, big ? 2 : 1, h0 - th + 5, big ? w.w * .6 : 1, con, -atan2(e - b, d - a)); }
+      run += l; if (run > (big ? 32 : 40) && h0 > 4 && ![...decks.at(a, b, 6)].some(q => q.car && project(a, b, q.s).d < q.w + 1.6)) { run = 0; g.box(a, y0 - th - (h0 - th + 5) / 2, b, big ? 2 : 1, h0 - th + 5, big ? w.w * .6 : 1, con, -atan2(e - b, d - a)); }
     }
   }
   storyBridge(g); mesh(g.build(), plain);
@@ -189,7 +193,7 @@ function buildBuildings() {
   }
   for (const g of cells.values()) mesh(g.build(), facade).customDepthMaterial = facadeShadow; mesh(awn.build(), plain);
 }
-let solidAt = () => null;
+let solidAt = () => null, rails;
 function nearest(x, z, r, ok = () => true) {
   let best = null; for (const q of wayGrid.at(x, z, r)) { if (!ok(q.w)) continue; const h = project(x, z, q.s); if (h.d <= r && (!best || h.d < best.d)) best = { ...h, w: q.w, i: q.i, ang: atan2(q.s[3] - q.s[1], q.s[2] - q.s[0]) }; } return best;
 }
@@ -261,66 +265,77 @@ function traffic(dt, T) {
 /* ---------- walking ---------- */
 const me = { x: -2, z: -7, y: PAVE, yaw: 0, pitch: -.08, vx: 0, vz: 0, jy: 0, vy: 0, sp: 0, run: false, cam: 'dos' }, view = { sky: false, dist: 130, tilt: .95, k: 0 }, keys = {}, stick = { x: 0, y: 0 };
 let avatar, beacon, cine, play, signs, PL, wet = () => false;
-function deckAt(x, z, y) { let best = null; for (const d of decks.at(x, z)) { const p = project(x, z, d.s); if (p.d > d.w) continue; const h = d.y0 + (d.y1 - d.y0) * p.t; if (h <= y + .9 && h > y - 1.6 && (best === null || h > best)) best = h; } return best; }
+function deckAt(x, z, y) { let best = null; for (const d of decks.at(x, z)) { const p = project(x, z, d.s); if (p.d > d.w) continue; const h = d.y0 + (d.y1 - d.y0) * p.t; if (h <= y + (d.car ? 1.1 : .9) && h > y - (d.car ? 2.6 : 1.6) && (best === null || h > best)) best = h; } return best; }
 function tryMove(dx, dz) {
   let x = me.x + dx, z = me.z + dz;
   const low = above() < 2; if (low) for (let k = 0; k < 3; k++) for (const w of walls.at(x, z, .5)) { const p = project(x, z, w.s); if (p.d < .45) { const l = p.d || 1e-3, side = p.d > 1e-3 ? 1 : -1; x = p.x + (x - p.x) / l * .45 * side; z = p.z + (z - p.z) / l * .45 * side; } }
+  for (let k = 0; k < 2; k++) for (const w of rails.at(x, z, .5)) { if (me.y > w.y - .2 || me.y < w.lo - .5) continue; const p = project(x, z, w.s); if (p.d < .4) { const l = p.d || 1e-3, o = project(me.x, me.z, w.s), nx = (me.x - o.x) / (o.d || 1), nz = (me.z - o.z) / (o.d || 1), sg = (x - p.x) * nx + (z - p.z) * nz < 0 ? -1 : 1; x = p.x + (x - p.x) / l * .4 * sg; z = p.z + (z - p.z) / l * .4 * sg; } }
   const h = deckAt(x, z, me.y);
   if (h === null && (me.y - groundY(x, z) > 1.2 || wet(x, z))) return false; if (low && solidAt(x, z) && !solidAt(me.x, me.z)) return false;
-  if (abs(x) > 780 || z > 780 || z < -1000) return false;
+  if (h === null && (abs(x) > 780 || z > 780 || z < -1000)) return false;
   me.x = x; me.z = z; me.ty = h ?? groundY(x, z) + (nearestRoad(x, z) ? 0 : PAVE); return true;
 }
 const nearestRoad = (x, z) => { const n = nearest(x, z, 7, w => CAR.has(w.c)); return n && n.d < n.w.w / 2; };
-let drive, garage, front, slow = false; const engine = new Engine(), chase = { yaw: 0, look: 0, idle: 0, d: 6.4 };
+let drive, helper, garage, front, slow = false; const snd = new Sound(), chase = { yaw: 0, look: 0, idle: 0, d: 6.4 };
 const pedal = { gas: 0, brake: 0, hand: 0 };
-// thumbs are imprecise: with the wheel nearly straight, the car settles along the street and into its lane
-function assist(I) {
-  if (abs(I.steer) > .3 || abs(drive.v) < 3 || I.hand || drive.v < 0) return; const n = nearest(drive.x, drive.z, 9, w => CAR.has(w.c)); if (!n || n.d > n.w.w / 2 + .5) return;
-  let dx = cos(n.ang), dz = sin(n.ang); const fx = sin(drive.h), fz = cos(drive.h); if (dx * fx + dz * fz < 0) { dx = -dx; dz = -dz; } const dh = atan2(dx * fz - dz * fx, dx * fx + dz * fz); if (abs(dh) > .5) return;
-  const side = (drive.x - n.x) * -dz + (drive.z - n.z) * dx, lane = n.w.o ? 0 : clamp((side + n.w.w * .24) * .12, -.12, .12);                    // side > 0: right of the centre line; we drive on the left
-  I.steer = clamp(I.steer + (clamp(-dh * 2.2, -.4, .4) - lane) * (1 - abs(I.steer) / .3), -1, 1);
-}
 function driving(dt) {
-  const k = (...a) => a.some(c => keys[c]) ? 1 : 0, I = drive.input; I.gas = max(pedal.gas, k('KeyW', 'ArrowUp')); I.brake = max(pedal.brake, k('KeyS', 'ArrowDown')); I.hand = max(pedal.hand, k('Space')); I.steer = clamp(k('KeyD', 'ArrowRight') - k('KeyA', 'ArrowLeft') + Math.sign(stick.x) * abs(stick.x) ** 1.5, -1, 1); if (!route.auto) assist(I);
-  if (route.auto && (I.gas || I.brake || abs(I.steer) > .3)) setAuto(false);
+  const k = (...a) => a.some(c => keys[c]) ? 1 : 0, I = drive.input, x = clamp(stick.x + steerBtn.v, -1, 1); I.gas = max(pedal.gas, k('KeyW', 'ArrowUp')); I.brake = max(pedal.brake, k('KeyS', 'ArrowDown')); I.hand = max(pedal.hand, k('Space')); I.steer = clamp(k('KeyD', 'ArrowRight') - k('KeyA', 'ArrowLeft') + Math.sign(x) * abs(x) ** 1.35, -1, 1);
+  if (set.gaz && !I.brake && !I.hand && !I.gas && (I.steer || chase.rolled || pedal.gas)) I.gas = drive.v < 13 ? .7 : 0; if (I.gas) chase.rolled = true; if (I.brake) chase.rolled = false;
+  if (!route.auto) { if (set.aide) helper.steer(I, dt); else helper.turn = null; unstick(I, dt); if (edgeAhead()) turnBack(); }
+  if (route.auto && (I.gas || I.brake || abs(stick.x + steerBtn.v) > .3 || k('KeyA', 'KeyD', 'ArrowLeft', 'ArrowRight'))) setAuto(false);
   if (route.auto) {
     const at = s => onPath(min(route.len, s)), a = at(route.at + 4), b = at(route.at + 16), h0 = atan2(a.x - drive.x, a.z - drive.z), h1 = atan2(b.x - a.x, b.z - a.z), bend = abs(atan2(sin(h1 - drive.h), cos(h1 - drive.h))), clearAhead = ahead(), want = min(12.5 - 8 * min(1, bend), route.roam ? 99 : 2 + (route.len - route.at) * .5, max(0, (clearAhead - 7) * .9)), ov = drive.v;
     drive.v += clamp(want - drive.v, -9 * dt, 4 * dt); route.at = min(route.len, route.at + drive.v * dt); const q = at(route.at), e = min(1, dt * 7); drive.x += (q.x - drive.x) * e; drive.z += (q.z - drive.z) * e; const dh = atan2(sin(h0 - drive.h), cos(h0 - drive.h)); drive.h += dh * min(1, dt * 4.5); drive.steer += (clamp(-dh * 1.4, -.5, .5) - drive.steer) * min(1, dt * 6);
     drive.y += (roadY(drive.x, drive.z, drive.y) - drive.y) * min(1, dt * 12); drive.vx = sin(drive.h) * drive.v; drive.vz = cos(drive.h) * drive.v; drive.lat = 0; drive.pitch = (drive.v - ov) * .1; drive.roll = 0; drive.pose(dt);
   } else drive.update(dt);
-  me.x = drive.x; me.z = drive.z; me.y = me.ty = drive.y; me.go = false; me.face = drive.h + PI;
-  chase.idle = drag.on ? 0 : chase.idle + dt; if (chase.idle > 1.2 && abs(drive.v) > 1.5) chase.look *= exp(-dt * 2.4); if (chase.idle > 1.2 && !me.cockpit) me.pitch *= exp(-dt * 1.6); chase.back = drive.v < -1 ? (chase.back || 0) + dt : 0; const want = drive.h + (chase.back > .5 && !me.cockpit ? 0 : PI), dy = atan2(sin(want - chase.yaw), cos(want - chase.yaw)); chase.yaw += dy * (me.cockpit ? 1 : min(1, dt * 5)); me.yaw = chase.yaw + chase.look;
-  engine.set(drive.rpm(), I.gas, max(0, abs(drive.lat || 0) - 1.2) * (abs(drive.v) > 3 ? 1 : 0), !me.mute); if (tick % 4 === 0) { $('kmh').textContent = round(abs(drive.v) * 3.6); $('gear').textContent = drive.gear; }
+  if (chase.stop) { drive.v *= exp(-dt * 5); drive.vx *= exp(-dt * 5); drive.vz *= exp(-dt * 5); if (abs(drive.v) < 1.2) { chase.stop = false; leaveCar(); return; } } me.x = drive.x; me.z = drive.z; me.y = me.ty = drive.y; me.go = false; me.face = drive.h + PI;
+  chase.idle = drag.on ? 0 : chase.idle + dt; if (chase.idle > 1.4 && abs(drive.v) > 1.5) chase.look *= exp(-dt * 2.6); if (chase.idle > 1.4 && !me.cockpit) me.pitch *= exp(-dt * 1.8);
+  chase.back = drive.v < -1 ? (chase.back || 0) + dt : 0; chase.lead = (chase.lead || 0) + (clamp(-(drive.yr || 0) * .30, -.34, .34) - (chase.lead || 0)) * min(1, dt * 3);        // the camera looks into the bend before the car gets there
+  const want = drive.h + (chase.back > .6 && !me.cockpit ? 0 : PI) + (me.cockpit ? 0 : chase.lead), dy = atan2(sin(want - chase.yaw), cos(want - chase.yaw)); chase.yaw += dy * (me.cockpit ? 1 : min(1, dt * 6)); me.yaw = chase.yaw + chase.look;
+  if (drive.bump > 2.5 && T - (chase.hit || 0) > .25) { chase.hit = T; chase.shake = min(1, drive.bump / 12); snd.play(drive.bump > 5 ? 'crash' : 'scrape', min(1, drive.bump / 11)); navigator.vibrate?.(30); }
+  if (tick % 4 === 0) { $('kmh').textContent = round(abs(drive.v) * 3.6); $('gear').textContent = drive.gear; }
 }
-const roadY = (x, z, y) => deckAt(x, z, y) ?? groundY(x, z) + (nearestRoad(x, z) ? .02 : PAVE + .01);
+// the edge of the map: come back on the other side of the road
+const LIM = [-772, 772, -992, 772], edgeAhead = () => { const f = 9 + abs(drive.v) * .25, x = drive.x + sin(drive.h) * f, z = drive.z + cos(drive.h) * f; if (drive.v < 1) return false; for (const q of rails.at(x, z, 4)) if (q.end && drive.y < q.y && project(x, z, q.s).d < 4) return true; return deckAt(drive.x, drive.z, drive.y) === null && (x < LIM[0] || x > LIM[1] || z < LIM[2] || z > LIM[3]); };
+function turnBack() {
+  let b = null; const hx = sin(drive.h), hz = cos(drive.h); for (const q of wayGrid.at(drive.x - hx * 25, drive.z - hz * 25, 60)) { const w = q.w; if (!CAR.has(w.c) && !HIGH.has(w.c)) continue; const p = project(drive.x - hx * 25, drive.z - hz * 25, q.s), y = w.t === 'd' ? w.y[q.i / 2] + (w.y[q.i / 2 + 1] - w.y[q.i / 2]) * p.t : groundY(p.x, p.z); if (abs(y - drive.y) > 6) continue; let a = atan2(q.s[2] - q.s[0], q.s[3] - q.s[1]); if (!w.o && cos(a - drive.h) > 0) a += PI; const c = -cos(a - drive.h), s = p.d + (c < .6 ? 60 : 0); if (!b || s < b.s) b = { s, x: p.x, z: p.z, y, a, w }; }
+  if (!b) return; const v = min(9, abs(drive.v)); glide(); helper.turn = null; drive.enter(drive.car, b.x, b.z, b.a, b.y + .03); drive.v = v; drive.vx = sin(b.a) * v; drive.vz = cos(b.a) * v; chase.yaw = b.a + PI; tip('La carte s’arrête ici pour l’instant, demi-tour', 2500);
+}
+// stuck against something with the gas down: back onto the street, facing the right way
+function unstick(I, dt) {
+  chase.stuck = I.gas > .3 && abs(drive.v) < .8 ? (chase.stuck || 0) + dt : 0; if (chase.stuck < 2.2) return; chase.stuck = 0; const L = helper.lane(80) || null; if (!L) return; glide(); drive.enter(drive.car, L.x, L.z, L.h, L.y + .02); chase.yaw = L.h + PI; tip('Remis sur la route', 1500);
+}
+const roadY = (x, z, y) => { let b = null; for (const d of decks.at(x, z)) { const p = project(x, z, d.s); if (p.d > d.w) continue; const h = d.y0 + (d.y1 - d.y0) * p.t; if (h <= y + 1.1 && (b === null || h > b)) b = h; } const g = groundAt(x, z); return b !== null && b > g - .3 ? b : g; };
+const groundAt = (x, z) => groundY(x, z) + (nearestRoad(x, z) ? .02 : PAVE + .01);
 function enterCar(k) {
   if (me.car) leaveCar(true); if (route.path) { const t = route.to; stopRoute(); setTimeout(() => go(t), 50); } const c = garage[k], near = c.visible && hypot(c.position.x - me.x, c.position.z - me.z) < 25;
   if (near) drive.enter(c, c.position.x, c.position.z, c.rotation.y, c.position.y); else { const n = nearest(me.x, me.z, 200, w => w.drive && w.c !== 'service') || nearest(me.x, me.z, 400, w => w.drive), f = n.ang + (n.w.o || cos(n.ang + PI / 2 - me.yaw - PI) > 0 ? 0 : PI); drive.enter(c, n.x, n.z, PI / 2 - f, n.w.t === 'd' ? me.y : groundY(n.x, n.z) + .02); }
-  glide(); for (const o in garage) if (o !== k) garage[o].visible = false;      // one car out at a time, so the other never blocks the street
-  me.car = k; me.cockpit = me.cam === 'yeux'; view.sky = false; chase.yaw = drive.h + PI; chase.look = 0; me.x = drive.x; me.z = drive.z; engine.start(); document.body.classList.add('car'); $('drive').lastElementChild.textContent = 'Descendre'; $('garage').close?.(); setSky(false); tip(phone ? 'Pouce gauche pour tourner, pouce droit pour les pédales' : 'ZQSD ou flèches pour conduire, espace pour le frein à main, C pour la caméra', 5000);
+  glide(); helper.turn = null; snd.unlock(); snd.play('door', .8); setTimeout(() => snd.play('start', .9), 330); chase.rolled = false; for (const o in garage) if (o !== k && hypot(garage[o].position.x - drive.x, garage[o].position.z - drive.z) < 12) garage[o].visible = false;
+  me.car = k; me.cockpit = me.cam === 'yeux'; view.sky = false; chase.yaw = drive.h + PI; chase.look = 0; me.x = drive.x; me.z = drive.z; document.body.classList.add('car'); $('drive').lastElementChild.textContent = 'Descendre'; $('garage').close?.(); setSky(false); tip(phone ? 'La voiture suit la rue. Pousse à gauche ou à droite pour tourner au prochain croisement.' : 'ZQSD ou flèches pour conduire, espace pour le frein à main, C pour la caméra', 5000);
 }
 function leaveCar(quiet) {
   garage[me.car].cockpit(false); if (!quiet) glide();
-  const h = drive.h; engine.set(900, 0, 0, false); me.car = null; for (const d of [-1.7, 1.7, -2.6, 2.6]) { const x = drive.x + cos(h) * d, z = drive.z - sin(h) * d; if (!solidAt(x, z) && !wet(x, z)) { me.x = x; me.z = z; break; } } tryMove(0, 0); me.yaw = me.face = h + PI; me.pitch = me.cam === 'yeux' ? 0 : -.08; me.cockpit = false; me.vx = me.vz = me.sp = me.jy = me.vy = 0; drive.v = drive.vx = drive.vz = 0; for (const k in pedal) pedal[k] = 0; document.body.classList.remove('car'); $('drive').lastElementChild.textContent = 'Conduire'; if (!quiet && route.path) { const t = route.to; stopRoute(); go(t); }
+  const h = drive.h; snd.play('door', .8); me.car = null; me.y = me.ty = drive.y; const high = above() > 1.5; for (const d of high ? [1.45, -1.45, 0] : [1.7, -1.7, 2.6, -2.6]) { const x = drive.x + cos(h) * d, z = drive.z - sin(h) * d, D = deckAt(x, z, drive.y); if (high ? D !== null && ![...rails.at(x, z, 1)].some(q => project(x, z, q.s).d < .4) && ray(drive.x, drive.z, x, z) : !solidAt(x, z) && !wet(x, z) && ray(drive.x, drive.z, x, z) > .99) { me.x = x; me.z = z; break; } } tryMove(0, 0); me.yaw = me.face = h + PI; me.pitch = me.cam === 'yeux' ? 0 : -.08; me.cockpit = false; me.vx = me.vz = me.sp = me.jy = me.vy = 0; drive.v = drive.vx = drive.vz = 0; for (const k in pedal) pedal[k] = 0; document.body.classList.remove('car'); $('drive').lastElementChild.textContent = 'Conduire'; if (!quiet && route.path) { const t = route.to; stopRoute(); go(t); }
 }
 const ahead = () => { let m = 99; for (const o of cars.a) { if (o.x == null) continue; const dx = o.x - drive.x, dz = o.z - drive.z, a = dx * sin(drive.h) + dz * cos(drive.h), b = abs(dx * cos(drive.h) - dz * sin(drive.h)); if (a > 0 && a < m && b < 1.7) m = a; } return m; };      // distance to the car in front
 function bumpOthers(d) { for (const o of cars.a) { if (o.x == null) continue; const dx = d.x - o.x, dz = d.z - o.z, l = hypot(dx, dz); if (l > 3.1 || d.y - groundY(d.x, d.z) > 2.5) continue; const nx = dx / (l || 1), nz = dz / (l || 1), vn = d.vx * nx + d.vz * nz; d.x += nx * (3.1 - l) * .5; d.z += nz * (3.1 - l) * .5; if (vn < 0) { d.vx -= vn * nx * 1.2; d.vz -= vn * nz * 1.2; d.bump = max(d.bump || 0, -vn); } o.stun = 2; } }
+const nearCar = () => { let b = null, m = 5; for (const k in garage) { const c = garage[k]; if (!c.visible) continue; const d = hypot(c.position.x - me.x, c.position.z - me.z); if (d < m && abs(c.position.y - me.y) < 2) { m = d; b = k; } } return b; };
 function jump() { if (!me.car && !view.sky && me.jy <= 0) { me.vy = 4.3; me.jy = .001; } }
 function walk(dt) {
   if (me.car) return driving(dt);
   const f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - stick.y, s = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0) + stick.x, l = hypot(f, s), run = me.run || keys.ShiftLeft || keys.ShiftRight;
   const turn = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0); me.yaw -= turn * dt * 1.9; let sp = 0;
-  if (l > .08) { if (route.auto) setAuto(false); sp = view.sky ? 9 : run ? 7.4 : l > .85 ? 3.6 : .9 + l * 1.7; }
+  if (l > .08) { if (route.auto) setAuto(false); sp = view.sky ? 9 : run ? 7.4 : l > .93 ? 4.4 : .8 + l * 2.4; }
   const ux = l ? (-sin(me.yaw) * f + cos(me.yaw) * s) / l * sp : 0, uz = l ? (-cos(me.yaw) * f - sin(me.yaw) * s) / l * sp : 0, a = min(1, dt * (me.jy > 0 ? 1.5 : sp ? 8 : 11)); me.vx += (ux - me.vx) * a; me.vz += (uz - me.vz) * a;
   const v = hypot(me.vx, me.vz), ox = me.x, oz = me.z; let bend = 0;
   if (!route.auto && v > .05) {
     const n = max(1, Math.ceil(v * dt / .35)), dx = me.vx * dt / n, dz = me.vz * dt / n; for (let i = 0; i < n; i++) if (!tryMove(dx, dz) && !tryMove(dx, 0)) tryMove(0, dz);
-    if (sp) { bend = atan2(sin(atan2(-ux, -uz) - (me.face ?? me.yaw)), cos(atan2(-ux, -uz) - (me.face ?? me.yaw))); me.face = (me.face ?? me.yaw) + bend * min(1, dt * 10); const lag = atan2(sin(me.face - me.yaw), cos(me.face - me.yaw)); if (!drag.on && !view.sky && me.cam !== 'yeux' && phone && T - drag.end > .8 && abs(lag) < 2.4) { me.yaw += lag * dt * 1.5; me.pitch += (-.08 - me.pitch) * min(1, dt * .9); } }
+    if (sp) { bend = atan2(sin(atan2(-ux, -uz) - (me.face ?? me.yaw)), cos(atan2(-ux, -uz) - (me.face ?? me.yaw))); me.face = (me.face ?? me.yaw) + bend * min(1, dt * 10); const lag = atan2(sin(me.face - me.yaw), cos(me.face - me.yaw)); if (!drag.on && !view.sky && me.cam !== 'yeux' && phone && T - drag.end > 1.1 && abs(lag) < 2 && !play.ring) { me.yaw += clamp(lag, -.7, .7) * dt * 1.25; me.pitch += (-.08 - me.pitch) * min(1, dt * .9); } }
   }
   if (route.auto) { follow(dt); me.vx = (me.x - ox) / (dt || 1); me.vz = (me.z - oz) / (dt || 1); }
   if (play.mode === 'gun') me.face = me.yaw;
-  me.sp += (hypot(me.x - ox, me.z - oz) / (dt || 1) - me.sp) * min(1, dt * 12); me.go = me.sp > .3; me.bend = bend;
-  if (me.jy > 0 || me.vy > 0) { me.vy -= 12.5 * dt; me.jy = max(0, me.jy + me.vy * dt); if (me.jy === 0) me.vy = 0; }
+  me.sp += (hypot(me.x - ox, me.z - oz) / (dt || 1) - me.sp) * min(1, dt * 12); me.go = me.sp > .3; me.bend = bend; if (me.jy <= 0 && me.sp > .5) { me.stride = (me.stride || 0) + me.sp * dt / (me.sp > 5 ? 1.45 : me.sp > 3 ? 1.05 : .72); if (me.stride > 1) { me.stride -= 1; snd.play('step', min(1, .35 + me.sp * .1)); } }
+  if (me.jy > 0 || me.vy > 0) { me.vy -= 12.5 * dt; me.jy = max(0, me.jy + me.vy * dt); if (me.jy === 0) { snd.play('land', .5); me.vy = 0; } }
   me.y += ((me.ty ?? me.y) - me.y) * min(1, dt * 10);
 }
 function camera(T) {
@@ -329,8 +344,8 @@ function camera(T) {
   if (film) cine.update(cam, { x: me.x, y: me.y, z: me.z, h: me.car ? drive.h : (me.face ?? me.yaw) + PI, v: me.car ? abs(drive.v) : me.sp, car: !!me.car }, DT);
   else if (me.car && street) { cine.reset(); carCam(); }
   else {                                         // on foot, over the shoulder; it moves out to the sky view
-    cine.reset(); const p = clamp(me.pitch, -1.1, .55), sy = sin(me.yaw), cy = cos(me.yaw), aim = play.mode === 'gun' && !view.sky, off = eyes ? 0 : aim ? .62 : .38, px = me.x + cy * off, pz = me.z - sy * off, want = eyes ? 0 : aim ? 2 : play.ring ? 5 : 3.4 + min(1, me.sp * .1); D = want;
-    if (!eyes && above() < 2.5) D = want * max(.12, min(ray(me.x, me.z, px, pz), ray(px, pz, px + sy * (want + .35), pz + cy * (want + .35))) - .05); foot.d += (D - foot.d) * (D < foot.d ? .5 : .07); D = eyes ? 0 : foot.d;
+    cine.reset(); const p = clamp(me.pitch, -1.1, .55), sy = sin(me.yaw), cy = cos(me.yaw), aim = play.mode === 'gun' && !view.sky, off = eyes ? 0 : aim ? .62 : .38, px = me.x + cy * off, pz = me.z - sy * off, want = eyes ? 0 : aim ? 2 : play.ring ? 5 : (3.4 + min(1, me.sp * .1)) * [.8, 1, 1.35][set.dist]; D = want;
+    if (!eyes && above() < 2.5) D = want * max(.12, min(ray(me.x, me.z, px, pz), ray(px, pz, px + sy * (want + .35), pz + cy * (want + .35))) - .05); foot.d += (D - foot.d) * min(1, DT * (D < foot.d ? 28 : 4)); D = eyes ? 0 : foot.d;
     const y0 = me.y + (eyes ? EYE + bob : 1.44) + me.jy * .6, qx = px + sy * cos(p) * D, qz = pz + cy * cos(p) * D, qy = max(me.y + .22 + min(0, groundY(qx, qz) - me.y), groundY(qx, qz) + .3, y0 - sin(p) * D);
     cam.position.set(qx + (me.x + sy * cos(t) * d - qx) * k, qy + (me.y + EYE + sin(t) * d - qy) * k, qz + (me.z + cy * cos(t) * d - qz) * k); cam.rotation.set((eyes ? me.pitch : p) * (1 - k) - t * k, me.yaw, 0, 'YXZ'); cam.fov = (cam.aspect < 1 ? 74 : 58) + min(6, me.sp * .7) * (1 - k) - 10 * k;
   }
@@ -352,8 +367,8 @@ function carCam() {
   garage[me.car].cockpit(!!me.cockpit);
   const S = garage[me.car].S, v = abs(drive.v), h = drive.h;
   if (me.cockpit) { const [ex, ey, ez] = S.eye; cam.position.set(drive.x + cos(h) * ex + sin(h) * ez, drive.y + ey, drive.z - sin(h) * ex + cos(h) * ez); cam.rotation.set(-.07 + clamp(me.pitch, -.6, .6) + (drive.pitch || 0) * .6, me.yaw, -(drive.roll || 0) * .5, 'YXZ'); cam.fov = 66 + min(10, v * .3); return; }
-  const D = (cam.aspect < 1 ? 7 : 5.9) + min(2.2, v * .07), y = me.yaw, lift = clamp(1.95 - me.pitch * 3, .5, 5); let k = 1; if (above() < 2.5) k = max(.35, ray(drive.x, drive.z, drive.x + sin(y) * (D + .5), drive.z + cos(y) * (D + .5)) - .06);
-  chase.d += (D * min(1, k) - chase.d) * (k < 1 ? .35 : .08); camP.set(drive.x + sin(y) * chase.d, max(drive.y + lift + (1 - min(1, k)) * 1.2, groundY(drive.x + sin(y) * chase.d, drive.z + cos(y) * chase.d) + .6), drive.z + cos(y) * chase.d); cam.position.copy(camP); { const q = 5 + min(5, v * .3); cam.lookAt(drive.x - sin(y) * q, drive.y + .95, drive.z - cos(y) * q); } cam.fov = (cam.aspect < 1 ? 76 : 56) + min(14, v * .42);
+  const far = [.85, 1, 1.3][set.dist], D = (cam.aspect < 1 ? 7.4 : 6.5) * far + min(2.4, v * .08), y = me.yaw, lift = clamp(2.25 * far - me.pitch * 4, .5, 6); let k = 1; if (above() < 2.5) k = max(.35, ray(drive.x, drive.z, drive.x + sin(y) * (D + .5), drive.z + cos(y) * (D + .5)) - .06);
+  chase.d += (D * min(1, k) - chase.d) * min(1, DT * (k < 1 ? 20 : 5)); camP.set(drive.x + sin(y) * chase.d, max(drive.y + lift + (1 - min(1, k)) * 1.2, groundY(drive.x + sin(y) * chase.d, drive.z + cos(y) * chase.d) + .6), drive.z + cos(y) * chase.d); cam.position.copy(camP); { const q = 5 + min(5, v * .3); cam.lookAt(drive.x - sin(y) * q, drive.y + 1.0, drive.z - cos(y) * q); } if (chase.shake > .01) { chase.shake *= exp(-DT * 7); cam.rotateZ(sin(T * 70) * .02 * chase.shake); cam.rotateX(sin(T * 57) * .02 * chase.shake); } if (v > 28) cam.position.y += sin(T * 47) * .006 * min(1, (v - 28) / 15); cam.fov = (cam.aspect < 1 ? 76 : 58) + min(16, v * .45);
 }
 
 /* ---------- route ---------- */
@@ -442,13 +457,27 @@ function fillList() {
   $('list').replaceChildren(...(L.length ? L.map(({ p, d }) => { const li = document.createElement('li'), b = document.createElement('button'), s = document.createElement('span'), n = document.createElement('b'), c = document.createElement('small'), e = document.createElement('em'); n.textContent = p.n; c.textContent = FR[p.c] || 'Lieu'; e.textContent = `${round(d / 10) * 10} m`; s.append(n, c); b.append(s, e); b.onclick = () => { $('sheet').close(); go(p); }; li.append(b); return li; }) : [Object.assign(document.createElement('li'), { textContent: 'Rien trouvé dans ce quartier.', style: 'padding:14px' })]));
 }
 function setSky(v) { view.sky = v; $('mode').setAttribute('aria-pressed', v); $('mode').lastElementChild.textContent = v ? (me.car ? 'Au volant' : 'Dans la rue') : 'Vue du ciel'; if (!v) me.pitch = me.cam === 'yeux' ? .03 : -.08; if (v) tip(phone ? 'Glisse pour tourner, pince pour zoomer, touche un endroit pour y aller' : 'Glisse pour tourner, molette pour zoomer, clique un endroit pour y aller'); }
+// player settings, kept on the device
+const set = { sens: 1, dist: 1, aide: true, gaz: false, btn: false, vol: 1, fps: false }, steerBtn = { v: 0 }; try { Object.assign(set, JSON.parse(localStorage.getItem('reglages') || '{}')); } catch { }
+function applySet() { document.body.classList.toggle('btnsteer', set.btn); $('fps').hidden = !set.fps; snd.volume(me.mute ? 0 : set.vol); try { localStorage.setItem('reglages', JSON.stringify(set)); } catch { } }
+function wireSettings() {
+  const box = $('settings'); $('opts').onclick = () => { box.showModal(); document.body.classList.remove('menu'); }; $('shut').onclick = () => box.close(); box.onclick = e => { if (e.target === box) box.close(); };
+  for (const e of box.querySelectorAll('[data-set]')) { const k = e.dataset.set; if (e.type === 'checkbox') { e.checked = set[k]; e.onchange = () => { set[k] = e.checked; applySet(); }; } else { e.value = set[k]; e.oninput = () => { set[k] = +e.value; applySet(); if (k === 'vol') snd.play('kick', .5); }; } }
+  for (const [id, v] of [['left', -1], ['right', 1]]) { const b = $(id); b.onpointerdown = e => { e.preventDefault(); b.setPointerCapture(e.pointerId); steerBtn.on = v; b.classList.add('on'); }; b.onpointerup = b.onpointercancel = () => { if (steerBtn.on === v) steerBtn.on = 0; b.classList.remove('on'); }; } applySet();
+}
+// what the ears get: the engine, tyres, the nearest car, water, trees, crossings
+function hear(dt) {
+  steerBtn.v += ((steerBtn.on || 0) - steerBtn.v) * min(1, dt * 7); if (tick % 6 === 0) { let m = 60, o = null; for (const c of cars.a) if (c.x != null) { const d = hypot(c.x - me.x, c.z - me.z); if (d < m && c.stun <= 0 | !c.stun) { m = d; o = c; } } hear.near = o ? exp(-m / 9) : 0; const a = o ? atan2(o.x - me.x, o.z - me.z) - me.yaw : 0; hear.pan = o ? clamp(-sin(a) * -1, -1, 1) * -.8 : 0; let w = 0; for (const d of [12, 30]) for (let k = 0; k < 6; k++) if (wet(me.x + cos(k) * d, me.z + sin(k) * d)) w = max(w, d < 20 ? 1 : .45); hear.water = w; const c = nearest(me.x, me.z, 22, q => q.x === 2); hear.cross = c && !me.car ? 1 - c.d / 22 : 0; hear.green = nearest(me.x, me.z, 25, q => q.c === 'path' || q.c === 'pedestrian') ? .8 : .2; }
+  const v = me.car ? hypot(drive.vx, drive.vz) : 0; snd.frame(dt, { rpm: me.car ? drive.rpm() : 900, gas: me.car ? max(drive.input.gas, route.auto ? .25 : 0) : 0, on: !!me.car, v, skid: me.car && v > 4 ? max(0, abs(drive.lat || 0) - .9) + (drive.input.hand ? 2 : 0) : 0, city: (look === 'nuit' ? .6 : 1) * (view.sky ? .5 : 1), near: hear.near || 0, pan: hear.pan || 0, water: hear.water || 0, night: look === 'nuit', green: hear.green || 0, cross: hear.cross || 0 });
+}
 const drag = { end: -9, on: false, p: new Map(), moved: 0 };
 function wire() {
+  wireSettings();
   $('find').onclick = () => { $('q').value = ''; fillList(); $('sheet').showModal(); if (!phone) $('q').focus(); }; $('close').onclick = () => $('sheet').close(); $('q').oninput = fillList;
   $('sheet').onclick = e => { if (e.target === $('sheet')) $('sheet').close(); }; document.querySelector('form').onsubmit = e => { e.preventDefault(); $('list').querySelector('button')?.click(); };
-  $('drive').onclick = () => me.car ? leaveCar() : $('garage').showModal(); $('garage').onclick = e => { if (e.target === $('garage')) $('garage').close(); }; $('nocar').onclick = () => $('garage').close(); document.querySelectorAll('[data-car]').forEach(b => b.onclick = () => { $('garage').close(); enterCar(b.dataset.car); });
+  $('drive').onclick = () => { if (!me.car) { const k = nearCar(); return k ? enterCar(k) : $('garage').showModal(); } if (abs(drive.v) > 2) { if (route.auto) setAuto(false); chase.stop = true; } else leaveCar(); }; $('garage').onclick = e => { if (e.target === $('garage')) $('garage').close(); }; $('nocar').onclick = () => $('garage').close(); document.querySelectorAll('[data-car]').forEach(b => b.onclick = () => { $('garage').close(); enterCar(b.dataset.car); });
   $('cam').onclick = () => setCam({ dos: 'yeux', yeux: 'cine', cine: 'dos' }[me.cam]); $('run').onclick = () => { me.run = !me.run; $('run').setAttribute('aria-pressed', me.run); };
-  $('snd').onclick = () => { me.mute = !me.mute; $('snd').lastElementChild.textContent = me.mute ? 'Remettre le son' : 'Couper le son'; };
+  $('snd').onclick = () => { me.mute = !me.mute; snd.volume(me.mute ? 0 : set.vol); $('snd').lastElementChild.textContent = me.mute ? 'Remettre le son' : 'Couper le son'; };
   // one thumb can slide from one pedal to the next without lifting
   { const box = $('pedals'), held = new Map(), ids = { gas: 'gas', brake: 'brake', hand: 'hand' }, sync = () => { for (const k in ids) { pedal[k] = [...held.values()].includes(k) ? 1 : 0; $(k).classList.toggle('on', !!pedal[k]); } }, at = e => { let b = null, m = 34; for (const k in ids) { const q = $(k).getBoundingClientRect(), d = hypot(max(q.left - e.clientX, 0, e.clientX - q.right), max(q.top - e.clientY, 0, e.clientY - q.bottom)); if (d < m) { m = d; b = k; } } return b; };
     box.onpointerdown = e => { e.preventDefault(); box.setPointerCapture(e.pointerId); held.set(e.pointerId, at(e)); sync(); }; box.onpointermove = e => { if (held.has(e.pointerId)) { held.set(e.pointerId, at(e) || held.get(e.pointerId)); sync(); } }; box.onpointerup = box.onpointercancel = box.onlostpointercapture = e => { held.delete(e.pointerId); sync(); }; }
@@ -465,7 +494,7 @@ function wire() {
     if (e.pointerId === grab.id) return steer(e);
     const o = drag.p.get(e.pointerId); if (!o) return; const dx = e.clientX - o[0], dy = e.clientY - o[1];
     if (drag.p.size === 2) { const q = [...drag.p.entries()].find(([k]) => k !== e.pointerId)[1], a = hypot(o[0] - q[0], o[1] - q[1]), b = hypot(e.clientX - q[0], e.clientY - q[1]); if (view.sky && b > 5) view.dist = clamp(view.dist * a / b, 22, 700); drag.moved = 99; }
-    else { drag.moved += abs(dx) + abs(dy); if (me.car && !view.sky) chase.look -= dx * .0050; else me.yaw += dx * .0046 * (view.sky ? 1 : -1) * (view.sky ? 1 : cam.aspect < 1 ? 1.1 : .8); if (view.sky) view.tilt = clamp(view.tilt + dy * .004, .35, 1.5); else me.pitch = clamp(me.pitch - dy * .0036, -1.2, 1.35); }
+    else { drag.moved += abs(dx) + abs(dy); if (me.car && !view.sky) chase.look -= dx * .0062 * set.sens; else me.yaw += dx * (view.sky ? .0046 : -.0066 * set.sens * (play.mode === 'gun' ? .6 : 1)); if (view.sky) view.tilt = clamp(view.tilt + dy * .004, .35, 1.5); else me.pitch = clamp(me.pitch - dy * (play.mode === 'gun' ? .0028 : .0042) * set.sens, -1.2, 1.35); }
     drag.p.set(e.pointerId, [e.clientX, e.clientY]);
   };
   const up = e => { if (e.pointerId === grab.id) return free(); if (!drag.p.delete(e.pointerId)) return; drag.on = drag.p.size > 0; drag.end = T; if (e.type === 'pointerup' && e.pointerType === 'mouse' && play.mode === 'gun' && drag.moved < 5) { play.shoot(); return; } if (e.type === 'pointerup' && drag.moved < 8 && view.sky) { P3.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2, .5).unproject(cam).sub(cam.position); const t = (me.y - cam.position.y) / P3.y; if (t > 0) { const x = cam.position.x + P3.x * t, z = cam.position.z + P3.z * t, w = nearest(x, z, 60, w => w.n); if (nearest(x, z, 200, w => w.net)) go({ x, z, n: w ? w.w.n : 'Point choisi' }); } } }; canvas.onpointerup = up; canvas.onpointercancel = up;
@@ -476,12 +505,12 @@ function wire() {
 // sharpness follows the device: start crisp, ease off if frames get long
 let ratio = min(devicePixelRatio || 1, phone ? 1.7 : 1.75), acc = 0, cnt = 0, raised = 0; const RMAX = ratio;
 function size() { renderer.setPixelRatio(ratio); renderer.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }
-function pace(ms) { if (ms > 200) return; acc += ms; if (++cnt < 50) return; const a = acc / cnt; acc = cnt = 0; slow = a > 20; if (a > 21 && ratio > .85) { ratio = max(.85, ratio * .88); size(); } else if (a < 13.5 && ratio < RMAX && raised < 3) { raised++; ratio = min(RMAX, ratio * 1.1); size(); } }
+function pace(ms) { if (ms > 200) return; if (set.fps && tick % 30 === 0) $('fps').textContent = `${round(1000 / max(1, ms))} images/s`; acc += ms; if (++cnt < 50) return; const a = acc / cnt; acc = cnt = 0; slow = a > 20; if (a > 21 && ratio > .85) { ratio = max(.85, ratio * .88); size(); } else if (a < 13.5 && ratio < RMAX && raised < 3) { raised++; ratio = min(RMAX, ratio * 1.1); size(); } }
 
 /* ---------- loop ---------- */
-let T = 0, last = 0, tick = 0;
-function update(dt) { T += dt; DT = dt; U.uTime.value = T; walk(dt); traffic(dt, T); camera(T); play.update(dt); moveSun(); if (U.uNight.value > .2 && me.car) { beamL.intensity = 160 * U.uNight.value; beamL.position.set(drive.x + sin(drive.h) * 2.4, drive.y + .8, drive.z + cos(drive.h) * 2.4); beamL.target.position.set(drive.x + sin(drive.h) * 14, drive.y - .3, drive.z + cos(drive.h) * 14); beamL.target.updateMatrixWorld(); } else beamL.intensity = 0; if (beacon.visible) beacon.children[0].position.y = 7 + sin(T * 2.4) * .5, beacon.scale.setScalar(max(1, view.dist * view.k / 70)); if (tick++ % 12 === 0) { chooseLabels(); hud(); } moveLabels(); }
-function frame(t) { const dt = min(.06, (t - last) / 1000 || 0); pace(t - last); last = t; update(dt); renderer.render(scene, cam); requestAnimationFrame(frame); }
+let T = 0, last = 0, tick = 0, even = .016;
+function update(dt) { T += dt; DT = dt; U.uTime.value = T; walk(dt); traffic(dt, T); camera(T); play.update(dt); hear(dt); moveSun(); if (tick % 20 === 0) $('drive').lastElementChild.textContent = me.car ? 'Descendre' : nearCar() ? 'Monter' : 'Conduire'; if (U.uNight.value > .2 && me.car) { beamL.intensity = 160 * U.uNight.value; beamL.position.set(drive.x + sin(drive.h) * 2.4, drive.y + .8, drive.z + cos(drive.h) * 2.4); beamL.target.position.set(drive.x + sin(drive.h) * 14, drive.y - .3, drive.z + cos(drive.h) * 14); beamL.target.updateMatrixWorld(); } else beamL.intensity = 0; if (beacon.visible) beacon.children[0].position.y = 7 + sin(T * 2.4) * .5, beacon.scale.setScalar(max(1, view.dist * view.k / 70)); if (tick++ % 12 === 0) { chooseLabels(); hud(); } moveLabels(); }
+function frame(t) { const raw = min(.06, (t - last) / 1000 || 0), dt = even = abs(raw - even) < .006 ? even + (raw - even) * .15 : raw; pace(t - last); last = t; update(dt); renderer.render(scene, cam); requestAnimationFrame(frame); }
 let studioScene;
 function studio(k, ang = .57, h = 1.9) {        // one car on a plain ground, for the picker and for checking the models
   const sc = studioScene ??= new THREE.Scene(), c = new THREE.PerspectiveCamera(26, 1.75, .1, 50), g = garage[k], p = g.position.clone(), y = g.rotation.y, sh = renderer.shadowMap.enabled;
@@ -495,14 +524,14 @@ async function main(saved) {
     buildGround(); buildRoads(); buildDecks(); $('msg').textContent = 'Construction des immeubles'; await new Promise(r => setTimeout(r, 30)); buildBuildings(); await new Promise(r => setTimeout(r, 30)); front = buildFelix({ scene, D, mesh, walls }).front; buildLandmarks({ scene, D, mesh, ways }); $('msg').textContent = 'Préparation des voitures'; await new Promise(r => setTimeout(r, 30)); buildThings(); buildPlaces(); mainNet();
     for (const S of SHOPS) { const [x, z] = front.at((S.a + S.b) / 2, .7), t = { mart: ['EzyMart', 'convenience_store'], bws: ['BWS', 'bottle_shop'], sushi: ['LR Sushi', 'restaurant'], barber: ['Bogarts on Felix', 'barber'] }[S.k]; if (t) places.push({ n: t[0], c: t[1], x, z, shop: 1 }); }
     const wg = new Grid(40); for (const o of D.w) { for (const r of [o.p]) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let i = 0; i < r.length; i += 2) { a = min(a, r[i]); c = max(c, r[i]); b = min(b, r[i + 1]); d = max(d, r[i + 1]); } wg.add(a, b, c, d, o); } } wet = (x, z) => [...wg.at(x, z)].some(o => inPoly(o, x, z)) && !D.p.some(o => inPoly(o, x, z));
-    avatar = makeHero(); scene.add(avatar); play = new Play({ scene, cam, me, avatar, cars, peds, walls, groundY, solidAt: (x, z) => solidAt(x, z), wet: (x, z) => wet(x, z), clear: (a, b, c, d) => ray(a, b, c, d) === 1, floor: (x, z, y) => deckAt(x, z, y) ?? groundY(x, z) + (nearestRoad(x, z) ? .02 : PAVE), tip, jump, phone, look: (dx, dy) => { me.yaw -= dx * .0040; me.pitch = clamp(me.pitch - dy * .0032, -1.2, 1.35); }, online: () => window.city?.online }); cine = new Cine((x, y, z, a, b, c) => ray(x, z, a, c) > .985 && (!solidAt(x, z) || y > 60) || y > groundY(x, z) + 14 && !solidAt(x, z) && ray(x, z, a, c) > .8, groundY);
+    avatar = makeHero(); scene.add(avatar); play = new Play({ scene, cam, me, avatar, cars, peds, walls, groundY, solidAt: (x, z) => solidAt(x, z), wet: (x, z) => wet(x, z), clear: (a, b, c, d) => ray(a, b, c, d) === 1, floor: (x, z, y) => deckAt(x, z, y) ?? groundY(x, z) + (nearestRoad(x, z) ? .02 : PAVE), tip, jump, phone, sound: snd, look: (dx, dy) => { me.yaw -= dx * .0040; me.pitch = clamp(me.pitch - dy * .0032, -1.2, 1.35); }, online: () => window.city?.online }); cine = new Cine((x, y, z, a, b, c) => ray(x, z, a, c) > .985 && (!solidAt(x, z) || y > 60) || y > groundY(x, z) + 14 && !solidAt(x, z) && ray(x, z, a, c) > .8, groundY);
     beacon = new THREE.Group(); const pin = new Geo().add(new THREE.ConeGeometry(1.1, 2.6, 20).rotateX(PI).translate(0, -1.5, 0), col('#e8432e')).add(new THREE.SphereGeometry(1.45, 20, 14).translate(0, .5, 0), col('#e8432e')).add(new THREE.SphereGeometry(.62, 14, 10).translate(0, .5, 1.1), col('#fff')).add(new THREE.SphereGeometry(.62, 14, 10).translate(0, .5, -1.1), col('#fff')); beacon.add(new THREE.Mesh(pin.build(), lam())); beacon.visible = false; scene.add(beacon);
-    garage = makeCars(); drive = new Drive({ walls, solid: (x, z) => !!solidAt(x, z), ok: (x, z, y) => { if (abs(x) > 780 || z > 780 || z < -1000) return false; const h = deckAt(x, z, y); return !(h === null && (y - groundY(x, z) > 1.2 || wet(x, z))); }, alt: (x, z, y) => y - groundY(x, z), height: roadY, others: bumpOthers });
+    garage = makeCars(); helper = new Assist({ drive: () => drive, wayGrid, nodes, groundY, ahead: () => ahead() }); drive = new Drive({ walls, rails, solid: (x, z) => !!solidAt(x, z), ok: (x, z, y) => { const h = deckAt(x, z, y); if (h === null && (abs(x) > 780 || z > 780 || z < -1000)) return false; return !(h === null && (y - groundY(x, z) > 1.2 || wet(x, z))); }, alt: (x, z, y) => y - groundY(x, z), height: roadY, others: bumpOthers });
     for (const [k, s] of [['mx5', 12.5], ['gr', 18.5]]) { const c = garage[k], [x, z] = front.at(s, 11.55); c.position.set(x, .02, z); c.rotation.y = atan2(-.664, -.748); scene.add(c); }
     { const [x, z] = front.at(17.5, 14.6), [tx, tz] = front.at(7, 2); me.x = x; me.z = z; me.yaw = atan2(-(tx - x), -(tz - z)); } if (saved?.me) { Object.assign(me, saved.me); view.dist = saved.dist; if (saved.sky) setSky(true); } if (above() < 0) me.y = groundY(me.x, me.z) + PAVE;
     setLook(LOOK[saved?.look] ? saved.look : 'jour'); portraits(); wire(); window.claude?.hot?.snapshot?.(() => ({ me: { x: me.x, y: me.y, z: me.z, yaw: me.yaw }, look, sky: view.sky, dist: view.dist }));
     tip(phone ? innerWidth < innerHeight ? 'Tourne ton téléphone, c’est plus confortable en paysage' : 'Pouce gauche pour marcher, pouce droit pour regarder' : 'ZQSD pour marcher, majuscule pour courir, espace pour sauter, C pour la caméra, F pour la balade auto, E pour conduire', 8000);
-    window.city = { play, signs, drag, groundY, setCam, toggleAuto, wander, jump, cam, avatar, cine, studio, enterCar, leaveCar, drive, garage, pedal, keys, stick, front, cars, chase, me, view, route, places, ways, update, go, setSky, setLook, setAuto, tryMove, plan, solidAt: (x, z) => !!solidAt(x, z), wet: (x, z) => wet(x, z), render: () => renderer.render(scene, cam), info: renderer.info };
+    window.city = { set, helper, snd, rails, unstick, play, signs, drag, groundY, setCam, toggleAuto, wander, jump, cam, avatar, cine, studio, enterCar, leaveCar, drive, garage, pedal, keys, stick, front, cars, chase, me, view, route, places, ways, update, go, setSky, setLook, setAuto, tryMove, plan, solidAt: (x, z) => !!solidAt(x, z), wet: (x, z) => wet(x, z), render: () => renderer.render(scene, cam), info: renderer.info };
     if (!window.__still) requestAnimationFrame(frame); $('load').classList.add('off'); setTimeout(() => $('load').remove(), 700);
   } catch (e) { console.error(e); $('msg').textContent = "Le quartier n'a pas pu se charger. Recharge la page."; }
 }

@@ -16,9 +16,9 @@ function loft(zs, ring, pick, out) {          // ring(z) = half section from the
 }
 const steps = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
 const SPEC = {
-  mx5: { L: 3.915, hw: .867, front: 1.205, rear: -1.105, R: .315, track: .75, eye: [-.36, 1.07, -.36], acc: 7, vmax: 56, grip: 10.5, red: 7200,
+  mx5: { L: 3.915, hw: .867, front: 1.205, rear: -1.105, R: .315, track: .75, eye: [-.36, 1.07, -.36], acc: 6.2, vmax: 50, grip: 17, red: 7200,
     hump: .06, top: curve([[-1.957, .62], [-1.9, .775], [-1.75, .855], [-1.3, .885], [-.86, .875], [-.2, .845], [.5, .872], [.95, .815], [1.45, .70], [1.8, .575], [1.957, .47]]), w: curve([[-1.957, .60], [-1.85, .745], [-1.55, .835], [-1.1, .867], [-.35, .832], [.4, .832], [1.15, .867], [1.55, .815], [1.82, .68], [1.957, .50]]), low: .17, cock: [-.86, .52, 5], door: [-.70, .50] },
-  gr: { L: 4.408, hw: .925, front: 1.33, rear: -1.31, R: .335, track: .80, eye: [-.37, 1.2, -.12], acc: 9.4, vmax: 64, grip: 12.5, red: 6800,
+  gr: { L: 4.408, hw: .925, front: 1.33, rear: -1.31, R: .335, track: .80, eye: [-.37, 1.2, -.12], acc: 7.6, vmax: 56, grip: 19, red: 6800,
     top: curve([[-2.204, .72], [-2.14, .98], [-1.9, 1.05], [-1, 1.02], [.6, 1.0], [1.0, .985], [1.5, .915], [1.95, .80], [2.12, .66], [2.204, .52]]), w: curve([[-2.204, .72], [-2.05, .845], [-1.75, .905], [-1.3, .925], [-.75, .872], [.6, .872], [1.3, .925], [1.75, .885], [2.05, .77], [2.204, .60]]), low: .17, hump: .03, cabin: [-1.8, 1.0], door: [-.93, .02, .80] },
 };
 const M = {
@@ -108,15 +108,15 @@ export function trafficBody() {                // one merged mesh for the other 
 export class Drive {
   constructor(api) { this.api = api; this.car = null; this.v = 0; this.vx = this.vz = 0; this.steer = 0; this.h = 0; this.gear = 1; this.input = { gas: 0, brake: 0, steer: 0, hand: 0 }; }
   enter(car, x, z, h, y) { this.car = car; Object.assign(this, { x, z, h, y, v: 0, vx: 0, vz: 0, steer: 0, pitch: 0, roll: 0 }); this.pose(0); }
-  hit(x, z) { const w = this.api.walls; let r = null; for (const s of w.at(x, z, 1.1)) { if (s.y < this.y + .6) continue; const p = project(x, z, s.s); if (p.d < .93 && (!r || p.d < r.d)) r = p; } return r; }
+  hit(x, z) { const w = this.api.walls; let r = null; if (this.api.alt(x, z, this.y) < 1.6) for (const s of w.at(x, z, 1.1)) { if (s.y < this.y + .6) continue; const p = project(x, z, s.s); if (p.d < .93 && (!r || p.d < r.d)) r = p; } for (const s of this.api.rails.at(x, z, 1.1)) { if (this.y > s.y - .3 || this.y < s.lo - .5) continue; const p = project(x, z, s.s); if (p.d < .93 && (!r || p.d < r.d)) r = p; } return r; }
   update(dt) {
     const S = this.car.S, I = this.input, n = max(1, Math.ceil(hypot(this.vx, this.vz) * dt / .4)); this.bump = 0;
     const spd = hypot(this.vx, this.vz), lim = min(.6, Math.atan(S.grip * (I.hand ? 1.5 : 1.04) * (S.front - S.rear) / max(9, spd * spd)));      // full stick is always the tightest turn the tyres allow
-    this.steer += (I.steer * lim - this.steer) * min(1, dt * (abs(I.steer) > .05 ? 8 : 11));
+    this.steer += (I.steer * lim - this.steer) * min(1, dt * (abs(I.steer) > .05 ? 10 : 13));
     for (let k = 0, t = dt / n; k < n; k++) {
       let fx = sin(this.h), fz = cos(this.h), f = this.vx * fx + this.vz * fz, l = this.vx * fz - this.vz * fx;
       if (I.gas) f += I.gas * S.acc * max(0, 1 - f / S.vmax) * (f < 0 ? 2 : 1) * t; if (I.brake) f = f > .4 ? max(0, f - 13 * I.brake * t) : max(-7, f - 4.5 * I.brake * t);
-      f -= f * (.10 + .004 * abs(f)) * t; if (!I.gas && !I.brake) f -= sign(f) * min(abs(f), 2.6 * t); if (abs(I.steer) > .5 && f > 11) f -= (abs(I.steer) - .5) * (f - 11) * .9 * t; if (I.hand) f -= sign(f) * min(abs(f), 7 * t);
+      f -= f * (.05 + .003 * abs(f)) * t; if (!I.gas && !I.brake) f -= sign(f) * min(abs(f), (abs(f) < 3 ? 3 : 1.1) * t); if (abs(I.steer) > .4 && f > 9) f -= (abs(I.steer) - .4) * (f - 9) * 1.1 * t; if (I.hand) f -= sign(f) * min(abs(f), 7 * t);
       l *= exp(-(I.hand ? 1.6 : 7.5) * t); let yr = f * Math.tan(this.steer) / (S.front - S.rear); const cap = (I.hand ? 1.7 : 1) * S.grip / max(2, abs(f)); yr = clamp(yr, -cap, cap); this.h -= yr * t;      // steering right turns clockwise seen from above
       const gx = sin(this.h), gz = cos(this.h), fo = fx * gx + fz * gz, si = fx * gz - fz * gx, F = f, keep = l + F * si * .55; f = F * fo + abs(F) * 0; l = keep; this.vx = gx * f + gz * l; this.vz = gz * f - gx * l; this.yr = yr; this.v = f; this.lat = l;
       const ox = this.x, oz = this.z; let x = ox + this.vx * t, z = oz + this.vz * t;
@@ -124,7 +124,7 @@ export class Drive {
       if (!this.api.ok(x, z, this.y) || (this.api.solid(x, z) && !this.api.solid(ox, oz) && this.api.alt(x, z, this.y) < 2)) { this.vx *= -.25; this.vz *= -.25; this.bump = max(this.bump, 3); } else { this.x = x; this.z = z; }
       this.api.others(this);
     }
-    const g = (q) => this.api.height(this.x + sin(this.h) * q, this.z + cos(this.h) * q, this.y) , a = g(1.2), b = g(-1.2), ty = (a + b) / 2; this.y += (ty - this.y) * min(1, dt * 14);
+    const g = (q) => this.api.height(this.x + sin(this.h) * q, this.z + cos(this.h) * q, this.y) , a = g(1.2), b = g(-1.2), ty = (a + b) / 2; if (this.y - ty > .35) { this.vy = (this.vy || 0) - 14 * dt; this.y = max(ty, this.y + this.vy * dt); if (this.y === ty) { this.land = -this.vy; this.vy = 0; } } else { this.vy = 0; this.y += (ty - this.y) * min(1, dt * 18); }
     const acc = (this.v - (this.pv ?? 0)) / max(dt, .001); this.pv = this.v; this.pitch += (atan2(a - b, 2.4) + clamp(acc * .0045, -.045, .035) - this.pitch) * min(1, dt * 8); this.roll += (clamp((this.yr || 0) * this.v * .0065, -.07, .07) - this.roll) * min(1, dt * 6); this.pose(dt);
   }
   pose(dt) {
@@ -132,11 +132,4 @@ export class Drive {
     c.wheels.forEach((w, i) => { w.rotation.y = i < 2 ? -this.steer : 0; w.spin.rotation.x += this.v * dt / c.S.R; });
   }
   rpm() { const r = [0, 11, 19, 28, 38, 49, 64], v = abs(this.v); let g = 1; while (g < 6 && v > r[g] * .93) g++; this.gear = this.v < -.5 ? 'R' : g; const lo = g === 1 ? 0 : r[g - 1] * .60; return 900 + (this.car.S.red - 900) * clamp((v - lo) / (r[g] - lo), 0, 1); }
-}
-export class Engine {
-  start() {
-    if (this.c) { this.c.resume(); return; } const A = window.AudioContext || window.webkitAudioContext; if (!A) return; const c = this.c = new A(), g = this.g = c.createGain(), f = this.f = c.createBiquadFilter(), ws = c.createWaveShaper(); g.gain.value = 0; f.type = 'lowpass'; f.frequency.value = 500; f.Q.value = 1.2; ws.curve = Float32Array.from({ length: 256 }, (_, i) => Math.tanh((i / 128 - 1) * 2.6)); this.o = [[.5, .5], [1, .42], [1.503, .16], [2, .22]].map(([m, v], i) => { const o = c.createOscillator(), q = c.createGain(); o.type = i % 2 ? 'sawtooth' : 'square'; q.gain.value = v; o.connect(q).connect(ws); o.start(); return [o, m]; }); ws.connect(f).connect(g).connect(c.destination);
-    const b = c.createBuffer(1, c.sampleRate, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const n = c.createBufferSource(), nf = c.createBiquadFilter(); n.buffer = b; n.loop = true; nf.type = 'bandpass'; nf.frequency.value = 1100; nf.Q.value = 2; this.s = c.createGain(); this.s.gain.value = 0; n.connect(nf).connect(this.s).connect(c.destination); n.start();
-  }
-  set(rpm, gas, skid, on) { if (!this.c) return; const t = this.c.currentTime; for (const [o, m] of this.o) o.frequency.setTargetAtTime(rpm / 30 * m, t, .04); this.f.frequency.setTargetAtTime(260 + rpm * .16 + gas * 900, t, .06); this.g.gain.setTargetAtTime(on ? .035 + gas * .05 : 0, t, .08); this.s.gain.setTargetAtTime(on ? min(.10, skid * .022) : 0, t, .05); }
 }
