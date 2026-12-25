@@ -30,3 +30,6 @@
 @media(max-width:759px) and (min-height:521px){#table .spots{width:100%;justify-content:center;margin:0}}
 @media(max-height:520px){#table .spots button{padding:0 10px;font-size:14px}}
 @media(max-height:345px){#cash{font-size:16px;line-height:20px;padding:0;top:calc(126px + var(--safe-t))}.attable #cash{top:calc(56px + var(--safe-t))}}
+.attable :is(#inout,#inact){visibility:hidden}
+#table .bar .pick{outline:3px solid #ffd76a;background:#0b0c0eb0;color:#fff}#table .sum:empty{display:none}#table.poker .bar button{white-space:nowrap}#table.poker .bet{min-width:0}#table .up{background:#ffd76a}#table .step{width:50px;padding:0;font-size:26px}
+#table .plate{display:flex;flex-direction:column;align-items:center;line-height:1.15;padding:4px 12px;border-radius:12px;background:#0b0c0eb0;font-size:15px}#table .plate i{font-style:normal;color:#ffd76a}#table .plate i:empty{display:none}#table .plate small{font-size:13px;font-weight:600;opacity:.85}

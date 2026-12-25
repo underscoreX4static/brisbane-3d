@@ -55,7 +55,7 @@ function seat(city, o, game) {
   S.done = new Promise(r => gone = r); const key = e => { if (e.code === 'Escape') { if (!quit.disabled) S.close(); } else if (e.code === 'Enter' || e.code === 'Space') { if (document.activeElement?.closest?.('#table')) { e.stopPropagation(); return; } bar.querySelector('.hot:not(:disabled)')?.click(); e.preventDefault(); } e.stopPropagation(); }; addEventListener('keydown', key, true); quit.onclick = () => S.close(); S.quit = quit;
   const v = new V3(); S.room = { scene, cam, game: S, update(dt) {
     t += dt; S.t = t; for (const m of [...moves]) { m.t += dt; const k = min(1, m.t / m.d); if (m.m) { const e = ease(k); m.m.position.lerpVectors(m.a, m.b, e); m.m.position.y += sin(k * PI) * m.up; m.m.rotation.set(m.r.x + (m.q.x - m.r.x) * e, m.r.y + (m.q.y - m.r.y) * e, m.r.z + (m.q.z - m.r.z) * e); } if (k >= 1) { moves.splice(moves.indexOf(m), 1); m.land?.(); m.done(); } }
-    cam.aspect = innerWidth / innerHeight; S.look?.(cam.aspect < 1, t); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); for (const f of S.ticks) f(dt, t); for (const e of marks.children) if (e.at) { v.copy(e.at).project(cam); e.style.transform = `translate(${((v.x + 1) / 2 * innerWidth).toFixed(1)}px,${((1 - v.y) / 2 * innerHeight).toFixed(1)}px) translate(-50%,-50%)`; } city.renderer.shadowMap.needsUpdate = true;
+    cam.aspect = innerWidth / innerHeight; S.look?.(cam.aspect < 1, t); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); for (const f of S.ticks) f(dt, t); for (const e of marks.children) if (e.at) { v.copy(e.at).project(cam); let x = (v.x + 1) / 2 * innerWidth; if (e.className === 'plate') { const w = e.offsetWidth / 2 + 6; x = max(w, min(innerWidth - w, x)); } e.style.transform = `translate(${x.toFixed(1)}px,${((1 - v.y) / 2 * innerHeight).toFixed(1)}px) translate(-50%,-50%)`; } city.renderer.shadowMap.needsUpdate = true;
     city.snd.frame(dt, { rpm: 900, red: 7000, gas: 0, on: false, v: 0, skid: 0, city: .10, near: 0, pan: 0, water: 0, night: false, green: 0, cross: 0 });
   } };
   document.body.append(ui); document.body.classList.add('inroom', 'attable'); city.room = S.room; return S;
@@ -183,5 +183,6 @@ async function baccarat(city, o) {
   buttons(); Object.defineProperty(S, 'view', { get: () => view }); Object.defineProperty(S, 'busy', { get: () => busy }); return S.done;
 }
 
-const OPEN = { blackjack, slots, baccarat };
-export const open = (city, g, o = {}) => OPEN[g] ? OPEN[g](city, o) : Promise.resolve();
+export { V3, WHY, around, card, chip, el, paint, seat, sounds, stackOf, std };
+const OPEN = { blackjack, slots, baccarat, poker: async (...a) => (await import('./poker.js')).poker(...a) }, HIDDEN = ['baccarat', 'poker'];
+export const open = (city, g, o = {}) => OPEN[g] ? OPEN[g](city, { place: HIDDEN.includes(g) ? 'ezy' : 'star', ...o }) : Promise.resolve();
