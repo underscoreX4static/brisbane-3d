@@ -4,7 +4,7 @@ import world from '../public/world.json';
 import { v as VERSION } from '../dist/version.json';
 
 const MAX_ONLINE = 24, MAX_PLAYERS = 500, MAX_HIDEOUTS = 3, NEAR = 6, PICK = 6, RESPAWN = 10 * 60e3;
-const ROLES = new Set(['pilote', 'joueur']), TOPICS = new Set(['ball', 'shot', 'hit']);
+const ROLES = new Set(['pilote', 'joueur']), TOPICS = new Set(['ball', 'shot', 'hit', 'stow', 'cars']), CAR = /^[a-z0-9]{1,12}$/, SCOOTER = 'lime';
 const LOOKS = { jacket: /^#[0-9a-f]{6}$/i, jean: /^#[0-9a-f]{6}$/i, hair: /^#[0-9a-f]{6}$/i };
 const num = v => typeof v === 'number' && Number.isFinite(v), dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const text = (v, n) => String(v ?? '').replace(/[\p{C}<>]/gu, '').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -44,7 +44,7 @@ export class World extends DurableObject {
   mine(o) {
     const d = o.data, guest = [];
     for (const k of d.keys) if (k.startsWith('h:')) { const [, owner, hid] = k.split(':'), q = this.live.get(owner) ?? this.load(owner), h = q?.data.hide.find(h => h.id === hid); if (h) guest.push({ ...h, of: q.name }); }
-    return { t: 'me', name: o.name, role: d.role, look: d.look, hide: d.hide, guest, keys: d.keys.filter(k => !k.startsWith('h:')), inv: d.inv, ibis: d.ibis };
+    return { t: 'me', name: o.name, role: d.role, look: d.look, hide: d.hide, guest, keys: d.keys.filter(k => !k.startsWith('h:')), inv: d.inv, ibis: d.ibis, lent: d.lent ?? {}, loan: d.loan ?? null };
   }
   async fetch() {
     const [client, server] = Object.values(new WebSocketPair()); this.ctx.acceptWebSocket(server); return new Response(null, { status: 101, webSocket: client });
@@ -61,8 +61,12 @@ export class World extends DurableObject {
     if (m.t === 'pick') return this.pick(o, String(m.id), now);
     if (m.t === 'hide') return this.hide(o, m);
     if (m.t === 'unhide') { o.data.hide = o.data.hide.filter(h => h.id !== m.id); this.save(o); this.send(ws, this.mine(o)); for (const q of this.live.values()) if (q.data.keys.includes(`h:${id}:${m.id}`)) this.send(q.ws, this.mine(q)); return; }
-    if (m.t === 'look') { o.name = text(m.name, 16) || o.name; o.data.look = cleanLook(m.look); if (ROLES.has(m.role)) o.data.role = m.role; this.save(o); this.send(ws, this.mine(o)); return this.all({ t: 'in', o: this.card(o) }, id); }
-    if (m.t === 'forget') { this.sql.exec('DELETE FROM players WHERE id = ?', id); this.live.delete(id); this.all({ t: 'out', i: id }); return ws.close(4003, 'effacé'); }
+    if (m.t === 'look') { o.name = text(m.name, 16) || o.name; o.data.look = cleanLook(m.look); this.save(o); this.send(ws, this.mine(o)); return this.all({ t: 'in', o: this.card(o) }, id); }
+    if (m.t === 'ask') return this.ask(o, m);
+    if (m.t === 'lend') return this.lend(o, m);
+    if (m.t === 'deny') { const q = this.live.get(m.to); if (q?.data.asked?.of === id) { q.data.asked = null; this.save(q); this.send(q.ws, { t: 'deny', by: o.name }); } return; }
+    if (m.t === 'back') return this.back(o, m.car);
+    if (m.t === 'forget') { if (o.data.loan) this.back(o, o.data.loan.car); for (const k of Object.keys(o.data.lent ?? {})) this.back(o, k); this.sql.exec('DELETE FROM players WHERE id = ?', id); this.live.delete(id); this.all({ t: 'out', i: id }); return ws.close(4003, 'effacé'); }
   }
   async join(ws, m) {
     let row, token; const tok = typeof m.token === 'string' && m.token.length < 100 ? await digest(m.token) : null;
@@ -84,8 +88,26 @@ export class World extends DurableObject {
   // p = [x, y, z, heading, speed, car, jump, steer]
   moved(o, p, now) {
     if (!Array.isArray(p) || p.length !== 8 || !p.every((v, i) => i === 5 ? typeof v === 'string' && /^[a-z0-9]{0,12}$/.test(v) : num(v) && Math.abs(v) < 5000)) return;
+    if (!this.may(o, p[5])) p = p.with(5, '');
     o.p = p; o.ws.serializeAttachment({ id: o.id, p }); this.all({ t: 's', i: o.id, p }, o.id);
     if (now - o.at < 1000) return; o.at = now; this.together(o); if (now - (o.saved ?? 0) > 60e3) { o.saved = now; this.save(o); }
+  }
+  /* Cars belong to a Pilote. Anyone else drives one only while its owner lends it; e-scooters are for everyone. */
+  may(o, k) { return !k || k === SCOOTER || (o.data.role === 'pilote' ? !o.data.lent?.[k] : o.data.loan?.car === k); }
+  person(id) { const o = this.live.get(id); if (o) return o; const d = this.load(id); return d && { id, ...d }; }
+  tellMine(o) { if (o.ws) this.send(o.ws, this.mine(o)); }
+  ask(o, m) {
+    const q = this.live.get(m.to), no = why => this.send(o.ws, { t: 'cant', why }); if (typeof m.car !== 'string' || !CAR.test(m.car) || m.car === SCOOTER || o.data.role === 'pilote') return; if (!q || q.data.role !== 'pilote') return no('away'); if (o.data.loan) return no('one'); if (q.data.lent?.[m.car]) return no('lent');
+    o.data.asked = { of: q.id, car: m.car }; this.save(o); this.send(q.ws, { t: 'ask', i: o.id, name: o.name, car: m.car });
+  }
+  lend(o, m) {
+    const q = this.live.get(m.to), a = q?.data.asked; if (!a || a.of !== o.id || a.car !== m.car || q.data.loan || o.data.role !== 'pilote' || o.data.lent?.[a.car]) return;
+    q.data.asked = null; q.data.loan = { of: o.id, n: o.name, car: a.car }; o.data.lent = { ...o.data.lent, [a.car]: { id: q.id, n: q.name } }; this.save(o); this.save(q); this.tellMine(o); this.tellMine(q); this.send(q.ws, { t: 'lent', by: o.name, car: a.car });
+  }
+  back(o, k) {                                                               // the owner takes it back, or the friend returns it
+    const mine = o.data.loan?.car === k, other = this.person(mine ? o.data.loan.of : o.data.lent?.[k]?.id), owner = mine ? other : o, friend = mine ? o : other; if (!mine && !o.data.lent?.[k]) return;
+    if (owner?.data.lent) { const { [k]: _, ...rest } = owner.data.lent; owner.data.lent = rest; this.save(owner); this.tellMine(owner); } if (friend?.data.loan?.car === k) { friend.data.loan = null; this.save(friend); this.tellMine(friend); }
+    if (other?.ws) this.send(other.ws, { t: 'back', by: o.name, car: k, mine: !mine });
   }
   has(o, place) { return place.for === o.data.role || o.data.keys.includes(place.id); }
   // Being at a place together with someone who has access opens it for good. A hideout only opens with its owner.

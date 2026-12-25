@@ -32,7 +32,7 @@ addEventListener('error', e => { if (/^(SCRIPT|LINK)$/.test(e.target?.tagName) &
 <p id="score" class="onfoot" aria-live="polite"></p><i id="aim" class="onfoot" aria-hidden="true"></i>
 <div id="tools" class="onfoot"><button id="round">Brésilienne</button><button id="ball" aria-pressed="false">Ballon</button><button id="gun" aria-pressed="false">Pistolet</button></div>
 <div id="acts" class="onfoot"><button id="jump">Sauter</button><button id="run" aria-pressed="false">Courir</button></div>
-<dialog id="garage" aria-label="Choisir une voiture"><h2>Tu prends laquelle ?</h2><div><button data-car="mx5"><img alt=""><b>Mazda MX-5</b><small>Cabriolet, légère et joueuse</small></button><button data-car="gr"><img alt=""><b>Toyota GR Corolla</b><small>Plus rapide, accroche mieux</small></button></div><button id="nocar">Rester à pied</button></dialog>
+<dialog id="garage" aria-label="Choisir une voiture"><h2>Tu prends laquelle ?</h2><div><button data-car="mx5"><img alt=""><b>Mazda MX-5</b><small>Cabriolet, légère et joueuse</small></button><button data-car="gr"><img alt=""><b>Toyota GR Corolla</b><small>Plus rapide, accroche mieux</small></button><button data-car="moto"><img alt=""><b>Moto</b><small>Penche dans les virages, très rapide</small></button></div><button id="nocar">Rester à pied</button></dialog>
 <dialog id="settings" aria-label="Réglages"><h2>Réglages</h2>
   <label>Sensibilité de la caméra<input type="range" min=".5" max="2" step=".1" data-set="sens"></label>
   <label>Distance de la caméra<select data-set="dist"><option value="0">Proche</option><option value="1">Normale</option><option value="2">Loin</option></select></label>
@@ -53,7 +53,7 @@ addEventListener('error', e => { if (/^(SCRIPT|LINK)$/.test(e.target?.tagName) &
   <form><input id="q" type="search" placeholder="Une adresse, un café, une rue" autocomplete="off" aria-label="Chercher un lieu"><button type="button" id="close">Fermer</button></form>
   <ul id="list"></ul>
 </dialog>
-<footer><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>, <a href="https://overturemaps.org">Overture Maps</a>, Foursquare, Brisbane City Council, State of Queensland (relief, adresses, CC BY 4.0). Façades en partie imaginées</footer>
+<footer><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>, <a href="https://overturemaps.org">Overture Maps</a>, Foursquare, Brisbane City Council, State of Queensland (relief, adresses, CC BY 4.0). Façades en partie imaginées. <a href="credits.html">Crédits</a></footer>
 <div id="load"><h1>Brisbane en 3D</h1><p id="msg">Chargement du quartier de Felix Street</p></div>
 <script type="module" src="main.js"></script>
 </body></html>

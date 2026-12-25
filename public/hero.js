@@ -43,6 +43,11 @@ export function makeHero(look = {}) {
     const e = k => 1 - exp(-dt * k); mv += (clamp(speed / 1.3, 0, 1) - mv) * e(9); run += (clamp((speed - 2.2) / 3.2, 0, 1) - run) * e(6); air += ((up > .02 ? 1 : 0) - air) * e(14); lean += (clamp(turn, -1, 1) * run * .16 - lean) * e(6);
     ph += dt * speed / mixv(1.05 + .28 * min(1.6, speed), 3.0, run) * 2 * PI; stance(S, { ph, mv, run, air, lean, T });
   };
+  // riding: leaning on the tank, hands on the bars, knees against it; k: 0 rolling .. 1 stopped with a foot on the ground
+  root.ride = (steer = 0, k = 0) => {
+    const { hips, spine, chest, head, J } = S; hips.position.set(0, .93, 0); hips.rotation.set(.40, 0, 0); spine.rotation.set(.12, 0, 0); chest.rotation.set(.06, 0, 0); head.rotation.set(-.42, clamp(-steer, -.5, .5), 0);
+    for (const s of [-1, 1]) { const j = J[s], d = s > 0 ? k : 0; j.hp.rotation.set(-1.55 + 1.02 * d, 0, s * (.30 + .06 * d)); j.kn.rotation.x = 1.72 - 1.55 * d; j.an.rotation.set(-.30 + .22 * d, 0, 0); j.sh.rotation.set(-1.42, 0, s * .30); j.el.rotation.set(-.30, 0, -s * .16); }
+  };
   root.userData.hero = true; root.J = S.J; root.pose(0, 0, 0); return root;
 }
 // the same movements, stored for the crowd

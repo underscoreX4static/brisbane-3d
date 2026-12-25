@@ -1,0 +1,12 @@
+/* the car park and the button for what is in reach */
+#ctx{position:fixed;left:50%;bottom:calc(112px + var(--safe-b));transform:translateX(-50%);background:var(--hot);color:#fff;font-weight:700;white-space:nowrap;z-index:1}
+#parkui{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:16px 16px calc(20px + var(--safe-b));color:#fff;touch-action:none;text-shadow:0 1px 6px #000}
+#parkui p{position:absolute;top:calc(16px + var(--safe-t));margin:0;font-weight:600}#parkui strong{font-size:30px;line-height:1.1}#parkui div{display:flex;gap:10px}#parkui button{font-weight:700;text-shadow:none;color:var(--ink)}#parkui [data-a=take]{background:var(--hot);color:#fff;padding:0 26px}#parkui [data-a=prev],#parkui [data-a=next]{font-size:26px;width:56px;justify-content:center;padding:0 0 4px}
+#parkui [data-a=walk]{background:none;box-shadow:none;color:#fff;text-shadow:0 1px 6px #000}
+.inroom header:not(#phone *),.inroom nav,.inroom #tools,.inroom #score,.inroom #aim,.inroom:not(.parkdrive) #arrows,.inroom #labels,.inroom #tags,.inroom:not(.parkdrive) #stick,.inroom #acts,.inroom:not(.parkdrive) #pedals,.inroom:not(.parkdrive) #dash,.inroom #route,.inroom footer,.inroom #ctx,.inroom #ask{display:none!important}
+#parkui small{font-size:15px;opacity:.85;margin-top:-6px}#parkui button[hidden]{display:none}
+.parkdrive #parkui{pointer-events:none;justify-content:flex-start;padding-top:calc(16px + var(--safe-t))}.parkdrive #parkui :is(strong,small,.pick,[data-a=walk]){display:none}.parkdrive #parkui p{position:static}.parkdrive #parkui [data-a=park]{pointer-events:auto;background:var(--hot);color:#fff;padding:0 26px;font-size:18px;min-height:52px}
+.inroom:not(.parkdrive) #parkui [data-a=park]{display:none}.parkdrive #stick,.parkdrive #pedals,.parkdrive #arrows,.parkdrive #dash{z-index:2}#parkui{z-index:1}
+#garage>div{max-height:min(62dvh,520px);overflow-y:auto}#garage>div:has([data-car]){grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.ride #tools,.ride #jump,.ride #run{display:none!important}
+@media(max-height:520px){#ctx{bottom:72px}#parkui{gap:6px;padding-bottom:12px}#parkui strong,#parkui small,#parkui [data-a=walk]{position:absolute}#parkui strong{font-size:26px;left:calc(20px + var(--safe-l,0px));top:14px}#parkui small{left:calc(20px + var(--safe-l,0px));top:48px;margin:0}#parkui [data-a=walk]{right:calc(12px + var(--safe-r,0px));top:8px}#parkui p{top:18px}}
