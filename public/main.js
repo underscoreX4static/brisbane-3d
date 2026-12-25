@@ -165,9 +165,9 @@ function buildBuildings() {
   solidAt = (x, z) => [...polysAt.at(x, z)].find(o => o.c !== 'roof' && inPoly(o, x, z));
   const level = o => { if (o.g !== undefined) return o.g; const mx = (o.box[0] + o.box[2]) / 2, mz = (o.box[1] + o.box[3]) / 2, u = o.m && [...polysAt.at(mx, mz)].find(q => q !== o && !q.m && inPoly(q, mx, mz)); if (u) { o.lo = level(u); return o.g = o.lo; } let s = 0, lo = 1e9; for (let i = 0; i < o.p.length; i += 2) { const h = groundY(o.p[i], o.p[i + 1]); s += h; lo = min(lo, h); } o.lo = lo; return o.g = s / (o.p.length / 2); };
   const hand = new Set(Object.values(HAND).map(([x, z, y]) => D.b.find(o => abs(o.y - y) < 1 && inPoly(o, x, z)))), wfp = D.b.find(o => o.n === 'Waterfront Place');
-  for (const k in MARY) hand.add(findMary(D, MARY[k]));
+  const old = new Set(Object.values(MARY).map(q => findMary(D, q))); for (const o of old) hand.add(o);
   for (const o of D.b) {
-    if (hand.has(o)) { if (o.c !== 'roof') for (const r of [o.p, ...(o.h || [])]) for (let i = 0; i < r.length; i += 2) { const j = (i + 2) % r.length; walls.add(r[i], r[i + 1], r[j], r[j + 1], { s: [r[i], r[i + 1], r[j], r[j + 1]], y: o.y + level(o), hand: 1 }); } if (o.n) places.push({ n: o.n, c: 'building', x: (o.box[0] + o.box[2]) / 2, z: (o.box[1] + o.box[3]) / 2, top: o.y, r: 15, big: o.y > 40 }); continue; }
+    if (hand.has(o)) { if (o.c !== 'roof') for (const r of [o.p, ...(o.h || [])]) for (let i = 0; i < r.length; i += 2) { const j = (i + 2) % r.length; walls.add(r[i], r[i + 1], r[j], r[j + 1], { s: [r[i], r[i + 1], r[j], r[j + 1]], y: o.y + level(o), hand: 1, shops: old.has(o) }); } if (o.n) places.push({ n: o.n, c: 'building', x: (o.box[0] + o.box[2]) / 2, z: (o.box[1] + o.box[3]) / 2, top: o.y, r: 15, big: o.y > 40 }); continue; }
     const fo = FACADE[o.n] || (wfp && o.c === 'commercial' && o.y > 140 && hypot((o.box[0] + o.box[2]) / 2 - 42, (o.box[1] + o.box[3]) / 2 + 23) < 32 ? FACADE['Waterfront Place'] : null);
     const [bx, bz, cx, cz] = o.box, mx = (bx + cx) / 2, mz = (bz + cz) / 2, k = floor(mx / 220) + ',' + floor(mz / 220), g = cells.get(k) || cells.set(k, new Geo(K)).get(k);
     const G = level(o), base = o.m || 0, H = o.y, roof = o.c === 'roof', st = roof ? -1 : fo ? fo[0] : styleOf(o), sd = hash(o.s + 5), pick = a => a[floor(hash(o.s + 2) * a.length)];

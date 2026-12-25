@@ -37,6 +37,7 @@ Pas d'étape de compilation : `public/` est le site tel quel. three.js est charg
 | `public/parking.js` | Parking souterrain |
 | `public/inside.js` | Lieux où l'on entre : marche, caméra, comptoirs, sac, portes dans la rue |
 | `public/ezymart.js` | Intérieur des EzyMart et arrière-boutique (inventés) |
+| `public/mary.js` | Mary Street : façades classées, arbres, tours de Queen's Wharf et Sky Deck |
 | `public/star.js` | The Star : entrée sur George Street et salle de casino (inventées) |
 | `public/pompette.js` | Le restaurant Pompette, dans The Star (plan, carte et prix inventés) |
 | `public/fuel.js` | Essence : réservoir par voiture, jauge, deux stations inventées |
