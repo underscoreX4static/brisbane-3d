@@ -3,14 +3,15 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 import { col, clamp, Geo, pbr } from './kit.js';
 const { sin, cos, max, min, abs, PI, hypot, exp } = Math;
 
-const SKIN = '#c98f6c', HAIR = '#2a1f18', JACKET = '#2b3440', SHIRT = '#d9d4c8', JEAN = '#3d4d63', SHOE = '#ece9e2', SOLE = '#c9c4b8';
+const SKIN = '#c98f6c', SHIRT = '#d9d4c8', SHOE = '#ece9e2', SOLE = '#c9c4b8';
 const cloth = pbr({ roughness: .86 }), skin = pbr({ roughness: .55 });
 // a limb: rounded tube from y=0 down to y=-L, radius a at the top and b at the bottom
 const limb = (g, L, a, b, c, sx = 1, sz = 1, bulge = 0) => { const P = []; for (let i = 0; i <= 4; i++) { const t = i / 4 * PI / 2; P.push([b * sin(t), -L - b * cos(t) * .6]); } for (let i = 1; i < 6; i++) { const t = i / 6; P.push([b + (a - b) * t + bulge * sin(PI * t), -L + L * t]); } for (let i = 0; i <= 4; i++) { const t = i / 4 * PI / 2; P.push([a * cos(t), a * sin(t) * .7]); } return g.add(new THREE.LatheGeometry(P.map(p => new THREE.Vector2(max(1e-4, p[0]), p[1])), 14).scale(sx, 1, sz), col(c)); };
 const mesh = (g, m = cloth) => { const o = new THREE.Mesh(g.build(), m); o.castShadow = o.receiveShadow = true; return o; };
 const joint = (parent, x, y, z) => { const o = new THREE.Group(); o.position.set(x, y, z); parent.add(o); return o; };
 
-export function makeHero() {
+export function makeHero(look = {}) {
+  const JACKET = look.jacket || '#2b3440', JEAN = look.jean || '#3d4d63', HAIR = look.hair || '#2a1f18';
   const root = new THREE.Group(), hips = joint(root, 0, .93, 0), spine = joint(hips, 0, .06, 0), chest = joint(spine, 0, .22, 0), head = joint(chest, 0, .335, .005), J = {};
   const ring = (g, rows, c) => g.add(new THREE.LatheGeometry(rows.map(([r, y]) => new THREE.Vector2(r, y)), 20).scale(1, 1, .64), col(c));
   let g = new Geo(); ring(g, [[.001, -.10], [.10, -.09], [.150, -.03], [.158, .04], [.150, .11], [.001, .12]], JEAN); ring(g, [[.153, .075], [.157, .08], [.157, .11], [.150, .115]], '#241a14'); hips.add(mesh(g));

@@ -1,0 +1,10 @@
+{
+  // Un seul Worker sert le site (public/) et le monde partagé (server/index.js).
+  "name": "brisbane-3d",
+  "main": "server/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "durable_objects": { "bindings": [{ "name": "WORLD", "class_name": "World" }] },
+  // new_sqlite_classes : le seul stockage disponible sur l'offre gratuite de Cloudflare
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["World"] }]
+}
