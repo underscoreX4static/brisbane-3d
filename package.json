@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "test": "node tests/online.mjs"
+    "test": "node tests/rules.mjs && node tests/online.mjs"
   },
   "devDependencies": {
     "three": "0.170.0",

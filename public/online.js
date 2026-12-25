@@ -27,7 +27,9 @@ export async function start(city) {
   setInterval(() => { if (ws?.readyState !== 1) return; const at = performance.now(), s = ws; s.send('ping'); setTimeout(() => { if (s === ws && alive < at && s.readyState === 1 && !document.hidden) { s.onclose({ code: 1006 }); s.close(); } }, 8000); }, 25000);      // a phone that changes network can keep a dead connection open
   addEventListener('visibilitychange', () => { if (!document.hidden && !stopped && (token || draft) && ws?.readyState > 1) { wait = 1000; connect(); } });
   const VERSION = document.querySelector('base')?.dataset.version, fresh = el('button', { id: 'fresh', hidden: true, onclick: () => location.reload() }, 'Nouvelle version, toucher pour recharger'); document.body.append(fresh);
+  let calls = 0; const waiting = new Map(); online.call = m => new Promise(ok => { if (!id || ws?.readyState !== 1) return ok(null); const r = ++calls; waiting.set(r, ok); say({ ...m, r }); setTimeout(() => { if (waiting.delete(r)) ok(null); }, 8000); });      // a question to the server and its answer, null when it does not come
   const HEAR = {
+    cash(m) { if (mine) mine.inv.jetons = m.m; waiting.get(m.r)?.(m); waiting.delete(m.r); changed(); },
     welcome(m) {
       if (VERSION && m.v && m.v !== VERSION) fresh.hidden = false; const back = !first && performance.now() - lostAt < 15000;
       id = m.id; wait = 1000; if (m.token) { token = m.token; keep.set(token); } draft = null; for (const p of m.players) join(p); taken.clear(); for (const [k, ms] of m.taken) taken.set(k, performance.now() + ms); sent = null;
@@ -38,7 +40,7 @@ export async function start(city) {
     in(m) { const fresh = !players.has(m.o.id); join(m.o); if (fresh) tip(`${m.o.name} arrive en ville`); badge(); setTimeout(() => tellCars(), 400); }, out(m) { const p = players.get(m.i); if (p) tip(`${p.name} est parti`); drop(m.i); badge(); },
     s(m) { const p = players.get(m.i); if (p) heardAt(p, m.p); }, x(m) { const p = players.get(m.i); if (p) for (const f of heard.get(m.k) ?? []) try { f(m.d, p); } catch (e) { console.info('message ignoré', m.k, e); } },
     open(m) { tip(`${m.by} t’a ouvert ${m.name}. Tu peux y revenir quand tu veux.`, 8000); }, opened(m) { tip(`Tu as fait entrer ${m.to} : ${m.name}`, 6000); },
-    taken(m) { taken.set(m.id, performance.now() + m.ms); }, got(m) { tip(m.k === 'ibis' ? `Ibis doré, ${m.n} sur ${m.of}` : `+${m.n} jetons`, 3000); },
+    taken(m) { taken.set(m.id, performance.now() + m.ms); }, got(m) { tip(m.k === 'ibis' ? `Ibis doré, ${m.n} sur ${m.of}` : `+${m.n} $`, 3000); },
   };
   const changed = () => { for (const f of heard.get('change') ?? []) f(); }, hear = m => { HEAR[m.t]?.(m); if (['welcome', 'me', 'in', 'out'].includes(m.t)) changed(); };
 
@@ -147,7 +149,7 @@ export async function start(city) {
   const copy = async (s, done) => { try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ url: s }); else { await navigator.clipboard.writeText(s); tip(done); crew.close(); } } catch (e) { if (e.name !== 'AbortError') prompt('Copie ce lien', s); } };
   function home() {
     const list = (...x) => el('ul', {}, ...x), others = [...players.values()], p = (s) => el('p', {}, s);
-    crew.replaceChildren(el('h2', {}, mine.name), p(`${mine.inv.jetons ?? 0} jetons, ${mine.ibis.length} ibis dorés sur ${world.ibis.length}`),
+    crew.replaceChildren(el('h2', {}, mine.name), p(`${city.money?.text() ?? 0} en poche, ${mine.ibis.length} ibis dorés sur ${world.ibis.length}`),
       el('h3', {}, 'En ville maintenant'), others.length ? list(...others.map(o => row(o.name, o.role === 'joueur' ? 'Joueur' : 'Pilote', button('Rejoindre', () => { joinFriend(o); crew.close(); })))) : p('Personne d’autre pour l’instant.'), button('Inviter un pote', () => copy(location.origin + location.pathname + (code ? `#invite=${encodeURIComponent(code)}` : ''), 'Lien copié'), 'go'),
       el('h3', {}, 'Planques'), list(...mine.hide.map(h => row(h.n, 'À toi', button('Y aller', () => { teleport(h.x, h.y, h.z, h.h); crew.close(); }), button('Retirer', () => say({ t: 'unhide', id: h.id })))), ...mine.guest.map(h => row(h.n, `Planque de ${h.of}`, button('Y aller', () => { teleport(h.x, h.y, h.z, h.h); crew.close(); })))));
     if (mine.hide.length < 3) { const n = el('input', { type: 'text', maxLength: 24, placeholder: 'Nom de la planque', autocomplete: 'off' }); n.setAttribute('aria-label', 'Nom de la planque'); crew.append(el('form', { onsubmit: e => { e.preventDefault(); if (me.car || city.view.sky) { err.textContent = 'Descends d’abord dans la rue, à pied.'; return; } tellNow(); say({ t: 'hide', n: n.value }); } }, n, el('button', { className: 'go' }, 'Planque ici, où je suis'), err), el('p', { style: 'margin-top:12px' }, 'Personne ne voit tes planques, sauf les potes que tu y amènes. Évite de donner ta vraie adresse.')); }
