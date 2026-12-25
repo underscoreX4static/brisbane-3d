@@ -3,7 +3,7 @@
 import { leanOf } from './moto.js';
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { col, clamp, Geo, pbr } from './kit.js';
-import { makeHero } from './hero.js';
+import { character as makeHero } from './who.js';
 const { hypot, sin, cos, atan2, min, max, abs, PI, round } = Math;
 const JACKETS = ['#2b3440', '#b3261e', '#1f5fa8', '#2f7d4f', '#e3a81c', '#7a3f8f', '#e9e4d8', '#d9578a'], GOLD = '#d4a017', KEY = 'brisbane.token', LATE = 160;
 const el = (t, p = {}, ...kids) => { const e = Object.assign(document.createElement(t), p); e.append(...kids); return e; };
