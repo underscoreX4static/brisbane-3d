@@ -24,6 +24,8 @@ Pas d'étape de compilation : `public/` est le site tel quel. three.js est charg
 | `public/relief.json` | Relief du sol, grille de 5 m |
 | `pipeline/ov.py` | Télécharge les données Overture Maps (`python pipeline/ov.py buildings/building`, etc.) |
 | `pipeline/build.py` | Fabrique `public/city.json` |
+| `public/places.json` | Vrais commerces, services et monuments du centre (voir plus bas) |
+| `pipeline/places_fetch.sh`, `places.py`, `places_kinds.py` | Fabriquent `public/places.json` |
 | `pipeline/relief.py` | Pose le relief et corrige les hauteurs avec les mesures laser |
 | `tests/shot.cjs` | Captures d'écran automatiques (Playwright) |
 
@@ -36,3 +38,16 @@ Rues, contours des bâtiments et noms des lieux viennent des données ouvertes. 
 © les contributeurs [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL) et [Overture Maps Foundation](https://overturemaps.org).
 
 Relief et hauteurs : © State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development), CC BY 4.0, mesures de mai 2025, données adaptées.
+
+## Les vrais lieux : `public/places.json`
+
+Même origine et mêmes axes que `city.json`. La hauteur du sol n'y est pas : utiliser `groundY(x, z)`.
+
+- `places` : `n` nom, `k` type (clé de `kinds`), `b` enseigne (clé de `brands`), `x`, `z`, `r` importance (1 = repère visible de loin, 4 = petite boutique), `src` source, `v: 1` si le lieu vient d'un registre officiel.
+- Avec une devanture : `a` est la rotation Y à donner à un plan three.js pour qu'il regarde la rue, `w` la largeur en mètres, et `x`, `z` le milieu de la devanture sur le mur.
+- `in: 1` : le lieu est dans un centre commercial ou en étage, sans devanture sur la rue.
+- `kinds` et `brands` : libellé, couleurs d'enseigne et accessoires à dessiner. Les couleurs des enseignes sont approchées à la main, aucun logo n'est copié.
+- `stops` : arrêts de bus, avec leur nom et leur numéro.
+- `attribution` : à afficher dans la page.
+
+Pour refaire le fichier : `sh pipeline/places_fetch.sh && python3 pipeline/places.py`. Les bureaux, les artisans et les activités à domicile sont écartés.

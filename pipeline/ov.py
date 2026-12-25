@@ -2,7 +2,7 @@ import sys,os,json,re,urllib.request,urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 import pyarrow.parquet as pq, pyarrow.fs as fs, pyarrow as pa
 from shapely import wkb
-REL='2026-12-16.0'; W,S,E,N=153.0210,-27.4790,153.0400,-27.4610
+REL='2026-12-16.0'; W,S,E,N=map(float,os.environ.get('BBOX','153.0210,-27.4790,153.0400,-27.4610').split(','))
 os.makedirs('data',exist_ok=True); theme,typ=sys.argv[1].split('/')
 s3=fs.S3FileSystem(anonymous=True,region='us-west-2',proxy_options=os.environ.get('HTTPS_PROXY'))
 base=f'overturemaps-us-west-2/release/{REL}/theme={theme}/type={typ}/'
