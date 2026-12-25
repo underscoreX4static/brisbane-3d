@@ -13,6 +13,8 @@ export function start(city) {
     keys: () => Object.keys(ALL).filter(k => city.online?.owns ? city.online.owns(k) : true), busy: k => city.online?.lentTo?.(k) || '',
     load: k => garage[k] ? Promise.resolve(garage[k]) : loadCar(k).then(c => { if (!garage[k]) { c.visible = false; c.position.set(0, -50, 0); scene.add(c); garage[k] = c; } return garage[k]; }),
     enter, near: [], room: null,
+    // the same car again for somebody else, sharing its geometry
+    copy(src) { const c = src.clone(true); c.shell = c.children[src.children.indexOf(src.body)]; c.rims = src.wheels.map(w => c.children[src.children.indexOf(w)]); c.S = src.S; for (const o of [...c.shell.children]) if (o.userData.hero) c.shell.remove(o); scene.add(c); return c; },
   };
   const box = $('garage').querySelector('div'); for (const k in CARS) { const b = document.createElement('button'), i = new Image(); b.dataset.car = k; i.alt = ''; i.loading = 'lazy'; i.src = new URL(`car-${k}.jpg`, import.meta.url); b.append(i, Object.assign(document.createElement('b'), { textContent: CARS[k].name }), Object.assign(document.createElement('small'), { textContent: CARS[k].sub })); b.onclick = () => { $('garage').close(); city.enterCar(k); }; box.append(b); }
 
