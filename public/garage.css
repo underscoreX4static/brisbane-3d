@@ -33,3 +33,10 @@
 .attable :is(#inout,#inact){visibility:hidden}
 #table .bar .pick{outline:3px solid #ffd76a;background:#0b0c0eb0;color:#fff}#table .sum:empty{display:none}#table.poker .bar button{white-space:nowrap}#table.poker .bet{min-width:0}#table .up{background:#ffd76a}#table .step{width:50px;padding:0;font-size:26px}
 #table .plate{display:flex;flex-direction:column;align-items:center;line-height:1.15;padding:4px 12px;border-radius:12px;background:#0b0c0eb0;font-size:15px}#table .plate i{font-style:normal;color:#ffd76a}#table .plate i:empty{display:none}#table .plate small{font-size:13px;font-weight:600;opacity:.85}
+/* the friends in the city, and the ride with the driver */
+#crewtags{position:fixed;inset:0;overflow:hidden;pointer-events:none}#crewtags[hidden],.cine #crewtags{display:none}#crewtags span{position:absolute;left:0;top:0;padding:3px 10px;border-radius:12px;background:#ffd34a;color:#17181b;font-size:14px;font-weight:700;white-space:nowrap}#crewtags span[hidden]{display:none}
+#fare{position:fixed;left:0;right:0;bottom:calc(16px + var(--safe-b));display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;z-index:1;pointer-events:none}#fare[hidden]{display:none}#fare p{margin:0;font-size:18px;font-weight:700;text-shadow:0 1px 5px #000}#fare div{display:flex;gap:8px}#fare button{pointer-events:auto;font-weight:700;color:var(--ink)}#fare .hot{background:var(--hot);color:#fff}#fare button[hidden]{display:none}
+.fare :is(#stick,#acts,#tools,#ctx,#pedals,#jump,#run,#drive){display:none!important}
+#trip{width:min(420px,calc(100% - 24px))}#trip button{display:flex;width:100%;justify-content:space-between;align-items:center;margin-top:8px;font-weight:700;min-height:52px}#trip small{opacity:.7}
+.fare footer{visibility:hidden}#fare button{white-space:nowrap}@media(max-width:480px){#fare div{gap:6px}#fare button{padding:0 13px;font-size:15px}}
+#trip{height:max-content}

@@ -8,7 +8,7 @@ const MAX_ONLINE = 24, MAX_PLAYERS = 500, MAX_HIDEOUTS = 3, NEAR = 6, PICK = 6, 
 /* The three characters. One player at a time has each; the driver is the one who owns cars ('pilote'). First names are never written here:
    the Worker's CAST secret may hold them, {"chauffeur":"…"}, and they are only sent when an INVITE code protects the city. */
 const CAST = ['chauffeur', 'serveur', 'epicier'], roleOf = who => who === 'chauffeur' ? 'pilote' : 'joueur', KEPT = 3 * 86400e3;
-const TOPICS = new Set(['ball', 'shot', 'hit', 'stow', 'cars']), CAR = /^[a-z0-9]{1,12}$/, SCOOTER = 'lime';
+const TOPICS = new Set(['ball', 'shot', 'hit', 'stow', 'cars']), CAR = /^[a-z0-9]{1,12}$/, SCOOTER = 'lime', TAXI = 'uber';
 const LOOKS = { jacket: /^#[0-9a-f]{6}$/i, jean: /^#[0-9a-f]{6}$/i, hair: /^#[0-9a-f]{6}$/i };
 const num = v => typeof v === 'number' && Number.isFinite(v), dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const text = (v, n) => String(v ?? '').replace(/[\p{C}<>]/gu, '').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -111,14 +111,14 @@ export class World extends DurableObject {
     if (now - o.at < 1000) return; o.at = now; this.together(o); if (now - (o.saved ?? 0) > 60e3) { o.saved = now; this.save(o); }
   }
   /* Cars belong to a Pilote. Anyone else drives one only while its owner lends it; e-scooters are for everyone. */
-  may(o, k) { return !k || k === SCOOTER || (o.data.role === 'pilote' ? !o.data.lent?.[k] : o.data.loan?.car === k); }
+  may(o, k) { return !k || k === SCOOTER || k === TAXI || (o.data.role === 'pilote' ? !o.data.lent?.[k] : o.data.loan?.car === k); }
   person(id) { const o = this.live.get(id); if (o) return o; const d = this.load(id); return d && { id, ...d }; }
   /* Play money: whole dollars. For now a player may create as much as they like ('add'); the games are decided here. */
   money(o) { return o.data.inv.jetons ?? 0; }
   gain(o, n) { o.data.inv.jetons = Math.max(0, Math.min(RICH, this.money(o) + n)); }
   tellMine(o) { if (o.ws) this.send(o.ws, this.mine(o)); }
   ask(o, m) {
-    const q = this.live.get(m.to), no = why => this.send(o.ws, { t: 'cant', why }); if (typeof m.car !== 'string' || !CAR.test(m.car) || m.car === SCOOTER || o.data.role === 'pilote') return; if (!q || q.data.role !== 'pilote') return no('away'); if (o.data.loan) return no('one'); if (q.data.lent?.[m.car]) return no('lent');
+    const q = this.live.get(m.to), no = why => this.send(o.ws, { t: 'cant', why }); if (typeof m.car !== 'string' || !CAR.test(m.car) || m.car === SCOOTER || m.car === TAXI || o.data.role === 'pilote') return; if (!q || q.data.role !== 'pilote') return no('away'); if (o.data.loan) return no('one'); if (q.data.lent?.[m.car]) return no('lent');
     o.data.asked = { of: q.id, car: m.car }; this.save(o); this.send(q.ws, { t: 'ask', i: o.id, name: o.name, car: m.car });
   }
   lend(o, m) {

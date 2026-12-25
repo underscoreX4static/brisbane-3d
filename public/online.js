@@ -16,7 +16,7 @@ export async function start(city) {
   document.head.append(el('link', { rel: 'stylesheet', href: 'online.css' }));
 
   /* ---------- connection ---------- */
-  const players = new Map(), heard = new Map(), taken = new Map(); let ws, id = null, mine = null, token = keep.get(), draft = null, wait = 1000, retry, stopped = false, code = null, first = true, lostAt = -1e9, alive = 0;
+  const UBER = 'm4', players = new Map(), heard = new Map(), taken = new Map(); let ws, id = null, mine = null, token = keep.get(), draft = null, wait = 1000, retry, stopped = false, code = null, first = true, lostAt = -1e9, alive = 0;
   const online = city.online = { players, get id() { return id; }, get me() { return mine; }, on: (k, f) => { (heard.get(k) ?? heard.set(k, []).get(k)).push(f); }, send: (k, d) => say({ t: 'x', k, d }) };
   const say = m => { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); };
   { const h = new URLSearchParams(location.hash.slice(1)); if (h.has('invite')) code = h.get('invite'); if (h.has('perso')) { token = h.get('perso'); keep.set(token); } if (h.has('invite') || h.has('perso')) history.replaceState(null, '', location.pathname + location.search); }
@@ -54,7 +54,7 @@ export async function start(city) {
   function heardAt(p, s) { const now = performance.now(), l = p.q.at(-1); if (l && (now - l.at > 1000 || hypot(s[0] - l.s[0], s[2] - l.s[2]) > 40)) p.q = hypot(s[0] - l.s[0], s[2] - l.s[2]) > 40 ? [] : [{ at: now - 100, s: l.s }]; p.q.push({ at: now, s }); if (p.q.length > 12) p.q.shift(); }
   function drop(k) { const p = players.get(k); if (!p) return; p.body.removeFromParent(); for (const c in p.cars) scene.remove(p.cars[c]); p.lime?.removeFromParent(); p.tag.remove(); players.delete(k); }
   function carOf(p, k) {                             // same model as in the garage, sharing its geometry
-    if (p.cars[k]) return p.cars[k]; const src = city.garage[k]; if (!src) { if (F.all[k]) F.load(k).catch(() => 0); return null; } const c = src.clone(true); c.shell = c.children[src.children.indexOf(src.body)]; c.rims = src.wheels.map(w => c.children[src.children.indexOf(w)]); c.S = src.S; c.visible = true; for (const o of [...c.shell.children]) if (o.userData.hero) c.shell.remove(o); scene.add(c); return p.cars[k] = c;
+    if (p.cars[k]) return p.cars[k]; const model = k === 'uber' ? UBER : k, src = city.garage[model]; if (!src) { if (F.all[model]) F.load(model).catch(() => 0); return null; } const c = p.cars[k] = F.copy(src); c.visible = true; return c;
   }
   function show(p, dt, T) {
     const now = performance.now() - LATE, q = p.q; if (!q.length) return; while (q.length > 2 && q[1].at <= now) q.shift(); const a = q[0], b = q[1] ?? a, t = b === a ? 1 : clamp((now - a.at) / (b.at - a.at || 1), 0, 1), L = i => a.s[i] + (b.s[i] - a.s[i]) * t;
@@ -74,7 +74,7 @@ export async function start(city) {
   /* ---------- where I am ---------- */
   let sent = null, sentAt = 0;
   function tell(now) {
-    if (!id || city.room || now - sentAt < 100) return; const car = me.car || (me.ride ? 'lime' : ''), d = city.drive, r = v => Math.round(v * 100) / 100, s = [r(me.x), r(me.y), r(me.z), r(me.car ? d.h : (me.face ?? me.yaw) + PI), r(me.car ? d.v : me.sp), car, r(me.car ? 0 : me.jy), r(me.car ? d.steer : 0)];
+    if (!id || city.room || now - sentAt < 100) return; const q = me.fare, car = me.car || (q ? 'uber' : me.ride ? 'lime' : ''), d = city.drive, r = v => Math.round(v * 100) / 100, s = [r(me.x), r(me.y), r(me.z), r(me.car ? d.h : q ? PI / 2 - q.a : (me.face ?? me.yaw) + PI), r(me.car ? d.v : q ? q.v : me.sp), car, r(me.car ? 0 : me.jy), r(me.car ? d.steer : 0)];
     if (sent && s.every((v, i) => typeof v === 'string' ? v === sent[i] : abs(v - sent[i]) < .015)) return; sent = s; sentAt = now; say({ t: 's', p: s });
   }
   function teleport(x, y, z, h) { if (me.car) city.leaveCar(true); if (city.route.path) document.getElementById('stop').click(); for (let k = 0; k < 8 && [...players.values()].some(p => hypot(p.x - x, p.z - z) < .9); k++) { const a = x + sin(k * .785) * 1.4, b = z + cos(k * .785) * 1.4; if (!city.solidAt(a, b) && !city.wet(a, b) && ![...players.values()].some(p => hypot(p.x - a, p.z - b) < .9)) { x = a; z = b; } } me.x = x; me.z = z; me.y = me.ty = city.height(x, z, y); F.ride(false); me.vx = me.vz = me.vy = me.jy = me.sp = 0; if (h !== undefined) { me.face = h - PI; me.yaw = h - PI; } city.setSky(false); }
@@ -146,7 +146,7 @@ export async function start(city) {
   };
   // in front of a door of inside.js: the nearest one to a point, or the only one
   const at = (name, near = [0, 0]) => { const d = (city.inside?.doors ?? []).filter(d => name.test(d.place?.n ?? '')).sort((a, b) => hypot(a.x - near[0], a.z - near[1]) - hypot(b.x - near[0], b.z - near[1]))[0]; if (d) teleport(d.x + d.nx * 1.6, city.height(d.x, d.z, 9), d.z + d.nz * 1.6, atan2(d.nx, d.nz) + PI); };
-  city.cast = k => mine?.who === k || [...players.values()].some(p => p.who === k) ? null : makeHero({ who: k }); online.who = () => mine?.who ?? null;
+  const alone = online.alone = k => mine?.who !== k && ![...players.values()].some(p => p.who === k); online.nameOf = k => cast?.[k]?.n ?? CAST[k].t; city.cast = k => alone(k) ? makeHero({ who: k }) : null; online.who = () => mine?.who ?? null;
   const begin = k => { const c = CAST[k]; if (!c) return; if (city.room) return; c.from(); tip({ chauffeur: 'Choisis ta voiture, puis remonte la rampe.', serveur: 'Ton service commence. The Star est devant toi.', epicier: 'Ton EzyMart est devant toi.' }[k], 6000); };
   function form() {                                  // create or change the character
     const now = mine && id, look = { ...(now ? mine.look : { jacket: JACKETS[Math.floor(Math.random() * JACKETS.length)] }) }; let who = now ? mine.who : null;
@@ -182,5 +182,6 @@ export async function start(city) {
   online.open = () => friends.onclick(); online.enterParking = () => open(places.find(s => s.k === 'parking')) ? enter() : tip('Parking privé. Va à l’entrée avec un pote qui y a sa place.', 6000);
 
   city.hooks.push((dt, T) => { const now = performance.now(); tell(now); if (city.room) return; for (const p of players.values()) show(p, dt, T); items(T, now); nearby(T, now); });
+  import('./friends.js').then(m => m.start(city, online)).catch(e => console.error('friends.js', e));
   badge(); if (token) connect(); else { form(); openCrew(); }
 }
