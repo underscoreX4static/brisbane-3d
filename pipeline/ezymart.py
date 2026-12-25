@@ -3,7 +3,7 @@
 import json, math
 from shapely.geometry import LineString, Point, Polygon
 
-MISSING = [(-403, -29), (-233, 256), (-304, 89), (-44, -148), (-527, -34), (-582, 107)]  # 140 Elizabeth, 42 and 117 Albert, 10 Eagle, Queen St Mall, 181 George
+MISSING = [(-403, -29), (-233, 256), (-304, 89), (-44, -148), (-527, -34), (-582, 107), (-668, 1148)]  # 140 Elizabeth, 42 and 117 Albert, 10 Eagle, Queen St Mall, 181 George, 15 Tribune
 STREETS = {'primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'living_street', 'pedestrian'}
 flat = lambda p: list(zip(p[::2], p[1::2]))
 city, data = json.load(open('public/city.json')), json.load(open('public/places.json'))
