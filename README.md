@@ -2,7 +2,19 @@
 
 Une ville 3D navigable autour de Felix Street, dans le centre de Brisbane : à pied, vue du ciel, ou au volant d'une Mazda MX-5 ou d'une Toyota GR Corolla. Pensée d'abord pour l'iPad mini en paysage.
 
-## Lancer en local
+## Jouer à plusieurs en local
+
+```
+npm install
+npm run dev      # le jeu et le monde partagé sur http://localhost:8787
+npm test         # dans un autre terminal : deux joueurs simulés
+```
+
+Le site et le serveur partagé forment un seul Worker Cloudflare (`wrangler.jsonc`), mis en ligne par `npm run deploy` ou par la liaison GitHub de Cloudflare. Les parties tiennent dans l'offre gratuite. Pour n'accepter que des invités, ajoute un secret `INVITE` au Worker et partage `https://…/#invite=le-code`.
+
+Chaque joueur a un perso, retrouvé grâce à une clé gardée dans son navigateur. Une planque n'est envoyée qu'à son propriétaire et aux potes qu'il y a amenés.
+
+## Lancer en local, seul
 
 ```
 npx serve public
@@ -19,6 +31,10 @@ Pas d'étape de compilation : `public/` est le site tel quel. three.js est charg
 | `public/landmarks.js` | Riparian Plaza, ponts, chantier du Waterfront |
 | `public/hero.js` | Personnage animé et caméras cinéma |
 | `public/cars.js` | Voitures, conduite, son du moteur |
+| `public/online.js` | Potes en direct, planques, lieux à débloquer, loot |
+| `public/parking.js` | Parking souterrain |
+| `public/world.json` | Emplacements du loot, des ibis et des lieux, fabriqués par `node tools/world.cjs` |
+| `server/index.js` | Monde partagé : WebSocket et sauvegarde (Durable Object) |
 | `public/kit.js` | Matières, façades, lumière |
 | `public/city.json` | Rues, bâtiments et lieux de la zone |
 | `public/relief.json` | Relief du sol, grille de 5 m |
