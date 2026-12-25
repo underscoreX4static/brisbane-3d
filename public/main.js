@@ -7,6 +7,7 @@ import { buildLandmarks, FACADE, STORY, night, dot } from './landmarks.js';
 import { makeCars, trafficBody, Drive, Engine } from './cars.js';
 import { makeHero, Cine } from './hero.js';
 import { Play } from './play.js';
+import { buildSigns } from './signs.js';
 
 const $ = id => document.getElementById(id), { hypot, sin, cos, atan2, min, max, abs, PI, floor, round, random, exp } = Math;
 /* ---------- data ---------- */
@@ -14,7 +15,7 @@ async function load() {
   const r = await fetch('city.json'), rd = r.body.getReader(), parts = []; let n = 0;
   if (!r.ok) throw Error('city.json ' + r.status);
   for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; $('msg').textContent = `Quartier de Felix Street, ${(n / 1e6).toFixed(1).replace('.', ',')} Mo reçus`; }
-  const rl = await (await fetch('relief.json')).json(); setRelief(rl);
+  const rl = await (await fetch('relief.json')).json(); setRelief(rl); PL = await (await fetch('places.json')).json();
   const by = {}; for (const x of JSON.parse(await new Blob(parts).text())) (by[x.t] ??= []).push(x);
   return by;
 }
@@ -160,7 +161,7 @@ function buildBuildings() {
   const level = o => { if (o.g !== undefined) return o.g; const mx = (o.box[0] + o.box[2]) / 2, mz = (o.box[1] + o.box[3]) / 2, u = o.m && [...polysAt.at(mx, mz)].find(q => q !== o && !q.m && inPoly(q, mx, mz)); if (u) { o.lo = level(u); return o.g = o.lo; } let s = 0, lo = 1e9; for (let i = 0; i < o.p.length; i += 2) { const h = groundY(o.p[i], o.p[i + 1]); s += h; lo = min(lo, h); } o.lo = lo; return o.g = s / (o.p.length / 2); };
   const hand = new Set(Object.values(HAND).map(([x, z, y]) => D.b.find(o => abs(o.y - y) < 1 && inPoly(o, x, z)))), wfp = D.b.find(o => o.n === 'Waterfront Place');
   for (const o of D.b) {
-    if (hand.has(o)) { if (o.c !== 'roof') for (const r of [o.p, ...(o.h || [])]) for (let i = 0; i < r.length; i += 2) { const j = (i + 2) % r.length; walls.add(r[i], r[i + 1], r[j], r[j + 1], { s: [r[i], r[i + 1], r[j], r[j + 1]], y: o.y }); } if (o.n) places.push({ n: o.n, c: 'building', x: (o.box[0] + o.box[2]) / 2, z: (o.box[1] + o.box[3]) / 2, top: o.y, r: 15, big: o.y > 40 }); continue; }
+    if (hand.has(o)) { if (o.c !== 'roof') for (const r of [o.p, ...(o.h || [])]) for (let i = 0; i < r.length; i += 2) { const j = (i + 2) % r.length; walls.add(r[i], r[i + 1], r[j], r[j + 1], { s: [r[i], r[i + 1], r[j], r[j + 1]], y: o.y, hand: 1 }); } if (o.n) places.push({ n: o.n, c: 'building', x: (o.box[0] + o.box[2]) / 2, z: (o.box[1] + o.box[3]) / 2, top: o.y, r: 15, big: o.y > 40 }); continue; }
     const fo = FACADE[o.n] || (wfp && o.c === 'commercial' && o.y > 140 && hypot((o.box[0] + o.box[2]) / 2 - 42, (o.box[1] + o.box[3]) / 2 + 23) < 32 ? FACADE['Waterfront Place'] : null);
     const [bx, bz, cx, cz] = o.box, mx = (bx + cx) / 2, mz = (bz + cz) / 2, k = floor(mx / 220) + ',' + floor(mz / 220), g = cells.get(k) || cells.set(k, new Geo(K)).get(k);
     const G = level(o), base = o.m || 0, H = o.y, roof = o.c === 'roof', st = roof ? -1 : fo ? fo[0] : styleOf(o), sd = hash(o.s + 5), pick = a => a[floor(hash(o.s + 2) * a.length)];
@@ -173,11 +174,11 @@ function buildBuildings() {
         const j = (i + 2) % r.length, a = r[i], b = r[i + 1], d = r[j], e = r[j + 1], l = hypot(d - a, e - b); if (l < .05) continue;
         const n = [(e - b) / l * sgn, 0, -(d - a) / l * sgn], y0 = base || 0, X = (s, y) => ({ aU: [s, y], aS: sg, aC });
         if (!base && !roof && o.lo < G - .02) g.quad([a, o.lo - .3, b], [d, o.lo - .3, e], [d, G, e], [a, G, b], n, col('#8b867c'), [rs, rs, rs, rs]); g.quad([a, y0 + G, b], [d, y0 + G, e], [d, H + G, e], [a, H + G, b], n, c, [X(u, y0), X(u + l, y0), X(u + l, H), X(u, H)]); u += l;
-        if (base < 2.4 && !roof) walls.add(a, b, d, e, { s: [a, b, d, e], y: H + G });
+        const seg = { s: [a, b, d, e], y: H + G, g: G }; if (base < 2.4 && !roof) walls.add(a, b, d, e, seg);
         if (pitched) { const h = min(4, min(cx - bx, cz - bz) * .3), t = [mx, H + h + G, mz], N = new V3(d - a, 0, e - b).cross(new V3(mx - a, h, mz - b)).normalize(); if (N.y < 0) N.negate(); g.tri([a, H + G, b], [d, H + G, e], t, N.toArray(), col('#8d5a49'), [rs, rs, rs]); }
         if (gr && !hi && l > 6 && hash(o.s + i) < .62 && hypot(a, b) < 620) {       // street awnings
           const px = (a + d) / 2 + n[0] * 2.8, pz = (b + e) / 2 + n[2] * 2.8;
-          if (!solidAt(px, pz) && nearest(px, pz, 11, w => CAR.has(w.c) || w.c === 'pedestrian')) { const A = -atan2(e - b, d - a), kx = (a + d) / 2 + n[0] * 1.25, kz = (b + e) / 2 + n[2] * 1.25; awn.box(kx, 3.62 + G, kz, l - .4, .26, 2.5, col(pick(awC)), A); }
+          if (!solidAt(px, pz) && nearest(px, pz, 11, w => CAR.has(w.c) || w.c === 'pedestrian')) { seg.aw = 1; const A = -atan2(e - b, d - a), kx = (a + d) / 2 + n[0] * 1.25, kz = (b + e) / 2 + n[2] * 1.25; awn.box(kx, 3.62 + G, kz, l - .4, .26, 2.5, col(pick(awC)), A); }
         }
       }
     });
@@ -259,7 +260,7 @@ function traffic(dt, T) {
 
 /* ---------- walking ---------- */
 const me = { x: -2, z: -7, y: PAVE, yaw: 0, pitch: -.08, vx: 0, vz: 0, jy: 0, vy: 0, sp: 0, run: false, cam: 'dos' }, view = { sky: false, dist: 130, tilt: .95, k: 0 }, keys = {}, stick = { x: 0, y: 0 };
-let avatar, beacon, cine, play, wet = () => false;
+let avatar, beacon, cine, play, signs, PL, wet = () => false;
 function deckAt(x, z, y) { let best = null; for (const d of decks.at(x, z)) { const p = project(x, z, d.s); if (p.d > d.w) continue; const h = d.y0 + (d.y1 - d.y0) * p.t; if (h <= y + .9 && h > y - 1.6 && (best === null || h > best)) best = h; } return best; }
 function tryMove(dx, dz) {
   let x = me.x + dx, z = me.z + dz;
@@ -416,14 +417,15 @@ const FR = { restaurant: 'Restaurant', casual_eatery: 'Restaurant', fast_food_re
 const EAT = /convenience|bottle|restaurant|cafe|coffee|bar|pub|eatery|bakery|hotel|food|dessert/, pool = [];
 const ray = (ax, az, bx, bz) => { let best = 1; const n = Math.ceil(hypot(bx - ax, bz - az) / 6), seen = new Set(); for (let i = 0; i <= n; i++) for (const w of walls.at(ax + (bx - ax) * i / n, az + (bz - az) * i / n, 4)) { if (seen.has(w)) continue; seen.add(w); const [cx, cz, dx, dz] = w.s, rx = bx - ax, rz = bz - az, sx = dx - cx, sz = dz - cz, q = rx * sz - rz * sx; if (!q) continue; const t = ((cx - ax) * sz - (cz - az) * sx) / q, u = ((cx - ax) * rz - (cz - az) * rx) / q; if (t > 0 && t < best && u >= 0 && u <= 1) best = t; } return best; };
 function buildPlaces() {
-  for (const l of D.l) { let [x, z] = l.p; if (solidAt(x, z)) { const r = nearest(x, z, 60, w => CAR.has(w.c) || w.c === 'pedestrian'); if (r) { const t = max(0, ray(r.x, r.z, x, z) - .4 / (r.d || 1)); x = r.x + (x - r.x) * t; z = r.z + (z - r.z) * t; } } places.push({ n: l.n, c: l.c, x, z, shop: 1 }); }
+  const known = ['EzyMart', 'BWS', 'LR Sushi-Brisbane CBD', 'LR Sushi', 'Bogarts on Felix'], S = buildSigns({ scene, walls, solidAt, nearest, nodes, ways, deckAt, wet, known, home: front.at(20, 2), carMat: cars.m.material }, PL); signs = S;
+  for (const [k, v] of Object.entries(PL.kinds)) FR[k] = v.label; places.push(...S.list);
   for (let i = 0; i < 26; i++) { const b = document.createElement('button'); b.hidden = true; b.onclick = () => b.it && !b.it.street && go(b.it); $('labels').append(b); pool.push(b); }
 }
 const P3 = new V3();
 let slots = [];
 function chooseLabels() {
   const W = innerWidth, H = innerHeight, c = [], sky = view.k > .5; const test = (o, y, d) => { y += o.top === undefined ? groundY(o.x, o.z) : 0; P3.set(o.x, y, o.z).project(cam); if (P3.z < 1 && abs(P3.x) < .96 && abs(P3.y) < .9) c.push({ o, y, d, sx: (P3.x + 1) / 2 * W, sy: (1 - P3.y) / 2 * H }); };
-  for (const p of places) { const d = hypot(p.x - me.x, p.z - me.z); if (p.shop) { if (sky ? view.dist < 170 && d < view.dist * .9 : d < 60 && d > 3 && ray(me.x, me.z, p.x, p.z) > .96) test(p, sky ? 6 : 4.6, d); } else if (p.big && (sky ? d < view.dist * 3 : false)) test(p, min(p.top, U.uBase.value + 8 + max(0, d - p.r) * U.uCut.value.z) + 4, 40 + d); }
+  for (const p of places) { const d = hypot(p.x - me.x, p.z - me.z); if (p.shop) { if (sky ? (view.dist < 170 || p.r < 2) && d < view.dist * (p.r < 2 ? 1.4 : .9) : !(p.sign && p.r > 1) && d < (me.car ? p.r < 2 ? 260 : p.b ? 130 : p.r < 3 ? 80 : 0 : p.r < 2 ? 90 : 40) && d > 3 && (!p.inn || d < 25) && ray(me.x, me.z, p.x, p.z) > .96) test(p, sky ? 6 : 4.6, d); } else if (p.big && (sky ? d < view.dist * 3 : false)) test(p, min(p.top, U.uBase.value + 8 + max(0, d - p.r) * U.uCut.value.z) + 4, 40 + d); }
   if (sky) for (const s of streets) { const d = hypot(s.x - me.x, s.z - me.z); if (d < view.dist * 1.8 && !ray3(s)) test(s, 1, d * .7); }
   c.sort((a, b) => a.d - b.d); const out = [], bx = []; for (const q of c) { const w = q.o.n.length * 8 + 26, r = [q.sx - w / 2, q.sy - 17, q.sx + w / 2, q.sy + 17]; if (r[0] < 4 || r[2] > W - 4 || r[1] < 104 || r[3] > H - (phone ? 175 : 50) || out.some(o => o.o.n === q.o.n) || bx.some(b => r[0] < b[2] && r[2] > b[0] && r[1] < b[3] && r[3] > b[1])) continue; bx.push(r); out.push(q); if (out.length >= (sky ? 22 : 9)) break; }
   slots = out; pool.forEach((b, i) => { const q = out[i]; b.hidden = !q; if (q && b.it !== q.o) { b.it = q.o; b.textContent = q.o.n; b.className = q.o.street ? 'street' : q.o.big ? 'big' : ''; } });
@@ -500,7 +502,7 @@ async function main(saved) {
     { const [x, z] = front.at(17.5, 14.6), [tx, tz] = front.at(7, 2); me.x = x; me.z = z; me.yaw = atan2(-(tx - x), -(tz - z)); } if (saved?.me) { Object.assign(me, saved.me); view.dist = saved.dist; if (saved.sky) setSky(true); } if (above() < 0) me.y = groundY(me.x, me.z) + PAVE;
     setLook(LOOK[saved?.look] ? saved.look : 'jour'); portraits(); wire(); window.claude?.hot?.snapshot?.(() => ({ me: { x: me.x, y: me.y, z: me.z, yaw: me.yaw }, look, sky: view.sky, dist: view.dist }));
     tip(phone ? innerWidth < innerHeight ? 'Tourne ton téléphone, c’est plus confortable en paysage' : 'Pouce gauche pour marcher, pouce droit pour regarder' : 'ZQSD pour marcher, majuscule pour courir, espace pour sauter, C pour la caméra, F pour la balade auto, E pour conduire', 8000);
-    window.city = { play, drag, groundY, setCam, toggleAuto, wander, jump, cam, avatar, cine, studio, enterCar, leaveCar, drive, garage, pedal, keys, stick, front, cars, chase, me, view, route, places, ways, update, go, setSky, setLook, setAuto, tryMove, plan, solidAt: (x, z) => !!solidAt(x, z), wet: (x, z) => wet(x, z), render: () => renderer.render(scene, cam), info: renderer.info };
+    window.city = { play, signs, drag, groundY, setCam, toggleAuto, wander, jump, cam, avatar, cine, studio, enterCar, leaveCar, drive, garage, pedal, keys, stick, front, cars, chase, me, view, route, places, ways, update, go, setSky, setLook, setAuto, tryMove, plan, solidAt: (x, z) => !!solidAt(x, z), wet: (x, z) => wet(x, z), render: () => renderer.render(scene, cam), info: renderer.info };
     if (!window.__still) requestAnimationFrame(frame); $('load').classList.add('off'); setTimeout(() => $('load').remove(), 700);
   } catch (e) { console.error(e); $('msg').textContent = "Le quartier n'a pas pu se charger. Recharge la page."; }
 }
