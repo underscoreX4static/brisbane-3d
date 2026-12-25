@@ -38,7 +38,8 @@ Pas d'étape de compilation : `public/` est le site tel quel. three.js est charg
 | `public/inside.js` | Lieux où l'on entre : marche, caméra, comptoirs, sac, portes dans la rue |
 | `public/ezymart.js` | Intérieur des EzyMart et arrière-boutique (inventés) |
 | `public/star.js` | The Star : entrée sur George Street et salle de casino (inventées) |
-| `public/fuel.js` | Stations-service |
+| `public/pompette.js` | Le restaurant Pompette, dans The Star (plan, carte et prix inventés) |
+| `public/fuel.js` | Essence : réservoir par voiture, jauge, deux stations inventées |
 | `public/world.json` | Emplacements du loot, des ibis et des lieux, fabriqués par `node tools/world.cjs` |
 | `server/index.js` | Monde partagé : WebSocket et sauvegarde (Durable Object) |
 | `public/kit.js` | Matières, façades, lumière |
