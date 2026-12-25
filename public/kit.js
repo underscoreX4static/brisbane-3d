@@ -75,15 +75,15 @@ export const project = (x, z, s) => { const dx = s[2] - s[0], dz = s[3] - s[1], 
 
 /* ---------- light, sky and shared shader code ---------- */
 export const U = { uTime: { value: 0 }, uNight: { value: 0 }, uSun: { value: new V3(0, 1, 0) }, uSunC: { value: col('#fff') }, uTop: { value: col('#3b78b5') }, uHor: { value: col('#cfe2ea') }, uWalk: { value: 0 }, uCut: { value: new THREE.Vector4(0, 0, 0, 0) }, uBase: { value: 0 },
-  uLit: { value: null }, uLitB: { value: new THREE.Vector4(0, 0, 1, 1) }, uLitOn: { value: 0 }, uEnv: { value: null }, uEnvOn: { value: 0 }, uFog: { value: .00085 }, uCloud: { value: col('#fff') },
+  uLit: { value: null }, uLitB: { value: new THREE.Vector4(0, 0, 1, 1) }, uLitOn: { value: 0 }, uNear: { value: new V3(0, 0, 0) }, uEnv: { value: null }, uEnvOn: { value: 0 }, uFog: { value: .00085 }, uCloud: { value: col('#fff') },
   tAsph: { value: null }, tPave: { value: null }, tBrick: { value: null }, tStone: { value: null }, tConc: { value: null }, tGrass: { value: null } };
 export const LOOK = {
-  jour: { top: '#3a74b8', hor: '#c3d6e4', sun: '#fff0d6', si: 5.0, amb: 3.1, ac: '#c6d6ea', ground: '#a3988a', cloud: '#ffffff', dir: [-.46, .84, -.50], night: 0, exp: .86, fog: .00058 },
-  soir: { top: '#4a639c', hor: '#f2ba8c', sun: '#ffa35c', si: 5.6, amb: 2.6, ac: '#c0b4cc', ground: '#94705c', cloud: '#ffc09a', dir: [-.84, .34, .32], night: .35, exp: .88, fog: .0008 },
+  jour: { top: '#4a7cb4', hor: '#c3d6e4', sun: '#fff0d6', si: 5.0, amb: 3.1, ac: '#c6d6ea', ground: '#a3988a', cloud: '#ffffff', dir: [-.46, .84, -.50], night: 0, exp: .86, fog: .00058 },
+  soir: { top: '#4a639c', hor: '#f2ba8c', sun: '#ffb27a', si: 4.8, amb: 2.6, ac: '#c0b4cc', ground: '#94705c', cloud: '#ffc09a', dir: [-.84, .34, .32], night: .35, exp: .88, fog: .0008 },
   nuit: { top: '#070d20', hor: '#2c3352', sun: '#8fa6df', si: .7, amb: 2.2, ac: '#6b78a8', ground: '#6b5848', cloud: '#2a2f45', dir: [.4, .7, -.5], night: 1, exp: 1.1, fog: .0008 },
 };
 export const GLSL = `
-uniform float uTime,uNight,uLitOn,uEnvOn,uFog; uniform vec3 uSun,uSunC,uTop,uHor,uCloud; uniform vec4 uCut,uLitB;uniform float uBase; uniform sampler2D uLit; uniform samplerCube uEnv; varying vec3 vW;
+uniform float uTime,uNight,uLitOn,uEnvOn,uFog; uniform vec3 uSun,uSunC,uTop,uHor,uCloud; uniform vec4 uCut,uLitB; uniform vec3 uNear;uniform float uBase; uniform sampler2D uLit; uniform samplerCube uEnv; varying vec3 vW;
 float h1(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
 vec3 skyC(vec3 d){float y=clamp(d.y,0.,1.),m=max(dot(d,uSun),0.);vec3 c=mix(uHor,uTop,1.-pow(1.-y,3.2));c=mix(c,uHor*1.12,pow(1.-y,9.)*.55);c+=uSunC*(pow(m,6.)*.10+pow(m,48.)*.30)*(1.-.7*uNight);return c;}
@@ -98,7 +98,7 @@ float band(float x,float a,float b){float f=fwidth(x)*.75+1e-4;x=fract(x);return
 // every city material takes its sun and sky from the light map, on top of the sharp shadows near the player, and fades into the sky it stands against
 const LIT = THREE.ShaderChunk.lights_fragment_begin
   .replace('vec3 geometryPosition = - vViewPosition;', 'vec3 geometryPosition = - vViewPosition; vec3 cityL=cityLight(vW,inverseTransformDirection(normal,viewMatrix));')
-  .replace('getDirectionalLightInfo( directionalLight, directLight );', '$& directLight.color*=cityL.x;') + '\n#if defined( RE_IndirectDiffuse )\n irradiance*=mix(.42,1.,cityL.y)*mix(vec3(1.10,1.,.88),vec3(1.),cityL.y); irradiance+=uNight*uNight*uLitOn*vec3(1.,.68,.40)*(1.5+.9*sin(vW.x*.21+vW.z*.07)*sin(vW.z*.23-vW.x*.05))*exp(-cityL.z*.13);      // by night, street lamps and shop fronts\n\n#endif\n';
+  .replace('getDirectionalLightInfo( directionalLight, directLight );', '$& directLight.color*=mix(1.,cityL.x,smoothstep(uNear.z*.72,uNear.z*.86,distance(vW.xz,uNear.xy)));') + '\n#if defined( RE_IndirectDiffuse )\n irradiance*=mix(.42,1.,cityL.y)*mix(vec3(1.10,1.,.88),vec3(1.),cityL.y); irradiance+=uNight*uNight*uLitOn*vec3(1.,.68,.40)*(1.5+.9*sin(vW.x*.21+vW.z*.07)*sin(vW.z*.23-vW.x*.05))*exp(-cityL.z*.13);      // by night, street lamps and shop fronts\n\n#endif\n';
 const HAZE = '#ifdef USE_FOG\n vec3 fv=vW-cameraPosition;float fd=length(fv),fk=1.-exp(-pow(fd*uFog,1.35));fv/=fd;gl_FragColor.rgb=mix(gl_FragColor.rgb,skyC(vec3(fv.x,max(fv.y,.0)*.6+.02,fv.z)),fk);\n#endif';
 // film-like response: soft highlights, deep but open shadows, a little richer colour (used through CustomToneMapping)
 THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }', `vec3 CustomToneMapping( vec3 color ) {
@@ -158,7 +158,7 @@ export const facade = patch(lam(), {
     else if(t==tt.z) room*=.65+.4*step(.5,h1(floor(hp.xy*vec2(1.4,1.1))+rc));
     if(shop>.5&&t!=tt.y){ float qq=t==tt.z?hp.x:hp.z,sf=floor(hp.y/.46); vec2 it=vec2(qq/(.16+.14*h1(vec2(sf,rr))),hp.y/.46); float h=h1(floor(it)+rc); vec3 pc=mix(vec3(.62,.50,.38),.5+.5*cos(6.283*(h+vec3(0.,.33,.67))),.22)*(.45+.6*h);
       float shelf=step(.45,r)*step(hp.y,2.2)*step(.4,hp.y)*fine; room=mix(room,vec3(.30,.24,.19),shelf); room=mix(room,pc,shelf*band(it.x,.08,.92)*band(it.y,.10,.35+.5*h)); if(shelf<.5&&t==tt.z) room=mix(room,vec3(.36,.25,.17),step(hp.y,1.15)*fine); }
-    float lit=step(1.-(.10+.40*uNight),r); if(shop>.5)lit=.6+.4*rr; vec3 warm=mix(vec3(1.,.70,.40),vec3(.85,.93,1.),step(.55,rr));
+    float lit=mix(step(1.-(.10+.40*uNight),r),.10+.40*uNight,smoothstep(.35,.9,px)); if(shop>.5)lit=.6+.4*rr; vec3 warm=mix(vec3(1.,.70,.40),vec3(.85,.93,1.),step(.55,rr));
     vec3 inn=room*(am*.22*(1.-.8*dz)+lit*warm*mix(shop>.5?.22:.10,shop>.5?.62:.25+.5*h1(rc+1.3),uNight)*(1.-.35*dz))+lamp*lit*warm*mix(.45,1.3,uNight);
     // blinds and curtains, lit by the sun that reaches them
     float hb=h1(cell+3.1),bl=step(shop>.5?2.:.52,hb)*step(1.-.8*h1(cell+8.),(q.y-op.z)/(op.w-op.z)); if(st>1.5&&st<2.5)bl=step(.35,hb)*step(.5-.34*h1(cell+8.),abs(fract(q.x)-.5))*(1.-shop);
@@ -167,7 +167,7 @@ export const facade = patch(lam(), {
     // glass: mirrors the real surroundings, each pane a little out of true
     vec3 R=reflect(V,N); vec2 wb=(vec2(h1(cell+2.),h1(cell+12.))-.5)*.030+(f-.5)*vec2(.016,.012); R+=T0*wb.x*(1.-far); R.y+=wb.y*(1.-far)+clamp((vW.y-cameraPosition.y)/260.,-.1,.5)*(1.-abs(R.y));
     float mir=step(1.3,st)*step(st,1.45),f0=shop>.5?.07:st<.5?.24+.16*r3:mir>.5?.42:.11,fr=f0+(1.-f0)*pow(1.-max(0.,-dot(V,N)),5.); vec3 rf=mirror(normalize(R),.6+2.*far);
-    vec3 tint=st<.5?mix(vec3(1.),diffuseColor.rgb/max(.02,dot(diffuseColor.rgb,vec3(.333))),.55):mix(vec3(.96,1.,1.),vec3(.66,.90,1.0),mir); vec3 gl=inn*(1.-fr)*mix(vec3(1.),tint,.8)*(st<.5?.6:.85),refl=rf*fr*tint;
+    vec3 tint=st<.5?mix(vec3(1.),diffuseColor.rgb/max(.02,dot(diffuseColor.rgb,vec3(.333))),.32):mix(vec3(.96,1.,1.),vec3(.66,.90,1.0),mir); vec3 gl=inn*(1.-fr)*mix(vec3(1.),tint,.8)*(st<.5?.6:.85),refl=rf*fr*tint*(1.-.45*uNight*uNight);
     vec3 fc=(r2<.4?vec3(.05,.052,.055):r2<.7?vec3(.50,.50,.48):vec3(.20,.17,.15)),fL=am+su*max(sl.z,0.); float fm=0.;
     if(shop<.5){
       if(st<.5){ // curtain wall: opaque strip at each floor, mullions, and on some towers fins that catch the light
@@ -198,9 +198,9 @@ export const ground = patch(lam(), {
   color: `
   vec2 q=vW.xz; float px=max(fwidth(q.x),fwidth(q.y)),near=smoothstep(.30,.03,px); vec3 g=diffuseColor.rgb,V=normalize(vW-cameraPosition); vec2 so=normalize(uSun.xz)*.010; float shine=0.;
   if(vK<.5){ vec4 a=texture2D(tAsph,q*.25); float h2=texture2D(tAsph,q*.25+so*.6).a; vec2 c=floor(q/11.),o=q-(c+.2+.6*vec2(h1(c),h1(c+3.)))*11.,s=vec2(.6+2.4*h1(c+5.),.5+1.6*h1(c+7.)); vec2 d=abs(mat2(.777,.629,-.629,.777)*o)-s; float pt=step(.55,h1(c+9.))*smoothstep(.04,-.04,max(d.x,d.y));
-    g*=a.rgb*2.*(.70+.42*ns(q*.06)+.20*ns(q*.5))*(1.+(a.a-h2)*1.6*near)*(1.-.30*pt); g*=1.-.22*smoothstep(.62,.8,ns(q*.31+7.)); shine=.20+.10*pt; }
+    g*=a.rgb*2.*(.70+.42*ns(q*.06)+.20*ns(q*.5))*(1.+(a.a-h2)*1.6*near)*(1.-.30*pt); g*=1.-.10*smoothstep(.62,.8,ns(q*.31+7.)); shine=.20+.10*pt; }
   else if(vK<1.5){ vec2 r=mat2(.777,.629,-.629,.777)*q/3.6; vec4 a=texture2D(tPave,r); float h2=texture2D(tPave,r+mat2(.777,.629,-.629,.777)*so*.35).a; g*=a.rgb*2.*(.74+.24*ns(q*.09)+.16*ns(q*.7))*(1.+(a.a-h2)*1.3*near); shine=.16+.10*a.a; }
-  else if(vK<2.5){ vec4 a=texture2D(tGrass,q/3.),b=texture2D(tGrass,q.yx/7.3); float l=dot(g,vec3(.3,.6,.1)); g=mix(vec3(l),g,.55)*vec3(.92,.80,.66)*a.rgb*2.2*(.6+.8*b.g)*(.70+.5*ns(q*.13)); g=mix(g,g*vec3(1.5,1.22,.95),smoothstep(.55,.85,ns(q*.21+4.))*.6); }
+  else if(vK<2.5){ vec4 a=texture2D(tGrass,q/3.),b=texture2D(tGrass,q.yx/7.3); float l=dot(g,vec3(.3,.6,.1)); g=mix(vec3(l),g,.55)*vec3(.74,.72,.66)*a.rgb*2.0*(.6+.8*b.g)*(.70+.5*ns(q*.13)); g=mix(g,g*vec3(1.5,1.22,.95),smoothstep(.55,.85,ns(q*.21+4.))*.6); }
   else if(vK<3.5){ g*=(.72+.4*h1(vec2(floor(q.x/.16),3.)))*mix(1.,.55+.45*band(q.x/.16,.06,.94),near)*(.8+.35*ns(q*vec2(9.,1.1))); shine=.12; }
   else g*=texture2D(tConc,vec2(q.x+q.y,vW.y)*.25).rgb*2.*(.8+.3*ns(q*.4));
   diffuseColor.rgb=g; if(shine>0.){ float c=1.-max(0.,-V.y); glow+=mirror(normalize(vec3(V.x,abs(V.y)+.05,V.z)),4.5)*pow(c,6.)*shine*cityLight(vW,vec3(0.,1.,0.)).y; }
@@ -212,7 +212,7 @@ export const river = patch(lam({ vertexColors: false, color: '#4d4a35' }), {
   vec2 e=vec2(ns(q*.22+uTime*vec2(.25,.15))+.6*ns(q*.9-uTime*vec2(.4,.5))+.35*ns(q*2.7+uTime*vec2(.7,-.5)),ns(q.yx*.22+uTime*vec2(-.15,.24))+.6*ns(q.yx*.9+uTime*.45)+.35*ns(q.yx*2.7-uTime*.6))-.97;
   vec3 n=normalize(vec3(e.x*.20*k,1.,e.y*.20*k)),V=normalize(vW-cameraPosition),R=reflect(V,n); R.y=abs(R.y)+.01;
   float fr=.03+.97*pow(1.-max(dot(-V,n),0.),5.); diffuseColor.rgb*=.75+.4*ns(q*vec2(.012,.03))+.12*(e.x+e.y);
-  glow=mirror(normalize(R),1.2+(1.-k)*2.5)*fr*.92+uSunC*pow(max(dot(R,uSun),0.),40.+220.*k)*mix(.35,3.,k)*(1.-uNight); diffuseColor.rgb*=1.-fr;`,
+  glow=mirror(normalize(R),1.2+(1.-k)*2.5)*fr*.92+uSunC*pow(max(dot(R,uSun),0.),40.+220.*k)*2.6*k*k*(1.-uNight); diffuseColor.rgb*=1.-fr;`,
 });
 // concrete, painted steel, and the asphalt of the motorway decks (told apart by its colour)
 export const plain = patch(lam(), { key: 'plain', vs: 'varying float vUp;\n', vb: 'vUp=normal.y;\n', fs: 'varying float vUp;uniform sampler2D tAsph,tConc;\n', color: `
@@ -223,10 +223,10 @@ export const plain = patch(lam(), { key: 'plain', vs: 'varying float vUp;\n', vb
 export const lamps = patch(lam(), { key: 'lamps', color: 'if(diffuseColor.r>.98&&diffuseColor.b<.75)glow=vec3(1.,.72,.38)*uNight*1.6;' });
 function leafTexture() {
   const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
-  for (let i = 0; i < 230; i++) { const a = hash(i) * 6.28, r = 104 * Math.sqrt(hash(i + 300)), l = 34 + 34 * hash(i + 600); x.save(); x.translate(128 + cos(a) * r, 128 + sin(a) * r); x.rotate(hash(i + 900) * 6.28); x.fillStyle = `hsl(${60 + 22 * hash(i + 50)} 8% ${l + 22}%)`; x.beginPath(); x.ellipse(0, 0, 15, 5.5, 0, 0, 7); x.fill(); x.strokeStyle = '#0003'; x.beginPath(); x.moveTo(-14, 0); x.lineTo(14, 0); x.stroke(); x.restore(); }
+  for (let i = 0; i < 430; i++) { const a = hash(i) * 6.28, r = 112 * (.72 + .28 * hash(floor(hash(i) * 9) + 70)) * Math.sqrt(hash(i + 300)), l = 34 + 34 * hash(i + 600); x.save(); x.translate(128 + cos(a) * r, 128 + sin(a) * r); x.rotate(hash(i + 900) * 6.28); x.fillStyle = `hsl(${60 + 22 * hash(i + 50)} 8% ${l + 22}%)`; x.beginPath(); x.ellipse(0, 0, 10.5, 3.9, 0, 0, 7); x.fill(); x.strokeStyle = '#0003'; x.beginPath(); x.moveTo(-9, 0); x.lineTo(9, 0); x.stroke(); x.restore(); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
-export const leaves = patch(lam({ map: leafTexture(), alphaTest: .38, side: THREE.DoubleSide }), { key: 'leaves', pre: 'float wv=sin(uTime*1.3+instanceMatrix[3].x+transformed.y*5.)*.006;transformed.x+=wv*transformed.y;\n', vs: 'uniform float uTime;\n', color: 'float ll=dot(diffuseColor.rgb,vec3(.3,.6,.1));diffuseColor.rgb=mix(vec3(ll),diffuseColor.rgb,.66)*vec3(1.,.90,.70)*(.62+.62*ns(vW.xz*.9+vW.y*.8));glow=diffuseColor.rgb*uSunC*vec3(1.1,1.2,.35)*pow(max(0.,dot(normalize(vW-cameraPosition),uSun)),3.)*.9*(1.-uNight);', round: true });
+export const leaves = patch(lam({ map: leafTexture(), alphaTest: .38, side: THREE.DoubleSide }), { key: 'leaves', pre: 'float wv=sin(uTime*1.3+instanceMatrix[3].x+transformed.y*5.)*.006;transformed.x+=wv*transformed.y;\n', vs: 'uniform float uTime;\n', color: 'float ll=dot(diffuseColor.rgb,vec3(.3,.6,.1));diffuseColor.rgb=mix(vec3(ll),diffuseColor.rgb,.66)*vec3(1.,.90,.70)*(.80+.55*ns(vW.xz*.9+vW.y*.8));glow=diffuseColor.rgb*uSunC*vec3(1.1,1.2,.35)*pow(max(0.,dot(normalize(vW-cameraPosition),uSun)),3.)*.9*(1.-uNight);', round: true });
 
 
 /* physically based materials for the hand-made street and the cars */

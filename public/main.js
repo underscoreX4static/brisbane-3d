@@ -54,7 +54,7 @@ function moveSun() {
   if (hypot(me.x - shadowAt.x, me.z - shadowAt.z) < r * .12 && abs(shadowAt.y - r) < r * .1) { if (live) renderer.shadowMap.needsUpdate = true; return; }
   const k = view.sky ? 0 : r * .3, px = me.x - sin(me.yaw) * k, pz = me.z - cos(me.yaw) * k;      // look a little ahead
   shadowAt.set(me.x, r, me.z); const c = sun.shadow.camera; c.left = c.bottom = -r; c.right = c.top = r; c.near = 10; c.far = 1500; c.updateProjectionMatrix();
-  sun.target.position.set(px, me.y, pz); sun.position.copy(U.uSun.value).multiplyScalar(700).add(sun.target.position); sun.target.updateMatrixWorld(); renderer.shadowMap.needsUpdate = true;
+  sun.target.position.set(px, me.y, pz); sun.position.copy(U.uSun.value).multiplyScalar(700).add(sun.target.position); sun.target.updateMatrixWorld(); renderer.shadowMap.needsUpdate = true; U.uNear.value.set(px, pz, r);
 }
 const mesh = (g, m, cast = true, get = true) => { const o = new THREE.Mesh(g, m); o.castShadow = cast; o.receiveShadow = get; o.matrixAutoUpdate = false; scene.add(o); return o; };
 
@@ -150,7 +150,7 @@ function storyBridge(g) {                      // the steel cantilever, drawn al
 }
 
 /* ---------- buildings ---------- */
-const PAL = { glass: ['#6d8896', '#55707c', '#7f959e', '#4a606e', '#728a86', '#8b9aa1', '#5d707b'], office: ['#cfc6b6', '#b9b3a8', '#d9d2c4', '#a89f93', '#c4b5a0', '#8f949a', '#cdb8a4'], flats: ['#e3ddd1', '#d3cabb', '#c9b7a0', '#dfe0dc', '#b8a893', '#e8d9c2'], old: ['#8f5341', '#9a6650', '#cfc3ab', '#c4b597', '#d9cfba', '#b79c82', '#bdb5a6', '#a9a296', '#d3cdc0'] };
+const PAL = { glass: ['#6d8896', '#55707c', '#7f959e', '#4a606e', '#728a86', '#8b9aa1', '#5d707b'], office: ['#d2cec6', '#b4b3b0', '#e2dfd8', '#a3a19d', '#c3b9aa', '#858a90', '#c9beb2', '#6e7276'], flats: ['#e6e3dc', '#d6d1c8', '#c4b8a8', '#e4e5e3', '#a9a49c', '#eae2d4', '#8d9194'], old: ['#8f5341', '#9a6650', '#cfc6b4', '#c2b59c', '#d9d1c0', '#a5583f', '#bdb7ab', '#a9a49a', '#d8d4ca', '#7d4a3c'] };
 const styleOf = o => { const r = hash(o.s), h = o.y, c = o.c; if (o.fm === 'glass') return 0; if (o.fm === 'brick' || o.fm === 'stone') return 3; if (/apart|resid|hotel/.test(c)) return h > 14 ? 2 : r < .5 ? 3 : 2; if (h > 60) return c === 'office' || c === 'commercial' ? (r < .55 ? 0 : 1) : r < .3 ? 0 : r < .5 ? 1 : 2; if (h > 22) return r < .35 ? 0 : r < .8 ? 1 : 2; return r < .68 ? 3 : r < .85 ? 1 : 0; };
 function buildBuildings() {
   const K = { aU: 2, aS: 4, aC: 3 }, cells = new Map(), awn = new Geo(), roofC = ['#b7b3ab', '#a3a19c', '#c6c1b7', '#8f8f8d', '#a9a498'], awC = ['#d5d2ca', '#4f5a5e', '#3f4548', '#8a8d8c', '#5a2f2a', '#6b7378', '#34433f'];
@@ -197,7 +197,7 @@ const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), UP = new V3(0, 1, 0),
 const inst = (g, m, n, cast = true) => { const o = new THREE.InstancedMesh(g.build(), m, n); o.castShadow = cast; o.receiveShadow = true; o.frustumCulled = false; scene.add(o); return o; };
 const cyl = (r0, r1, h, y, n = 6) => new THREE.CylinderGeometry(r1, r0, h, n).translate(0, y, 0);
 function buildThings() {
-  const bark = col('#8a7560'), PV = new V3(), uvs = [[0, 0], [1, 0], [1, 1], [0, 1]];
+  const bark = col('#6f6456'), PV = new V3(), uvs = [[0, 0], [1, 0], [1, 1], [0, 1]];
   const kinds = [0, 1, 2, 3].map(k => {        // every tree is modelled 1 m tall: a woody part and a cloud of leafy cards
     const g = new Geo(), f = new Geo({ uv: 2 });
     if (k === 2) { g.add(cyl(.022, .016, .86, .43, 9), bark); for (let i = 0; i < 26; i++) { const b = i * 2.4, up = .75 - 1.25 * (i / 26), n = 5; for (let j = 0; j < n; j++) { const P = (t, w) => { const l = .34 * t, y = .87 + up * l - .75 * l * t * .8, r = l * .95; return [cos(b) * r - sin(b) * w, y - abs(w) * .5, sin(b) * r + cos(b) * w]; }, w0 = .035 * sin(PI * (j / n * .9 + .1)), w1 = .035 * sin(PI * ((j + 1) / n * .9 + .1)), c = col(i % 2 ? '#5d8740' : '#77994c'); g.quad(P(j / n, -w0), P((j + 1) / n, -w1), P((j + 1) / n, 0), P(j / n, 0), [0, 1, 0], c); g.quad(P(j / n, 0), P((j + 1) / n, 0), P((j + 1) / n, w1), P(j / n, w0), [0, 1, 0], c); } } return [g, null]; }
@@ -512,8 +512,11 @@ function pace(ms) { if (ms > 200) return; if (set.fps && tick % 30 === 0) $('fps
 
 /* ---------- loop ---------- */
 let T = 0, last = 0, tick = 0, even = .016; const hooks = [];      // hooks: online.js runs after each frame's update; city.room replaces the street with an indoor scene
+// everything baked lives on the graphics card only: made at start-up, and again if the system took the card away (phone asleep, app in the background)
+function bake() { bakeMaterials(renderer, small); bakeHeights(renderer, scene, o => o === dome || o === avatar || o === beacon || o.material?.transparent || Object.values(garage).includes(o), small); }
+canvas.addEventListener('webglcontextrestored', () => { if (!window.city) return; bake(); probe = new Probe(renderer, scene, small); U.uEnvOn.value = 0; setLook(look); });
 // refresh what glass and water mirror, one face per frame, when the player has moved on
-function mirrorCity() { if (probe.face < 0 && hypot(me.x - probe.at.x, me.z - probe.at.z) > (me.car ? 45 : 22)) { probe.start(me.x, me.y + 14, me.z); if (!U.uEnvOn.value) probe.all(me.x, me.y + 14, me.z); } else probe.step(); }
+function mirrorCity() { if (probe.face < 0 && hypot(me.x - probe.at.x, me.z - probe.at.z) > (me.car ? 45 : 22)) { probe.start(me.x, me.y + 14, me.z); if (!U.uEnvOn.value) probe.all(me.x, me.y + 14, me.z); } else if (tick % 2) probe.step(); }
 function update(dt) { T += dt; DT = dt; U.uTime.value = T; walk(dt); traffic(dt, T); camera(T); play.update(dt); hear(dt); tel?.update(tick); moveSun(); mirrorCity(); if (tick % 20 === 0) $('drive').lastElementChild.textContent = me.car ? 'Descendre' : nearCar() ? 'Monter' : 'Conduire'; if (U.uNight.value > .2 && me.car) { beamL.intensity = 160 * U.uNight.value; beamL.position.set(drive.x + sin(drive.h) * 2.4, drive.y + .8, drive.z + cos(drive.h) * 2.4); beamL.target.position.set(drive.x + sin(drive.h) * 14, drive.y - .3, drive.z + cos(drive.h) * 14); beamL.target.updateMatrixWorld(); } else beamL.intensity = 0; if (beacon.visible) beacon.children[0].position.y = 7 + sin(T * 2.4) * .5, beacon.scale.setScalar(max(1, view.dist * view.k / 70)); if (tick++ % 12 === 0) { chooseLabels(); hud(); } moveLabels(); for (const f of hooks) f(dt, T); }
 function frame(t) { const raw = min(.06, (t - last) / 1000 || 0), dt = even = abs(raw - even) < .006 ? even + (raw - even) * .15 : raw; pace(t - last); last = t; const room = window.city.room; if (room) { room.update(dt); for (const f of hooks) f(dt, T); } else update(dt); U.uLitOn.value = room ? 0 : 1; renderer.render(room?.scene ?? scene, room?.cam ?? cam); requestAnimationFrame(frame); }
 let studioScene;
@@ -534,7 +537,7 @@ async function main(saved) {
     garage = makeCars(); helper = new Assist({ drive: () => drive, wayGrid, nodes, groundY, ahead: () => ahead(), onRoute: (x, z) => { const p = route.path; if (!p || route.roam) return false; for (let i = 1; i < p.length; i++) { if (p[i].s < route.at - 5) continue; if (p[i - 1].s > route.at + 260) break; if (project(x, z, [p[i - 1].x, p[i - 1].z, p[i].x, p[i].z]).d < 2.5) return true; } return false; } }); drive = new Drive({ walls, rails, solid: (x, z) => !!solidAt(x, z), ok: (x, z, y) => { const h = deckAt(x, z, y); if (h === null && (abs(x) > 780 || z > 780 || z < -1000)) return false; return !(h === null && (y - groundY(x, z) > 1.2 || wet(x, z))); }, alt: (x, z, y) => y - groundY(x, z), height: roadY, others: bumpOthers });
     for (const [k, s] of [['mx5', 11], ['gr', 24.2]]) { const c = garage[k], [x, z] = front.at(s, 11.55); c.position.set(x, .02, z); c.rotation.y = atan2(-.664, -.748); scene.add(c); }
     { const [x, z] = front.at(17.5, 14.6), [tx, tz] = front.at(7, 2); me.x = x; me.z = z; me.yaw = atan2(-(tx - x), -(tz - z)); } if (saved?.me) { Object.assign(me, saved.me); view.dist = saved.dist; if (saved.sky) setSky(true); } if (above() < 0) me.y = groundY(me.x, me.z) + PAVE;
-    bakeMaterials(renderer, small); bakeHeights(renderer, scene, o => o === dome || o === avatar || o === beacon || o.material?.transparent || Object.values(garage).includes(o), small); for (const l of [sun, amb]) l.layers.enable(1); probe = new Probe(renderer, scene, small);
+    bake(); for (const l of [sun, amb]) l.layers.enable(1); probe = new Probe(renderer, scene, small);
     setLook(LOOK[saved?.look] ? saved.look : 'jour'); portraits(); wire(); window.claude?.hot?.snapshot?.(() => ({ me: { x: me.x, y: me.y, z: me.z, yaw: me.yaw }, look, sky: view.sky, dist: view.dist }));
     tip(phone ? innerWidth < innerHeight ? 'Tourne ton téléphone, c’est plus confortable en paysage' : 'Pouce gauche pour marcher, pouce droit pour regarder' : 'ZQSD pour marcher, majuscule pour courir, espace pour sauter, C pour la caméra, F pour la balade auto, E pour conduire', 8000);
     window.city = { set, helper, snd, rails, unstick, play, signs, drag, groundY, setCam, toggleAuto, wander, jump, cam, avatar, cine, studio, enterCar, leaveCar, drive, garage, pedal, keys, stick, front, cars, chase, me, view, route, places, ways, update, go, setSky, setLook, setAuto, tryMove, plan, solidAt: (x, z) => !!solidAt(x, z), wet: (x, z) => wet(x, z), render: () => renderer.render(scene, cam), info: renderer.info };
