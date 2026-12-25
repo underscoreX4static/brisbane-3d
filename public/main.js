@@ -535,7 +535,7 @@ function frame(t) { const raw = min(.06, (t - last) / 1000 || 0), dt = even = ab
 function paint() { const room = window.city.room; U.uLitOn.value = room ? 0 : 1; renderer.render(room?.scene ?? scene, room?.cam ?? cam); }
 let studioScene;
 function studio(k, ang = .57, h = 1.9) {        // one car on a plain ground, for the picker and for checking the models
-  const sc = studioScene ??= new THREE.Scene(), c = new THREE.PerspectiveCamera(26, 1.75, .1, 50), g = garage[k], p = g.position.clone(), y = g.rotation.y, sh = renderer.shadowMap.enabled, lit = U.uLitOn.value; U.uLitOn.value = 0;
+  const sc = studioScene ??= new THREE.Scene(), c = new THREE.PerspectiveCamera(garage[k].S.moto ? 15 : 26, 1.75, .1, 50), g = garage[k], p = g.position.clone(), y = g.rotation.y, sh = renderer.shadowMap.enabled, lit = U.uLitOn.value; U.uLitOn.value = 0;
   if (!sc.children.length) { const l = new THREE.DirectionalLight('#fff', 3); l.position.set(3, 6, 4); sc.background = col('#e6e1d6'); sc.add(l, new THREE.HemisphereLight('#fff', '#998', 2.2)); const f = new THREE.Mesh(new THREE.PlaneGeometry(5, 6.4).rotateX(-PI / 2), new THREE.MeshBasicMaterial({ map: dot(), color: '#000', transparent: true, opacity: .55 })); f.position.y = .01; sc.add(f); }
   renderer.setPixelRatio(1); renderer.setSize(630, 360, false); c.position.set(sin(ang) * 8.8, h, cos(ang) * 8.8); c.lookAt(0, .58, 0); renderer.shadowMap.enabled = false; sc.add(g); g.position.set(0, 0, 0); g.rotation.y = 0; renderer.render(sc, c); scene.add(g); g.position.copy(p); g.rotation.y = y; renderer.shadowMap.enabled = sh; U.uLitOn.value = lit;
 }
