@@ -17,7 +17,8 @@ export class Assist {
     const id = f > 0 ? w.b : w.a, n = this.api.nodes.get(id), k = w.p.length, h = f > 0 ? atan2(w.p[k - 2] - w.p[k - 4], w.p[k - 1] - w.p[k - 3]) : atan2(w.p[0] - w.p[2], w.p[1] - w.p[3]), out = [];
     for (const e of n.e) { if (e === w || !road(e)) continue; const g = e.a === id ? 1 : -1; if (e.o && g < 0) continue; const m = e.p.length, j = min(3, m / 2 - 1), a = g > 0 ? atan2(e.p[j * 2] - e.p[0], e.p[j * 2 + 1] - e.p[1]) : atan2(e.p[m - 2 - j * 2] - e.p[m - 2], e.p[m - 1 - j * 2] - e.p[m - 1]); out.push({ w: e, f: g, a: -wrap(a - h), id }); } return out;
   }
-  straight(L, w) { let b = null; for (const e of L) { const s = abs(e.a) - (e.w.n && e.w.n === w.n ? .5 : 0) + (e.w.c === 'service' && w.c !== 'service' ? .5 : 0); if (abs(e.a) < 1.25 && (!b || s < b.s)) b = { ...e, s }; } return b && b.w.c === 'service' && w.c !== 'service' && L.some(e => e.w.c !== 'service' && abs(e.a) < 2.5) ? null : b; }
+  straight(L, w) { let b = null; if (L.length > 1 && this.api.onRoute) { const r = L.filter(e => { const m = e.w.p.length, a = e.f > 0 ? 0 : m - 2, c = e.f > 0 ? 2 : m - 4, l = hypot(e.w.p[c] - e.w.p[a], e.w.p[c + 1] - e.w.p[a + 1]) || 1, d = min(9, l); return this.api.onRoute(e.w.p[a] + (e.w.p[c] - e.w.p[a]) / l * d, e.w.p[a + 1] + (e.w.p[c + 1] - e.w.p[a + 1]) / l * d); }); if (r.length === 1) return { ...r[0], s: 0 }; }      // follow the route on the map when there is one
+    for (const e of L) { const s = abs(e.a) - (e.w.n && e.w.n === w.n ? .5 : 0) + (e.w.c === 'service' && w.c !== 'service' ? .5 : 0); if (abs(e.a) < 1.25 && (!b || s < b.s)) b = { ...e, s }; } return b && b.w.c === 'service' && w.c !== 'service' && L.some(e => e.w.c !== 'service' && abs(e.a) < 2.5) ? null : b; }
   // walk d metres along the road ahead; sees the chosen turn
   walk(L, d) {
     let w = L.w, f = L.f, i = L.i, x = L.x, z = L.z, left = d, lat = 0; for (let k = 0; k < 60; k++) {
