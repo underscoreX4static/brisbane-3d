@@ -58,6 +58,9 @@ export class Sound {
   play(k, v = 1) {
     if (!this.c || this.c.state !== 'running' || v < .01) return;
     if (k === 'shot') { this.burst({ v: 1.5 * v, d: .07, type: 'highpass', f0: 1400, f1: 500 }); this.burst({ v: 1.7 * v, d: .32, f0: 4200, f1: 180 }); this.tone(150, .16, 1.1 * v, 'sine', 42); this.burst({ v: .35 * v, d: 1.1, f0: 900, f1: 160, at: .09 }); }
+    else if (k === 'metal') { const f = 1500 + 900 * random(); this.burst({ v: 1.2 * v, d: .05, type: 'bandpass', f0: 3400, f1: 1500, Q: 1.2 }); for (const [m, g] of [[1, .5], [1.51, .32], [2.63, .2]]) this.tone(f * m, .16 + .14 * random(), g * v, 'triangle', f * m * .97); this.tone(210, .09, .9 * v, 'sine', 90); if (random() < .35) this.tone(3200, .35, .14 * v, 'sine', 900, random() - .5, .03); }
+    else if (k === 'glass') { this.burst({ v: 1.1 * v, d: .06, type: 'highpass', f0: 5200, f1: 2600 }); this.burst({ v: .5 * v, d: .22, type: 'highpass', f0: 6500, f1: 4200, at: .02 }); for (let i = 0; i < 9; i++) this.tone(2600 + 4200 * random(), .05 + .09 * random(), (.10 + .12 * random()) * v, 'sine', 2500 + 4000 * random(), random() - .5, .03 + .38 * random() ** 1.6); }
+    else if (k === 'chip') { this.burst({ v: 1.1 * v, d: .07, type: 'bandpass', f0: 1900, f1: 520, Q: .8 }); this.tone(170, .06, .7 * v, 'sine', 80); for (let i = 0; i < 5; i++) this.burst({ v: .16 * v, d: .03, type: 'bandpass', f0: 2200 + 1500 * random(), Q: 3, at: .09 + .3 * random() }); }
     else if (k === 'kick') { this.tone(185, .13, 1.3 * v, 'sine', 62); this.burst({ v: .8 * v, d: .045, f0: 2600, f1: 500 }); }
     else if (k === 'click') { this.burst({ v, d: .03, type: 'bandpass', f0: 3200, Q: 2 }); this.burst({ v, d: .04, type: 'bandpass', f0: 1700, Q: 2, at: .09 }); }
     else if (k === 'step') { this.burst({ v: .30 * v, d: .07, type: 'bandpass', f0: 420 + 160 * random(), f1: 180, Q: .9 }); this.burst({ v: .07 * v, d: .05, type: 'highpass', f0: 3000, at: .02 }); }
