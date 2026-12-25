@@ -1,14 +1,16 @@
 # Overture/OSM -> city.json (local metres, x east, z south, origin = Felix Street, Brisbane)
-import json,math,heapq,random,collections as C
+# usage: python pipeline/build.py [earlier city.json], from a folder with the Overture files in data/
+import json,math,heapq,random,sys,os,collections as C
 from shapely.geometry import shape,Polygon,LineString,Point,box,MultiPolygon
 from shapely.ops import unary_union,transform,substring
 from shapely.strtree import STRtree
 from shapely.prepared import prep
-D='data/'; OUT='public/city.json'
+D='data/'; OUT=os.environ.get('OUT','public/city.json')
 L=lambda n:json.load(open(D+n+'.json'))
 LON,LAT=153.0301,-27.4705; KX=111320*math.cos(math.radians(LAT)); KY=110850
 loc=lambda g:transform(lambda x,y,z=None:((x-LON)*KX,-(y-LAT)*KY),shape(g))
-R=800; AREA=box(-R,-1030,R,R); CORE=Point(0,0).buffer(560)
+R=800; OLD=box(-R,-1030,R,R); AREA=box(-1560,-1030,R,1330);      # OLD: the first area, whose buildings, trees and street furniture stay exactly as they were
+CORE=Point(0,0).buffer(560)
 rnd=random.Random(4); recs=[]; stats=C.Counter()
 r1=lambda v:round(v,1); r2=lambda v:round(v,2)
 def flat(cs,f=r1): return [f(v) for p in cs for v in p[:2]]
@@ -82,8 +84,8 @@ for e in edges:
 road=unary_union(road).buffer(1.2).buffer(-1.2).intersection(AREA).difference(water).simplify(.12)
 land=AREA.difference(water).difference(road)
 T=160
-for ix in range(-5,5):
-    for iz in range(-7,5):
+for ix in range(-10,5):
+    for iz in range(-7,9):
         t=box(ix*T,iz*T,ix*T+T,iz*T+T)
         for p in polys(road.intersection(t)):
             if p.area>.2: put('a',p)
@@ -174,7 +176,8 @@ K={'bench':'bench','street_lamp':'lamp','traffic_signals':'signal','bus_stop':'b
 for i in L('infrastructure'):
     if i['class'] in K and i['geometry']['type']=='Point':
         p=loc(i['geometry'])
-        if not CORE.buffer(150).contains(p): continue
+        if not CORE.buffer(150).contains(p) and OLD.contains(p): continue
+        if not AREA.contains(p): continue
         if i['class']=='traffic_signals':   # OSM puts signals on the carriageway: move to the kerb
             from shapely.ops import nearest_points
             if road.contains(p): p=nearest_points(road.boundary,p)[0]
@@ -189,7 +192,7 @@ pl=L('place'); cats=C.Counter(); seen=set(); keep=[]
 want=set('restaurant cafe coffee_shop bar pub hotel bakery supermarket pharmacy museum art_gallery theatre park casual_eatery fast_food_restaurant convenience_store bank_or_credit_union library train_station bus_station ferry_terminal place_of_worship clothing_store gym shopping_mall food_court bookstore attraction historic_site performing_arts_venue garden dessert_shop accommodation grocery_store'.split())
 for x in pl:
     p=loc(x['geometry']);d=math.hypot(p.x,p.y)
-    if d>620: continue
+    if d>620 and (OLD.contains(p) or not AREA.contains(p)): continue
     cats[x['basic_category']]+=1
     n=name(x); 
     if not n or x['basic_category'] not in want or (x['confidence'] or 0)<.9 or len(n)>34 or x.get('operating_status') not in(None,'open'): continue
@@ -197,9 +200,15 @@ for x in pl:
     if kk in seen: continue
     seen.add(kk); keep.append((d,n,x['basic_category'],p))
 keep.sort(key=lambda a:a[0]); print(cats.most_common(45)); print(len(keep))
-for d,n,c,p in keep[:260]: recs.append({'t':'l','n':n,'c':c,'p':[r1(p.x),r1(p.y)]})
+for d,n,c,p in [k for k in keep if k[0]<=620][:260]+[k for k in keep if k[0]>620][:120]: recs.append({'t':'l','n':n,'c':c,'p':[r1(p.x),r1(p.y)]})
+if len(sys.argv)>1:                                                     # an earlier city.json: keep its records inside OLD
+    was=[json.loads(l.rstrip(',\n')) for l in open(sys.argv[1]) if l.startswith('{')]; inold=lambda r:OLD.contains(Point(r['p'][0],r['p'][1])); K2={'t','f','l'}
+    same={(tuple(r['p'][:6]),r.get('m')):r for r in was if r['t']=='b'}; n=C.Counter()
+    def pick(r):
+        o=same.get((tuple(r['p'][:6]),r.get('m'))) if r['t']=='b' else None; n['same building' if o else 'new building']+=r['t']=='b'; return o or r
+    recs=[pick(r) for r in recs if not (r['t'] in K2 and inold(r))]+[r for r in was if r['t'] in K2]; print(n)
 open(OUT,'w').write('[\n'+',\n'.join(json.dumps(r,separators=(',',':'),ensure_ascii=False) for r in recs)+'\n]\n')
-print(stats);print(C.Counter(r['t'] for r in recs)); import os;print(os.path.getsize(OUT))
+print(stats);print(C.Counter(r['t'] for r in recs));print(os.path.getsize(OUT))
 print([ (r['c'],r['a'],r['b'],r['p'],r.get('o')) for r in recs if r['t']=='r' and r.get('n')=='Felix Street'])
 print(sorted({r['n'] for r in recs if r['t']=='d' and r.get('n')}))
 print([k[1] for k in keep[:40]])

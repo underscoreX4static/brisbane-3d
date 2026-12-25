@@ -16,7 +16,7 @@ export async function start(city) {
   document.head.append(el('link', { rel: 'stylesheet', href: 'online.css' }));
 
   /* ---------- connection ---------- */
-  const UBER = 'm4', players = new Map(), heard = new Map(), taken = new Map(); let ws, id = null, mine = null, token = keep.get(), draft = null, wait = 1000, retry, stopped = false, code = null, first = true, lostAt = -1e9, alive = 0;
+  const UBER = 'm4', SHOP = [-747, 1082], players = new Map(), heard = new Map(), taken = new Map(); let ws, id = null, mine = null, token = keep.get(), draft = null, wait = 1000, retry, stopped = false, code = null, first = true, lostAt = -1e9, alive = 0;
   const online = city.online = { players, get id() { return id; }, get me() { return mine; }, on: (k, f) => { (heard.get(k) ?? heard.set(k, []).get(k)).push(f); }, send: (k, d) => say({ t: 'x', k, d }) };
   const say = m => { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); };
   { const h = new URLSearchParams(location.hash.slice(1)); if (h.has('invite')) code = h.get('invite'); if (h.has('perso')) { token = h.get('perso'); keep.set(token); } if (h.has('invite') || h.has('perso')) history.replaceState(null, '', location.pathname + location.search); }
@@ -142,11 +142,11 @@ export async function start(city) {
   let chosen = false, cast = null, redo = null; const CAST = online.cast = {
     chauffeur: { t: 'Le chauffeur', s: 'Toute la collection de voitures, au parking de Felix Street', from: () => F.enter() },
     serveur: { t: 'Le serveur', s: 'Au resto de The Star. Ses entrées dans tous les cercles de jeu', from: () => at(/the star/i) },
-    epicier: { t: 'L’épicier', s: 'Il tient un EzyMart. Il se sert gratis, et la réserve lui est ouverte', from: () => at(/^ezy ?mart/i, [-430, 560]) },
+    epicier: { t: 'L’épicier', s: 'Il tient un EzyMart à South Bank. Il se sert gratis, et la réserve lui est ouverte', from: () => at(/^ezy ?mart/i, SHOP) },
   };
   // in front of a door of inside.js: the nearest one to a point, or the only one
   const at = (name, near = [0, 0]) => { const d = (city.inside?.doors ?? []).filter(d => name.test(d.place?.n ?? '')).sort((a, b) => hypot(a.x - near[0], a.z - near[1]) - hypot(b.x - near[0], b.z - near[1]))[0]; if (d) teleport(d.x + d.nx * 1.6, city.height(d.x, d.z, 9), d.z + d.nz * 1.6, atan2(d.nx, d.nz) + PI); };
-  const alone = online.alone = k => mine?.who !== k && ![...players.values()].some(p => p.who === k); online.nameOf = k => cast?.[k]?.n ?? CAST[k].t; city.cast = k => alone(k) ? makeHero({ who: k }) : null; online.who = () => mine?.who ?? null;
+  online.shop = SHOP; const alone = online.alone = k => mine?.who !== k && ![...players.values()].some(p => p.who === k); online.nameOf = k => cast?.[k]?.n ?? CAST[k].t; city.cast = k => alone(k) ? makeHero({ who: k }) : null; online.who = () => mine?.who ?? null;
   const begin = k => { const c = CAST[k]; if (!c) return; if (city.room) return; c.from(); tip({ chauffeur: 'Choisis ta voiture, puis remonte la rampe.', serveur: 'Ton service commence. The Star est devant toi.', epicier: 'Ton EzyMart est devant toi.' }[k], 6000); };
   function form() {                                  // create or change the character
     const now = mine && id, look = { ...(now ? mine.look : { jacket: JACKETS[Math.floor(Math.random() * JACKETS.length)] }) }; let who = now ? mine.who : null;

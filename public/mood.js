@@ -1,8 +1,8 @@
 // Mood: pools of light from street lamps and shop signs, glare around lamps and car lights, wet streets, rain, and the finish of the picture (bloom, vignette).
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
-import { U, GLSL, col, groundY } from './kit.js';
+import { AROUND, U, GLSL, col, groundY } from './kit.js';
 const { sin, cos, hypot, min, max } = Math;
-const X0 = -860, Z0 = -1090, W = 1720, H = 1950;                           // same map of the city as surface.js
+const [X0, Z0, W, H] = AROUND;                           // same map of the city as surface.js
 
 /* ---------- light on the ground, drawn once as soft discs seen from above: [x, z, radius, r, g, b] ---------- */
 let pools = null;

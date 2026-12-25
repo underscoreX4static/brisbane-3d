@@ -1,6 +1,7 @@
 // Shared helpers: geometry builder, spatial grid, lighting looks and the procedural materials.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 const { hypot, sin, cos, atan2, min, max, abs, PI, floor, round } = Math;
+export const MAP = { x0: -1560, x1: 800, z0: -1030, z1: 1330 }, AROUND = [MAP.x0 - 60, MAP.z0 - 60, MAP.x1 - MAP.x0 + 120, MAP.z1 - MAP.z0 + 120], onMap = (x, z, m = 20) => x > MAP.x0 + m && x < MAP.x1 - m && z > MAP.z0 + m && z < MAP.z1 - m;      // the ground we have data for
 export const V3 = THREE.Vector3, col = c => new THREE.Color(c), clamp = (v, a, b) => max(a, min(b, v));
 export const PAVE = 0.15, WATER = -2.6, EYE = 1.65;
 export const CAR = new Set(['primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'living_street']);
@@ -261,3 +262,14 @@ export function pbr(o, k = {}) {
 }
 // streaks, stains and fine grain, for anything mineral
 export const STONE = `float gq=max(fwidth(vW.y),fwidth(vW.x)+fwidth(vW.z)); diffuseColor.rgb*=.84+.16*ns(vec2((vW.x+vW.z)*1.9,vW.y*.13))+.10*ns(vW.xz*.7+vW.y*.5); diffuseColor.rgb*=1.+(ns(vec2(vW.x+vW.z*1.3,vW.y)*38.)-.5)*.13*smoothstep(.05,.008,gq);`;
+
+// a mesh that spans the whole city becomes one piece per square, so only the squares in view are drawn
+export function squares(o, S = 520) {
+  const g = o.geometry, n = (g.index ? g.index.count : g.attributes.position.count) / 3, P = g.attributes.position.array, ix = g.index?.array, cells = new Map(), v = (t, k) => ix ? ix[t * 3 + k] : t * 3 + k;
+  for (let t = 0; t < n; t++) { const a = v(t, 0) * 3, b = v(t, 1) * 3, c = v(t, 2) * 3, k = Math.floor((P[a] + P[b] + P[c]) / 3 / S) * 1000 + Math.floor((P[a + 2] + P[b + 2] + P[c + 2]) / 3 / S); (cells.get(k) || cells.set(k, []).get(k)).push(t); }
+  for (const T of cells.values()) {
+    const q = new THREE.BufferGeometry(); for (const name in g.attributes) { const A = g.attributes[name], N = A.itemSize, src = A.array, dst = new src.constructor(T.length * 3 * N); let i = 0; for (const t of T) for (let k = 0; k < 3; k++) { const e = v(t, k) * N; for (let j = 0; j < N; j++) dst[i++] = src[e + j]; } q.setAttribute(name, new THREE.BufferAttribute(dst, N, A.normalized)); }
+    const m = new THREE.Mesh(q, o.material); m.castShadow = o.castShadow; m.receiveShadow = o.receiveShadow; m.renderOrder = o.renderOrder; m.layers.mask = o.layers.mask; m.customDepthMaterial = o.customDepthMaterial; m.matrixAutoUpdate = false; o.add(m);
+  }
+  g.dispose(); o.geometry = new THREE.BufferGeometry(); o.castShadow = false; o.layers.disableAll();
+}

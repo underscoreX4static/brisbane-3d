@@ -1,9 +1,9 @@
 # Queensland state addresses, completed with the alternative ones of Brisbane City Council (both CC BY 4.0) -> public/addresses.json: number, street, and the point on the footpath in front of it
 # usage: python pipeline/addresses.py     (downloads both; flats are merged into their building, names are never read)
 import json,math,re,urllib.request,urllib.parse,collections as C
-LON,LAT=153.0301,-27.4705; KX=111320*math.cos(math.radians(LAT)); KY=110850; X,N,S=800,1030,800
+LON,LAT=153.0301,-27.4705; KX=111320*math.cos(math.radians(LAT)); KY=110850; X,N,S,Wx=800,1030,1330,1560
 URL='https://data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/property-address-locations/exports/json'
-q=dict(select='house_number,street_name,street_type,street_suffix,suburb,latitude,longitude',where=f'in_bbox(geo_point_2d,{LAT-S/KY},{LON-X/KX},{LAT+N/KY},{LON+X/KX})',limit=-1)
+q=dict(select='house_number,street_name,street_type,street_suffix,suburb,latitude,longitude',where=f'in_bbox(geo_point_2d,{LAT-S/KY},{LON-Wx/KX},{LAT+N/KY},{LON+X/KX})',limit=-1)
 rows=json.load(urllib.request.urlopen(URL+'?'+urllib.parse.urlencode(q),timeout=120))
 for a in rows: a['street']=' '.join(w for w in (a['street_name'],a['street_type'],a['street_suffix']) if w).title().replace("'S","'s"); a['street']=re.sub(r'\bMc([a-z])',lambda m:'Mc'+m[1].upper(),a['street']); a['sub']=(a['suburb'] or '').title()
 city=json.load(open('public/city.json')); roads=C.defaultdict(list)
@@ -30,7 +30,7 @@ def near(x,z,segs):
 STATE='https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework/MapServer/0/query'
 state=[]
 while True:
-    q=dict(where='1=1',geometry=f'{LON-X/KX},{LAT-S/KY},{LON+X/KX},{LAT+N/KY}',geometryType='esriGeometryEnvelope',inSR=4326,spatialRel='esriSpatialRelIntersects',returnGeometry='false',outFields='street_number,street_full,locality,latitude,longitude',orderByFields='objectid',resultOffset=len(state),resultRecordCount=2000,f='json')
+    q=dict(where='1=1',geometry=f'{LON-Wx/KX},{LAT-S/KY},{LON+X/KX},{LAT+N/KY}',geometryType='esriGeometryEnvelope',inSR=4326,spatialRel='esriSpatialRelIntersects',returnGeometry='false',outFields='street_number,street_full,locality,latitude,longitude',orderByFields='objectid',resultOffset=len(state),resultRecordCount=2000,f='json')
     r=json.load(urllib.request.urlopen(STATE+'?'+urllib.parse.urlencode(q),timeout=90)); f=[x['attributes'] for x in r['features']]; state+=f
     if not f or not r.get('exceededTransferLimit'): break
 seen={}; have=set()
@@ -52,7 +52,7 @@ for (street,sub),nums in sorted(seen.items()):
             while k>0 and built(px+ux*k,pz+uz*k): k=max(0,k-1/e)      # never inside a building: step back towards the road
             x,z=px+ux*k,pz+uz*k; n['on its street']+=1
         else: n['centre of the lot']+=1
-        if abs(x)>X-20 or z>S-20 or z<30-N: continue      # outside the playable map
+        if x>X-20 or x<20-Wx or z>S-20 or z<30-N: continue      # outside the playable map
         A+=[num,round(x),round(z)]
     if A: out.append({'n':street,'s':subs.index(sub),'a':A})
 json.dump({'version':1,'origin':[LON,LAT],'attribution':'Addresses: © State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development) and © Brisbane City Council, CC BY 4.0','suburbs':subs,'streets':out},open('public/addresses.json','w'),ensure_ascii=False,separators=(',',':'))

@@ -70,7 +70,7 @@ export class Room {
     const { city, was, door } = this, { me, avatar, scene, renderer } = city; ui.panel.close(); city.room = now = null; ui.act.hidden = ui.out.hidden = true; document.body.classList.remove('inroom', 'walkin', 'shop'); scene.add(avatar); renderer.toneMappingExposure = was.exposure;
     if (door) { me.x = door.x + door.nx * .5; me.z = door.z + door.nz * .5; me.yaw = me.face = atan2(-door.nx, -door.nz); me.y = me.ty = city.height(me.x, me.z, me.y); } me.pitch = me.cam === 'yeux' ? 0 : -.08; me.vx = me.vz = me.sp = 0; renderer.shadowMap.needsUpdate = true;
   }
-  // sit down: the camera goes to `eye` looking at `look`; returns the way to get up
+  // sit down: the camera goes to `eye` looking at `look`; returns the way to get up. With `up`, `say` and `act` on the seat, the room keeps its buttons: get up, and one action
   sit(s) { this.seat = s; this.p.vx = this.p.vz = this.p.sp = 0; ui.act.hidden = ui.out.hidden = true; return () => { if (this.seat !== s) return; this.seat = null; this.p.x = s.back[0]; this.p.z = s.back[1]; ui.out.hidden = now !== this; }; }
 
   update(dt) {
@@ -85,7 +85,8 @@ export class Room {
     } else { const s = this.seat; avatar.position.set(s.x, 0, s.z); avatar.rotation.set(0, s.yaw + PI, 0); avatar.pose(dt, 0, 0, 0, T); sitDown(avatar, s.high); }
     bag.hands(avatar, dt); for (const q of this.people) { q.pose(dt, 0, 0, 0, T * .9 + q.seed); if (q.sits) sitDown(q, q.sits); q.act?.(q, T); } this.tick?.(dt, T); this.look(dt); if (tick++ % 2 === 0) city.renderer.shadowMap.needsUpdate = true;
     city.snd.frame(dt, { rpm: 900, shift: false, kind: null, red: 7000, gas: 0, on: false, v: 0, skid: 0, city: this.hum ?? .12, near: 0, pan: 0, water: 0, night: false, green: 0, cross: 0 });
-    if (!this.seat && !busy) { let b = null, m = 9; for (const s of this.spots) { const d = hypot(s.x - p.x, s.z - p.z); if (d > s.r) continue; const k = d / s.r, t = typeof s.label === 'function' ? s.label() : s.label; if (t && k < m) { m = k; b = s; ui.say = t; } } ui.what = b?.act; ui.act.hidden = !b; if (b && ui.act.textContent !== ui.say) ui.act.textContent = ui.say; } else ui.act.hidden = true;
+    if (!this.seat && !busy) { let b = null, m = 9; for (const s of this.spots) { const d = hypot(s.x - p.x, s.z - p.z); if (d > s.r) continue; const k = d / s.r, t = typeof s.label === 'function' ? s.label() : s.label; if (t && k < m) { m = k; b = s; ui.say = t; } } ui.what = b?.act; ui.act.hidden = !b; if (b && ui.act.textContent !== ui.say) ui.act.textContent = ui.say; } else if (this.seat?.up && !busy) { ui.what = this.seat.act; ui.act.textContent = ui.say = this.seat.say; ui.act.hidden = false; } else ui.act.hidden = true;
+    const up = this.seat?.up; if (up) ui.out.hidden = false; if (ui.out.textContent !== (up ? 'Se lever' : 'Sortir')) ui.out.textContent = up ? 'Se lever' : 'Sortir';
   }
   look(dt) {
     const { city, p, cam, seat } = this, { me, avatar } = city; cam.aspect = innerWidth / innerHeight; const tall = cam.aspect < 1;
@@ -109,14 +110,16 @@ export function crowd(list) {
 
 /* ---------- interface ---------- */
 const ui = { act: el('button', { id: 'inact', hidden: true }), out: el('button', { id: 'inout', hidden: true }, 'Sortir'), panel: el('dialog', { id: 'counter' }), what: null, say: '' };
-ui.act.onclick = () => ui.what?.(); ui.out.onclick = () => now?.close(); ui.panel.onclick = e => { if (e.target === ui.panel) ui.panel.close(); };
+ui.act.onclick = () => ui.what?.(); ui.out.onclick = () => now?.seat?.up ? now.seat.up() : now?.close(); ui.panel.onclick = e => { if (e.target === ui.panel) ui.panel.close(); };
 // rows: { n: name, s: small line, price, pic, act }; act resolves true to close the panel
 export function panel(title, sub, rows, foot) {
-  const list = el('ul'); for (const r of rows) { const b = el('button', { type: 'button' }, r.pic ? el('i', { style: `--c:${r.pic}`, textContent: r.ic ?? '' }) : '', el('span', {}, el('b', {}, r.n), el('small', {}, r.s ?? '')), el('em', {}, r.price ? `${r.price} $` : r.tag ?? '')); b.onclick = async () => { if (b.disabled) return; b.disabled = true; try { if (await r.act(b)) ui.panel.close(); } finally { b.disabled = false; } }; list.append(el('li', {}, b)); }
+  const list = el('ul'); for (const r of rows) { const b = el('button', { type: 'button' }, r.pic ? el('i', { style: `--c:${r.pic}`, textContent: r.ic ?? '' }) : '', el('span', {}, el('b', {}, r.n), el('small', {}, r.s ?? '')), el('em', {}, r.price ? gift() ? 'Offert' : `${r.price} $` : r.tag ?? '')); b.onclick = async () => { if (b.disabled) return; b.disabled = true; try { if (await r.act(b)) ui.panel.close(); } finally { b.disabled = false; } }; list.append(el('li', {}, b)); }
   ui.panel.setAttribute('aria-label', title); ui.panel.replaceChildren(el('h2', {}, title), ...(sub ? [el('p', {}, sub)] : []), list, el('div', { className: 'foot' }, ...(foot ?? []), el('button', { type: 'button', onclick: () => ui.panel.close() }, 'Fermer'))); if (!ui.panel.open) { for (const k in town.keys) town.keys[k] = false; ui.panel.showModal(); } list.scrollTop = 0;
 }
 export const shut = () => ui.panel.close();
-export async function pay(n, what) { if (!town.money) return true; return town.money.pay(n, what); }
+// the shopkeeper does not pay in a shop of the chain
+const gift = () => now?.trade && town.online?.who?.() === now.trade;
+export async function pay(n, what) { if (!town.money || gift()) return true; return town.money.pay(n, what); }
 export const cash = name => () => panel('Distributeur', 'De l’argent du jeu, rien à rembourser.', [100, 500, 2000].map(n => ({ n: `Retirer ${n} $`, pic: '#2f7d4f', ic: '$', act: async () => { if (!town.money) { town.tip('Le distributeur est vide, reviens bientôt', 2500); return true; } await town.money.add(n, name); town.snd.play('good', .6); return true; } })));
 export const talk = (who, lines, rows) => panel(who, lines, rows);
 
@@ -134,7 +137,7 @@ export const bag = {
 
 /* ---------- the street seen through the shop window: one picture, taken from the door ---------- */
 export function outside(city, door, w = 1024, h = 512, fov = 50) {
-  const r = city.renderer, rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 }), c = new THREE.PerspectiveCamera(fov, w / h, .3, 1500), lit = U.uLitOn.value; const y = city.height(door.x, door.z, city.me.y) + 1.5; c.position.set(door.x, y, door.z); c.lookAt(door.x + door.nx, y, door.z + door.nz); c.updateMatrixWorld();
+  const r = city.renderer, rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 }), c = new THREE.PerspectiveCamera(fov, w / h, .4, 4200), lit = U.uLitOn.value; const y = city.height(door.x, door.z, city.me.y) + (door.up ?? 1.5); c.position.set(door.x, y, door.z); c.lookAt(door.x + door.nx, y, door.z + door.nz); c.updateMatrixWorld();
   const seen = city.avatar.visible; city.avatar.visible = false; U.uLitOn.value = 1; r.setRenderTarget(rt); r.clear(); r.render(city.scene, c); r.setRenderTarget(null); U.uLitOn.value = lit; city.avatar.visible = seen; return rt;
 }
 
@@ -150,7 +153,7 @@ export async function start(city) {
   const act = el('button', { id: 'door', hidden: true }), veil = el('div', { id: 'veil' }); document.body.append(act, veil); let at = null, busy = false; const { me } = city;
   const go = async d => { if (busy) return; busy = true; veil.textContent = d.name ?? ''; veil.classList.add('on'); await new Promise(r => setTimeout(r, 260)); try { await d.open(d); act.hidden = true; } catch (e) { console.error(e); city.tip('Impossible d’entrer ici pour l’instant', 3000); } requestAnimationFrame(() => requestAnimationFrame(() => veil.classList.remove('on'))); busy = false; };
   act.onclick = () => at && go(at);
-  addEventListener('keydown', e => { if (document.querySelector('dialog[open]') || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; const room = now && city.room === now; if (!room) { if (e.code === 'Enter' && !e.repeat && at && !me.car && e.target.tagName !== 'BUTTON') { e.preventDefault(); go(at); } return; } if (now.seat) return; if (/^(KeyE|Enter|Space)$/.test(e.code)) { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat && !ui.act.hidden) ui.act.click(); } else if (e.code === 'Escape') { now.close(); } else if (/^Key[BGFRV]$/.test(e.code)) e.stopImmediatePropagation(); else if (e.code === 'KeyC') { e.stopImmediatePropagation(); if (!e.repeat) city.me.cam = city.me.cam === 'yeux' ? 'dos' : 'yeux'; } }, true);
+  addEventListener('keydown', e => { if (document.querySelector('dialog[open]') || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; const room = now && city.room === now; if (!room) { if (e.code === 'Enter' && !e.repeat && at && !me.car && e.target.tagName !== 'BUTTON') { e.preventDefault(); go(at); } return; } if (now.seat && !now.seat.up) return; if (/^(KeyE|Enter|Space)$/.test(e.code)) { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat && !ui.act.hidden) ui.act.click(); } else if (e.code === 'Escape') { ui.out.click(); } else if (/^Key[BGFRV]$/.test(e.code)) e.stopImmediatePropagation(); else if (e.code === 'KeyC') { e.stopImmediatePropagation(); if (!e.repeat) city.me.cam = city.me.cam === 'yeux' ? 'dos' : 'yeux'; } }, true);
   addEventListener('wheel', e => { if (now) e.stopImmediatePropagation(); }, true); city.renderer.domElement.addEventListener('webglcontextrestored', () => { for (const r of rooms) { r.env = null; if (r === now) { r.dress?.(r.door); r.mirror(r.heart, r.shine); } } });
   let k = 0, shared = false;      // garage.js has one button for everything near you in the street
   city.hooks.push(dt => {
