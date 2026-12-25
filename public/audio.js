@@ -18,14 +18,31 @@ export class Sound {
   loop(k, buf, type, f, Q = .7) { const c = this.c, s = c.createBufferSource(), b = c.createBiquadFilter(), g = c.createGain(), p = c.createStereoPanner ? c.createStereoPanner() : c.createGain(); s.buffer = buf; s.loop = true; b.type = type; b.frequency.value = f; b.Q.value = Q; g.gain.value = 0; s.connect(b).connect(g).connect(p).connect(this.out); s.start(0, random() * 2); this.loops[k] = { s, b, g, p }; }
   start() {
     const c = this.c; this.loop('city', this.brown, 'lowpass', 420); this.loop('air', this.noise, 'bandpass', 900, .3); this.loop('pass', this.noise, 'bandpass', 620, .8); this.loop('wind', this.noise, 'lowpass', 700); this.loop('road', this.brown, 'lowpass', 900); this.loop('skid', this.noise, 'bandpass', 1500, 3.5); this.loop('water', this.noise, 'lowpass', 480);
-    const g = this.eg = c.createGain(), f = this.ef = c.createBiquadFilter(), w = c.createWaveShaper(); g.gain.value = 0; f.type = 'lowpass'; f.frequency.value = 500; f.Q.value = 1.1; w.curve = Float32Array.from({ length: 256 }, (_, i) => Math.tanh((i / 128 - 1) * 2.4));
-    this.osc = [[.5, .5, 'square'], [1, .42, 'sawtooth'], [1.503, .16, 'square'], [2, .2, 'sawtooth']].map(([m, v, t]) => { const o = c.createOscillator(), q = c.createGain(); o.type = t; q.gain.value = v; o.connect(q).connect(w); o.start(); return [o, m]; }); w.connect(f).connect(g).connect(this.out);
+    const f = this.ef = c.createBiquadFilter(), g = this.eg = c.createGain(), cut = this.cut = c.createGain(); f.type = 'lowpass'; f.frequency.value = 900; f.Q.value = .6; g.gain.value = 0; f.connect(cut).connect(g).connect(this.out); this.engines = {};
   }
   set(k, v, f, pan) { const l = this.loops[k], t = this.c.currentTime; if (!l) return; l.g.gain.setTargetAtTime(v, t, .08); if (f) l.b.frequency.setTargetAtTime(f, t, .08); if (pan !== undefined && l.p.pan) l.p.pan.setTargetAtTime(pan, t, .1); }
+  /* An engine is a train of exhaust pulses, one per cylinder, each a little different. Three loops recorded at low, middle and high
+     revs are sped up or slowed down to the current revs and cross-faded, which is also how recorded clips would be played. */
+  engine(k) {
+    if (this.engines[k]) return this.engines[k]; const c = this.c, S = { gr: { n: 3, body: [78, 165, 410], rough: .30, bite: .55 }, mx5: { n: 4, body: [105, 235, 620], rough: .14, bite: .42 } }[k] || { n: 4, body: [95, 210, 520], rough: .2, bite: .5 }, L = [];
+    for (const base of [1300, 3000, 5600]) {
+      const cyc = 120 / base, N = Math.round(.9 / cyc), len = Math.round(N * cyc * c.sampleRate), b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0), hi = base / 5600, gain = Array.from({ length: S.n }, () => 1 - S.rough * random());
+      for (let q = 0; q < N * S.n; q++) { const t0 = Math.round((q + (random() - .5) * .035) * cyc / S.n * c.sampleRate), a = gain[q % S.n] * (.92 + .16 * random()), M = Math.round(.06 * c.sampleRate), n0 = random() * 1000 | 0; for (let i = 0; i < M; i++) { const t = i / c.sampleRate, at = 1 - exp(-t * 2600); let v = 0; S.body.forEach((f, j) => v += sin(2 * PI * f * (1 + .25 * hi) * t) * exp(-t * (38 + 46 * j + 60 * hi)) * [1, .75, .42 + .3 * hi][j]); v += (random() * 2 - 1) * exp(-t * 230) * S.bite * (.45 + .8 * hi); d[(t0 + i + len) % len] += v * at * a; } }
+      let m = 0; for (const v of d) m = max(m, abs(v)); for (let i = 0; i < len; i++) d[i] = Math.tanh(d[i] / m * 2.1) * .8; const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; s.loop = true; g.gain.value = 0; s.connect(g).connect(this.ef); s.start(); L.push({ base, s, g });
+    } return this.engines[k] = L;
+  }
+  motor(dt, s, t) {
+    if (s.on) { this.kind = s.kind; this.engine(s.kind); } this.rv = (this.rv || 900) + (s.rpm - (this.rv || 900)) * min(1, dt * (s.rpm > (this.rv || 0) ? 9 : 6)); const r = this.rv + sin(t * 9) * 14, turbo = s.kind === 'gr';
+    for (const k in this.engines) for (const [i, l] of this.engines[k].entries()) { const B = [1300, 3000, 5600], x = i === 0 ? 1 - (r - B[0]) / (B[1] - B[0]) : i === 2 ? (r - B[1]) / (B[2] - B[1]) : r < B[1] ? (r - B[0]) / (B[1] - B[0]) : 1 - (r - B[1]) / (B[2] - B[1]); l.g.gain.setTargetAtTime(k === this.kind ? Math.sqrt(min(1, max(0, x))) : 0, t, .04); l.s.playbackRate.setTargetAtTime(min(4, max(.3, r / l.base)), t, .03); }
+    this.ef.frequency.setTargetAtTime(700 + r * .28 + s.gas * 4200, t, .06); this.eg.gain.setTargetAtTime(s.on ? .24 + .10 * r / 7000 + s.gas * .30 : 0, t, .06);
+    const lim = s.on && s.gas > .5 && this.rv > s.red - 160; this.cut.gain.setTargetAtTime(lim && (t * 15 % 1) < .45 ? .12 : s.shift ? .35 : 1, t, .006);                                            // the limiter cuts the spark many times a second
+    if (!this.loops.turbo) this.loop('turbo', this.noise, 'bandpass', 5200, 14); this.spool = (this.spool || 0) + ((turbo && s.on ? s.gas * min(1, r / 3800) : 0) - (this.spool || 0)) * min(1, dt * (s.gas ? 1.8 : 7)); this.set('turbo', this.spool * .20, 3200 + 5200 * this.spool);
+    if (s.on && this.gas > .5 && s.gas < .1) { if (turbo && this.spool > .3) this.burst({ v: .5 * this.spool, d: .32, type: 'bandpass', f0: 3400, f1: 1300, Q: 1.2 }); if (this.rv > 4200) for (let i = 0; i < 3; i++) this.burst({ v: .5 * random() + .15, d: .07, f0: 1500, f1: 160, at: .08 + i * .09 + .05 * random() }); } this.gas = s.gas;
+  }
   // every frame: s = { rpm, gas, on, v, skid, city, near, pan, water, night, green, cross }
   frame(dt, s) {
     if (!this.c || this.c.state !== 'running') return; const t = this.c.currentTime; this.now = s;
-    for (const [o, m] of this.osc) o.frequency.setTargetAtTime(s.rpm / 30 * m, t, .035); this.ef.frequency.setTargetAtTime(280 + s.rpm * .17 + s.gas * 1100, t, .05); this.eg.gain.setTargetAtTime(s.on ? .09 + s.gas * .11 : 0, t, .07);
+    this.motor(dt, s, t);
     this.set('skid', s.on ? min(.3, s.skid * .07) : 0, 1300 + s.v * 14); this.set('wind', min(.22, (s.v / 45) ** 2 * .3), 400 + s.v * 26); this.set('road', s.on ? min(.35, s.v * .014) : 0, 300 + s.v * 22);
     this.set('city', .42 * s.city); this.set('air', .018 * s.city); this.set('pass', .22 * s.near, 480 + 420 * s.near, s.pan); this.set('water', .10 * s.water);
     this.bird = (this.bird ?? 2) - dt; if (this.bird < 0) { this.bird = (s.night ? 1.2 : 2.4) + random() * (s.green > .3 ? 2.5 : 8); s.night ? this.cricket(.02 + .03 * s.green) : this.chirp(.02 + .05 * s.green); }
