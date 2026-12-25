@@ -1,0 +1,47 @@
+:root{color-scheme:light;--ink:#1d2733;--paper:#fffdf9;--hot:#e8432e;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#a9c8dc;color:var(--ink);font:500 16px/1.4 Figtree,system-ui,sans-serif;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+[hidden]{display:none!important}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:0}
+button,input{font:inherit;color:inherit;border:0}
+button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;background:var(--paper);cursor:pointer;box-shadow:0 2px 10px #1d273340;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+header{position:fixed;top:calc(12px + var(--safe-t));left:12px;right:12px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;pointer-events:none}
+header button{pointer-events:auto;width:min(340px,100%);font-weight:600}
+#where{margin:0 4px;font-size:22px;font-weight:700;line-height:1.1;color:#fff;text-shadow:0 1px 3px #0009,0 0 14px #0006}
+nav{position:fixed;right:12px;bottom:calc(44px + var(--safe-b));display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+#stick{position:fixed;left:22px;bottom:calc(48px + var(--safe-b));width:116px;height:116px;border-radius:50%;background:#fffdf92e;border:2px solid #fffdf9a0;touch-action:none}
+#stick i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:var(--paper);box-shadow:0 2px 8px #1d273350}
+#route{position:fixed;left:12px;right:12px;bottom:calc(184px + var(--safe-b));max-width:440px;margin:auto;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 18px;border-radius:20px;background:var(--hot);color:#fff}
+#route div{flex:1;display:grid}#route strong{font-size:17px;line-height:1.2}#route span{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#route button{color:var(--ink);box-shadow:none;padding:0 14px;font-size:15px;font-weight:600;white-space:nowrap}#route button[aria-pressed=true]{color:var(--paper)}#stop{width:44px;padding:0 12px!important}
+#tip{position:fixed;left:50%;top:calc(112px + var(--safe-t));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);margin:0;padding:8px 16px;border-radius:18px;background:#1d2733d9;color:#fff;font-size:15px;text-align:center;transition:opacity .5s;pointer-events:none}
+#tip.off{opacity:0}
+footer{position:fixed;left:12px;bottom:calc(8px + var(--safe-b));font-size:13px;color:#fff;text-shadow:0 1px 3px #000b}footer a{color:inherit}
+#labels{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#labels button{position:absolute;left:0;top:0;min-height:30px;padding:0 12px;border-radius:15px;font-size:14px;font-weight:600;white-space:nowrap;pointer-events:auto;will-change:transform}
+#labels button.street{background:none;box-shadow:none;color:#fff;text-shadow:0 0 4px #000c,0 1px 3px #000c;font-size:15px;pointer-events:none}
+#labels button.big{background:var(--ink);color:#fff}
+dialog{position:fixed;inset:0;width:min(480px,100%);height:min(620px,100%);max-width:none;max-height:none;margin:auto;padding:calc(14px + var(--safe-t)) 14px 0;border:0;border-radius:22px;background:var(--paper);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#1d273380}
+form{display:flex;gap:8px}input{flex:1;height:46px;padding:0 16px;border-radius:23px;background:#ece8e0}form button{box-shadow:none;background:none;font-weight:600}
+ul{flex:1;margin:12px 0 0;padding:0 0 24px;overflow-y:auto;list-style:none;-webkit-overflow-scrolling:touch}
+li button{width:100%;min-height:54px;padding:6px 14px;border-radius:12px;background:none;box-shadow:none;justify-content:space-between;text-align:left}
+li button:hover{background:#ece8e0}li b{display:block;font-weight:600;line-height:1.25}li small{font-size:14px;color:#5a6470}li em{font-style:normal;flex:none;color:#5a6470;font-size:14px}
+#load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#24506b;color:#fff;transition:opacity .6s;padding:20px}#load h1{font-size:44px;line-height:1.05;margin:0 0 10px}#load p{margin:0}#load.off{opacity:0;pointer-events:none}
+button{touch-action:manipulation}
+body:not(.car) .oncar{display:none!important}
+#pedals{position:fixed;right:18px;bottom:calc(40px + var(--safe-b));display:flex;gap:12px;align-items:flex-end}
+#pedals button{justify-content:center;width:92px;height:104px;padding:0;border-radius:24px;font-weight:700;font-size:18px;background:#fffdf9d9;touch-action:none;-webkit-touch-callout:none}#pedals #gas{height:140px}#pedals .on{background:var(--hot);color:#fff;transform:scale(.96)}
+#dash{position:fixed;left:50%;bottom:calc(14px + var(--safe-b));transform:translateX(-50%);display:flex;gap:16px;align-items:baseline;color:#fff;text-shadow:0 1px 4px #000a}#dash p{margin:0;font-weight:600}#dash b{font-size:54px;line-height:1;font-variant-numeric:tabular-nums}#gear{font-size:28px}
+.car nav{bottom:auto;top:calc(66px + var(--safe-t))}
+#garage{height:max-content;width:min(620px,calc(100% - 24px));max-height:100%;padding:20px;overflow:auto}#garage[open]{display:block}#garage h2{margin:0 0 14px;font-size:28px;line-height:1.1}#garage div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#garage [data-car]{display:grid;gap:2px;padding:0 0 14px;border-radius:18px;overflow:hidden;box-shadow:none;background:#e6e1d6;text-align:left}#garage img{width:100%;aspect-ratio:1.75;display:block;object-fit:cover}#garage b,#garage small{padding:0 14px}#garage b{font-size:18px}#garage small{font-size:14px;color:#4b5560}#nocar{margin-top:14px;box-shadow:none;background:none;font-weight:600}
+/* wide screens and tablets held sideways: controls under the thumbs, everything else along the top */
+@media(min-width:760px){nav,.car nav{top:calc(12px + var(--safe-t));bottom:auto;right:calc(12px + env(safe-area-inset-right,0px));flex-direction:row;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 380px)}#stick{width:148px;height:148px;left:calc(30px + env(safe-area-inset-left,0px));bottom:calc(52px + var(--safe-b))}#stick i{width:64px;height:64px;margin:-32px}#pedals{right:calc(28px + env(safe-area-inset-right,0px));bottom:calc(46px + var(--safe-b))}#pedals button{width:112px;height:120px}#pedals #gas{height:164px}.car #route{bottom:calc(92px + var(--safe-b));max-width:min(440px,calc(100% - 560px))}}
+@media(min-width:760px){#route{bottom:calc(40px + var(--safe-b))}}
+@media(pointer:fine){#stick,#pedals{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:759px){#dash{bottom:auto;top:150px;left:16px;right:auto;transform:none}.car footer{display:none}}
