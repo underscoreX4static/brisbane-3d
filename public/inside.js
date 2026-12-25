@@ -113,11 +113,13 @@ const ui = { act: el('button', { id: 'inact', hidden: true }), out: el('button',
 ui.act.onclick = () => ui.what?.(); ui.out.onclick = () => now?.seat?.up ? now.seat.up() : now?.close(); ui.panel.onclick = e => { if (e.target === ui.panel) ui.panel.close(); };
 // rows: { n: name, s: small line, price, pic, act }; act resolves true to close the panel
 export function panel(title, sub, rows, foot) {
-  const list = el('ul'); for (const r of rows) { const b = el('button', { type: 'button' }, r.pic ? el('i', { style: `--c:${r.pic}`, textContent: r.ic ?? '' }) : '', el('span', {}, el('b', {}, r.n), el('small', {}, r.s ?? '')), el('em', {}, r.price ? `${r.price} $` : r.tag ?? '')); b.onclick = async () => { if (b.disabled) return; b.disabled = true; try { if (await r.act(b)) ui.panel.close(); } finally { b.disabled = false; } }; list.append(el('li', {}, b)); }
+  const list = el('ul'); for (const r of rows) { const b = el('button', { type: 'button' }, r.pic ? el('i', { style: `--c:${r.pic}`, textContent: r.ic ?? '' }) : '', el('span', {}, el('b', {}, r.n), el('small', {}, r.s ?? '')), el('em', {}, r.price ? gift() ? 'Offert' : `${r.price} $` : r.tag ?? '')); b.onclick = async () => { if (b.disabled) return; b.disabled = true; try { if (await r.act(b)) ui.panel.close(); } finally { b.disabled = false; } }; list.append(el('li', {}, b)); }
   ui.panel.setAttribute('aria-label', title); ui.panel.replaceChildren(el('h2', {}, title), ...(sub ? [el('p', {}, sub)] : []), list, el('div', { className: 'foot' }, ...(foot ?? []), el('button', { type: 'button', onclick: () => ui.panel.close() }, 'Fermer'))); if (!ui.panel.open) { for (const k in town.keys) town.keys[k] = false; ui.panel.showModal(); } list.scrollTop = 0;
 }
 export const shut = () => ui.panel.close();
-export async function pay(n, what) { if (!town.money) return true; return town.money.pay(n, what); }
+// the shopkeeper does not pay in a shop of the chain
+const gift = () => now?.trade && town.online?.who?.() === now.trade;
+export async function pay(n, what) { if (!town.money || gift()) return true; return town.money.pay(n, what); }
 export const cash = name => () => panel('Distributeur', 'De l’argent du jeu, rien à rembourser.', [100, 500, 2000].map(n => ({ n: `Retirer ${n} $`, pic: '#2f7d4f', ic: '$', act: async () => { if (!town.money) { town.tip('Le distributeur est vide, reviens bientôt', 2500); return true; } await town.money.add(n, name); town.snd.play('good', .6); return true; } })));
 export const talk = (who, lines, rows) => panel(who, lines, rows);
 
