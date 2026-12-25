@@ -31,8 +31,8 @@
 <dialog id="settings" aria-label="Réglages"><h2>Réglages</h2>
   <label>Sensibilité de la caméra<input type="range" min=".5" max="2" step=".1" data-set="sens"></label>
   <label>Distance de la caméra<select data-set="dist"><option value="0">Proche</option><option value="1">Normale</option><option value="2">Loin</option></select></label>
-  <label>La voiture suit la rue<input type="checkbox" data-set="aide"></label>
-  <label>Accélération automatique<input type="checkbox" data-set="gaz"></label>
+  <label>Aide : la voiture suit la rue<input type="checkbox" data-set="suivi"></label>
+  <label>Accélération automatique<input type="checkbox" data-set="gazauto"></label>
   <label>Tourner avec deux flèches<input type="checkbox" data-set="btn"></label>
   <label>Volume du son<input type="range" min="0" max="1.6" step=".1" data-set="vol"></label>
   <label>Afficher la fluidité<input type="checkbox" data-set="fps"></label>
@@ -41,7 +41,7 @@
 <div id="stick" aria-hidden="true"><i></i></div>
 <section id="route" hidden>
   <div><strong id="turn"></strong><span id="eta"></span></div>
-  <button id="auto" aria-pressed="false">Auto</button><button id="stop" aria-label="Arrêter l'itinéraire"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button id="auto" aria-pressed="false">Pilote auto</button><button id="stop" aria-label="Arrêter l'itinéraire"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </section>
 <p id="tip"></p>
 <dialog id="sheet" aria-label="Chercher un lieu">
