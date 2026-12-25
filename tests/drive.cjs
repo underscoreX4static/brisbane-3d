@@ -1,0 +1,13 @@
+// How the cars hold the road, on open ground: front-wheel drive runs wide on the throttle, rear-wheel drive swings its tail, rain takes grip away, lifting off brings it back.
+// node tests/drive.cjs
+const { chromium } = require('playwright'), assert = require('assert/strict'), { serve, local } = require('./serve.cjs');
+(async () => {
+  const { url, close } = await serve(), b = await chromium.launch(), p = await b.newPage(); await local(p); await p.goto(url + 'credits.html');
+  const R = await p.evaluate(async u => {
+    const { Drive } = await import(u + 'cars.js'), { SEDANS } = await import(u + 'berlines.js'), rear = { front: 1.5, rear: -1.4, acc: 8.6, vmax: 70, grip: 20, R: .33, red: 7000 };
+    const go = (S, wet, v, I, sec = 1.6, hz = 60) => { const d = new Drive({ walls: { at: () => [] }, rails: { at: () => [] }, solid: () => false, ok: () => true, alt: () => 0, height: () => 0, others() { } }); d.enter({ S, position: { set() { } }, rotation: { set() { } }, body: { rotation: {} }, wheels: [] }, 0, 0, 0, 0); d.wet = wet; d.vz = d.v = v; let tail = 0, front = 0, back = 0, spin = 0; Object.assign(d.input, { gas: 0, brake: 0, steer: 0, hand: 0 }, I); for (let i = 0; i < sec * hz; i++) { d.update(1 / hz); tail = Math.max(tail, Math.abs(Math.atan2(d.lat, Math.max(1, d.v))) * 57); front = Math.max(front, d.slipF); back = Math.max(back, d.slipR); spin = Math.max(spin, d.spinF, d.spinR); } return { turn: -d.h * 57, v: d.v, lat: d.lat, x: d.x, tail, front, back, spin }; };
+    const F = SEDANS.hz1, full = { steer: 1, gas: 1 }; return { fGas: go(F, 0, 14, full), fHalf: go(F, 0, 14, { steer: 1, gas: .3 }), rGas: go(rear, 0, 14, full), wet: go(F, 1, 14, full), calm: go(F, 0, 12, { steer: .5, gas: .3 }), start: go(F, 1, 0, { gas: 1 }), straight: go(rear, 1, 25, { gas: 1 }, 4), slow: go(rear, 0, 14, full, 1.6, 30), still: go(F, 0, 0, { steer: 1 }) };
+  }, url);
+  assert.ok(R.fHalf.turn > R.fGas.turn * 1.25 && R.fGas.front > .5 && R.fGas.back < .3); console.log('ok front-wheel drive runs wide on the throttle and turns again when you lift'); assert.ok(R.rGas.back > .5 && R.rGas.tail > 12 && R.rGas.tail < 75); console.log('ok rear-wheel drive swings its tail', Math.round(R.rGas.tail) + '°'); assert.ok(R.wet.turn < R.fGas.turn * .7 && R.start.spin > .5); console.log('ok rain takes grip away'); assert.ok(R.calm.front < .1 && R.calm.back < .1); console.log('ok a calm bend holds'); assert.ok(Math.abs(R.straight.x) < .5 && R.still.v === 0 && R.still.turn === 0 && Math.abs(R.slow.turn - R.rGas.turn) < 25); console.log('ok straight, at rest, and at 30 frames a second');
+  await b.close(); close();
+})().catch(e => { console.error(e.message ?? e); process.exit(1); });

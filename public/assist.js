@@ -1,6 +1,7 @@
 // Driving help for thumbs: the car follows its lane on its own, and a push of the stick takes the next street on that side, at the right speed.
 import { CAR, project, clamp } from './kit.js';
 import { HIGH } from './decks.js';
+import { steerLimit } from './cars.js';
 const { atan2, atan, sin, cos, abs, hypot, sqrt, sign, max, min, PI } = Math;
 const wrap = a => atan2(sin(a), cos(a)), road = w => (CAR.has(w.c) || HIGH.has(w.c) || w.c === 'service') && w.w > 3.8;
 export class Assist {
@@ -41,11 +42,11 @@ export class Assist {
     const manual = T || this.latch ? 0 : clamp((m - .10) / .22, 0, 1), Ld = T ? clamp(v * .6, 5, 8) : clamp(v * .62, 6, 24), P = this.walk(L, Ld), w = P.w, rx = -cos(P.h), rz = sin(P.h);
     const cx = -cos(L.h), cz = sin(L.h), cur = (D.x - L.x) * cx + (D.z - L.z) * cz; let o;                                     // our place across the road, right positive
     if (!w.o) o = -w.w * .24; else { const n = w.w > 10 ? 3 : w.w > 7.5 ? 2 : 1, g = w.w / n; o = clamp(Math.round((cur / g) + (n - 1) / 2), 0, n - 1) * g - (n - 1) * g / 2; }
-    const tx = P.x + rx * o - D.x, tz = P.z + rz * o - D.z, e = wrap(atan2(tx, tz) - D.h), l = max(3, hypot(tx, tz)), base = S.front - S.rear, lim = min(.6, atan(S.grip * 1.04 * base / max(9, v * v)));
+    const tx = P.x + rx * o - D.x, tz = P.z + rz * o - D.z, e = wrap(atan2(tx, tz) - D.h), l = max(3, hypot(tx, tz)), base = S.front - S.rear, lim = steerLimit(S, v, 1.04, D.wet);
     const auto = clamp(-atan(2 * base * sin(clamp(e, -1.5, 1.5)) / l) / lim, -1, 1); I.steer = I.steer * manual + auto * (1 - manual);
     // slow for the corner we chose, for bends, and behind a car
     let cap = HIGH.has(L.w.c) ? 34 : 19; if (T) { let d = 0, w2 = L.w, x = L.x, z = L.z; const n = this.api.nodes.get(T.id); d = hypot(n.x - D.x, n.z - D.z); const vc = abs(T.a) > .5 ? 8.6 : 18; if (L.w !== T.w) cap = sqrt(vc * vc + 2 * 7 * max(0, d - 7)); else cap = vc + 2; }
-    else if (manual < .5) { const far = 8 + v * 1.1, a = abs(wrap(this.walk(L, far).h - L.h)); if (a > .3) cap = sqrt(S.grip * .55 * far / a); const c = this.api.ahead(); if (c < v * .9 + 5) cap = min(cap, max(0, (c - 5.5) * 1.1)); }
+    else if (manual < .5) { const far = 8 + v * 1.1, a = abs(wrap(this.walk(L, far).h - L.h)); if (a > .3) cap = sqrt(S.grip * (D.wet ? .40 : .55) * far / a); const c = this.api.ahead(); if (c < v * .9 + 5) cap = min(cap, max(0, (c - 5.5) * 1.1)); }
     if (v > cap) { I.gas = 0; if (v > cap + .6) I.brake = max(I.brake, clamp((v - cap) * .28, .2, 1)); if (v < 1) I.brake = 0; }
   }
 }
