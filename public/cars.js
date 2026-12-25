@@ -99,7 +99,7 @@ function finish(o, S, color, plate, rim, py) {
 export const makeCars = () => ({ mx5: mx5(), gr: gr() });
 export function trafficBody() {                // one merged mesh for the other cars; white areas take the instance colour
   const S = SPEC.gr, o = parts(S, 'gr', true); hatch(S, o, true); const g = new Geo();
-  for (const k of ['paint', 'dark', 'glass']) { g.p.push(...o[k].p); g.n.push(...o[k].n); g.c.push(...o[k].c); }
+  g.part = []; for (const k of ['paint', 'dark', 'glass']) { g.part.push([k, (g.p.length + o[k].p.length) / 9]); g.p.push(...o[k].p); g.n.push(...o[k].n); g.c.push(...o[k].c); }
   for (const s of [-1, 1]) { for (const z of [S.front, S.rear]) { g.add(new THREE.CylinderGeometry(S.R, S.R, .2, 16).rotateZ(PI / 2).translate(s * S.track, S.R, z), col('#17181a')); g.add(new THREE.CylinderGeometry(S.R * .62, S.R * .62, .21, 12).rotateZ(PI / 2).translate(s * S.track, S.R, z), col('#85898d')); } g.box(s * .64, .7, 2.05, .34, .09, .12, col('#fff0b0'), s * .5); g.box(s * .62, .86, -2.13, .36, .09, .1, col('#b3261b'), -s * .3); }
   g.box(0, .4, 2.17, 1.1, .2, .06, col('#101112')); return g;
 }
