@@ -88,10 +88,10 @@ export const SKINS = ['#d9a583', '#c98f6c', '#e3b797', '#a66f4c', '#8a5a3c', '#5
 const CLOTH = 'float wq=max(fwidth(vW.x)+fwidth(vW.z),fwidth(vW.y)); diffuseColor.rgb*=1.+(ns(vec2(vW.x+vW.z,vW.y)*420.)-.5)*.10*smoothstep(.004,.0008,wq);';
 
 /* ---------- the player: colours baked in, bent by real joints ---------- */
-const fineBody = {};
+const fineBody = {};      // 2 and 3: look.plain, the lighter body for people who fill a room
 const heroMat = { cloth: null, skin: null };
 export function dressed(bones, look) {
-  const fem = look.fem ? 1 : 0, b = fineBody[fem] ??= (q => ({ q, g: q.geometry() }))(human(true, fem)), n = b.q.p.length / 3, C = new Float32Array(n * 3), si = new Uint16Array(n * 4), sw = new Float32Array(n * 4), has = (look.long ? OPT.long : 0) | (look.bag ? OPT.bag : 0) | (look.skirt ? OPT.skirt : 0);
+  const fem = look.fem ? 1 : 0, b = fineBody[look.plain ? fem + 2 : fem] ??= (q => ({ q, g: q.geometry() }))(human(!look.plain, fem)), n = b.q.p.length / 3, C = new Float32Array(n * 3), si = new Uint16Array(n * 4), sw = new Float32Array(n * 4), has = (look.long ? OPT.long : 0) | (look.bag ? OPT.bag : 0) | (look.skirt ? OPT.skirt : 0);
   const pal = [col(look.skin || SKINS[1]), col(look.hair || '#2a1f18'), col(look.jacket || '#2b3440'), col(look.jean || '#414956'), col(look.shoe || '#d8d4ca'), col('#fff')]; const gr = pal[0].r * .3 + pal[0].g * .6 + pal[0].b * .1; pal[0].lerp(new THREE.Color(gr, gr, gr), .14); pal[6] = pal[2]; pal[7] = pal[3]; const bare = i => { const m = b.q.m[i * 2], y = b.q.p[i * 3 + 1]; return m === 0 || (m === 6 && look.short && y < 1.215) || (m === 7 && (look.skirt || (look.shorts && y < .52))); };
   for (let i = 0; i < n; i++) { const c = bare(i) ? pal[0] : pal[b.q.m[i * 2]]; C[i * 3] = c.r * b.q.c[i * 3]; C[i * 3 + 1] = c.g * b.q.c[i * 3 + 1]; C[i * 3 + 2] = c.b * b.q.c[i * 3 + 2]; si[i * 4] = b.q.b[i * 3]; si[i * 4 + 1] = b.q.b[i * 3 + 1]; sw[i * 4 + 1] = b.q.b[i * 3 + 2]; sw[i * 4] = 1 - sw[i * 4 + 1]; }
   const base = new THREE.BufferGeometry(); base.setAttribute('position', b.g.attributes.position); base.setAttribute('normal', b.g.attributes.normal); base.setAttribute('color', new THREE.BufferAttribute(C, 3)); base.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); base.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4));
