@@ -41,6 +41,11 @@ export function makeHero(look = {}) {
       j.sh.rotation.set((k * (.42 + .5 * run)) * mv * (1 - air) - .1 * run - .5 * air + .02 * br, 0, s * (.085 + .06 * run + .5 * air)); j.el.rotation.set(-(.16 + (.22 + .1 * -k) * mv + 1.15 * run * mv + .35 * air), 0, 0);
     }
   };
+  // riding: leaning on the tank, hands on the bars, knees against it; k: 0 rolling .. 1 stopped with a foot on the ground
+  root.ride = (steer = 0, k = 0) => {
+    hips.position.set(0, .93, 0); hips.rotation.set(.40, 0, 0); spine.rotation.set(.12, 0, 0); chest.rotation.set(.06, 0, 0); head.rotation.set(-.42, clamp(-steer, -.5, .5), 0);
+    for (const s of [-1, 1]) { const j = J[s], d = s > 0 ? k : 0; j.hp.rotation.set(-1.55 + 1.02 * d, 0, s * (.30 + .06 * d)); j.kn.rotation.x = 1.72 - 1.55 * d; j.an.rotation.x = -.30 + .22 * d; j.sh.rotation.set(-1.42, 0, s * .30); j.el.rotation.set(-.30, 0, -s * .16); }
+  };
   root.userData.hero = true; root.J = J; root.pose(0, 0, 0); return root;
 }
 
