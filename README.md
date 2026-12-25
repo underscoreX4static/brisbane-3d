@@ -55,6 +55,12 @@ Rues, contours des bâtiments et noms des lieux viennent des données ouvertes. 
 
 Relief et hauteurs : © State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development), CC BY 4.0, mesures de mai 2025, données adaptées.
 
+## Les adresses : `public/addresses.json`
+
+- `streets` : une entrée par rue, `n` nom, `s` numéro du quartier dans `suburbs`, `a` une liste à plat `[numéro, x, z, numéro, x, z, …]`. Le point est sur le trottoir devant l'entrée du terrain, jamais dans un bâtiment. Un numéro peut être un intervalle (`"200-208"`) ou finir par une lettre.
+- Sources : État du Queensland et Brisbane City Council, CC BY 4.0. Les appartements sont fusionnés avec leur immeuble et aucun nom n'est lu.
+- Pour refaire le fichier : `python3 pipeline/addresses.py`.
+
 ## Les vrais lieux : `public/places.json`
 
 Même origine et mêmes axes que `city.json`. La hauteur du sol n'y est pas : utiliser `groundY(x, z)`.
