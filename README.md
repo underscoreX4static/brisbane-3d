@@ -35,6 +35,10 @@ Pas d'étape de compilation : `public/` est le site tel quel. three.js est charg
 | `public/cars.js` | Voitures, conduite, son du moteur |
 | `public/online.js` | Potes en direct, planques, lieux à débloquer, loot |
 | `public/parking.js` | Parking souterrain |
+| `public/inside.js` | Lieux où l'on entre : marche, caméra, comptoirs, sac, portes dans la rue |
+| `public/ezymart.js` | Intérieur des EzyMart et arrière-boutique (inventés) |
+| `public/star.js` | The Star : entrée sur George Street et salle de casino (inventées) |
+| `public/fuel.js` | Stations-service |
 | `public/world.json` | Emplacements du loot, des ibis et des lieux, fabriqués par `node tools/world.cjs` |
 | `server/index.js` | Monde partagé : WebSocket et sauvegarde (Durable Object) |
 | `public/kit.js` | Matières, façades, lumière |
@@ -74,4 +78,4 @@ Même origine et mêmes axes que `city.json`. La hauteur du sol n'y est pas : ut
 - `stops` : arrêts de bus, avec leur nom et leur numéro.
 - `attribution` : à afficher dans la page.
 
-Pour refaire le fichier : `sh pipeline/places_fetch.sh && python3 pipeline/places.py`. Les bureaux, les artisans et les activités à domicile sont écartés.
+Pour refaire le fichier : `sh pipeline/places_fetch.sh && python3 pipeline/places.py && python3 pipeline/ezymart.py`. Les bureaux, les artisans et les activités à domicile sont écartés.

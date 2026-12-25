@@ -124,3 +124,4 @@ body:not(.btnsteer) #arrows,body:not(.car) #arrows{display:none!important}.btnst
 @media(max-width:759px) and (min-height:521px) and (max-height:640px){nav,.car nav{gap:6px}nav button{width:42px;height:42px;min-height:42px}#route,.car #route{bottom:172px;padding:6px 8px 6px 14px}}
 
 .menu #tip{opacity:0!important}
+#load #fiction{max-width:440px;margin:26px auto 0;font-size:14px;opacity:.8}

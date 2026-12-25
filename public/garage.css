@@ -29,3 +29,4 @@
 #table .spots{display:flex;gap:6px;margin-right:6px}#table .spots button{flex-direction:column;gap:0;line-height:1.1;padding:0 14px;background:#0b0c0eb0;color:#fff}#table .spots button.pick{outline:3px solid #ffd76a}#table .spots small{font-size:13px;color:#ffd76a}#table .spots small:empty{display:none}
 @media(max-width:759px) and (min-height:521px){#table .spots{width:100%;justify-content:center;margin:0}}
 @media(max-height:520px){#table .spots button{padding:0 10px;font-size:14px}}
+@media(max-height:345px){#cash{font-size:16px;line-height:20px;padding:0;top:calc(126px + var(--safe-t))}.attable #cash{top:calc(56px + var(--safe-t))}}
