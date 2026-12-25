@@ -542,6 +542,6 @@ async function main(saved) {
     import('./online.js').then(m => m.start(window.city)).catch(e => console.info('Monde partagé indisponible', e));      // stays solo when there is no server
     tel = window.city.tel = new Phone({ D, ways, me, view, garage, route, onPath, places, nearest, go, enterCar, leaveCar, setCam, play, snd, pilot: () => route.path && !route.auto && toggleAuto(), online: () => window.city.online, heading: () => drive.h, speed: () => abs(drive.v) }); play.w.phoneOut = () => tel.open && !me.car;
     if (!window.__still) requestAnimationFrame(frame); $('load').classList.add('off'); setTimeout(() => $('load').remove(), 700);
-  } catch (e) { console.error(e); $('msg').textContent = "Le quartier n'a pas pu se charger. Recharge la page."; }
+  } catch (e) { console.error(e); $('msg').textContent = "Le quartier n'a pas pu se charger"; window.again?.(); }
 }
 const hot = window.claude?.hot; hot?.ready ? hot.ready(main) : main(hot?.data ?? {});
