@@ -45,9 +45,10 @@ export function makeHero() {
 
 /* ---------- film cameras: each shot sees the subject, or it is not used ---------- */
 export class Cine {
-  constructor(clear) { this.clear = clear; this.s = null; this.last = -1; this.bad = 0; }      // clear(x,y,z, sx,sy,sz): nothing solid in between
+  constructor(clear, floor) { this.clear = clear; this.floor = floor; this.s = null; this.last = -1; this.bad = 0; }      // clear(x,y,z, sx,sy,sz): nothing solid in between
   reset() { this.s = null; }
-  at(k, S, t) {
+  at(k, S, t) { const q = this.shot(k, S, t); q[0][1] = max(q[0][1], this.floor(q[0][0], q[0][2]) + .5); return q; }
+  shot(k, S, t) {
     const f = [sin(S.h), cos(S.h)], r = [-f[1], f[0]], P = (a, b, y) => [S.x + f[0] * a + r[0] * b, S.y + y, S.z + f[1] * a + r[1] * b], m = this.side, L = S.car ? 1 : .74, u = S.car ? 0 : .3;
     if (k === 0) return [P(-4.6 * L - 1.2, m * 1.5 * L, S.car ? .75 : 1.0), .95 + u * .3, 42];                     // low, from behind
     if (k === 1) return [P(6.8 * L, m * 2.1 * L, S.car ? .7 : 1.25), .8 + u, 34];                             // leading the subject

@@ -7,6 +7,14 @@ export const CAR = new Set(['primary', 'secondary', 'tertiary', 'residential', '
 export const NOWALK = new Set(['motorway', 'trunk']);
 export const hash = n => { const s = sin(n * 127.1 + 11.7) * 43758.5453; return s - floor(s); };
 
+/* ---------- the lie of the land: metres above Felix Street, on a 5 m grid ---------- */
+let R = null;
+export const setRelief = d => { R = d; };
+export function groundY(x, z) {
+  if (!R) return 0; const n = R.dm.length / R.cols, u = clamp((x - R.x0) / R.step, 0, R.cols - 1.001), v = clamp((z - R.z0) / R.step, 0, n - 1.001), i = floor(u), j = floor(v), a = u - i, b = v - j, k = j * R.cols + i, d = R.dm;
+  return ((d[k] * (1 - a) + d[k + 1] * a) * (1 - b) + (d[k + R.cols] * (1 - a) + d[k + R.cols + 1] * a) * b) / 10;
+}
+
 /* ---------- geometry helpers ---------- */
 export class Geo {
   constructor(extra = {}) { this.p = []; this.n = []; this.c = []; this.x = {}; this.size = extra; for (const k in extra) this.x[k] = []; }
@@ -29,6 +37,16 @@ export class Geo {
     g = g.index ? g.toNonIndexed() : g; const p = g.attributes.position.array, n = g.attributes.normal.array;
     for (let i = 0; i < p.length; i += 3) this.v([p[i], p[i + 1], p[i + 2]], [n[i], n[i + 1], n[i + 2]], col, this.fill || (this.fill = Object.fromEntries(Object.keys(this.x).map(k => [k, Array(this.size[k]).fill(0)]))));
     return this;
+  }
+  // lay everything on the ground: triangles are halved until the land bends less than tol under every edge
+  drape(tol = .05, fine = 5, most = 90) {
+    const src = this, out = new Geo(this.size), keys = Object.keys(this.x), at = i => ({ p: src.p.slice(i * 3, i * 3 + 3), n: src.n.slice(i * 3, i * 3 + 3), c: src.c.slice(i * 3, i * 3 + 3), x: keys.map(k => src.x[k].slice(i * src.size[k], (i + 1) * src.size[k])) });
+    const mix = (a, b) => a.map((v, i) => (v + b[i]) / 2), mid = (a, b) => ({ p: mix(a.p, b.p), n: a.n, c: a.c, x: a.x.map((v, i) => mix(v, b.x[i])) });
+    const len = (a, b) => Math.hypot(a.p[0] - b.p[0], a.p[2] - b.p[2]);
+    const bend = (a, b) => { const l = Math.hypot(a.p[0] - b.p[0], a.p[2] - b.p[2]); if (l < fine) return 0; if (l > most) return l; const A = groundY(a.p[0], a.p[2]), B = groundY(b.p[0], b.p[2]); for (const t of l < 12 ? [.5] : [.2, .35, .5, .65, .8]) if (abs(groundY(a.p[0] + (b.p[0] - a.p[0]) * t, a.p[2] + (b.p[2] - a.p[2]) * t) - A - (B - A) * t) > tol) return l; return 0; };
+    const put = q => { const y = groundY(q.p[0], q.p[2]); out.p.push(q.p[0], q.p[1] + y, q.p[2]); if (q.n[1] > .9) { const e = 2.5, u = groundY(q.p[0] - e, q.p[2]) - groundY(q.p[0] + e, q.p[2]), w = groundY(q.p[0], q.p[2] - e) - groundY(q.p[0], q.p[2] + e), l = Math.hypot(u, 2 * e, w); out.n.push(u / l, 2 * e / l, w / l); } else out.n.push(...q.n); out.c.push(...q.c); keys.forEach((k, i) => out.x[k].push(...q.x[i])); };
+    for (let i = 0; i < src.p.length / 3; i += 3) { const st = [[at(i), at(i + 1), at(i + 2)]]; while (st.length) { const [a, b, c] = st.pop(), u = len(a, b), v = len(b, c), w = len(c, a), m = Math.max(u, v, w); if (m < fine || !(bend(a, b) || bend(b, c) || bend(c, a))) { put(a); put(b); put(c); continue; } if (m === u) { const q = mid(a, b); st.push([a, q, c], [q, b, c]); } else if (m === v) { const q = mid(b, c); st.push([a, b, q], [a, q, c]); } else { const q = mid(c, a); st.push([a, b, q], [q, b, c]); } } }
+    return out;
   }
   build() {
     const g = new THREE.BufferGeometry(), f = (a, s) => new THREE.Float32BufferAttribute(a, s);
@@ -56,14 +74,14 @@ export class Grid {                       // spatial hash of segments
 export const project = (x, z, s) => { const dx = s[2] - s[0], dz = s[3] - s[1], l = dx * dx + dz * dz, t = l ? clamp(((x - s[0]) * dx + (z - s[1]) * dz) / l, 0, 1) : 0; const px = s[0] + dx * t, pz = s[1] + dz * t; return { t, x: px, z: pz, d: hypot(x - px, z - pz) }; };
 
 /* ---------- light, sky and shared shader code ---------- */
-export const U = { uTime: { value: 0 }, uNight: { value: 0 }, uSun: { value: new V3(0, 1, 0) }, uSunC: { value: col('#fff') }, uTop: { value: col('#3b78b5') }, uHor: { value: col('#cfe2ea') }, uWalk: { value: 0 }, uCut: { value: new THREE.Vector4(0, 0, 0, 0) } };
+export const U = { uTime: { value: 0 }, uNight: { value: 0 }, uSun: { value: new V3(0, 1, 0) }, uSunC: { value: col('#fff') }, uTop: { value: col('#3b78b5') }, uHor: { value: col('#cfe2ea') }, uWalk: { value: 0 }, uCut: { value: new THREE.Vector4(0, 0, 0, 0) }, uBase: { value: 0 } };
 export const LOOK = {
   jour: { top: '#4a8ac6', hor: '#d3e4ea', sun: '#fff1da', si: 3.0, amb: 2.7, ground: '#a59a88', dir: [-.5, .74, -.46], night: 0, exp: 1.06 },
   soir: { top: '#4a5f9c', hor: '#f5b98f', sun: '#ffb068', si: 3.2, amb: 2.3, ac: '#e6c6c0', ground: '#9a7768', dir: [-.82, .33, .3], night: .35, exp: .95 },
   nuit: { top: '#0b1430', hor: '#34406b', sun: '#9db4ee', si: .9, amb: 2.6, ac: '#7f8fc4', ground: '#5a4a48', dir: [.4, .7, -.5], night: 1, exp: 1.1 },
 };
 export const GLSL = `
-uniform float uTime,uNight; uniform vec3 uSun,uSunC,uTop,uHor; uniform vec4 uCut; varying vec3 vW;
+uniform float uTime,uNight; uniform vec3 uSun,uSunC,uTop,uHor; uniform vec4 uCut;uniform float uBase; varying vec3 vW;
 float h1(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
 vec3 skyC(vec3 d){float y=clamp(d.y,0.,1.);vec3 c=mix(uHor,uTop,pow(y,.55));c+=uSunC*pow(max(dot(d,uSun),0.),24.)*.22;return c;}
@@ -71,7 +89,7 @@ vec3 skyC(vec3 d){float y=clamp(d.y,0.,1.);vec3 c=mix(uHor,uTop,pow(y,.55));c+=u
 float band(float x,float a,float b){float f=fwidth(x)*.75+1e-4;x=fract(x);return smoothstep(a-f,a+f,x)*(1.-smoothstep(b-f,b+f,x));}
 `;
 const LOW = `
- float lim=mix(600.,8.+max(0.,distance(aC.xy,uCut.xy)-aC.z)*uCut.z,uCut.w),hi=transformed.y; transformed.y=min(hi,lim+hi*.002);
+ float lim=mix(900.,uBase+8.+max(0.,distance(aC.xy,uCut.xy)-aC.z)*uCut.z,uCut.w),hi=transformed.y; transformed.y=min(hi,lim+hi*.002);
 `;
 export function patch(mat, { vs = '', vb = '', pre = '', round = false, fs = '', color = '', emit = '', key }) {
   mat.onBeforeCompile = s => {
@@ -84,7 +102,7 @@ export function patch(mat, { vs = '', vb = '', pre = '', round = false, fs = '',
 }
 export const lam = o => new THREE.MeshLambertMaterial({ vertexColors: true, ...o });
 export const facade = patch(lam(), {
-  key: 'facade', vs: 'attribute vec2 aU;attribute vec4 aS;attribute vec3 aC;uniform vec4 uCut;varying vec2 vU;varying vec4 vS;varying vec3 vN;\n', pre: LOW, vb: 'vU=vec2(aU.x,min(aU.y,transformed.y));vS=aS;vN=normal;\n',
+  key: 'facade', vs: 'attribute vec2 aU;attribute vec4 aS;attribute vec3 aC;uniform vec4 uCut;uniform float uBase;varying vec2 vU;varying vec4 vS;varying vec3 vN;\n', pre: LOW, vb: 'vU=vec2(aU.x,aU.y-(hi-transformed.y));vS=aS;vN=normal;\n',
   fs: 'varying vec2 vU;varying vec4 vS;varying vec3 vN;\n',
   color: `
   float st=vS.x,sd=vS.y,H=vS.z,gr=vS.w; vec2 u=vU; vec3 wall=diffuseColor.rgb;
@@ -138,7 +156,7 @@ export const facade = patch(lam(), {
   }`,
 });
 export const facadeShadow = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
-facadeShadow.onBeforeCompile = s => { Object.assign(s.uniforms, U); s.vertexShader = 'attribute vec3 aC;uniform vec4 uCut;\n' + s.vertexShader.replace('#include <project_vertex>', LOW + '#include <project_vertex>'); };
+facadeShadow.onBeforeCompile = s => { Object.assign(s.uniforms, U); s.vertexShader = 'attribute vec3 aC;uniform vec4 uCut;uniform float uBase;\n' + s.vertexShader.replace('#include <project_vertex>', LOW + '#include <project_vertex>'); };
 export const ground = patch(lam(), {
   key: 'ground', vs: 'attribute float aK;varying float vK;\n', vb: 'vK=aK;\n', fs: 'varying float vK;\n',
   color: `
@@ -169,7 +187,7 @@ export const leaves = patch(lam({ map: leafTexture(), alphaTest: .38, side: THRE
 
 
 /* physically based materials for the hand-made street and the cars */
-export const LOWV = 'attribute vec3 aC;uniform vec4 uCut;\n';
+export const LOWV = 'attribute vec3 aC;uniform vec4 uCut;uniform float uBase;\n';
 export const reflective = [];
 export function pbr(o, k = {}) {
   const m = new (o.clearcoat ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial)({ vertexColors: true, ...o }); reflective.push(m);

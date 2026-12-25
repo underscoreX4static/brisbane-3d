@@ -120,7 +120,7 @@ export class Drive {
       const gx = sin(this.h), gz = cos(this.h), fo = fx * gx + fz * gz, si = fx * gz - fz * gx, F = f, keep = l + F * si * .55; f = F * fo + abs(F) * 0; l = keep; this.vx = gx * f + gz * l; this.vz = gz * f - gx * l; this.yr = yr; this.v = f; this.lat = l;
       const ox = this.x, oz = this.z; let x = ox + this.vx * t, z = oz + this.vz * t;
       for (const q of [1.15, -1.15, 0]) { const p = this.hit(x + gx * q, z + gz * q); if (!p) continue; const px = x + gx * q - p.x, pz = z + gz * q - p.z, d = p.d || .01, nx = px / d, nz = pz / d; x += nx * (.93 - d); z += nz * (.93 - d); const vn = this.vx * nx + this.vz * nz; if (vn < 0) { this.vx -= vn * nx * 1.25; this.vz -= vn * nz * 1.25; this.vx *= .97; this.vz *= .97; this.bump = max(this.bump, -vn); const cr = (nx * gz - nz * gx) * q; this.h += clamp(cr * .02 * min(6, -vn), -.03, .03); } }
-      if (!this.api.ok(x, z, this.y) || (this.api.solid(x, z) && !this.api.solid(ox, oz) && this.y < 2)) { this.vx *= -.25; this.vz *= -.25; this.bump = max(this.bump, 3); } else { this.x = x; this.z = z; }
+      if (!this.api.ok(x, z, this.y) || (this.api.solid(x, z) && !this.api.solid(ox, oz) && this.api.alt(x, z, this.y) < 2)) { this.vx *= -.25; this.vz *= -.25; this.bump = max(this.bump, 3); } else { this.x = x; this.z = z; }
       this.api.others(this);
     }
     const g = (q) => this.api.height(this.x + sin(this.h) * q, this.z + cos(this.h) * q, this.y) , a = g(1.2), b = g(-1.2), ty = (a + b) / 2; this.y += (ty - this.y) * min(1, dt * 14);
