@@ -17,6 +17,7 @@ Pas d'étape de compilation : `public/` est le site tel quel. three.js est charg
 | `public/main.js` | Monde, avatar, caméra, trafic, itinéraires, interface |
 | `public/felix.js` | Felix Street refaite à la main |
 | `public/landmarks.js` | Riparian Plaza, ponts, chantier du Waterfront |
+| `public/hero.js` | Personnage animé et caméras cinéma |
 | `public/cars.js` | Voitures, conduite, son du moteur |
 | `public/kit.js` | Matières, façades, lumière |
 | `public/city.json` | Rues, bâtiments et lieux de la zone |

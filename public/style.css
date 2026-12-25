@@ -45,3 +45,15 @@ body:not(.car) .oncar{display:none!important}
 @media(pointer:fine){#stick,#pedals{display:none!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (max-width:759px){#dash{bottom:auto;top:150px;left:16px;right:auto;transform:none}.car footer{display:none}}
+
+/* on foot: run and jump under the right thumb */
+.car .onfoot{display:none!important}
+#acts{position:fixed;right:18px;bottom:calc(40px + var(--safe-b));display:flex;gap:12px;align-items:flex-end}
+#acts button{justify-content:center;width:92px;height:92px;padding:0;border-radius:50%;font-weight:700;font-size:17px;background:#fffdf9d9;touch-action:none;-webkit-touch-callout:none}#acts #run[aria-pressed=true]{background:var(--hot);color:#fff}
+#pedals #hand{height:64px;font-size:14px;line-height:1.15;white-space:normal;text-align:center}
+@media(max-width:759px){nav,.car nav{top:calc(66px + var(--safe-t));bottom:auto}#pedals{right:12px;gap:8px}#pedals button{width:66px;height:92px;font-size:15px}#pedals #gas{height:128px}#pedals #hand{height:60px;font-size:12px}#acts button{width:80px;height:80px}#tip{top:auto;bottom:calc(200px + var(--safe-b))}}
+@media(min-width:760px){#acts{right:calc(30px + env(safe-area-inset-right,0px));bottom:calc(54px + var(--safe-b))}#acts button{width:104px;height:104px}#pedals #hand{height:76px;width:84px}}
+@media(pointer:fine){#acts{display:none!important}}
+/* film view: black bars, and only what is needed to drive or to leave */
+body::before,body::after{content:"";position:fixed;left:0;right:0;height:0;background:#000;transition:height .5s;pointer-events:none}body::before{top:0}body::after{bottom:0}.cine::before,.cine::after{height:9vh}
+.cine header,.cine #labels,.cine footer,.cine #dash,.cine #route,.cine nav button:not(#cam):not(#roam){display:none!important}.cine #stick,.cine #pedals,.cine #acts{opacity:.28}

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Brisbane en 3D</title>
-<meta name="claude:search" content="Ville 3D navigable autour de Felix Street, dans le centre de Brisbane. On s'y balade à pied ou vu du ciel avec un avatar, on conduit un cabriolet Mazda MX-5 ou une Toyota GR Corolla, on cherche un lieu ou une rue et on suit un itinéraire tracé au sol. Alternative à Google Maps, ambiance jeu vidéo façon Pokémon Go, avec jour, soir et nuit.">
+<meta name="claude:search" content="Ville 3D navigable autour de Felix Street, dans le centre de Brisbane. On s'y balade à pied ou vu du ciel avec un personnage qui marche, court et saute, on conduit un cabriolet Mazda MX-5 ou une Toyota GR Corolla, caméras cinéma et balade automatique, on cherche un lieu ou une rue et on suit un itinéraire tracé au sol. Alternative à Google Maps, ambiance jeu vidéo façon Pokémon Go, avec jour, soir et nuit.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body>
@@ -13,18 +13,20 @@
 </header>
 <nav aria-label="Affichage">
   <button id="drive"><svg viewBox="0 0 24 24"><path d="M3 16v-3l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v3M3 16h18M5 16v2.500M19 16v2.500M4 12h16"/></svg><span>Conduire</span></button>
+  <button id="roam" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 18c0-7 14-5 14-12M5 18l-2.500-3M5 18l3-2.500"/><circle cx="19" cy="4" r="2"/></svg><span>Auto</span></button>
+  <button id="cam"><svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 11l6-3.500v9L15 13"/></svg><span>Caméra</span></button>
   <button id="mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z"/></svg><span>Vue du ciel</span></button>
   <button id="sky"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300 19 19M19 5l-1.700 1.700M6.700 17.300 5 19"/></svg><span>Nuit</span></button>
-  <button id="cam" class="oncar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.500"/><path d="M3.500 10.500 9.700 12M20.500 10.500 14.300 12M12 14.500V21"/></svg><span>Vue conducteur</span></button>
   <button id="snd" class="oncar"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg><span>Couper le son</span></button>
 </nav>
 <div id="dash" class="oncar"><p><b id="kmh">0</b> km/h</p><p id="gear">1</p></div>
-<div id="pedals" class="oncar"><button id="brake">Frein</button><button id="gas">Gaz</button></div>
+<div id="pedals" class="oncar"><button id="hand">Frein<br>à main</button><button id="brake">Frein</button><button id="gas">Gaz</button></div>
+<div id="acts" class="onfoot"><button id="jump">Sauter</button><button id="run" aria-pressed="false">Courir</button></div>
 <dialog id="garage" aria-label="Choisir une voiture"><h2>Tu prends laquelle ?</h2><div><button data-car="mx5"><img alt=""><b>Mazda MX-5</b><small>Cabriolet, légère et joueuse</small></button><button data-car="gr"><img alt=""><b>Toyota GR Corolla</b><small>Plus rapide, accroche mieux</small></button></div><button id="nocar">Rester à pied</button></dialog>
 <div id="stick" aria-hidden="true"><i></i></div>
 <section id="route" hidden>
   <div><strong id="turn"></strong><span id="eta"></span></div>
-  <button id="auto" aria-pressed="false">Marche auto</button><button id="stop" aria-label="Arrêter l'itinéraire"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button id="auto" aria-pressed="false">Auto</button><button id="stop" aria-label="Arrêter l'itinéraire"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </section>
 <p id="tip"></p>
 <dialog id="sheet" aria-label="Chercher un lieu">
