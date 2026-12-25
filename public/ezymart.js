@@ -93,7 +93,7 @@ function build(city) {
   const mats = materials(A); b.into(S, mats);
   /* staff door */
   const leaf = new THREE.Group(), lb = new Build(); lb.box('satin', .45, 1.05, 0, .9, 2.1, .05, '#8b9297'); lb.box('metal', .82, 1.0, .05, .04, .14, .04, '#d5d8da'); lb.sheet('satin', .45, 1.6, .028, .56, .16, white, { rect: undefined }); lb.into(leaf, mats); leaf.position.set(2.6, 0, -6.02); S.add(leaf); const sign = new THREE.Mesh(new THREE.PlaneGeometry(.56, .16), new THREE.MeshBasicMaterial({ map: picture(256, 72, (g, W, H) => { g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); write(g, 'STAFF ONLY', W / 2, H / 2, W * .88, 36, '#b3141b'); }) })); sign.position.set(.45, 1.6, .03); leaf.add(sign);
-  r.leaf = leaf; r.lock = r.solid(2.55, -6.12, 3.55, -5.98, 2.2); r.solid(-4.5, -6.12, 2.6, -5.98, 3); r.solid(3.5, -6.12, 4.5, -5.98, 3);
+  r.trade = 'epicier'; r.leaf = leaf; r.lock = r.solid(2.55, -6.12, 3.55, -5.98, 2.2); r.solid(-4.5, -6.12, 2.6, -5.98, 3); r.solid(3.5, -6.12, 4.5, -5.98, 3);
 
   /* light */
   const hemi = new THREE.HemisphereLight('#f6f9ff', '#a39a8b', 1.0), top = new THREE.DirectionalLight('#fff8ee', 1.5); top.position.set(1.6, 9, 2.2); top.castShadow = true; top.shadow.mapSize.set(1024, 1024); const c = top.shadow.camera; c.left = -6; c.right = 6; c.top = 9.5; c.bottom = -9.5; c.near = 5.2; c.far = 16; top.target.position.set(0, 0, -2.6); top.shadow.bias = -.0008; top.shadow.normalBias = .03; top.shadow.radius = 5; S.add(hemi, top, top.target);
@@ -111,7 +111,7 @@ function build(city) {
   contact(r, { skip: [r.lock] });
 
   /* what you can do here */
-  const known = () => r.door?.place && Math.round(r.door.x) + ',' + Math.round(r.door.z), pass = () => { try { return (JSON.parse(localStorage.getItem('reserves') || '[]')).includes(known()); } catch { return false; } }, learn = () => { try { localStorage.setItem('reserves', JSON.stringify([...new Set([...JSON.parse(localStorage.getItem('reserves') || '[]'), known()])])); } catch { } };
+  const known = () => r.door?.place && Math.round(r.door.x) + ',' + Math.round(r.door.z), pass = () => { if (city.online?.who?.() === 'epicier') return true; try { return (JSON.parse(localStorage.getItem('reserves') || '[]')).includes(known()); } catch { return false; } }, learn = () => { try { localStorage.setItem('reserves', JSON.stringify([...new Set([...JSON.parse(localStorage.getItem('reserves') || '[]'), known()])])); } catch { } };
   const games = [['baccarat', bac, free1, 'S’asseoir au baccarat'], ['poker', pok, free2, 'S’asseoir au poker']];
   const till = () => panel('Le caissier', r.let ? 'La porte du fond est ouverte. Tu n’as rien vu.' : 'Salut ! Il te faut quoi ?', [{ n: 'Acheter à boire', pic: '#b81d24', act: () => { setTimeout(drinks); return true; } }, { n: 'Acheter à manger', pic: '#c98b2f', act: () => { setTimeout(snacks); return true; } }, ...(r.let ? [] : [{ n: '« On m’a parlé d’une partie, derrière… »', pic: '#17191b', act: () => { learn(); r.let = true; r.solids = r.solids.filter(s => s !== r.lock); city.tip('« Au fond à droite. Et tu gardes ça pour toi. »', 4500); city.snd.play('door', .5); return true; } }])]);
   const drinks = buy('Boissons fraîches', null, DRINKS), snacks = buy('Snacks', null, SNACKS);

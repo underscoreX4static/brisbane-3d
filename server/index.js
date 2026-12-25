@@ -5,7 +5,10 @@ import { RICH, START, play } from '../public/rules.js';
 import { v as VERSION } from '../dist/version.json';
 
 const MAX_ONLINE = 24, MAX_PLAYERS = 500, MAX_HIDEOUTS = 3, NEAR = 6, PICK = 6, RESPAWN = 10 * 60e3;
-const ROLES = new Set(['pilote', 'joueur']), TOPICS = new Set(['ball', 'shot', 'hit', 'stow', 'cars']), CAR = /^[a-z0-9]{1,12}$/, SCOOTER = 'lime';
+/* The three characters. One player at a time has each; the driver is the one who owns cars ('pilote'). First names are never written here:
+   the Worker's CAST secret may hold them, {"chauffeur":"…"}, and they are only sent when an INVITE code protects the city. */
+const CAST = ['chauffeur', 'serveur', 'epicier'], roleOf = who => who === 'chauffeur' ? 'pilote' : 'joueur', KEPT = 3 * 86400e3;
+const TOPICS = new Set(['ball', 'shot', 'hit', 'stow', 'cars']), CAR = /^[a-z0-9]{1,12}$/, SCOOTER = 'lime';
 const LOOKS = { jacket: /^#[0-9a-f]{6}$/i, jean: /^#[0-9a-f]{6}$/i, hair: /^#[0-9a-f]{6}$/i };
 const num = v => typeof v === 'number' && Number.isFinite(v), dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const text = (v, n) => String(v ?? '').replace(/[\p{C}<>]/gu, '').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -18,6 +21,7 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (url.pathname === '/api/health') return Response.json({ online: true });
+    if (url.pathname === '/api/cast') return Response.json(await env.WORLD.getByName('brisbane').cast(url.searchParams.get('code')), { headers: { 'Cache-Control': 'no-store' } });
     if (url.pathname === '/api/live') {
       if (req.headers.get('Upgrade') !== 'websocket') return new Response('WebSocket attendu', { status: 426 });
       const from = req.headers.get('Origin'); if (!from || new URL(from).host !== url.host) return new Response('Origine refusée', { status: 403 });
@@ -39,13 +43,13 @@ export class World extends DurableObject {
   save(o) { o.data.pos = o.p?.slice(0, 4) ?? o.data.pos; this.sql.exec('UPDATE players SET name = ?, data = ?, seen = ? WHERE id = ?', o.name, JSON.stringify(o.data), Date.now(), o.id); }
   send(ws, m) { try { ws.send(JSON.stringify(m)); } catch { /* the socket is closing */ } }
   all(m, but) { const s = JSON.stringify(m); for (const o of this.live.values()) if (o.id !== but) try { o.ws.send(s); } catch { /* closing */ } }
-  card(o) { return { id: o.id, name: o.name, role: o.data.role, look: o.data.look, p: o.p }; }
+  card(o) { return { id: o.id, name: o.name, role: o.data.role, who: o.data.who ?? null, look: o.data.look, p: o.p }; }
 
   // What one player may know. Someone else's hideout is only listed once its owner has brought them there.
   mine(o) {
     const d = o.data, guest = [];
     for (const k of d.keys) if (k.startsWith('h:')) { const [, owner, hid] = k.split(':'), q = this.live.get(owner) ?? this.load(owner), h = q?.data.hide.find(h => h.id === hid); if (h) guest.push({ ...h, of: q.name }); }
-    return { t: 'me', name: o.name, role: d.role, look: d.look, hide: d.hide, guest, keys: d.keys.filter(k => !k.startsWith('h:')), inv: d.inv, ibis: d.ibis, lent: d.lent ?? {}, loan: d.loan ?? null };
+    return { t: 'me', name: o.name, role: d.role, who: d.who ?? null, look: d.look, hide: d.hide, guest, keys: d.keys.filter(k => !k.startsWith('h:')), inv: d.inv, ibis: d.ibis, lent: d.lent ?? {}, loan: d.loan ?? null };
   }
   async fetch() {
     const [client, server] = Object.values(new WebSocketPair()); this.ctx.acceptWebSocket(server); return new Response(null, { status: 101, webSocket: client });
@@ -65,6 +69,7 @@ export class World extends DurableObject {
     if (m.t === 'hide') return this.hide(o, m);
     if (m.t === 'unhide') { o.data.hide = o.data.hide.filter(h => h.id !== m.id); this.save(o); this.send(ws, this.mine(o)); for (const q of this.live.values()) if (q.data.keys.includes(`h:${id}:${m.id}`)) this.send(q.ws, this.mine(q)); return; }
     if (m.t === 'look') { o.name = text(m.name, 16) || o.name; o.data.look = cleanLook(m.look); this.save(o); this.send(ws, this.mine(o)); return this.all({ t: 'in', o: this.card(o) }, id); }
+    if (m.t === 'who') return this.become(o, m.who);
     if (m.t === 'ask') return this.ask(o, m);
     if (m.t === 'lend') return this.lend(o, m);
     if (m.t === 'deny') { const q = this.live.get(m.to); if (q?.data.asked?.of === id) { q.data.asked = null; this.save(q); this.send(q.ws, { t: 'deny', by: o.name }); } return; }
@@ -78,15 +83,25 @@ export class World extends DurableObject {
       const name = text(m.name, 16); if (!name) return this.send(ws, { t: 'no', why: 'name' });
       if (this.env.INVITE && m.code !== this.env.INVITE) return this.send(ws, { t: 'no', why: 'code' });
       if (this.sql.exec('SELECT COUNT(*) n FROM players').one().n >= MAX_PLAYERS) return this.send(ws, { t: 'no', why: 'full' });
-      token = secret(20); const th = await digest(token), role = ROLES.has(m.role) ? m.role : 'pilote'; row = { id: secret(5) };
-      this.sql.exec('INSERT INTO players VALUES (?, ?, ?, ?, ?)', row.id, th, name, JSON.stringify({ role, look: cleanLook(m.look), hide: [], keys: [], inv: { jetons: START }, ibis: [], pos: null }), Date.now());
+      const who = CAST.includes(m.who) ? m.who : null; if (who && !this.claim(who)) { this.send(ws, { t: 'cast', c: this.cast(m.code) }); return this.send(ws, { t: 'no', why: 'taken' }); }
+      token = secret(20); const th = await digest(token); row = { id: secret(5) };
+      this.sql.exec('INSERT INTO players VALUES (?, ?, ?, ?, ?)', row.id, th, name, JSON.stringify({ role: roleOf(who), who, born: Date.now(), look: cleanLook(m.look), hide: [], keys: [], inv: { jetons: START }, ibis: [], pos: null }), Date.now());
     }
     const old = this.live.get(row.id); if (!old && this.live.size >= MAX_ONLINE) return this.send(ws, { t: 'no', why: 'full' });
     if (old) { this.live.delete(row.id); this.save(old); old.ws.close(4001, 'ouvert ailleurs'); }
     const o = { ws, id: row.id, p: null, at: 0, ...this.load(row.id) }; o.p = o.data.pos ? [...o.data.pos, 0, '', 0, 0] : null; ws.serializeAttachment({ id: o.id, p: o.p }); this.live.set(o.id, o);
     const now = Date.now(); this.sql.exec('DELETE FROM taken WHERE until < ?', now);
     this.send(ws, { t: 'welcome', v: VERSION, id: o.id, token, pos: o.data.pos, players: [...this.live.values()].filter(q => q !== o).map(q => this.card(q)), taken: this.sql.exec('SELECT id, until FROM taken').toArray().map(r => [r.id, r.until - now]) });
-    this.send(ws, this.mine(o)); this.all({ t: 'in', o: this.card(o) }, o.id);
+    this.send(ws, this.mine(o)); this.send(ws, { t: 'cast', c: this.cast(this.env.INVITE) }); this.all({ t: 'in', o: this.card(o) }, o.id);
+  }
+  // who has a character: whoever plays it now, or did in the last three days; someone who only had a look gives it back after a quarter of an hour
+  holder(who) { for (const r of this.sql.exec("SELECT id, seen, json_extract(data, '$.born') born FROM players WHERE json_extract(data, '$.who') = ? ORDER BY seen DESC", who)) if (this.live.has(r.id) || r.seen > Date.now() - (r.seen - (r.born ?? 0) > 6e5 ? KEPT : 9e5)) return r.id; return null; }
+  claim(who, me) { const h = this.holder(who); if (h && h !== me) return false; for (const r of this.sql.exec("SELECT id, data FROM players WHERE json_extract(data, '$.who') = ?", who).toArray()) if (r.id !== me) this.sql.exec('UPDATE players SET data = ? WHERE id = ?', JSON.stringify({ ...JSON.parse(r.data), who: null, role: 'joueur', lent: {} }), r.id); return true; }
+  cast(code) { let names = {}; if (this.env.INVITE && code === this.env.INVITE) try { names = JSON.parse(this.env.CAST ?? '{}'); } catch { /* badly written secret */ } return Object.fromEntries(CAST.map(k => { const h = this.holder(k); return [k, { by: h, on: this.live.has(h), n: text(names[k], 16) || undefined }]; })); }
+  become(o, who) {
+    if (!CAST.includes(who) || o.data.who === who) return; if (!this.claim(who, o.id)) { this.send(o.ws, { t: 'cast', c: this.cast(this.env.INVITE) }); return this.send(o.ws, { t: 'cant', why: 'taken' }); }
+    if (o.data.loan) this.back(o, o.data.loan.car); for (const k of Object.keys(o.data.lent ?? {})) this.back(o, k);
+    o.data.who = who; o.data.role = roleOf(who); this.save(o); this.tellMine(o); this.send(o.ws, { t: 'became', who }); this.all({ t: 'in', o: this.card(o) }, o.id); this.all({ t: 'cast', c: this.cast(this.env.INVITE) });
   }
   // p = [x, y, z, heading, speed, car, jump, steer]
   moved(o, p, now) {

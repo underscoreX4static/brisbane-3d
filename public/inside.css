@@ -12,4 +12,4 @@
 @media(max-height:520px){#door{bottom:72px}#inact{bottom:48px;min-height:56px}#counter{padding-top:14px}#counter h2{font-size:21px}#counter li button{min-height:52px}}
 .cine #door{display:none}
 @media(pointer:coarse){.inroom.walkin #stick{display:block!important}}
-#counter ul:focus{outline:0}
+#counter ul:focus{outline:0}#counter li button:focus-visible{outline-offset:-3px}

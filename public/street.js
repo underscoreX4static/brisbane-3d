@@ -1,6 +1,6 @@
 // What makes a street feel lived in: furniture with real shapes, cars parked along the kerb, people waiting, talking and sitting.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
-import { col, hash, Geo, PAVE, groundY, CAR, leaves } from './kit.js';
+import { onMap, col, hash, Geo, PAVE, groundY, CAR, leaves } from './kit.js';
 import { Crowd } from './people.js';
 const { sin, cos, PI, hypot, atan2, floor, min } = Math;
 const DK = '#33393c', STEEL = '#9aa1a5', TIMBER = '#9a7350';
@@ -50,13 +50,13 @@ export function furnish(scene, list, mat, nearest) {
 export function liveIn(w) {
   const { scene, ways, along, nearest, solidAt, wet, deckAt, signs, stops, furniture, plain, carMat, carGeo, peds, walls, small } = w, parked = [], still = peds.still;
   const onRoad = (x, z) => { const n = nearest(x, z, 9, o => CAR.has(o.c)); return n && n.d < n.w.w / 2 + .15; }, walk = (x, z) => !solidAt(x, z) && !onRoad(x, z) && !wet(x, z) && deckAt(x, z, groundY(x, z)) === null;
-  const roads = ways.filter(o => o.t === 'r' && CAR.has(o.c) && o.len > 30 && hypot(o.p[0], o.p[1]) < 640), covers = [], drains = [], signsP = [], pots = [];
+  const roads = ways.filter(o => o.t === 'r' && CAR.has(o.c) && o.len > 30 ), covers = [], drains = [], signsP = [], pots = [];
   for (const o of roads) {
     for (let s = 14 + 20 * hash(o.id); s < o.len - 10; s += 38 + 30 * hash(o.id + s)) { const p = along(o, s), k = (hash(o.id * 3 + s) - .5) * o.w * .5; covers.push([p.x - sin(p.a) * k, p.z + cos(p.a) * k, p.a]); }
     for (const e of [-1, 1]) for (let s = 11; s < o.len - 8; s += 46) { const p = along(o, s), k = e * (o.w / 2 - .26); drains.push([p.x - sin(p.a) * k, p.z + cos(p.a) * k, p.a]); }
     const wide = o.o ? o.w >= 10 : o.w >= 11.8; if (!wide) continue;                             // only where the lanes keep clear of the kerb
     for (const e of [-1, 1]) for (let s = 15, run = 0; s < o.len - 15; s += 6.1) {
-      const p = along(o, s), k = e * (o.w / 2 - 1.08), x = p.x - sin(p.a) * k, z = p.z + cos(p.a) * k, id = o.id * 7.7 + s * e; run++; if (hypot(x, z) < 62 || Math.abs(x) > 760 || z > 760 || z < -980) continue;
+      const p = along(o, s), k = e * (o.w / 2 - 1.08), x = p.x - sin(p.a) * k, z = p.z + cos(p.a) * k, id = o.id * 7.7 + s * e; run++; if (hypot(x, z) < 62 || !onMap(x, z, 40)) continue;
       if (hash(floor(id / 40) + e) < .30 || hash(id) < .22 || nearest(x, z, 12, q => q !== o && CAR.has(q.c) && q.t === 'r' && q.n !== o.n) || stops.some(q => hypot(q.x - x, q.z - z) < 13) || deckAt(x, z, groundY(x, z)) !== null || solidAt(x, z)) continue;
       const a = p.a + (e > 0 || o.o ? 0 : PI), j = (hash(id + 3) - .5) * .5, X = x + cos(p.a) * j, Z = z + sin(p.a) * j, h = PI / 2 - a, y = groundY(X, Z), ux = sin(h), uz = cos(h); parked.push({ x: X, z: Z, h, y, c: hash(id + 9) });
       const q = [[2.1, .85], [2.1, -.85], [-2.1, -.85], [-2.1, .85]].map(([f, r]) => [X + ux * f + uz * r, Z + uz * f - ux * r]); q.forEach((A, i) => { const B = q[(i + 1) % 4]; walls.add(A[0], A[1], B[0], B[1], { s: [...A, ...B], y: y + 1.35, g: y, car: 1 }); });
@@ -65,7 +65,7 @@ export function liveIn(w) {
   }
   // street lamps where the map has none, and every light of the streets: pools on the ground, glare in the air
   const pools = [], lights = [], poles = furniture.filter(f => f.k === 'lamp').map(f => [f.p[0], f.p[1], f.a]), made = [], WARM = [1, .66, .34], COOL = [1, .86, .68];
-  for (const o of ways) { if (o.t !== 'r' || !CAR.has(o.c) || o.len < 20 || o.n === 'Felix Street' || Math.abs(o.p[0]) > 780 || o.p[1] > 780 || o.p[1] < -1000) continue; let e = 1; for (let s = 9; s < o.len - 5; s += 19, e = -e) { const p = along(o, s), D = e * (o.w / 2 + .62), x = p.x - sin(p.a) * D, z = p.z + cos(p.a) * D; if (!walk(x, z) || poles.some(q => hypot(q[0] - x, q[1] - z) < 17)) continue; const a = atan2(p.x - x, p.z - z), P = [x, z, a]; poles.push(P); made.push(P); } }
+  for (const o of ways) { if (o.t !== 'r' || !CAR.has(o.c) || o.len < 20 || o.n === 'Felix Street' || !onMap(o.p[0], o.p[1])) continue; let e = 1; for (let s = 9; s < o.len - 5; s += 19, e = -e) { const p = along(o, s), D = e * (o.w / 2 + .62), x = p.x - sin(p.a) * D, z = p.z + cos(p.a) * D; if (!walk(x, z) || poles.some(q => hypot(q[0] - x, q[1] - z) < 17)) continue; const a = atan2(p.x - x, p.z - z), P = [x, z, a]; poles.push(P); made.push(P); } }
   poles.forEach(([x, z, a], i) => { const c = i % 5 ? WARM : COOL, X = x + sin(a) * 1.95, Z = z + cos(a) * 1.95; pools.push([X, Z, 15, c[0] * 7, c[1] * 7, c[2] * 7]); lights.push([X, groundY(x, z) + PAVE + 7.9, Z, 1.5, ...c, .8]); });
   for (const f of furniture) if (f.k === 'signal') { const [x, z] = f.p, a = f.a; lights.push([x + sin(a) * .25, groundY(x, z) + PAVE + 3.36, z + cos(a) * .25, .7, 1, .10, .05, .8]); pools.push([x + sin(a) * 2, z + cos(a) * 2, 5, 1.6, .2, .1]); }
   const tint = new THREE.Color(); for (const p of signs.list) { if (!p.sign) continue; tint.set(p.bg && p.bg[0] === '#' ? p.bg : '#ffd9a0'); const m = Math.max(tint.r, tint.g, tint.b, .05); tint.multiplyScalar(1 / m); const w = m < .15 ? .85 : .45, r = tint.r + (1 - tint.r) * w, g = tint.g + (.84 - tint.g) * w, b = tint.b + (.62 - tint.b) * w; pools.push([p.x, p.z, 7.5, r * 4.2, g * 4.2, b * 4.2]); }
@@ -74,11 +74,11 @@ export function liveIn(w) {
   const flat = (g, L, y, mat = plain, cast = false, D = 70) => { const N = new Near(scene, g.build(), mat, 40, D, cast); for (const [x, z, a] of L) N.add(x, z, groundY(x, z) + y, -a); };
   flat(plate(), covers, .012); flat(grate(), drains, .012); flat(sign(), signsP, PAVE, plain, true);
   // people: at the stops, on benches, in front of cafés and shops
-  let id = 1000; const stand = (x, z, a, o = {}) => { if (still.length < 700 && walk(x, z)) still.push({ x, z, y: groundY(x, z) + PAVE, a, t: hash(id), look: Crowd.look(id++), ...o }); };
+  let id = 1000; const stand = (x, z, a, o = {}) => { if (still.length < 1500 && walk(x, z)) still.push({ x, z, y: groundY(x, z) + PAVE, a, t: hash(id), look: Crowd.look(id++), ...o }); };
   for (const s of stops) { const r = nearest(s.x, s.z, 25, o => CAR.has(o.c)); if (!r) continue; const dx = s.x - r.x, dz = s.z - r.z, l = hypot(dx, dz) || 1, D = r.w.w / 2 + 1.5, f = atan2(-dx, -dz), n = floor(hash(s.x) * 4.2); for (let i = 0; i < n; i++) { const t = 1.1 + i * (.9 + hash(s.z + i)), k = D + hash(s.x + i * 5) * .9; stand(r.x + dx / l * k - dz / l * t, r.z + dz / l * k + dx / l * t, f + (hash(i + s.x) - .5) * 1.3); } }
   for (const f of furniture) if (f.k === 'bench' && hash(f.p[0] * 3) < .55) { const [x, z] = f.p, a = f.a ?? 0; for (const e of hash(f.p[1]) < .4 ? [-.42, .40] : [hash(f.p[1] + 2) - .5]) still.push({ x: x + cos(a) * e + sin(a) * .02, z: z - sin(a) * e + cos(a) * .02, y: groundY(x, z) + PAVE, a, sit: 1, t: 0, look: Crowd.look(id++) }); }
   for (const p of signs.list) {
-    if (!p.sign || hypot(p.x, p.z) > 620) continue; const r = nearest(p.x, p.z, 24, o => CAR.has(o.c) || o.c === 'pedestrian'); if (!r) continue; const dx = r.x - p.x, dz = r.z - p.z, l = hypot(dx, dz) || 1, nx = dx / l, nz = dz / l, h = hash(p.x * 1.7 + p.z);
+    if (!p.sign ) continue; const r = nearest(p.x, p.z, 24, o => CAR.has(o.c) || o.c === 'pedestrian'); if (!r) continue; const dx = r.x - p.x, dz = r.z - p.z, l = hypot(dx, dz) || 1, nx = dx / l, nz = dz / l, h = hash(p.x * 1.7 + p.z);
     if (/cafe|restaurant|bar|pub|fastfood|hotel/.test(p.c) && h < .34) { const a = h * 60, x = p.x + nx * .9, z = p.z + nz * .9, n = h < .1 ? 3 : 2; for (let i = 0; i < n; i++) { const b = a + i * 2 * PI / n; stand(x + cos(b) * .48, z + sin(b) * .48, atan2(-cos(b), -sin(b))); } }
     else if (h > .84) { const s = h > .92 ? 1 : -1; const x = p.x - nz * s * 1.7 + nx * .2, z = p.z + nx * s * 1.7 + nz * .2; if (walk(x, z) && !pots.some(q => hypot(q[0] - x, q[1] - z) < 5)) pots.push([x, z, h * 9]); }
     else if (h > .74) stand(p.x + nx * .5, p.z + nz * .5, atan2(-nx, -nz) + (h - .79) * 20);

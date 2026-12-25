@@ -1,5 +1,5 @@
 // Two clients talk to a running server (npm run dev): presence, unlocks, hideouts, loot, persistence.
-// node tests/online.mjs [http://localhost:8787]
+// node tests/online.mjs [http://localhost:8787]  Needs a world where nobody has played yet: delete .wrangler/state first.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const base = process.argv[2] || 'http://localhost:8787', world = JSON.parse(readFileSync(new URL('../public/world.json', import.meta.url))), sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -11,9 +11,9 @@ class Player {
 }
 const club = world.places.find(p => p.k === 'cercle'), park = world.places.find(p => p.k === 'parking'), step = s => console.log('ok', s);
 
-const a = new Player({ name: ' Ana<b> ', role: 'pilote', look: { jacket: '#b3261e', evil: 'x' } }), wa = await a.get('welcome'); await a.get('me');
+const a = new Player({ name: ' Ana<b> ', who: 'chauffeur', look: { jacket: '#b3261e', evil: 'x' } }), wa = await a.get('welcome'); await a.get('me');
 assert.equal(a.me.name, 'Anab'); assert.deepEqual(a.me.look, { jacket: '#b3261e' }); assert.ok(wa.token);
-const b = new Player({ name: 'Bo', role: 'joueur', look: {} }), wb = await b.get('welcome'); assert.ok(wb.players.some(p => p.id === wa.id)); await a.get('in', m => m.o.id === wb.id); step('both see each other');
+const b = new Player({ name: 'Bo', who: 'serveur', look: {} }), wb = await b.get('welcome'); assert.ok(wb.players.some(p => p.id === wa.id)); await a.get('in', m => m.o.id === wb.id); step('both see each other');
 b.at([100, 100]); const s = await a.get('s', m => m.i === wb.id); assert.equal(s.p[0], 100); step('movement is relayed');
 b.say({ t: 's', p: [1, 2, 'x', 0, 0, '', 0, 0] }); b.say({ t: 's', p: [1, 2, 3, 0, 0, '<img>', 0, 0] }); b.say({ t: 'x', k: 'admin', d: 1 }); b.say({ t: 'x', k: 'ball', d: { p: [1, 2, 3] } }); await a.get('x', m => m.k === 'ball'); assert.equal(a.log.filter(m => m.t === 's' && m.i === wb.id).length, 1); assert.ok(!a.log.some(m => m.k === 'admin')); step('bad messages are ignored, the ball is relayed');
 
@@ -32,6 +32,8 @@ a.at(world.ibis[0].p); a.say({ t: 'pick', id: world.ibis[0].id }); await a.get('
 let nr = 0; const put = async (p, m) => { const r = ++nr; p.say({ ...m, r }); return p.get('cash', q => q.r === r); }; let m0 = (await put(b, { t: 'add', n: 500 })).m; assert.equal((await put(b, { t: 'pay', n: 40 })).m, m0 - 40); m0 -= 40; for (const n of [-5, 0, 1.5, '9', 1e12, m0 + 1]) assert.equal((await put(b, { t: 'pay', n })).ok, false); assert.equal((await put(b, { t: 'add', n: -5 })).ok, false); step('paying, never more than you have');
 let h = await put(b, { t: 'play', g: 'blackjack', a: { do: 'deal', bet: 100 } }); assert.ok(h.ok); if (!h.v.over) { assert.equal(h.m, m0 - 100); assert.equal(h.v.d[1], -1); assert.equal((await put(b, { t: 'play', g: 'blackjack', a: { do: 'deal', bet: 100 } })).why, 'playing'); while (!h.v.over) h = await put(b, { t: 'play', g: 'blackjack', a: { do: 'stand' } }); } assert.equal(h.m, m0 - h.v.hands[0].bet + h.v.hands[0].pay); assert.equal((await put(b, { t: 'play', g: 'blackjack', a: { do: 'deal', bet: 1e8 } })).why, 'money'); assert.equal((await put(b, { t: 'play', g: 'constructor', a: { do: 'x' } })).why, 'game'); assert.equal((await put(b, { t: 'play', g: 'slots', a: null })).ok, false); step('blackjack is dealt by the server');
 
+// characters: one player each
+const c0 = await (await fetch(base + '/api/cast?code=wrong')).json(); assert.equal(c0.chauffeur.by, wa.id); assert.equal(c0.epicier.by, null); assert.ok(!Object.values(c0).some(c => c.n), 'no first names without the code'); const late = new Player({ name: 'Late', who: 'chauffeur' }); assert.equal((await late.get('no')).why, 'taken'); late.ws.close(); b.say({ t: 'who', who: 'chauffeur' }); assert.equal((await b.get('cant')).why, 'taken'); assert.equal(b.me.role, 'joueur'); b.log = b.log.filter(m => m.t !== 'cant'); b.say({ t: 'who', who: 'epicier' }); await b.get('became'); assert.equal(b.me.who, 'epicier'); const c1 = await (await fetch(base + '/api/cast')).json(); assert.equal(c1.serveur.by, null); assert.equal(c1.epicier.by, wb.id); step('a character belongs to one player');
 // cars: a Joueur drives one only while a Pilote lends it
 const drives = (p, k) => p.say({ t: 's', p: [50, 5, 50, 0, 0, k, 0, 0] }), shown = async k => { drives(b, k); await sleep(120); a.log = a.log.filter(m => m.t !== 's'); drives(b, k); return (await a.get('s', m => m.i === wb.id)).p[5]; };
 assert.equal(await shown('gr'), '', 'not his car'); assert.equal(await shown('lime'), 'lime'); b.say({ t: 'role', role: 'pilote' }); b.say({ t: 'edit', role: 'pilote' }); await sleep(100); assert.equal(await shown('gr'), ''); a.say({ t: 'lend', to: wb.id, car: 'gr' }); await sleep(100); assert.equal(await shown('gr'), '', 'nobody asked'); step('a friend cannot take a car');
