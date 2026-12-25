@@ -2,7 +2,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import world from '../public/world.json';
 
-const MAX_ONLINE = 24, MAX_PLAYERS = 500, MAX_HIDEOUTS = 3, NEAR = 12, PICK = 6, RESPAWN = 10 * 60e3;
+const MAX_ONLINE = 24, MAX_PLAYERS = 500, MAX_HIDEOUTS = 3, NEAR = 6, PICK = 6, RESPAWN = 10 * 60e3;
 const ROLES = new Set(['pilote', 'joueur']), TOPICS = new Set(['ball', 'shot', 'hit']);
 const LOOKS = { jacket: /^#[0-9a-f]{6}$/i, jean: /^#[0-9a-f]{6}$/i, hair: /^#[0-9a-f]{6}$/i };
 const num = v => typeof v === 'number' && Number.isFinite(v), dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
