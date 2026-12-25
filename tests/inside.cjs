@@ -3,7 +3,7 @@
 const { chromium } = require('playwright'), assert = require('assert'), { serve, local } = require('./serve.cjs');
 (async () => {
   const s = await serve(), b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), c = await b.newContext({ viewport: { width: 667, height: 331 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 }), p = await c.newPage(), bad = [];
-  p.on('pageerror', e => bad.push(e.message)); p.on('console', m => m.type() === 'error' && !/404/.test(m.text()) && bad.push(m.text())); await local(p); await p.addInitScript(() => { window.__still = true; }); await p.goto(s.url); await p.waitForFunction(() => window.city?.inside?.star, null, { timeout: 120000 }); await p.waitForTimeout(500);
+  p.on('pageerror', e => bad.push(e.message)); p.on('console', m => m.type() === 'error' && !/404/.test(m.text()) && bad.push(m.text())); await local(p); await p.addInitScript(() => { window.__still = true; }); await p.goto(s.url); await p.waitForFunction(() => window.city?.inside?.star, null, { timeout: 120000 }); await p.click('[data-who=chauffeur]'); await p.waitForTimeout(500);
   const places = await p.evaluate(() => city.inside.doors.map((d, i) => ({ i, name: d.name, free: !city.solidAt(d.x, d.z) && !city.wet(d.x, d.z), x: Math.round(d.x), z: Math.round(d.z) }))); for (const d of places) assert(d.free, `door ${d.name} ${d.x},${d.z} is inside a wall`); console.log('ok', places.length, 'doors in the open');
   for (const i of [places.findIndex(d => d.name === 'EzyMart'), places.findIndex(d => d.name === 'The Star')]) {
     const r = await p.evaluate(async i => {

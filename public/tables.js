@@ -184,5 +184,5 @@ async function baccarat(city, o) {
 }
 
 export { V3, WHY, around, betBar, card, chip, el, paint, seat, sounds, stackOf, std };
-const OPEN = { blackjack, slots, baccarat, poker: async (...a) => (await import('./poker.js')).poker(...a), dogs: async (...a) => (await import('./dogs.js')).dogs(...a), keno: async (...a) => (await import('./keno.js')).keno(...a) }, HIDDEN = ['baccarat', 'poker'];
+const OPEN = { roulette: async (...a) => (await import('./roulette.js')).roulette(...a), blackjack, slots, baccarat, poker: async (...a) => (await import('./poker.js')).poker(...a), dogs: async (...a) => (await import('./dogs.js')).dogs(...a), keno: async (...a) => (await import('./keno.js')).keno(...a) }, HIDDEN = ['baccarat', 'poker'];
 export const open = (city, g, o = {}) => OPEN[g] ? OPEN[g](city, { place: HIDDEN.includes(g) ? 'ezy' : 'star', ...o }) : Promise.resolve();

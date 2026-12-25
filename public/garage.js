@@ -12,19 +12,22 @@ export function start(city) {
     all: ALL, name: k => ALL[k]?.name ?? k, short: k => (ALL[k]?.name ?? k).replace(/ (Competition|GT3|Spider|Evo)$/, ''),
     keys: () => Object.keys(ALL).filter(k => city.online?.owns ? city.online.owns(k) : true), busy: k => city.online?.lentTo?.(k) || '',
     load: k => garage[k] ? Promise.resolve(garage[k]) : loadCar(k).then(c => { if (!garage[k]) { c.visible = false; c.position.set(0, -50, 0); scene.add(c); garage[k] = c; } return garage[k]; }),
-    enter, near: [], room: null,
+    enter, near: [], rooms: {},
     // the same car again for somebody else, sharing its geometry
     copy(src) { const c = src.clone(true); c.shell = c.children[src.children.indexOf(src.body)]; c.rims = src.wheels.map(w => c.children[src.children.indexOf(w)]); c.S = src.S; for (const o of [...c.shell.children]) if (o.userData.hero) c.shell.remove(o); scene.add(c); return c; },
   };
   const box = $('garage').querySelector('div'); for (const k in CARS) { const b = document.createElement('button'), i = new Image(); b.dataset.car = k; i.alt = ''; i.loading = 'lazy'; i.src = new URL(`car-${k}.jpg`, import.meta.url); b.append(i, Object.assign(document.createElement('b'), { textContent: CARS[k].name }), Object.assign(document.createElement('small'), { textContent: CARS[k].sub })); b.onclick = () => { $('garage').close(); city.enterCar(k); }; box.append(b); }
 
   /* ---------- in and out of the car park ---------- */
-  const DOOR = [-10.6, -14.9];
-  async function enter() {
-    const k = me.car, { makeParking } = await import('./parking.js'); if (me.car !== k) return; const car = k && garage[k]; if (k) { city.leaveCar(true); city.online?.stow?.(k); }
-    if (!fleet.room) { tip('Descente au parking', 1200); await new Promise(r => setTimeout(r, 30)); fleet.room = makeParking(city, fleet, { onLeave: k => {
-      me.x = DOOR[0]; me.z = DOOR[1]; me.y = me.ty = city.height(me.x, me.z, me.y); me.vx = me.vz = 0; if (k) { const c = garage[k]; c.visible = false; city.enterCar(k); } } }); }
-    ctx.hidden = true; ride(false); fleet.room.open(k, car);
+  // two of them: the public car park, and the Hertz garage. A car stays in the one where it was last parked
+  const DOOR = [-67.8, 1.4, -2.419], doors = { parking: DOOR }, LOOK = { hertz: { accent: '#ffd100', ink: '#111', title: 'Hertz, Charlotte Street', mark: 'HERTZ', row: 1, floor: '#5c5e60', wall: '#d6d5d0' } }, ready = fetch('world.json').then(r => r.json()).then(w => { for (const p of w.places) if (p.k === 'parking' || p.k === 'hertz') doors[p.id] = [...p.p, p.door[2]]; }).catch(() => 0);
+  const LOTS = 'brisbane.garages'; let lots = {}; try { lots = JSON.parse(localStorage.getItem(LOTS)) || {}; } catch { /* private browsing */ }
+  fleet.lot = k => lots[k] ?? ALL[k]?.lot ?? 'parking'; fleet.moved = (k, lot) => { if (fleet.lot(k) === lot) return; lots[k] = lot; try { localStorage.setItem(LOTS, JSON.stringify(lots)); } catch { /* private browsing */ } };
+  async function enter(lot = 'parking') {
+    const k = me.car, { makeParking } = await import('./parking.js'); await ready; if (me.car !== k) return; const car = k && garage[k]; if (k) { city.leaveCar(true); city.online?.stow?.(k); }
+    if (!fleet.rooms[lot]) { tip(lot === 'hertz' ? 'Descente au garage Hertz' : 'Descente au parking', 1200); await new Promise(r => setTimeout(r, 30)); fleet.rooms[lot] = makeParking(city, fleet, { lot, dress: LOOK[lot], onLeave: k => {
+      const D = doors[lot] ?? DOOR, q = k ? 4.5 : 1; me.x = D[0] + sin(D[2]) * q; me.z = D[1] + cos(D[2]) * q; me.yaw = D[2] + PI; me.face = me.yaw; me.y = me.ty = city.height(me.x, me.z, me.y); me.vx = me.vz = 0; if (k) { const c = garage[k]; c.visible = false; city.enterCar(k); } } }); }
+    ctx.hidden = true; ride(false); fleet.rooms[lot].open(k, car);
   }
 
   /* ---------- e-scooters ---------- */

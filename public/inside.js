@@ -99,7 +99,7 @@ export class Room {
 }
 let tick = 0, now = null;
 // a chair (.5 m) or a stool (.68 m): thighs level, forearms on the table
-export function sitDown(h, seat = .5) { const J = h.J, hips = h.children[0]; hips.position.set(0, seat + .09, 0); hips.rotation.set(-.04, 0, 0); for (const s of [-1, 1]) { const j = J[s]; j.hp.rotation.set(-1.45, 0, s * .12); j.kn.rotation.x = seat > .6 ? 1.15 : 1.42; j.an.rotation.x = .05; j.sh.rotation.set(-.62, 0, s * -.05); j.el.rotation.set(-.95, 0, -s * .35); } }
+export function sitDown(h, seat = .5) { const J = h.J, hips = h.hips ?? h.children[0]; hips.position.set(0, seat + .09, 0); hips.rotation.set(-.04, 0, 0); for (const s of [-1, 1]) { const j = J[s]; j.hp.rotation.set(-1.45, 0, s * .12); j.kn.rotation.x = seat > .6 ? 1.15 : 1.42; j.an.rotation.x = .05; j.sh.rotation.set(-.62, 0, s * -.05); j.el.rotation.set(-.95, 0, -s * .35); } }
 // people who only fill the room: bodies frozen in a pose and merged, with a slow sway added on the graphics card
 export function crowd(list) {
   const g = { p: [], n: [], c: [], s: [] }, v = new V3(), q = new V3(), nm = new THREE.Matrix3(); list.forEach((h, i) => { h.updateMatrixWorld(true); h.traverse(o => {

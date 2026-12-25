@@ -1,7 +1,8 @@
 // The character: a jointed body moved by code (idle, walk, jog, sprint, jump, sit), and the film cameras.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
-import { clamp } from './kit.js';
+import { clamp, pbr } from './kit.js';
 import { BONES, dressed, bakeWalk } from './people.js';
+import { BONES as FLESH, flesh } from './corps.js';
 const { sin, cos, max, min, abs, PI, hypot, exp } = Math;
 
 const joint = (parent, x, y, z) => { const o = new THREE.Bone(); o.position.set(x, y, z); parent.add(o); return o; };
@@ -35,8 +36,13 @@ function seated(S, wheel, turn) {
   const { hips, spine, chest, head, J } = S; hips.position.set(0, .93, 0); hips.rotation.set(-.30, 0, 0); spine.rotation.set(.04, 0, 0); chest.rotation.set(.02, 0, 0); head.rotation.set(.22, clamp(turn, -.5, .5), 0);
   for (const s of [-1, 1]) { const j = J[s]; j.hp.rotation.set(-1.22, 0, s * .07); j.kn.rotation.x = wheel ? .30 : 1.45; j.an.rotation.set(wheel ? -.15 : .05, 0, 0); j.sh.rotation.set(wheel ? -.98 - s * turn * .35 : -.52, 0, s * .06); j.el.rotation.set(wheel ? -.42 : -.85, 0, wheel ? -s * .22 : -s * .35); }
 }
-export function makeHero(look = {}) {
-  const root = new THREE.Group(), S = skeleton(root); root.updateMatrixWorld(true); const body = dressed(S.list, look); root.add(body); root.updateMatrixWorld(true); body.bind(new THREE.Skeleton(S.list));
+// two kinds of bodies on the same skeleton: the full one of corps.js, whose face and clothes can be changed (look.peau), and the light one of people.js for those who fill a room
+const cloth = pbr({ roughness: .88, envMapIntensity: .55 }), flesh_ = pbr({ roughness: .52, envMapIntensity: .55 });
+export function makeHero(look = {}, detail = 1) {
+  const root = new THREE.Group(), full = !!look.peau, rig = full ? new THREE.Group() : root; if (full) root.add(rig); const S = skeleton(rig); root.updateMatrixWorld(true);
+  if (full) { const F = flesh(look, detail), sk = new THREE.Skeleton(FLESH.map(n => S[n] ?? S.J[n.endsWith('R') ? -1 : 1][n.slice(0, 2)])); for (const [f, m] of [[F.cloth, cloth], [F.skin, flesh_]]) { const o = new THREE.SkinnedMesh(f.build(), m); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; rig.add(o); o.bind(sk, new THREE.Matrix4()); } rig.scale.setScalar(.94 + F.L.taille * .12); }
+  else { const body = dressed(S.list, look); root.add(body); root.updateMatrixWorld(true); body.bind(new THREE.Skeleton(S.list)); }
+  root.hips = S.hips; root.free = () => { if (full) rig.traverse(o => o.geometry?.dispose()); };
   let ph = 0, run = 0, mv = 0, air = 0, lean = 0;
   root.pose = (dt, speed, up, turn = 0, T = 0) => {                 // up: height above the ground, or null when sitting
     if (up === null) return seated(S, true, turn);
@@ -48,6 +54,13 @@ export function makeHero(look = {}) {
     const { hips, spine, chest, head, J } = S; hips.position.set(0, .93, 0); hips.rotation.set(.40, 0, 0); spine.rotation.set(.12, 0, 0); chest.rotation.set(.06, 0, 0); head.rotation.set(-.42, clamp(-steer, -.5, .5), 0);
     for (const s of [-1, 1]) { const j = J[s], d = s > 0 ? k : 0; j.hp.rotation.set(-1.55 + 1.02 * d, 0, s * (.30 + .06 * d)); j.kn.rotation.x = 1.72 - 1.55 * d; j.an.rotation.set(-.30 + .22 * d, 0, 0); j.sh.rotation.set(-1.42, 0, s * .30); j.el.rotation.set(-.30, 0, -s * .16); }
   };
+  // on a chair, forearms on a table in front; lean: 0 upright .. 1 towards the table
+  root.sit = (T = 0, lean = .4) => {
+    const { hips, spine, chest, head, J } = S; hips.position.set(0, .50, 0); hips.rotation.set(.04 + .14 * lean, 0, 0); spine.rotation.set(.06 + .08 * lean + .010 * sin(T * 1.6), 0, 0); chest.rotation.set(.05, sin(T * .31) * .05, 0); head.rotation.set(.10 + .05 * sin(T * .23), sin(T * .41) * .32, 0);
+    for (const s of [-1, 1]) { const j = J[s]; j.hp.rotation.set(-1.50, 0, s * .12); j.kn.rotation.x = 1.45; j.an.rotation.set(0, 0, 0); j.sh.rotation.set(-.72 - .22 * lean, 0, s * .10); j.el.rotation.set(-.88, 0, -s * .28); }
+  };
+  // behind a table or a bar, hands in front
+  root.deal = (T = 0) => { root.pose(.016, 0, 0, 0, T); for (const s of [-1, 1]) { S.J[s].sh.rotation.set(-.62, 0, s * .10); S.J[s].el.rotation.set(-.97, 0, -s * .32); } };
   root.userData.hero = true; root.J = S.J; root.pose(0, 0, 0); return root;
 }
 // the same movements, stored for the crowd

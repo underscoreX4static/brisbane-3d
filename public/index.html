@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Brisbane en 3D</title>
-<meta name="claude:search" content="Ville 3D navigable autour de Felix Street, dans le centre de Brisbane. On s'y balade à pied ou vu du ciel avec un personnage qui marche, court et saute, on conduit un cabriolet Mazda MX-5 ou une Toyota GR Corolla, caméras cinéma et balade automatique, on cherche un lieu ou une rue et on suit un itinéraire tracé au sol. Alternative à Google Maps, ambiance jeu vidéo façon Pokémon Go, avec jour, soir et nuit.">
+<meta name="claude:search" content="Jeu en ville 3D autour de Felix Street, dans le centre de Brisbane. On choisit un des trois personnages, on marche, on conduit, on entre dans un parking souterrain, des cercles de jeu avec blackjack et roulette en jetons fictifs, et des planques où l'on change de visage et de tenue. Trajets automatiques en vitesse normale ou triple, circulation avec feux, jour, soir et nuit. Ambiance GTA-like, alternative ludique à une carte.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <script>
 // a file that will not load (an update going online right now, a weak signal): start again once by itself, only before the game has started, then offer a button
@@ -9,7 +9,7 @@
 addEventListener('error', e => { if (/^(SCRIPT|LINK)$/.test(e.target?.tagName) && !/fonts/.test(e.target.href)) again(); }, true); }
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="hud.css"></head><body>
 <canvas id="view" aria-label="Vue 3D de la ville"></canvas>
 <div id="labels"></div>
 <header>
@@ -48,6 +48,7 @@ addEventListener('error', e => { if (/^(SCRIPT|LINK)$/.test(e.target?.tagName) &
   <div><strong id="turn"></strong><span id="eta"></span></div>
   <button id="auto" aria-pressed="false">Pilote auto</button><button id="stop" aria-label="Arrêter l'itinéraire"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </section>
+<button id="fast" aria-pressed="false" aria-label="Vitesse du trajet automatique">×1</button>
 <p id="tip"></p>
 <dialog id="sheet" aria-label="Chercher un lieu">
   <form><input id="q" type="search" placeholder="Une adresse, un café, une rue" autocomplete="off" aria-label="Chercher un lieu"><button type="button" id="close">Fermer</button></form>

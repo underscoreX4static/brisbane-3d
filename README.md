@@ -22,6 +22,31 @@ npx serve public
 
 Pas d'étape de compilation : `public/` est le site tel quel. three.js est chargé depuis jsDelivr.
 
+## Les persos et leurs lieux
+
+Au premier lancement, on choisit qui on joue. Chaque perso garde sa propre progression, en ligne comme en solo (sans serveur, `public/solo.js` tient le monde dans le navigateur). Noms, tenue de départ, voitures et planques : `public/persos.js`.
+
+| Perso | À lui |
+| --- | --- |
+| Drice | Toute la collection, le garage Hertz de Charlotte Street et ses trois voitures de location, planque Felix Street |
+| Gas | Serveur à The Star, membre des trois cercles (la grande table), planques Skytower et Mary Street |
+| Mo | Trois EzyMart où il se sert gratis et relève la caisse, A 45, Série 4 Gran Coupé et X3, planque Felix Street |
+
+En ligne, un perso est joué par une seule personne à la fois ; quand personne ne le joue, il vit sa vie en ville. Le parking et les cercles sont ouverts à tout le monde, la grande table du cercle est pour les membres. L'argent est fictif et ne s'achète pas. Aucune adresse n'est écrite dans le jeu : garde-la ainsi si les persos ressemblent à de vraies personnes.
+
+Déplacer une porte ou en ajouter une : la liste `WISH` de `tools/lieux.cjs`, puis `node tools/lieux.cjs`.
+
+## Le standard, à suivre pour la suite
+
+- **Un seul geste à la fois.** Un bouton chaud (`#ctx`) dit ce qu'on peut faire ici. Le reste est dans le téléphone ou derrière les trois points. Tout le style est dans `public/hud.css`.
+- **On entre vraiment.** Un nouvel intérieur est une `Room` (`public/interieur.js`) : mêmes pouces, même corps, mêmes murs qu'ailleurs.
+- **Un seul corps.** Les persos viennent de `public/corps.js`, réglés par `public/look.js`. La foule et les clients des salles gardent la version légère de `public/people.js`, sur le même squelette.
+- **Le poids ne monte pas.** Ce qui est loin n'est pas dessiné, et la vie suit le joueur.
+- **Rien de décisif côté page.** Les règles sont dans `public/rules.js`, exécutées par le serveur. Une seule bourse, en dollars du jeu (`public/money.js`).
+- **Une table se joue assis.** Un nouveau jeu est une fonction de `public/rules.js` et une vue ouverte par `city.tables.open`, la même partout en ville.
+
+Tests : `node tests/lieux.cjs` (solo, de la porte au tapis vert), `node tests/inside.cjs` et `node tests/fuel.cjs` (intérieurs, essence), `npm test` (à plusieurs), `node tests/build.mjs`.
+
 ## Fichiers
 
 | Fichier | Rôle |
@@ -31,7 +56,12 @@ Pas d'étape de compilation : `public/` est le site tel quel. three.js est charg
 | `public/car-*.bin` | Modèles allégés par `tools/cars.mjs`, auteurs dans `public/credits.html` |
 | `public/felix.js` | Felix Street refaite à la main |
 | `public/landmarks.js` | Riparian Plaza, ponts, chantier du Waterfront |
-| `public/hero.js` | Personnage animé et caméras cinéma |
+| `public/corps.js`, `public/look.js`, `public/hero.js` | Corps, visage et vêtements, apparence, animation et caméras cinéma |
+| `public/berlines.js` | A 45, Série 4, X3 et les voitures de la circulation |
+| `public/interieur.js`, `public/cercle.js`, `public/planque.js` | Marcher à l'intérieur, cercles de jeu, planques et miroir |
+| `public/lieux.js`, `tools/lieux.cjs` | Les portes en ville |
+| `public/persos.js`, `public/solo.js` | À qui est quoi, monde sans serveur |
+| `public/rules.js`, `public/tables.js`, `public/roulette.js` | Règles des jeux, tables vues de la chaise |
 | `public/cars.js` | Voitures, conduite, son du moteur |
 | `public/online.js` | Potes en direct, planques, lieux à débloquer, loot |
 | `public/parking.js` | Parking souterrain |

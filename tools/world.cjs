@@ -12,10 +12,10 @@ const { chromium } = require('playwright'), fs = require('fs'), path = require('
     const spot = (gap, reach) => { for (let n = 0; n < 20000; n++) { const w = walk[Math.floor(rnd() * walk.length)], i = Math.floor(rnd() * (w.p.length / 2 - 1)) * 2, t = rnd(), x = w.p[i] + (w.p[i + 2] - w.p[i]) * t, z = w.p[i + 1] + (w.p[i + 3] - w.p[i + 1]) * t; if (Math.hypot(x, z) > reach || !free(x, z) || !roomy(x, z) || used.some(q => Math.hypot(q[0] - x, q[1] - z) < gap)) continue; const q = [+x.toFixed(1), +z.toFixed(1)]; used.push(q); return q; } throw Error('no spot'); };
     // the pavement next to a named street, close to a wished point
     const by = (name, x, z) => { let best = null; for (const w of walk) for (let i = 0; i < w.p.length; i += 2) { const a = w.p[i], d = w.p[i + 1], n = c.nearest(a, d, 14, q => q.n === name); if (!n || !free(a, d)) continue; const l = Math.hypot(a - x, d - z); if (!best || l < best.l) best = { l, p: [+a.toFixed(1), +d.toFixed(1)] }; } if (!best) throw Error(name); used.push(best.p); return best.p; };
-    const [px, pz] = c.front.at(24, 8.5), places = [{ id: 'parking', n: 'Parking souterrain', k: 'parking', for: 'pilote', p: [+px.toFixed(1), +pz.toFixed(1)] }, { id: 'c1', n: 'Cercle du Fleuve', k: 'cercle', for: 'joueur', p: by('Eagle Street', 60, -160) }, { id: 'c2', n: 'Cercle Charlotte', k: 'cercle', for: 'joueur', p: by('Charlotte Street', -170, 60) }, { id: 'c3', n: 'Cercle du Botanique', k: 'cercle', for: 'joueur', p: by('Alice Street', -150, 330) }];
+    const places = [];                       // doors have their own tool: tools/lieux.cjs
     const loot = []; for (let i = 0; i < 66; i++) { loot.push({ id: 'l' + i, k: 'jetons', n: i < 4 ? 100 : [10, 10, 25, 50][i % 4], p: spot(28, i < 12 ? 220 : i < 40 ? 700 : 1700) }); }
     const ibis = []; for (let i = 0; i < 18; i++) ibis.push({ id: 'i' + i, p: spot(60, i < 3 ? 250 : i < 12 ? 750 : 1700) });
     return { places, loot, ibis, ok: places.map(q => free(...q.p)) };
   });
-  console.log(out.places, out.ok, out.loot.length, out.ibis); delete out.ok; fs.writeFileSync(path.join(__dirname, '../public/world.json'), JSON.stringify(out)); await b.close(); close();
+  out.places = JSON.parse(fs.readFileSync(path.join(__dirname, '../public/world.json'))).places; console.log(out.loot.length, out.ibis); delete out.ok; fs.writeFileSync(path.join(__dirname, '../public/world.json'), JSON.stringify(out)); await b.close(); close();
 })().catch(e => { console.error(e); process.exit(1); });

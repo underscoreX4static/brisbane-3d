@@ -2,6 +2,7 @@
 // To add a car: make its file with tools/cars.mjs, then add a line to CARS here and its author to credits.html.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { pbr, lam, patch, col } from './kit.js';
+import { SEDANS, makeSedan } from './berlines.js';
 const { min, PI } = Math;
 
 // eye: the view over the bonnet, in front of the windscreen; acc, vmax (m/s), grip and red (rev limit) are how it drives; price in game money, 0 for the ones Pilote starts with
@@ -14,6 +15,7 @@ export const CARS = {
   f458: { name: 'Ferrari 458 Spider', sub: 'V8 qui hurle à 9 000 tours', color: '#a50f12', plate: 'F458-IT', seat: [-.36, -.52, -.22], eye: [0, 1.12, .85], acc: 9.8, vmax: 82, grip: 21, red: 9000 },
   huracan: { name: 'Lamborghini Huracán GT3', sub: 'V10, large et basse', color: '#3f9b2e', plate: 'LAMBO', eye: [0, 1.1, .78], acc: 10, vmax: 78, grip: 25, red: 8500 },
 };
+for (const k in SEDANS) CARS[k] = SEDANS[k];                                // Mo's three and the hire cars, drawn by berlines.js instead of read from a file
 const lamp = (key, k) => patch(lam(), { key, color: `glow=diffuseColor.rgb*mix(${k},uNight);` });
 let M; const mats = () => M ??= { dark: pbr({ roughness: .62, metalness: .1, side: THREE.DoubleSide }), chrome: pbr({ roughness: .22, metalness: .9, envMapIntensity: 1.2, side: THREE.DoubleSide }), inside: pbr({ roughness: .85, side: THREE.DoubleSide }), glass: pbr({ vertexColors: false, color: '#0c1115', roughness: .03, metalness: .1, transparent: true, opacity: .62, envMapIntensity: 1.6, side: THREE.DoubleSide, depthWrite: false }), head: lamp('head2', '.45,3.'), tail: lamp('tail2', '.30,1.5'), wheel: pbr({ roughness: .5, metalness: .35, side: THREE.DoubleSide }) };
 const paintOf = c => pbr({ color: c, vertexColors: false, roughness: .3, metalness: .45, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 1.15, side: THREE.DoubleSide });
@@ -31,7 +33,7 @@ async function read(key) {
   return { head, geo };
 }
 const loaded = new Map();
-export const loadCar = key => { if (!loaded.has(key)) { const p = read(key).then(d => build(key, d)); p.catch(() => loaded.delete(key)); loaded.set(key, p); } return loaded.get(key); };      // the car, the same kind of object as in cars.js
+export const loadCar = key => { if (!loaded.has(key)) { const p = SEDANS[key] ? Promise.resolve().then(() => makeSedan(key)) : read(key).then(d => build(key, d)); p.catch(() => loaded.delete(key)); loaded.set(key, p); } return loaded.get(key); };      // the car, the same kind of object as in cars.js
 function build(key, { head, geo }) {
   const D = CARS[key], { hub } = head, root = new THREE.Group(), body = new THREE.Group(), part = {}, m = { ...mats(), paint: paintOf(D.color) }; root.add(body);
   root.S = { L: head.L, hw: min(1, head.W / 2), front: hub.front.z, rear: hub.rear.z, R: hub.rear.R, track: hub.front.x, eye: D.eye, acc: D.acc, vmax: D.vmax, grip: D.grip, red: D.red, seat: D.seat, cock: D.seat };

@@ -48,7 +48,7 @@ export function furnish(scene, list, mat, nearest) {
 
 /* where things and people go, once the streets, the buildings and the shops stand */
 export function liveIn(w) {
-  const { scene, ways, along, nearest, solidAt, wet, deckAt, signs, stops, furniture, plain, carMat, carGeo, peds, walls, small } = w, parked = [], still = peds.still;
+  const { scene, ways, along, nearest, solidAt, wet, deckAt, signs, stops, furniture, plain, carMat, carGeo, doors = [], peds, walls, small } = w, parked = [], still = peds.still;
   const onRoad = (x, z) => { const n = nearest(x, z, 9, o => CAR.has(o.c)); return n && n.d < n.w.w / 2 + .15; }, walk = (x, z) => !solidAt(x, z) && !onRoad(x, z) && !wet(x, z) && deckAt(x, z, groundY(x, z)) === null;
   const roads = ways.filter(o => o.t === 'r' && CAR.has(o.c) && o.len > 30 ), covers = [], drains = [], signsP = [], pots = [];
   for (const o of roads) {
@@ -57,7 +57,7 @@ export function liveIn(w) {
     const wide = o.o ? o.w >= 10 : o.w >= 11.8; if (!wide) continue;                             // only where the lanes keep clear of the kerb
     for (const e of [-1, 1]) for (let s = 15, run = 0; s < o.len - 15; s += 6.1) {
       const p = along(o, s), k = e * (o.w / 2 - 1.08), x = p.x - sin(p.a) * k, z = p.z + cos(p.a) * k, id = o.id * 7.7 + s * e; run++; if (hypot(x, z) < 62 || !onMap(x, z, 40)) continue;
-      if (hash(floor(id / 40) + e) < .30 || hash(id) < .22 || nearest(x, z, 12, q => q !== o && CAR.has(q.c) && q.t === 'r' && q.n !== o.n) || stops.some(q => hypot(q.x - x, q.z - z) < 13) || deckAt(x, z, groundY(x, z)) !== null || solidAt(x, z)) continue;
+      if (hash(floor(id / 40) + e) < .30 || hash(id) < .22 || nearest(x, z, 12, q => q !== o && CAR.has(q.c) && q.t === 'r' && q.n !== o.n) || stops.some(q => hypot(q.x - x, q.z - z) < 13) || doors.some(q => q[2] && hypot(q[0] - x, q[1] - z) < 11.5) || deckAt(x, z, groundY(x, z)) !== null || solidAt(x, z)) continue;
       const a = p.a + (e > 0 || o.o ? 0 : PI), j = (hash(id + 3) - .5) * .5, X = x + cos(p.a) * j, Z = z + sin(p.a) * j, h = PI / 2 - a, y = groundY(X, Z), ux = sin(h), uz = cos(h); parked.push({ x: X, z: Z, h, y, c: hash(id + 9) });
       const q = [[2.1, .85], [2.1, -.85], [-2.1, -.85], [-2.1, .85]].map(([f, r]) => [X + ux * f + uz * r, Z + uz * f - ux * r]); q.forEach((A, i) => { const B = q[(i + 1) % 4]; walls.add(A[0], A[1], B[0], B[1], { s: [...A, ...B], y: y + 1.35, g: y, car: 1 }); });
       if (run % 6 === 1) { const D = e * (o.w / 2 + .45), sx = p.x - sin(p.a) * D, sz = p.z + cos(p.a) * D; if (walk(sx, sz)) signsP.push([sx, sz, e > 0 ? p.a + PI : p.a]); }
@@ -65,7 +65,7 @@ export function liveIn(w) {
   }
   // street lamps where the map has none, and every light of the streets: pools on the ground, glare in the air
   const pools = [], lights = [], poles = furniture.filter(f => f.k === 'lamp').map(f => [f.p[0], f.p[1], f.a]), made = [], WARM = [1, .66, .34], COOL = [1, .86, .68];
-  for (const o of ways) { if (o.t !== 'r' || !CAR.has(o.c) || o.len < 20 || o.n === 'Felix Street' || !onMap(o.p[0], o.p[1])) continue; let e = 1; for (let s = 9; s < o.len - 5; s += 19, e = -e) { const p = along(o, s), D = e * (o.w / 2 + .62), x = p.x - sin(p.a) * D, z = p.z + cos(p.a) * D; if (!walk(x, z) || poles.some(q => hypot(q[0] - x, q[1] - z) < 17)) continue; const a = atan2(p.x - x, p.z - z), P = [x, z, a]; poles.push(P); made.push(P); } }
+  for (const o of ways) { if (o.t !== 'r' || !CAR.has(o.c) || o.len < 20 || o.n === 'Felix Street' || !onMap(o.p[0], o.p[1])) continue; let e = 1; for (let s = 9; s < o.len - 5; s += 19, e = -e) { const p = along(o, s), D = e * (o.w / 2 + .62), x = p.x - sin(p.a) * D, z = p.z + cos(p.a) * D; if (!walk(x, z) || doors.some(q => hypot(q[0] - x, q[1] - z) < (q[2] ? 5.5 : 3)) || poles.some(q => hypot(q[0] - x, q[1] - z) < 17)) continue; const a = atan2(p.x - x, p.z - z), P = [x, z, a]; poles.push(P); made.push(P); } }
   poles.forEach(([x, z, a], i) => { const c = i % 5 ? WARM : COOL, X = x + sin(a) * 1.95, Z = z + cos(a) * 1.95; pools.push([X, Z, 15, c[0] * 7, c[1] * 7, c[2] * 7]); lights.push([X, groundY(x, z) + PAVE + 7.9, Z, 1.5, ...c, .8]); });
   for (const f of furniture) if (f.k === 'signal') { const [x, z] = f.p, a = f.a; lights.push([x + sin(a) * .25, groundY(x, z) + PAVE + 3.36, z + cos(a) * .25, .7, 1, .10, .05, .8]); pools.push([x + sin(a) * 2, z + cos(a) * 2, 5, 1.6, .2, .1]); }
   const tint = new THREE.Color(); for (const p of signs.list) { if (!p.sign) continue; tint.set(p.bg && p.bg[0] === '#' ? p.bg : '#ffd9a0'); const m = Math.max(tint.r, tint.g, tint.b, .05); tint.multiplyScalar(1 / m); const w = m < .15 ? .85 : .45, r = tint.r + (1 - tint.r) * w, g = tint.g + (.84 - tint.g) * w, b = tint.b + (.62 - tint.b) * w; pools.push([p.x, p.z, 7.5, r * 4.2, g * 4.2, b * 4.2]); }
@@ -84,7 +84,7 @@ export function liveIn(w) {
     else if (h > .74) stand(p.x + nx * .5, p.z + nz * .5, atan2(-nx, -nz) + (h - .79) * 20);
   }
   flat(pot(), pots, PAVE, plain, true); flat(shrub(), pots, PAVE, leaves, true);
-  const cc = ['#e8e8e4', '#e6e6e2', '#c4c9cc', '#8d9498', '#5b646b', '#23282c', '#1b1d20', '#7f1f1c', '#2f4f74', '#46543f'].map(col), C = new Near(scene, carGeo, carMat, small ? 26 : 40, small ? 110 : 150), Q = new THREE.Quaternion(), E = new THREE.Euler(), one = new THREE.Vector3(1, 1, 1); C.m.setColorAt(0, cc[0]);
-  for (const p of parked) { const a = groundY(p.x + sin(p.h) * 1.3, p.z + cos(p.h) * 1.3), b = groundY(p.x - sin(p.h) * 1.3, p.z - cos(p.h) * 1.3); C.add(p.x, p.z, 0, 0, cc[floor(p.c * cc.length)]).M.compose(new THREE.Vector3(p.x, (a + b) / 2 + .02, p.z), Q.setFromEuler(E.set(-atan2(a - b, 2.6), p.h, 0, 'YXZ')), one); }
+  const cc = ['#e8e8e4', '#e6e6e2', '#c4c9cc', '#8d9498', '#5b646b', '#23282c', '#1b1d20', '#7f1f1c', '#2f4f74', '#46543f'].map(col), Cs = carGeo.map(g => new Near(scene, g, carMat, small ? 9 : 13, small ? 110 : 150)), Q = new THREE.Quaternion(), E = new THREE.Euler(), one = new THREE.Vector3(1, 1, 1); for (const C of Cs) C.m.setColorAt(0, cc[0]);
+  for (const p of parked) { const a = groundY(p.x + sin(p.h) * 1.3, p.z + cos(p.h) * 1.3), b = groundY(p.x - sin(p.h) * 1.3, p.z - cos(p.h) * 1.3); Cs[floor(p.c * 97) % Cs.length].add(p.x, p.z, 0, 0, cc[floor(p.c * cc.length)]).M.compose(new THREE.Vector3(p.x, (a + b) / 2 + .02, p.z), Q.setFromEuler(E.set(-atan2(a - b, 2.6), p.h, 0, 'YXZ')), one); }
   return { parked, still, pools, lights, update(cam, sky) { const e = cam.matrixWorld.elements, l = hypot(e[8], e[10]) || 1; for (const n of all) n.update(cam.position, -e[8] / l, -e[10] / l, sky); } };
 }

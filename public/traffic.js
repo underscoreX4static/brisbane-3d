@@ -1,7 +1,7 @@
 // The other cars: they live around the player, keep their distance, stop at the lights and for people, brake, honk and flee.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { col, clamp, hash, Geo } from './kit.js';
-import { trafficBody } from './cars.js';
+import { trafficSedan } from './berlines.js';
 import { HIGH } from './decks.js';
 const { sin, cos, max, min, abs, PI, hypot, random, floor, atan2 } = Math, V3 = THREE.Vector3, wrap = a => atan2(sin(a), cos(a));
 const LIMIT = { motorway: 22, trunk: 17, primary: 13.5, secondary: 13, tertiary: 12 }, PAINT = ['#e8e8e4', '#f0f0ec', '#c4c9cc', '#8d9498', '#5b646b', '#23282c', '#15181b', '#7f1f1c', '#2f4f74', '#e8e8e4', '#3f4d43', '#b9a98c'];
@@ -29,8 +29,8 @@ const TYPE = {
 export class Traffic {
   // w: { cars, peds, ways, nodes, me, view, drive(), along, groundY, roadY, nearest, inst, mat, small, snd, D, U, CAR, above }
   constructor(w) {
-    this.w = w; this.t = 0; const S = w.small, N = { car: S ? 28 : 42, taxi: S ? 4 : 6, van: S ? 7 : 10, bus: S ? 4 : 6 }, cars = w.cars, taxi = trafficBody(), base = trafficBody(); taxi.box(0, 1.53, -.55, .62, .14, .2, col('#e4662c')); for (const s of [-1, 1]) taxi.box(s * .94, .80, -.2, .012, .24, 1.5, col('#e4552a'));
-    const geo = { car: base, taxi, van: van(), bus: bus() }; let n = 0; for (const k in N) { const m = w.inst(geo[k], w.mat, N[k]); m.geometry.userData.part = geo[k].part; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); if (k === 'car') cars.m = m; for (let i = 0; i < N[k]; i++, n++) { m.setColorAt(i, col(k === 'taxi' || k === 'bus' ? '#f2f2ee' : k === 'van' && i % 3 ? '#eeeeea' : PAINT[floor(hash(n * 3.7) * PAINT.length)])); cars.a.push({ m, i, k, T: TYPE[k], x: null, v: 0, lane: hash(n + 7) < .5 ? -1 : 1, brave: .86 + .28 * hash(n + 2), stun: 0, wait: 0, ox: 0, oz: 0, kx: 0, kz: 0, spin: 0, ks: 0 }); } } cars.n = n;
+    this.w = w; this.t = 0; const S = w.small, N = { car: S ? 28 : 42, taxi: S ? 4 : 6, van: S ? 7 : 10, bus: S ? 4 : 6 }, cars = w.cars, taxi = trafficSedan('s4'); taxi.box(0, 1.53, -.55, .62, .14, .2, col('#e4662c')); for (const s of [-1, 1]) taxi.box(s * .94, .80, -.2, .012, .24, 1.5, col('#e4552a'));
+    const geo = { car: ['x3', 'a45', 's4'].map(trafficSedan), taxi: [taxi], van: [van()], bus: [bus()] }; let n = 0; for (const k in N) { const ms = geo[k].map(g => { const m = w.inst(g, w.mat, Math.ceil(N[k] / geo[k].length)); m.geometry.userData.part = g.part; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); return m; }); if (k === 'car') { cars.m = ms[1]; this.shapes = ms.map(m => m.geometry); } for (let q = 0; q < N[k]; q++, n++) { const m = ms[q % ms.length], i = floor(q / ms.length); m.setColorAt(i, col(k === 'taxi' || k === 'bus' ? '#f2f2ee' : k === 'van' && q % 3 ? '#eeeeea' : PAINT[floor(hash(n * 3.7) * PAINT.length)])); cars.a.push({ m, i, k, T: TYPE[k], x: null, v: 0, lane: hash(n + 7) < .5 ? -1 : 1, brave: .86 + .28 * hash(n + 2), stun: 0, wait: 0, ox: 0, oz: 0, kx: 0, kz: 0, spin: 0, ks: 0 }); } } cars.n = n;
     this.roads = w.ways.filter(o => this.ok(o) && o.len > 18 && o.c !== 'service'); for (const o of this.roads) { const p = w.along(o, o.len / 2); o.mx = p.x; o.mz = p.z; }
     this.lamps = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), n * 4); this.lamps.frustumCulled = false; w.scene.add(this.lamps); this.lamps.setColorAt(0, col('#fff')); this.M = new THREE.Matrix4(); this.L = new THREE.Matrix4(); this.Q = new THREE.Quaternion(); this.E = new THREE.Euler(); this.P = new V3(); this.one = new V3(1, 1, 1); this.lights();
     for (const o of cars.a) this.place(o, true);

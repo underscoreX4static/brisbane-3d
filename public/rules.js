@@ -98,6 +98,13 @@ function dogs(st, a, bal) {
   if (a.do !== 'race' || !whole(a.dog + 1) || a.dog > 7 || !['win', 'top'].includes(a.kind)) return { why: 'bet' }; const why = stake(a.bet, bal); if (why) return { why }; const pool = st.w.map((w, i) => ({ w, i })), order = []; while (pool.length) { let n = dice(pool.reduce((t, q) => t + q.w, 0)), k = 0; while (n >= pool[k].w) n -= pool[k++].w; order.push(pool.splice(k, 1)[0].i); }
   const was = show(st), at = order.indexOf(a.dog), won = a.kind === 'win' ? at === 0 : at < 3, pay = won ? floor(a.bet * was[a.dog][a.kind] + 1e-9) : 0, next = card(); return { state: next, delta: pay - a.bet, view: { over: true, order, dog: a.dog, kind: a.kind, bet: a.bet, pay, odds: was, next: show(next) } };
 }
-const GAMES = { blackjack, baccarat, slots, keno, poker, dogs };
+/* ---------- roulette: one zero; a bet is a number or one of the groups below, and pays 36, 3 or 2 times the stake back ---------- */
+export const WHEEL = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26], RED = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
+export const GROUPS = { rouge: [n => RED.has(n), 2], noir: [n => n > 0 && !RED.has(n), 2], pair: [n => n > 0 && n % 2 === 0, 2], impair: [n => n % 2 === 1, 2], manque: [n => n > 0 && n < 19, 2], passe: [n => n > 18, 2], d1: [n => n > 0 && n < 13, 3], d2: [n => n > 12 && n < 25, 3], d3: [n => n > 24, 3] };
+function roulette(st, a, bal) {
+  if (a.do === 'look') return { state: null, delta: 0, view: { over: true } }; const L = Object.entries(a.bets && typeof a.bets === 'object' ? a.bets : {}), group = k => Object.hasOwn(GROUPS, k); if (a.do !== 'spin' || !L.length || L.length > 16 || !L.every(([k, n]) => (group(k) || /^(\d|[12]\d|3[0-6])$/.test(k)) && whole(n))) return { why: 'bet' };
+  const bet = L.reduce((t, [, n]) => t + n, 0), why = stake(bet, bal); if (why) return { why }; const n = dice(37), pay = L.reduce((t, [k, v]) => t + (group(k) ? GROUPS[k][0](n) ? v * GROUPS[k][1] : 0 : +k === n ? v * 36 : 0), 0); return { state: null, delta: pay - bet, view: { over: true, n, pay, bet } };
+}
+const GAMES = { blackjack, baccarat, slots, keno, poker, dogs, roulette };
 export const known = g => Object.hasOwn(GAMES, g);
 export const play = (g, st, a, bal) => known(g) && a && typeof a === 'object' ? GAMES[g](st && structuredClone(st), a, bal) : { why: 'game' };
