@@ -11,6 +11,7 @@ import { Phone } from './phone.js';
 import { makeHero, Cine } from './hero.js';
 import { Play } from './play.js';
 import { buildSigns } from './signs.js';
+import { bakeMaterials, bakeHeights, bakeLight, skyMaterial, Probe } from './surface.js';
 import { buildCarDecks, carDeck, HIGH } from './decks.js';
 
 const $ = id => document.getElementById(id), { hypot, sin, cos, atan2, min, max, abs, PI, floor, round, random, exp } = Math;
@@ -28,23 +29,14 @@ async function load() {
 const canvas = $('view'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 const phone = matchMedia('(pointer:coarse)').matches;
 const small = min(screen.width, screen.height) < 600, SHADOW = small ? 1536 : 2048; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); addEventListener('pointerdown', () => location.reload(), { once: true }); document.addEventListener('visibilitychange', () => document.hidden || location.reload()); if (!document.hidden) setTimeout(() => location.reload(), 400); });      // iOS may drop the picture in the background
+renderer.toneMapping = THREE.CustomToneMapping;
+// iOS may drop the picture in the background: it is drawn again when the context comes back, and the page reloads if it never does
+{ let lost = false; const wait = () => setTimeout(() => { if (lost && !document.hidden) location.reload(); }, 5000); canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; wait(); }); canvas.addEventListener('webglcontextrestored', () => lost = false); document.addEventListener('visibilitychange', () => { if (lost) wait(); }); }
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(68, 1, .15, 3200);
 scene.fog = new THREE.Fog('#cfe2ea', 350, 1500);
 const sun = new THREE.DirectionalLight('#fff', 3), amb = new THREE.HemisphereLight('#fff', '#998', 1.5);
 sun.castShadow = true; sun.shadow.mapSize.set(SHADOW, SHADOW); sun.shadow.bias = -.0005; sun.shadow.normalBias = .12; scene.add(sun, sun.target, amb);
-const dome = new THREE.Mesh(new THREE.SphereGeometry(2600, 32, 20), new THREE.ShaderMaterial({
-  side: THREE.BackSide, depthWrite: false, fog: false, uniforms: U, vertexShader: 'varying vec3 vW;void main(){vW=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader: GLSL + `void main(){vec3 d=normalize(vW);vec3 c=skyC(d);float y=max(d.y,.02);vec2 q=d.xz/(y+.12)*1.5+uTime*.004;
-  float n=ns(q)*.5+ns(q*2.1)*.27+ns(q*4.3)*.15+ns(q*8.7)*.08;float cl=smoothstep(.52,.78,n)*smoothstep(.0,.16,d.y);c=mix(c,mix(uHor,uSunC,.55)*(1.-uNight*.75)+.05,cl*.75);
-  c+=uSunC*smoothstep(.9994,.9998,dot(d,uSun))*(3.-2.*uNight);c+=step(.9975,h1(floor(d.xz/(y+.2)*190.)))*smoothstep(.7,1.,uNight)*(1.-cl)*.7*smoothstep(.05,.3,d.y);
-  gl_FragColor=vec4(c,1.);
-  #include <tonemapping_fragment>
-  #include <colorspace_fragment>
-  }`,
-}));
-dome.renderOrder = -10; dome.frustumCulled = false; scene.add(dome);
+const dome = new THREE.Mesh(new THREE.SphereGeometry(2600, 32, 20), skyMaterial()); dome.layers.enable(1); dome.renderOrder = -10; dome.frustumCulled = false; scene.add(dome);
 const beamL = new THREE.SpotLight('#fff3dc', 0, 70, .52, .6, 1.3); scene.add(beamL, beamL.target);
 // what glossy surfaces mirror: the sky plus a rough ring of towers
 const envScene = new THREE.Scene(), pm = new THREE.PMREMGenerator(renderer); let envRT = null;
@@ -52,11 +44,11 @@ const envScene = new THREE.Scene(), pm = new THREE.PMREMGenerator(renderer); let
 function setEnv(L) { const k = 1 - L.night * .88; envScene.children.slice(1).forEach(m => { m.userData.c ??= m.material.color.clone(); m.material.color.copy(m.userData.c).multiplyScalar(k); }); const rt = pm.fromScene(envScene, .015, 1, 600); envRT?.dispose(); envRT = rt; for (const m of reflective) { m.envMap = rt.texture; m.needsUpdate = true; } }
 let look = 'jour';
 function setLook(k) {
-  look = k; const L = LOOK[k]; U.uNight.value = L.night; U.uTop.value.set(L.top); U.uHor.value.set(L.hor); U.uSunC.value.set(L.sun); U.uSun.value.set(...L.dir).normalize();
+  look = k; const L = LOOK[k]; U.uNight.value = L.night; U.uTop.value.set(L.top); U.uHor.value.set(L.hor); U.uSunC.value.set(L.sun); U.uCloud.value.set(L.cloud); U.uFog.value = L.fog; bakeLight(renderer); if (probe) probe.at.x = 1e9; U.uSun.value.set(...L.dir).normalize();
   sun.color.set(L.sun); sun.intensity = L.si; amb.color.set(L.ac || L.hor); amb.groundColor.set(L.ground); amb.intensity = L.amb; scene.fog.color.set(L.hor); renderer.toneMappingExposure = L.exp; shadowAt.x = 1e9; setEnv(L); for (const [o, a] of night) { o.visible = L.night > .2; o.material.opacity = a * L.night; }
   $('sky').lastElementChild.textContent = { jour: 'Soir', soir: 'Nuit', nuit: 'Jour' }[k];
 }
-const shadowAt = new V3(1e9, 0, 0);
+const shadowAt = new V3(1e9, 0, 0); let probe = null;
 function moveSun() {
   const r = view.sky ? clamp(view.dist * 1.3, 120, 480) : me.car ? 75 : 70, live = !view.sky && tick % (slow ? 5 : me.car ? 2 : 3) === 0;
   if (hypot(me.x - shadowAt.x, me.z - shadowAt.z) < r * .12 && abs(shadowAt.y - r) < r * .1) { if (live) renderer.shadowMap.needsUpdate = true; return; }
@@ -71,16 +63,16 @@ let D;
 
 function buildGround() {
   const K = { aK: 1 }, g = new Geo(K), x = k => ({ aK: [k] }), asphalt = col('#66645f'), pave = col('#b9b1a5');
-  const tar = new Geo(K); for (const o of D.a) tar.poly(o.p, o.h, 0, asphalt, x(0)); mesh(tar.drape(.035, 4).build(), ground, false);
+  const tar = new Geo(K); for (const o of D.a) tar.poly(o.p, o.h, 0, asphalt, x(0)); mesh(tar.drape(.035, 4).build(), ground, false).layers.enable(1);
   for (const o of D.g) g.poly(o.p, o.h, PAVE, pave, x(1));
   const F = 4000, X = 800, N = -1030, S = 800, out = col('#9aa58f');
-  const far = new Geo(K); for (const r of [[-F, -F, F, N], [-F, S, F, F], [-F, N, -X, S], [X, N, F, S]]) far.poly([r[0], r[1], r[2], r[1], r[2], r[3], r[0], r[3]], null, 0, out, x(9)); mesh(far.drape(2, 60, 500).build(), ground, false);
+  const far = new Geo(K); for (const r of [[-F, -F, F, N], [-F, S, F, F], [-F, N, -X, S], [X, N, F, S]]) far.poly([r[0], r[1], r[2], r[1], r[2], r[3], r[0], r[3]], null, 0, out, x(9)); mesh(far.drape(2, 60, 500).build(), ground, false).layers.enable(1);
   const kc = col('#d3cdc2');
   const side = (p, lo, hi, c, k) => { for (let i = 0; i + 3 < p.length; i += 2) { const [a, b, d, e] = p.slice(i, i + 4), l = hypot(d - a, e - b); if (l < .02) continue; for (const s of [1, -1]) g.quad([a, lo, b], [d, lo, e], [d, hi, e], [a, hi, b], [(e - b) / l * s, 0, -(d - a) / l * s], c, [x(k), x(k), x(k), x(k)]); } };
   for (const o of D.k) side(o.p, 0, PAVE, kc, 9);
   for (const o of D.w) for (const r of [o.p, ...(o.h || [])]) side([...r, r[0], r[1]], -5, PAVE, col('#8f887c'), 9);
   for (const o of D.p || []) { g.poly(o.p, o.h, PAVE, col('#a58b6c'), x(3)); side([...o.p, o.p[0], o.p[1]], -.5, PAVE, col('#6d5a45'), 9); }
-  mesh(g.drape(.08, 7).build(), ground, false);
+  mesh(g.drape(.08, 7).build(), ground, false).layers.enable(1);
   const gc = { garden: '#6f9a4a', grass: '#86ad55', park: '#7fa850', wood: '#5d8342', pitch: '#79b055', playground: '#c9a877', flowerbed: '#a9925a', scrub: '#7c9150', dog_park: '#8fae5c' }, order = ['park', 'dog_park', 'grass', 'wood', 'scrub', 'garden', 'pitch', 'playground', 'flowerbed'];
   order.forEach((c, i) => { const v = new Geo(K); for (const o of D.v) if (o.c === c) v.poly(o.p, o.h, PAVE + .08 + .006 * i, col(gc[c]), x(2)); if (v.p.length) { const m = ground.clone(); m.onBeforeCompile = ground.onBeforeCompile; m.customProgramCacheKey = ground.customProgramCacheKey; m.polygonOffset = true; m.polygonOffsetFactor = -i - 1; m.polygonOffsetUnits = -4 * (i + 1); mesh(v.drape(.05, 6).build(), m, false); } });
   const w = new Geo(); for (const o of D.w) w.poly(o.p, o.h, WATER, col('#fff')); mesh(w.build(), river, false, false);
@@ -193,7 +185,7 @@ function buildBuildings() {
     if (!roof && base < 1 && H > 16 && (cx - bx) * (cz - bz) > 260 && inPoly(o, mx, mz)) { const w = (cx - bx) * .3, d = (cz - bz) * .3, ds = [[1, 0], [-1, 0], [0, 1], [0, -1]]; if ([[-1, -1], [1, -1], [1, 1], [-1, 1]].every(([p, q]) => inPoly(o, mx + p * w / 2, mz + q * d / 2))) { const h = 2 + sd * 3, y = H + G + h; for (const [i, j] of ds) { const q = i ? [[mx + i * w / 2, mz - d / 2], [mx + i * w / 2, mz + d / 2]] : [[mx - w / 2, mz + j * d / 2], [mx + w / 2, mz + j * d / 2]]; g.quad([q[0][0], H + G, q[0][1]], [q[1][0], H + G, q[1][1]], [q[1][0], y, q[1][1]], [q[0][0], y, q[0][1]], [i, 0, j], col('#6f7274'), [rs, rs, rs, rs]); } g.poly([mx - w / 2, mz - d / 2, mx + w / 2, mz - d / 2, mx + w / 2, mz + d / 2, mx - w / 2, mz + d / 2], null, y, rc, rs); } }
     if (o.n) places.push({ n: o.n, c: 'building', x: mx, z: mz, top: H + G, r: aC[2], big: H > 40 });
   }
-  for (const g of cells.values()) mesh(g.build(), facade).customDepthMaterial = facadeShadow; mesh(awn.build(), plain);
+  for (const g of cells.values()) { const m = mesh(g.build(), facade); m.customDepthMaterial = facadeShadow; m.layers.enable(1); } mesh(awn.build(), plain);
 }
 let solidAt = () => null, rails;
 function nearest(x, z, r, ok = () => true) {
@@ -520,13 +512,15 @@ function pace(ms) { if (ms > 200) return; if (set.fps && tick % 30 === 0) $('fps
 
 /* ---------- loop ---------- */
 let T = 0, last = 0, tick = 0, even = .016; const hooks = [];      // hooks: online.js runs after each frame's update; city.room replaces the street with an indoor scene
-function update(dt) { T += dt; DT = dt; U.uTime.value = T; walk(dt); traffic(dt, T); camera(T); play.update(dt); hear(dt); tel?.update(tick); moveSun(); if (tick % 20 === 0) $('drive').lastElementChild.textContent = me.car ? 'Descendre' : nearCar() ? 'Monter' : 'Conduire'; if (U.uNight.value > .2 && me.car) { beamL.intensity = 160 * U.uNight.value; beamL.position.set(drive.x + sin(drive.h) * 2.4, drive.y + .8, drive.z + cos(drive.h) * 2.4); beamL.target.position.set(drive.x + sin(drive.h) * 14, drive.y - .3, drive.z + cos(drive.h) * 14); beamL.target.updateMatrixWorld(); } else beamL.intensity = 0; if (beacon.visible) beacon.children[0].position.y = 7 + sin(T * 2.4) * .5, beacon.scale.setScalar(max(1, view.dist * view.k / 70)); if (tick++ % 12 === 0) { chooseLabels(); hud(); } moveLabels(); for (const f of hooks) f(dt, T); }
-function frame(t) { const raw = min(.06, (t - last) / 1000 || 0), dt = even = abs(raw - even) < .006 ? even + (raw - even) * .15 : raw; pace(t - last); last = t; const room = window.city.room; if (room) { room.update(dt); for (const f of hooks) f(dt, T); } else update(dt); renderer.render(room?.scene ?? scene, room?.cam ?? cam); requestAnimationFrame(frame); }
+// refresh what glass and water mirror, one face per frame, when the player has moved on
+function mirrorCity() { if (probe.face < 0 && hypot(me.x - probe.at.x, me.z - probe.at.z) > (me.car ? 45 : 22)) { probe.start(me.x, me.y + 14, me.z); if (!U.uEnvOn.value) probe.all(me.x, me.y + 14, me.z); } else probe.step(); }
+function update(dt) { T += dt; DT = dt; U.uTime.value = T; walk(dt); traffic(dt, T); camera(T); play.update(dt); hear(dt); tel?.update(tick); moveSun(); mirrorCity(); if (tick % 20 === 0) $('drive').lastElementChild.textContent = me.car ? 'Descendre' : nearCar() ? 'Monter' : 'Conduire'; if (U.uNight.value > .2 && me.car) { beamL.intensity = 160 * U.uNight.value; beamL.position.set(drive.x + sin(drive.h) * 2.4, drive.y + .8, drive.z + cos(drive.h) * 2.4); beamL.target.position.set(drive.x + sin(drive.h) * 14, drive.y - .3, drive.z + cos(drive.h) * 14); beamL.target.updateMatrixWorld(); } else beamL.intensity = 0; if (beacon.visible) beacon.children[0].position.y = 7 + sin(T * 2.4) * .5, beacon.scale.setScalar(max(1, view.dist * view.k / 70)); if (tick++ % 12 === 0) { chooseLabels(); hud(); } moveLabels(); for (const f of hooks) f(dt, T); }
+function frame(t) { const raw = min(.06, (t - last) / 1000 || 0), dt = even = abs(raw - even) < .006 ? even + (raw - even) * .15 : raw; pace(t - last); last = t; const room = window.city.room; if (room) { room.update(dt); for (const f of hooks) f(dt, T); } else update(dt); U.uLitOn.value = room ? 0 : 1; renderer.render(room?.scene ?? scene, room?.cam ?? cam); requestAnimationFrame(frame); }
 let studioScene;
 function studio(k, ang = .57, h = 1.9) {        // one car on a plain ground, for the picker and for checking the models
-  const sc = studioScene ??= new THREE.Scene(), c = new THREE.PerspectiveCamera(26, 1.75, .1, 50), g = garage[k], p = g.position.clone(), y = g.rotation.y, sh = renderer.shadowMap.enabled;
+  const sc = studioScene ??= new THREE.Scene(), c = new THREE.PerspectiveCamera(26, 1.75, .1, 50), g = garage[k], p = g.position.clone(), y = g.rotation.y, sh = renderer.shadowMap.enabled, lit = U.uLitOn.value; U.uLitOn.value = 0;
   if (!sc.children.length) { const l = new THREE.DirectionalLight('#fff', 3); l.position.set(3, 6, 4); sc.background = col('#e6e1d6'); sc.add(l, new THREE.HemisphereLight('#fff', '#998', 2.2)); const f = new THREE.Mesh(new THREE.PlaneGeometry(5, 6.4).rotateX(-PI / 2), new THREE.MeshBasicMaterial({ map: dot(), color: '#000', transparent: true, opacity: .55 })); f.position.y = .01; sc.add(f); }
-  renderer.setPixelRatio(1); renderer.setSize(630, 360, false); c.position.set(sin(ang) * 8.8, h, cos(ang) * 8.8); c.lookAt(0, .58, 0); renderer.shadowMap.enabled = false; sc.add(g); g.position.set(0, 0, 0); g.rotation.y = 0; renderer.render(sc, c); scene.add(g); g.position.copy(p); g.rotation.y = y; renderer.shadowMap.enabled = sh;
+  renderer.setPixelRatio(1); renderer.setSize(630, 360, false); c.position.set(sin(ang) * 8.8, h, cos(ang) * 8.8); c.lookAt(0, .58, 0); renderer.shadowMap.enabled = false; sc.add(g); g.position.set(0, 0, 0); g.rotation.y = 0; renderer.render(sc, c); scene.add(g); g.position.copy(p); g.rotation.y = y; renderer.shadowMap.enabled = sh; U.uLitOn.value = lit;
 }
 function portraits() { for (const k in garage) { studio(k); document.querySelector(`[data-car=${k}] img`).src = canvas.toDataURL('image/jpeg', .85); } }
 async function main(saved) {
@@ -540,6 +534,7 @@ async function main(saved) {
     garage = makeCars(); helper = new Assist({ drive: () => drive, wayGrid, nodes, groundY, ahead: () => ahead(), onRoute: (x, z) => { const p = route.path; if (!p || route.roam) return false; for (let i = 1; i < p.length; i++) { if (p[i].s < route.at - 5) continue; if (p[i - 1].s > route.at + 260) break; if (project(x, z, [p[i - 1].x, p[i - 1].z, p[i].x, p[i].z]).d < 2.5) return true; } return false; } }); drive = new Drive({ walls, rails, solid: (x, z) => !!solidAt(x, z), ok: (x, z, y) => { const h = deckAt(x, z, y); if (h === null && (abs(x) > 780 || z > 780 || z < -1000)) return false; return !(h === null && (y - groundY(x, z) > 1.2 || wet(x, z))); }, alt: (x, z, y) => y - groundY(x, z), height: roadY, others: bumpOthers });
     for (const [k, s] of [['mx5', 11], ['gr', 24.2]]) { const c = garage[k], [x, z] = front.at(s, 11.55); c.position.set(x, .02, z); c.rotation.y = atan2(-.664, -.748); scene.add(c); }
     { const [x, z] = front.at(17.5, 14.6), [tx, tz] = front.at(7, 2); me.x = x; me.z = z; me.yaw = atan2(-(tx - x), -(tz - z)); } if (saved?.me) { Object.assign(me, saved.me); view.dist = saved.dist; if (saved.sky) setSky(true); } if (above() < 0) me.y = groundY(me.x, me.z) + PAVE;
+    bakeMaterials(renderer, small); bakeHeights(renderer, scene, o => o === dome || o === avatar || o === beacon || o.material?.transparent || Object.values(garage).includes(o), small); for (const l of [sun, amb]) l.layers.enable(1); probe = new Probe(renderer, scene, small);
     setLook(LOOK[saved?.look] ? saved.look : 'jour'); portraits(); wire(); window.claude?.hot?.snapshot?.(() => ({ me: { x: me.x, y: me.y, z: me.z, yaw: me.yaw }, look, sky: view.sky, dist: view.dist }));
     tip(phone ? innerWidth < innerHeight ? 'Tourne ton téléphone, c’est plus confortable en paysage' : 'Pouce gauche pour marcher, pouce droit pour regarder' : 'ZQSD pour marcher, majuscule pour courir, espace pour sauter, C pour la caméra, F pour la balade auto, E pour conduire', 8000);
     window.city = { set, helper, snd, rails, unstick, play, signs, drag, groundY, setCam, toggleAuto, wander, jump, cam, avatar, cine, studio, enterCar, leaveCar, drive, garage, pedal, keys, stick, front, cars, chase, me, view, route, places, ways, update, go, setSky, setLook, setAuto, tryMove, plan, solidAt: (x, z) => !!solidAt(x, z), wet: (x, z) => wet(x, z), render: () => renderer.render(scene, cam), info: renderer.info };
