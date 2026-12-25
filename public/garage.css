@@ -21,4 +21,6 @@
 #table .marks span{position:absolute;left:0;top:0;white-space:nowrap;font-weight:800;text-shadow:0 1px 5px #000}#table .sum{padding:3px 11px;border-radius:20px;background:#0b0c0eb0;font-size:17px}#table .sum.on{background:var(--hot)}#table .res{font-size:17px}
 #table .big{position:absolute;left:0;right:0;top:15%;margin:0;text-align:center;font-size:clamp(28px,6vw,46px);font-weight:800;text-shadow:0 2px 14px #000,0 0 3px #000}#table .big.won{color:#ffd76a}#table [hidden]{display:none}
 .attable #cash{z-index:4;top:calc(56px + var(--safe-t))}.attable #labels,.attable #tags,.attable #tip,.attable #parkui{visibility:hidden}
-@media(max-width:759px) and (min-height:521px){#table .big{top:22%}#cash{top:calc(184px + var(--safe-t))}.car #dash{top:calc(214px + var(--safe-t))}#table .bet{width:100%;text-align:center;margin:0}#table .title{max-width:60%;line-height:1.25}}
+@media(max-width:759px) and (min-height:521px){#table .big{top:22%}#cash{top:calc(184px + var(--safe-t))}.car #dash{top:calc(226px + var(--safe-t))}#table .bet{width:100%;text-align:center;margin:0}#table .title{max-width:60%;line-height:1.25}}
+@media(min-width:760px) and (min-height:521px){#cash{top:calc(178px + var(--safe-t))}.attable #cash{top:calc(56px + var(--safe-t))}}
+@media(max-width:759px) and (min-height:521px){.attable #cash{top:calc(56px + var(--safe-t))}}
