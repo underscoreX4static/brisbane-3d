@@ -3,7 +3,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 import { Geo, col, pbr } from './kit.js';
 import { CARS, loadCar } from './collection.js';
 const { hypot, sin, cos, PI, min, exp } = Math, $ = id => document.getElementById(id);
-const FIRST = { mx5: { name: 'Mazda MX-5', sub: 'Cabriolet, légère et joueuse' }, gr: { name: 'Toyota GR Corolla', sub: 'Trois cylindres turbo, quatre roues motrices' } }, ALL = { ...FIRST, ...CARS };
+const FIRST = { mx5: { name: 'Mazda MX-5', sub: 'Cabriolet, légère et joueuse' }, gr: { name: 'Toyota GR Corolla', sub: 'Trois cylindres turbo, quatre roues motrices' }, moto: { name: 'Moto', sub: 'Penche dans les virages, très rapide' } }, ALL = { ...FIRST, ...CARS };
 
 export function start(city) {
   const { garage, me, scene, tip } = city; document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'garage.css' }));

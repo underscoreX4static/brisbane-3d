@@ -1,5 +1,6 @@
 // The shared world, seen from the player's side: other players, hideouts, places a friend opens for you, loot.
 // main.js calls start(city) once the city is built. Without a server the game simply stays solo.
+import { leanOf } from './moto.js';
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { col, clamp, Geo, pbr } from './kit.js';
 import { makeHero } from './hero.js';
@@ -60,8 +61,8 @@ export async function start(city) {
     const ox = p.x, oz = p.z; p.x = L(0); p.y = L(1); p.z = L(2); p.h = turn(a.s[3], b.s[3], t); p.v = L(4); p.car = b.s[5]; const jy = max(0, L(6)), st = L(7), v = ox === undefined ? 0 : hypot(p.x - ox, p.z - oz) / (dt || 1); p.sp += (min(v, 60) - p.sp) * min(1, dt * 10);
     const lime = p.car === 'lime', c = p.car && !lime ? carOf(p, p.car) : null; if (c) c.visible = true;
     if (c) {
-      const f = 1.2, up = atan2(city.height(p.x + sin(p.h) * f, p.z + cos(p.h) * f, p.y) - city.height(p.x - sin(p.h) * f, p.z - cos(p.h) * f, p.y), 2 * f); c.position.set(p.x, p.y, p.z); c.rotation.set(-up, p.h, 0, 'YXZ'); c.rims.forEach((w, i) => { w.rotation.y = i < 2 ? -st : 0; w.children[0].rotation.x += p.v * dt / c.S.R; });
-      const seat = !!c.S.cock; p.body.visible = seat; if (seat) { if (p.body.parent !== c.shell) c.shell.add(p.body); p.body.scale.setScalar(.92); p.body.position.set(...c.S.seat || [-.36, -.45, -.52]); p.body.rotation.y = 0; p.body.pose(dt, 0, null, -st); }
+      const f = 1.2, up = atan2(city.height(p.x + sin(p.h) * f, p.z + cos(p.h) * f, p.y) - city.height(p.x - sin(p.h) * f, p.z - cos(p.h) * f, p.y), 2 * f); c.position.set(p.x, p.y, p.z); p.lean = (p.lean || 0) + ((c.S.moto && Math.abs(p.v) > .6 ? leanOf(c.S, Math.abs(p.v), st) : 0) - (p.lean || 0)) * min(1, dt * 7); c.rotation.set(-up, p.h, p.lean, 'YXZ'); c.rims.forEach((w, i) => { w.rotation.y = i < 2 ? -st : 0; w.children[0].rotation.x += p.v * dt / c.S.R; });
+      const seat = !!c.S.cock; p.body.visible = seat || !!c.S.moto; if (c.S.moto) { if (p.body.parent !== c.shell) c.shell.add(p.body); p.body.scale.setScalar(1); p.body.position.set(...c.S.seat); p.body.rotation.y = 0; p.body.ride(st, Math.abs(p.v) < 1.2 ? 1 : 0); } else if (seat) { if (p.body.parent !== c.shell) c.shell.add(p.body); p.body.scale.setScalar(.92); p.body.position.set(...c.S.seat || [-.36, -.45, -.52]); p.body.rotation.y = 0; p.body.pose(dt, 0, null, -st); }
     } else { if (p.body.parent !== scene) scene.add(p.body); p.body.visible = true; p.body.scale.setScalar(1); p.body.position.set(p.x, p.y + jy, p.z); p.body.rotation.y = p.h; p.body.pose(dt, lime ? 0 : p.sp, jy, 0, T); if (lime) F.pose(p.body, p.lime ??= F.makeScooter(), p.x, p.y, p.z, p.h); } if (!lime && p.lime) p.lime.visible = false;
     label(p.tag, p.x, p.y + jy + (c ? 1.9 : 2.05), p.z, p.name, 600);
   }
