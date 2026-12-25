@@ -111,11 +111,12 @@ export class Drive {
   hit(x, z) { const w = this.api.walls; let r = null; for (const s of w.at(x, z, 1.1)) { if (s.y < this.y + .6) continue; const p = project(x, z, s.s); if (p.d < .93 && (!r || p.d < r.d)) r = p; } return r; }
   update(dt) {
     const S = this.car.S, I = this.input, n = max(1, Math.ceil(hypot(this.vx, this.vz) * dt / .4)); this.bump = 0;
-    const spd = hypot(this.vx, this.vz), lim = .62 / (1 + spd * .055); this.steer += (I.steer * lim - this.steer) * min(1, dt * (abs(I.steer) > .05 ? 7 : 10));
+    const spd = hypot(this.vx, this.vz), lim = min(.6, Math.atan(S.grip * (I.hand ? 1.5 : 1.04) * (S.front - S.rear) / max(9, spd * spd)));      // full stick is always the tightest turn the tyres allow
+    this.steer += (I.steer * lim - this.steer) * min(1, dt * (abs(I.steer) > .05 ? 8 : 11));
     for (let k = 0, t = dt / n; k < n; k++) {
       let fx = sin(this.h), fz = cos(this.h), f = this.vx * fx + this.vz * fz, l = this.vx * fz - this.vz * fx;
       if (I.gas) f += I.gas * S.acc * max(0, 1 - f / S.vmax) * (f < 0 ? 2 : 1) * t; if (I.brake) f = f > .4 ? max(0, f - 13 * I.brake * t) : max(-7, f - 4.5 * I.brake * t);
-      f -= f * (.10 + .004 * abs(f)) * t; if (!I.gas && !I.brake) f -= sign(f) * min(abs(f), 1.4 * t); if (I.hand) f -= sign(f) * min(abs(f), 7 * t);
+      f -= f * (.10 + .004 * abs(f)) * t; if (!I.gas && !I.brake) f -= sign(f) * min(abs(f), 2.6 * t); if (abs(I.steer) > .5 && f > 11) f -= (abs(I.steer) - .5) * (f - 11) * .9 * t; if (I.hand) f -= sign(f) * min(abs(f), 7 * t);
       l *= exp(-(I.hand ? 1.6 : 7.5) * t); let yr = f * Math.tan(this.steer) / (S.front - S.rear); const cap = (I.hand ? 1.7 : 1) * S.grip / max(2, abs(f)); yr = clamp(yr, -cap, cap); this.h -= yr * t;      // steering right turns clockwise seen from above
       const gx = sin(this.h), gz = cos(this.h), fo = fx * gx + fz * gz, si = fx * gz - fz * gx, F = f, keep = l + F * si * .55; f = F * fo + abs(F) * 0; l = keep; this.vx = gx * f + gz * l; this.vz = gz * f - gx * l; this.yr = yr; this.v = f; this.lat = l;
       const ox = this.x, oz = this.z; let x = ox + this.vx * t, z = oz + this.vz * t;

@@ -57,3 +57,24 @@ body:not(.car) .oncar{display:none!important}
 /* film view: black bars, and only what is needed to drive or to leave */
 body::before,body::after{content:"";position:fixed;left:0;right:0;height:0;background:#000;transition:height .5s;pointer-events:none}body::before{top:0}body::after{bottom:0}.cine::before,.cine::after{height:9vh}
 .cine header,.cine #labels,.cine footer,.cine #dash,.cine #route,.cine nav button:not(#cam):not(#roam){display:none!important}.cine #stick,.cine #pedals,.cine #acts{opacity:.28}
+
+/* the stick is only drawn here: the whole lower left of the picture listens to the thumb */
+#stick{pointer-events:none;transition:opacity .2s;opacity:.7}#stick.on{opacity:1}.car #stick{border-radius:60px}
+#more{display:none}
+/* phones, both ways up: round buttons, the rest behind the dots */
+@media(max-width:759px),(max-height:520px){
+#more{display:inline-flex}nav button{width:48px;height:48px;padding:0;justify-content:center;border-radius:50%}nav button span{display:none}nav #drive{width:auto;padding:0 16px;border-radius:24px}nav #drive span{display:inline}
+body:not(.menu) :is(#mode,#sky,#snd){display:none!important}.menu :is(#mode,#sky,#snd){width:auto;padding:0 16px;border-radius:24px}.menu :is(#mode,#sky,#snd) span{display:inline}
+#where{font-size:18px}footer{font-size:11px}
+}
+@media(max-height:520px){
+header{flex-direction:row;align-items:center}header #find{width:48px;padding:0;justify-content:center;border-radius:50%}header #find span{display:none}
+nav,.car nav{flex-direction:row;flex-wrap:wrap;justify-content:flex-end;top:calc(12px + var(--safe-t));bottom:auto;right:calc(12px + env(safe-area-inset-right,0px));max-width:62vw}
+header{left:calc(12px + env(safe-area-inset-left,0px));right:auto}
+#stick{width:124px;height:124px;left:calc(34px + env(safe-area-inset-left,0px));bottom:36px}#stick i{width:56px;height:56px;margin:-28px}
+#pedals{right:calc(22px + env(safe-area-inset-right,0px));bottom:26px;gap:12px}#pedals button{width:92px;height:96px;font-size:16px}#pedals #gas{width:96px;height:138px}#pedals #hand{width:72px;height:62px;font-size:12px}
+#acts{right:calc(24px + env(safe-area-inset-right,0px));bottom:32px}#acts button{width:88px;height:88px;font-size:16px}
+#dash{bottom:8px;top:auto;left:50%;right:auto;transform:translateX(-50%)}#dash b{font-size:40px}#tip{top:70px;bottom:auto;font-size:14px}
+#route,.car #route{bottom:64px;max-width:min(360px,calc(100% - 560px));padding:6px 6px 6px 14px}#route span{font-size:13px}.car footer{display:none}
+#sheet{height:100%}
+}
