@@ -258,7 +258,7 @@ export const LOWV = 'attribute vec3 aC;uniform vec4 uCut;uniform float uBase;\n'
 export const reflective = [];
 export function pbr(o, k = {}) {
   const m = new (o.clearcoat ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial)({ vertexColors: true, ...o }); reflective.push(m);
-  return patch(m, { key: 'pbr' + (k.key || ''), ...(k.cut ? { pre: LOW, vs: LOWV } : {}), color: k.color || '', emit: k.emit || '' });
+  return patch(m, { key: 'pbr' + (k.key || ''), ...(k.cut ? { pre: LOW, vs: LOWV } : {}), color: k.color || '', emit: k.emit || '', fs: k.head || '' });
 }
 // streaks, stains and fine grain, for anything mineral
 export const STONE = `float gq=max(fwidth(vW.y),fwidth(vW.x)+fwidth(vW.z)); diffuseColor.rgb*=.84+.16*ns(vec2((vW.x+vW.z)*1.9,vW.y*.13))+.10*ns(vW.xz*.7+vW.y*.5); diffuseColor.rgb*=1.+(ns(vec2(vW.x+vW.z*1.3,vW.y)*38.)-.5)*.13*smoothstep(.05,.008,gq);`;

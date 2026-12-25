@@ -36,13 +36,13 @@ export function buildSigns(w, data) {
     if (p.a !== undefined) for (const g of walls.at(x, z, 3)) { const q = project(x, z, g.s); if (q.d > 3) continue; const l = hypot(g.s[2] - g.s[0], g.s[3] - g.s[1]), al = abs((g.s[2] - g.s[0]) / l * sin(p.a) + (g.s[3] - g.s[1]) / l * cos(p.a)); if (al < .35 && (!hit || q.d < hit.d)) hit = { ...q, g, l }; }
     const it = { n: p.n, c: p.k, label: kind.label, x, z, shop: 1, r: p.r, inn: p.in, b: p.b }; list.push(it); if (!hit) { if (p.a === undefined && solidAt(x, z)) { const r = nearest(x, z, 60, o => CAR.has(o.c) || o.c === 'pedestrian'); if (r) it.x = r.x + (x - r.x) * .3, it.z = r.z + (z - r.z) * .3; } continue; }
     let a = atan2(-(hit.g.s[3] - hit.g.s[1]), hit.g.s[2] - hit.g.s[0]); if (cos(a - p.a) < 0) a += PI; const nx = sin(a), nz = cos(a), tx = cos(a), tz = -sin(a);
-    if (solidAt(hit.x + nx * .5, hit.z + nz * .5)) continue; it.x = hit.x + nx * 1.4; it.z = hit.z + nz * 1.4; if (hit.g.hand) continue;
+    if (solidAt(hit.x + nx * .5, hit.z + nz * .5)) continue; it.x = hit.x + nx * 1.4; it.z = hit.z + nz * 1.4; if (hit.g.hand && !hit.g.shops) continue;
     const G = hit.g.g ?? groundY(it.x, it.z), gy = groundY(it.x, it.z), base = max(G, gy), aw = hit.g.aw, room = 2 * min(hit.t * hit.l, (1 - hit.t) * hit.l), calm = CALM.has(p.k);
     const [bg, fg] = brand ? [brand.bg, brand.fg] : PLAIN.has(p.k) ? INK[floor(hash(p.n.length * 7 + p.n.charCodeAt(0) + p.x) * INK.length)] : [kind.bg || '#222', kind.fg || '#fff'], font = FONTS[brand || p.k === 'police' ? 0 : floor(hash(p.n.charCodeAt(1) + p.z) * 5)];
     const text = p.k === 'police' ? 'POLICE' : p.b || p.n, r = A.text(calm ? p.n : text, bg, fg, font); if (!r) continue;
     const X = (o, s = 0) => [hit.x + nx * o + tx * s, hit.z + nz * o + tz * s];
     if (calm) { const ww = clamp(r.k * .34, 1.2, max(1.2, room)), [px, pz] = X(.07); if (free(px, base + 1.9, pz, a, ww)) { slab(px, base + 1.9, pz, a, ww + .08, .42, .06, dark); board(...[X(.11)[0], base + 1.9, X(.11)[1]], a, ww, .34, r); put.push({ x: px, y: base + 1.9, z: pz, a, w: ww }); } continue; }
-    const off = aw ? 2.58 : .14, h = .72, ww = clamp(max(r.k * h * .8, p.w - .4), 1.6, max(1.6, min(room, 11))); let y = base + (aw ? 4.05 : 3.66), rows = 0; const [fx, fz] = X(off);
+    const off = aw ? 2.58 : .14, h = hit.g.shops ? .46 : .72, ww = clamp(max(r.k * h * .8, p.w - .4), 1.6, max(1.6, min(room, 11))); let y = base + (aw ? 4.05 : hit.g.shops ? 3.88 : 3.66), rows = 0; const [fx, fz] = X(off);
     while (rows < 3 && !free(fx, y, fz, a, ww)) { y += .8; rows++; }
     if (rows < 3) { slab(...[X(off - .05)[0], y, X(off - .05)[1]], a, ww + .06, h + .06, .12, dark); board(...[X(off + .02)[0], y, X(off + .02)[1]], a, ww, h, r); put.push({ x: fx, y, z: fz, a, w: ww }); it.sign = 1; it.bg = bg; }
     const by = base + (aw ? 3.12 : 2.95), bo = aw ? 1.35 : .85, bh = .36, bw = min(aw ? 2 : 1.4, r.k * bh), sh = min(room / 2, p.w / 2) - .3, [ex, ez] = X(bo, max(0, sh));      // hanging sign, read from the pavement

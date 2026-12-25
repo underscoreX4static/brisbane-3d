@@ -6,6 +6,8 @@ const { sin, cos, min, max, PI, round, hypot, abs } = Math;
 
 // facade overrides by building name: [style, colour]. 0 glass, 1 ribbon, 1.4 mirrored ribbon, 2 balconies, 3 punched windows
 export const FACADE = {
+  'The Star Grand': [1, '#d9dcdc'], "Queen's Wharf Tower 1": [1, '#d5d8d8'], "Queen's Wharf Residences": [2, '#d9dad6'], Casino: [0, '#8a8f8c'],
+  'River Park Central': [2, '#ead79a'], 'River City Apartments': [2, '#e4d49c'], 'Four Points by Sheraton': [1, '#dcdcd8'],
   'Waterfront Place': [1.4, '#4a4643'], 'AMP Place': [0, '#c98f7d'], 'One One One Eagle St': [0, '#5d8fb4'], 'Blue Tower': [0, '#4d7c9c'], 'Riverside Centre': [1, '#dcd8cf'], 'Brisbane Skytower': [0, '#2f4352'], 'Aurora Tower': [2, '#cfcfc9'], 'Soleil Building': [2, '#c9ccca'], 'One William Street': [0, '#c9bb98'], 'Central Plaza 1': [1, '#b9a79c'], 'Central Plaza 2': [1, '#b9a79c'], 'Central Plaza 3': [1, '#b9a79c'], '180 Brisbane': [0, '#6f8791'], 'Admiralty Towers II': [2, '#d8cbb0'], 'Stamford Plaza': [3, '#d9c7a8'], 'The Port Office': [3, '#d8c49c'], 'Port Office Hotel': [3, '#cfc6b4'], 'RACQ House': [1, '#b7b1a6'], 'River Quarter': [0, '#5e7f88'], 'Bostonian Apartments': [3, '#a8604a'],
 };
 const beamGeo = (a, b, r, n = 5) => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), g = new THREE.CylinderGeometry(r, r, A.distanceTo(B), n); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize())); return g.translate(...A.add(B).multiplyScalar(.5).toArray()); };
