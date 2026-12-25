@@ -63,6 +63,14 @@ export function liveIn(w) {
       if (run % 6 === 1) { const D = e * (o.w / 2 + .45), sx = p.x - sin(p.a) * D, sz = p.z + cos(p.a) * D; if (walk(sx, sz)) signsP.push([sx, sz, e > 0 ? p.a + PI : p.a]); }
     }
   }
+  // street lamps where the map has none, and every light of the streets: pools on the ground, glare in the air
+  const pools = [], lights = [], poles = furniture.filter(f => f.k === 'lamp').map(f => [f.p[0], f.p[1], f.a]), made = [], WARM = [1, .66, .34], COOL = [1, .86, .68];
+  for (const o of ways) { if (o.t !== 'r' || !CAR.has(o.c) || o.len < 20 || o.n === 'Felix Street' || Math.abs(o.p[0]) > 780 || o.p[1] > 780 || o.p[1] < -1000) continue; let e = 1; for (let s = 9; s < o.len - 5; s += 19, e = -e) { const p = along(o, s), D = e * (o.w / 2 + .62), x = p.x - sin(p.a) * D, z = p.z + cos(p.a) * D; if (!walk(x, z) || poles.some(q => hypot(q[0] - x, q[1] - z) < 17)) continue; const a = atan2(p.x - x, p.z - z), P = [x, z, a]; poles.push(P); made.push(P); } }
+  poles.forEach(([x, z, a], i) => { const c = i % 5 ? WARM : COOL, X = x + sin(a) * 1.95, Z = z + cos(a) * 1.95; pools.push([X, Z, 15, c[0] * 7, c[1] * 7, c[2] * 7]); lights.push([X, groundY(x, z) + PAVE + 7.9, Z, 1.5, ...c, .8]); });
+  for (const f of furniture) if (f.k === 'signal') { const [x, z] = f.p, a = f.a; lights.push([x + sin(a) * .25, groundY(x, z) + PAVE + 3.36, z + cos(a) * .25, .7, 1, .10, .05, .8]); pools.push([x + sin(a) * 2, z + cos(a) * 2, 5, 1.6, .2, .1]); }
+  const tint = new THREE.Color(); for (const p of signs.list) { if (!p.sign) continue; tint.set(p.bg && p.bg[0] === '#' ? p.bg : '#ffd9a0'); const m = Math.max(tint.r, tint.g, tint.b, .05); tint.multiplyScalar(1 / m); const w = m < .15 ? .85 : .45, r = tint.r + (1 - tint.r) * w, g = tint.g + (.84 - tint.g) * w, b = tint.b + (.62 - tint.b) * w; pools.push([p.x, p.z, 7.5, r * 4.2, g * 4.2, b * 4.2]); }
+  if (w.front) for (let s = 2; s < 46; s += 5) { const [x, z] = w.front.at(s, 2); pools.push([x, z, 7, 3.4, 3.1, 2.7]); }
+  { const L = new Near(scene, FURNITURE.lamp().build(), w.lampMat, 40, 170); for (const [x, z, a] of made) L.add(x, z, groundY(x, z) + PAVE, a); }
   const flat = (g, L, y, mat = plain, cast = false, D = 70) => { const N = new Near(scene, g.build(), mat, 40, D, cast); for (const [x, z, a] of L) N.add(x, z, groundY(x, z) + y, -a); };
   flat(plate(), covers, .012); flat(grate(), drains, .012); flat(sign(), signsP, PAVE, plain, true);
   // people: at the stops, on benches, in front of cafés and shops
@@ -78,5 +86,5 @@ export function liveIn(w) {
   flat(pot(), pots, PAVE, plain, true); flat(shrub(), pots, PAVE, leaves, true);
   const cc = ['#e8e8e4', '#e6e6e2', '#c4c9cc', '#8d9498', '#5b646b', '#23282c', '#1b1d20', '#7f1f1c', '#2f4f74', '#46543f'].map(col), C = new Near(scene, carGeo, carMat, small ? 26 : 40, small ? 110 : 150), Q = new THREE.Quaternion(), E = new THREE.Euler(), one = new THREE.Vector3(1, 1, 1); C.m.setColorAt(0, cc[0]);
   for (const p of parked) { const a = groundY(p.x + sin(p.h) * 1.3, p.z + cos(p.h) * 1.3), b = groundY(p.x - sin(p.h) * 1.3, p.z - cos(p.h) * 1.3); C.add(p.x, p.z, 0, 0, cc[floor(p.c * cc.length)]).M.compose(new THREE.Vector3(p.x, (a + b) / 2 + .02, p.z), Q.setFromEuler(E.set(-atan2(a - b, 2.6), p.h, 0, 'YXZ')), one); }
-  return { parked, still, update(cam, sky) { const e = cam.matrixWorld.elements, l = hypot(e[8], e[10]) || 1; for (const n of all) n.update(cam.position, -e[8] / l, -e[10] / l, sky); } };
+  return { parked, still, pools, lights, update(cam, sky) { const e = cam.matrixWorld.elements, l = hypot(e[8], e[10]) || 1; for (const n of all) n.update(cam.position, -e[8] / l, -e[10] / l, sky); } };
 }
