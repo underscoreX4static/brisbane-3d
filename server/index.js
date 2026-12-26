@@ -2,8 +2,9 @@
 import { DurableObject } from 'cloudflare:workers';
 import world from '../public/world.json';
 import { RICH, START, play, pockets } from '../public/rules.js';
-import { HOSPITAL, around, bill, collect, deal, fine, gain, hasMoney, inHall, inPocket, inParcel, openAccount, pieces, spend, strip } from '../public/trade.js';
+import { HOSPITAL, dopeFine, around, bill, collect, deal, fine, gain, hasMoney, inHall, inPocket, inParcel, openAccount, pieces, spend, strip } from '../public/trade.js';
 import { begin, close, live, pass, usable } from '../public/vie.js';
+import { dope } from '../public/drogue.js';
 import courses from '../public/courses.json';
 import { work } from '../public/travail.js';
 import { race } from '../public/epreuves.js';
@@ -104,9 +105,10 @@ export class World extends DurableObject {
       return this.send(ws, { t: 'cash', r: m.r, ok: true, n: q?.n ?? 0, k, bill: bill_, by: by?.name, m: this.money(o), inv: o.data.inv });
     }
     // arrested: a fine and the stolen goods; searched: only the goods
-    if (m.t === 'flics') { if (now - (o.held ?? 0) < 3000 || !['bust', 'search'].includes(m.do)) return this.send(ws, { t: 'cash', r: m.r, ok: false, m: this.money(o) }); o.held = now; const k = pieces(o.data.inv.sac), n = m.do === 'bust' ? bill(o.data.inv, fine(m.level, m.calm === true)) : 0; o.data.inv.sac = {}; this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: true, n, k, m: this.money(o), inv: o.data.inv }); }
+    if (m.t === 'flics') { if (now - (o.held ?? 0) < 3000 || !['bust', 'search'].includes(m.do)) return this.send(ws, { t: 'cash', r: m.r, ok: false, m: this.money(o) }); o.held = now; const k = pieces(o.data.inv.sac), n = m.do === 'bust' ? bill(o.data.inv, fine(m.level, m.calm === true) + dopeFine(o.data.inv.sac)) : bill(o.data.inv, dopeFine(o.data.inv.sac)); o.data.inv.sac = {}; this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: true, n, k, m: this.money(o), inv: o.data.inv }); }
     // rent, bills, bed, jobs, farm, visa: vie.js knows the rules
     if (m.t === 'vie') { const at = o.p && [o.p[0], o.p[2]], r = live(o.data.inv, o.data.who, m, close(world.places, at), world.places, at, now); if (r.ok && m.do !== 'tick') this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
+    if (m.t === 'dope') { const r = dope(o.data.inv, m, o.p && !o.p[5] ? [o.p[0], o.p[2]] : null, now); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'gang') return this.gang(o, m, now);
     if (m.t === 'course') { const r = race(o.data, m, now, courses.find(c => c.id === m.id)?.len); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'job') { const at = o.p && [o.p[0], o.p[2]], r = work(o.data, m, now, at, around(world.places, at)); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }

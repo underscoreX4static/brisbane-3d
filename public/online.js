@@ -14,6 +14,7 @@ import { start as racing } from './race.js';
 import { start as business } from './affaires.js';
 import { start as living } from './quotidien.js';
 import { usable } from './vie.js';
+import { start as market } from './marche.js';
 const { hypot, sin, cos, atan2, min, max, abs, PI, round } = Math;
 const LATE = 160;
 const el = (t, p = {}, ...kids) => { const e = Object.assign(document.createElement(t), p); e.append(...kids); return e; };
@@ -163,7 +164,7 @@ export async function start(city) {
   const visit = s => { if (city.room) return; teleport(s.p[0], s.y, s.p[1], s.door?.[2]); go(s); };
   city.arrived = (to, auto) => { const s = to.lieu && places.find(p => p.id === to.lieu); if (!s) return false; if (auto || me.car && (s.k === 'parking' || s.k === 'hertz')) setTimeout(() => go(s), 250); return true; };
   online.home = () => { const s = places.find(p => PERSOS[mine?.who]?.planques.includes(p.id)); if (s) teleport(s.p[0] + sin(s.door[2]) * 1.2, s.y, s.p[1] + cos(s.door[2]) * 1.2, s.door[2]); };
-  online.taken = taken; online.take = i => { tellNow(); say({ t: 'pick', id: i }); }; online.trade = city.trade = business(city, online, world, places); living(city, online, world); online.fresh = () => { sortCars(); changed(); }; for (const q of (online.later ?? []).splice(0)) online.trade.drop(q); setTimeout(() => { city.race = racing(city, online, courses); city.jobs = working(city, online, world); hallways(city, online, world.halls); });
+  online.taken = taken; online.take = i => { tellNow(); say({ t: 'pick', id: i }); }; online.trade = city.trade = business(city, online, world, places); living(city, online, world); market(city, online); online.fresh = () => { sortCars(); changed(); }; for (const q of (online.later ?? []).splice(0)) online.trade.drop(q); setTimeout(() => { city.race = racing(city, online, courses); city.jobs = working(city, online, world); hallways(city, online, world.halls); });
   // carried away: to the hospital or the police station that is closest
   online.carry = k => { const s = places.filter(p => p.k === k).sort((a, b) => hypot(a.x - me.x, a.z - me.z) - hypot(b.x - me.x, b.z - me.z))[0]; if (s) teleport(s.p[0] + sin(s.door[2]) * 1.2, s.y, s.p[1] + cos(s.door[2]) * 1.2, s.door[2]); return s?.n; };
   const enter = () => visit(places.find(p => p.k === 'parking'));
