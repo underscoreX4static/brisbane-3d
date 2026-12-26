@@ -7,7 +7,7 @@ export const PERSOS = {
 };
 const LISTED = Object.values(PERSOS).flatMap(p => Array.isArray(p.cars) ? p.cars : []).concat('or1');
 // does this character own this car? '*' is everything nobody else has
-export const owns = (who, car, inv) => { const c = PERSOS[who]?.cars; return !!inv?.autos?.includes(car) || (c === '*' ? !LISTED.includes(car) : !!c?.includes(car)); };
+export const owns = (who, car, inv) => { const c = PERSOS[who]?.cars; return !!inv?.autos?.includes(car) || (c === '*' ? !LISTED.includes(car) && !/^[vl][a-z0-9]+c\d$/.test(car) : !!c?.includes(car)); };
 // d: { who, keys } of a player; place: one of world.json
 export const has = (d, place) => place.for === '*' || [].concat(place.for).includes(d.who) && !d.inv?.vie?.rendu?.includes(place.id) || !!d.inv?.vie?.loue?.includes(place.id) || d.keys.includes(place.id);
 // the till of a shop: what it gives and how long it takes to fill again

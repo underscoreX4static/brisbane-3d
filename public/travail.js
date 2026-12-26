@@ -1,6 +1,6 @@
 // Uber and missions: what each pays (washing up, building site, deliveries and the farm are in vie.js), and when the server believes it was done. Shared by the game, the server and solo.js. Play money only.
 // Rides are paid on the account, or less and in cash as long as the papers are not in order, like any other job; a mission is paid in cash, which others can take from you.
-import { legal } from './vie.js';
+import { holds, legal } from './vie.js';
 export const JOBS = {
   uber: { n: 'Chauffeur Uber', sub: 'Avec ta voiture, quand tu veux', fare: d => Math.min(65, 10 + d / 30), tip: 10 },
 };
@@ -19,6 +19,7 @@ const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), CAP = 1e9;
 export function work(d, m, now, at, kinds) {
   const inv = d.inv, id = String(m.k), J = Object.hasOwn(JOBS, id) && JOBS[id], M = Object.hasOwn(MISSIONS, id) && MISSIONS[id]; if (!at || !J && !M) return { why: 'none' };
   if (m.do === 'start') {
+    if (id === 'uber' && inv.vie && !holds(inv.vie, 'abn')) return { why: 'abn' };
     if (M && !kinds.includes(M.who)) return { why: 'far' }; if (M) { if (!openTo(inv, id)) return { why: 'closed' }; if (now - (done(inv)[id]?.at ?? 0) < REST) return { why: 'rest' }; } d.job = { k: id, at: now, p: [at[0], at[1]] }; return { ok: true };
   }
   if (m.do === 'end') {

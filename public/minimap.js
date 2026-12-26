@@ -13,6 +13,7 @@ export const KIND = {
   planque: ['#3fbf5f', '#fff', 'Planque', 'M3 12l9-8 9 8h-2.500v8h-5v-5.500h-3V20h-5v-8z', 1],
   hostel: ['#e86aa6', '#fff', 'Hostel', 'M3.500 6v13M3.500 15.500h17V19M20.500 15.500v-2.500c0-1.700-1.300-3-3-3h-7v5.500M7 12.500h.1'],
   parking: ['#2b84e0', '#fff', 'Parking', 'M8 20V4.500h5a4.800 4.800 0 0 1 0 9.600H8'],
+  loc: ['#0f7a6b', '#ffffff', 'Location', 'M6 16.500a3 3 0 1 0 .01 0M18 16.500a3 3 0 1 0 .01 0M6 16l4-7h5l3 7M10 9l2 7 3-7'], casse: ['#4a4f55', '#ffffff', 'Casse auto', 'M4 16h16M6 16l2-6h8l2 6M9 7l6-3M7 19h2M15 19h2'],
   hertz: ['#ffd100', '#15181b', 'Garage Hertz', 'M3.500 17v-4l2-5.500h13l2 5.500v4zM3.500 13h17M7 17v2M17 17v2'],
   cercle: ['#15181b', '#f1c75b', 'Cercle de jeu', 'M12 3c3 4 8 6.500 8 10.500 0 3.800-4.800 4.800-6.700 2L14.500 21h-5l1.200-5.500c-1.900 2.800-6.700 1.800-6.700-2C4 9.500 9 7 12 3z', 1],
   ezymart: ['#f58a2c', '#fff', 'EzyMart de Mo', 'M3 5h2.500l2.200 10h10l2-7H6.500M9 19h.1M16.500 19h.1'],
@@ -23,7 +24,7 @@ export const KIND = {
   bus: ['#14a38b', '#fff', 'Car pour les fermes', 'M5 5h14v12H5zM5 11.500h14M8 17v2.500M16 17v2.500M8.500 14.300h.1M15.500 14.300h.1'],
 };
 KIND.mode = ['#0ea5b7', '#fff', 'Vêtements et baskets', 'M8.500 4 3 7l2 4 2-1v10h10V10l2 1 2-4-5.500-3c-.7 1.500-2 2.200-3.500 2.200S9.200 5.500 8.500 4z', 1]; KIND.auto = ['#f97316', '#fff', 'Vendeur de voitures', 'M3.500 17v-4l2-5.500h13l2 5.500v4zM3.500 13h17M7 17v2M17 17v2']; KIND.salon = ['#d6409f', '#fff', 'Salon', 'M12 20s-7.500-4.700-7.500-10A4.300 4.300 0 0 1 12 7.300 4.300 4.300 0 0 1 19.500 10c0 5.300-7.500 10-7.500 10z', 1]; KIND.depot = ['#8b5cf6', '#fff', 'Le Dépôt', KIND.mickey[3]];
-const shapes = new Map(), shapeOf = d => shapes.get(d) ?? shapes.set(d, new Path2D(d)).get(d), RANK = ['armurerie', 'banque', 'hopital', 'planque', 'mickey', 'depot', 'bijou', 'police', 'hertz', 'parking', 'auto', 'mode', 'ezymart', 'salon', 'hostel', 'cercle', 'cafe', 'chantier', 'bus'];
+const shapes = new Map(), shapeOf = d => shapes.get(d) ?? shapes.set(d, new Path2D(d)).get(d), RANK = ['loc', 'armurerie', 'banque', 'hopital', 'planque', 'mickey', 'depot', 'bijou', 'police', 'hertz', 'parking', 'auto', 'mode', 'ezymart', 'salon', 'hostel', 'cercle', 'cafe', 'chantier', 'bus'];
 
 export class Town {
   constructor(D, ways) {
