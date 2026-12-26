@@ -9,7 +9,7 @@ const LISTED = Object.values(PERSOS).flatMap(p => Array.isArray(p.cars) ? p.cars
 // does this character own this car? '*' is everything nobody else has
 export const owns = (who, car, inv) => { const c = PERSOS[who]?.cars; return !!inv?.autos?.includes(car) || (c === '*' ? !LISTED.includes(car) : !!c?.includes(car)); };
 // d: { who, keys } of a player; place: one of world.json
-export const has = (d, place) => place.for === '*' || [].concat(place.for).includes(d.who) || d.keys.includes(place.id);
+export const has = (d, place) => place.for === '*' || [].concat(place.for).includes(d.who) && !d.inv?.vie?.rendu?.includes(place.id) || !!d.inv?.vie?.loue?.includes(place.id) || d.keys.includes(place.id);
 // the till of a shop: what it gives and how long it takes to fill again
 export const TILL = 120, TILLWAIT = 8 * 60e3;
 export function till(d, place, now) { if (place?.k !== 'ezymart' || !has(d, place)) return null; d.till ??= {}; const left = (d.till[place.id] ?? 0) - now; if (left > 0) return { t: 'caisse', ms: left }; d.till[place.id] = now + TILLWAIT; return { t: 'caisse', n: TILL }; }

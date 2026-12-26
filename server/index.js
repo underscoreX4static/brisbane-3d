@@ -3,6 +3,7 @@ import { DurableObject } from 'cloudflare:workers';
 import world from '../public/world.json';
 import { RICH, START, play, pockets } from '../public/rules.js';
 import { HOSPITAL, around, bill, collect, deal, fine, gain, hasMoney, inPocket, inParcel, openAccount, pieces, spend, strip } from '../public/trade.js';
+import { begin, close, live, pass, usable } from '../public/vie.js';
 import courses from '../public/courses.json';
 import { race } from '../public/epreuves.js';
 import { PERSOS, has, owns, till } from '../public/persos.js';
@@ -86,7 +87,7 @@ export class World extends DurableObject {
     let m; try { m = JSON.parse(raw); } catch { return; } if (!m || typeof m !== 'object') return;
     const id = ws.deserializeAttachment()?.id, o = this.live.get(id);
     if (!id) return m.t === 'join' ? this.join(ws, m) : undefined;
-    if (!o || o.ws !== ws) return; o.seen = now;
+    if (!o || o.ws !== ws) return; this.age(o, now); o.seen = now;
     if (m.t === 's') return this.moved(o, m.p, now);
     if (m.t === 'x') { if (m.k === 'hit' && o.data.gang && this.live.get(m.d?.to)?.data.gang === o.data.gang) return; if (m.k === 'hit' && this.live.has(m.d?.to) && m.d.d > 0) this.live.get(m.d.to).hitBy = { id, at: now }; if (TOPICS.has(m.k)) this.all({ t: 'x', i: id, k: m.k, d: m.d }, id); return; }
     if (m.t === 'pay' || m.t === 'add') { const n = m.n, ok = Number.isInteger(n) && n > 0 && n <= 1e6 && (m.t === 'add' || n <= hasMoney(o.data.inv)); if (ok) { if (m.t === 'add') this.gain(o, n); else spend(o.data.inv, n); this.save(o); } return this.send(ws, { t: 'cash', r: m.r, ok, m: this.money(o), inv: o.data.inv }); }
@@ -101,6 +102,8 @@ export class World extends DurableObject {
     }
     // arrested: a fine and the stolen goods; searched: only the goods
     if (m.t === 'flics') { if (now - (o.held ?? 0) < 3000 || !['bust', 'search'].includes(m.do)) return this.send(ws, { t: 'cash', r: m.r, ok: false, m: this.money(o) }); o.held = now; const k = pieces(o.data.inv.sac), n = m.do === 'bust' ? bill(o.data.inv, fine(m.level, m.calm === true)) : 0; o.data.inv.sac = {}; this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: true, n, k, m: this.money(o), inv: o.data.inv }); }
+    // rent, bills, bed, jobs, farm, visa: vie.js knows the rules
+    if (m.t === 'vie') { const at = o.p && [o.p[0], o.p[2]], r = live(o.data.inv, o.data.who, m, close(world.places, at), world.places, at, now); if (r.ok && m.do !== 'tick') this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'gang') return this.gang(o, m, now);
     if (m.t === 'course') { const r = race(o.data, m, now, courses.find(c => c.id === m.id)?.len); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'play') { const g = String(m.g), r = play(g, o.data.play?.[g] ?? null, m.a, this.money(o)); if (!r.why && (r.delta || m.a.do !== 'look')) { this.gain(o, r.delta); (o.data.play ??= {})[g] = r.state; this.save(o); } return this.send(ws, { t: 'cash', r: m.r, ok: !r.why, why: r.why, v: r.view, m: this.money(o) }); }
@@ -123,6 +126,8 @@ export class World extends DurableObject {
     if (m.t === 'back') return this.back(o, m.car);
     if (m.t === 'forget') { this.rise(o); if (o.data.gang) this.quit(o); if (o.data.loan) this.back(o, o.data.loan.car); for (const k of Object.keys(o.data.lent ?? {})) this.back(o, k); this.sql.exec('DELETE FROM players WHERE id = ?', id); this.live.delete(id); this.all({ t: 'out', i: id }); return ws.close(4003, 'effacé'); }
   }
+  // time spent in town: the bills come every seventh day of it
+  age(o, now) { const r = pass(o.data.inv, o.data.who, world.places, now - (o.aged ?? now)); o.aged = now; if (r) { this.save(o); this.send(o.ws, { t: 'facture', ...r }); this.tellMine(o); } }
   async join(ws, m) {
     this.sweep();
     let row, token; const tok = typeof m.token === 'string' && m.token.length < 100 ? await digest(m.token) : null;
@@ -140,7 +145,7 @@ export class World extends DurableObject {
     if (old) { this.rise(old); this.live.delete(row.id); this.save(old); old.ws.close(4001, 'ouvert ailleurs'); }
     { const d = this.load(row.id); if (d.data.stake && !this.tableOf(row.id)) { d.data.inv.jetons = Math.min(RICH, (d.data.inv.jetons ?? 0) + d.data.stake); d.data.stake = 0; this.sql.exec('UPDATE players SET data = ? WHERE id = ?', JSON.stringify(d.data), row.id); } }      // the world stopped in the middle of a hand: the bets come back
     const o = { ws, id: row.id, p: null, st: null, at: 0, seen: Date.now(), ...this.load(row.id) }; o.p = o.data.pos ? [...o.data.pos, 0, '', 0, 0] : null; this.note(o); this.live.set(o.id, o); if (await this.ctx.storage.getAlarm() === null) await this.ctx.storage.setAlarm(Date.now() + Math.min(60e3, +(this.env.SILENT ?? SILENT) / 2));
-    const now = Date.now(); this.sql.exec('DELETE FROM taken WHERE until < ?', now); this.sql.exec('DELETE FROM loot WHERE until < ?', now); const saved = openAccount(o.data.inv); if (saved !== false) this.save(o);
+    const now = Date.now(); this.sql.exec('DELETE FROM taken WHERE until < ?', now); this.sql.exec('DELETE FROM loot WHERE until < ?', now); const saved = openAccount(o.data.inv), born = begin(o.data.inv); if (saved !== false || born) this.save(o);
     this.send(ws, { t: 'welcome', v: VERSION, id: o.id, token, pos: o.data.pos, players: [...this.live.values()].filter(q => q !== o).map(q => this.card(q)), taken: this.sql.exec('SELECT id, until FROM taken').toArray().map(r => [r.id, r.until - now]), drops: this.sql.exec('SELECT * FROM loot').toArray().map(r => ({ id: r.id, p: [r.x, r.y, r.z], n: r.n, k: pieces(JSON.parse(r.sac)) })), saved: saved || undefined });
     this.send(ws, this.mine(o)); this.send(ws, { t: 'cast', c: this.cast(this.env.INVITE) }); this.all({ t: 'in', o: this.card(o) }, o.id);
   }
@@ -161,7 +166,7 @@ export class World extends DurableObject {
     if (now - o.at < 1000) return; o.at = now; this.together(o); if (now - (o.saved ?? 0) > 60e3) { o.saved = now; this.save(o); }
   }
   /* Each character has their own cars. Anyone else drives one only while its owner lends it; e-scooters are for everyone. */
-  may(o, k) { return !k || k === SCOOTER || k === TAXI || (owns(o.data.who, k, o.data.inv) ? !o.data.lent?.[k] : o.data.loan?.car === k); }
+  may(o, k) { return !k || k === SCOOTER || k === TAXI || (owns(o.data.who, k, o.data.inv) ? !o.data.lent?.[k] && usable(o.data.inv, o.data.who, k) : o.data.loan?.car === k); }
   person(id) { const o = this.live.get(id); if (o) return o; const d = this.load(id); return d && { id, ...d }; }
   /* Tables played together. The money on the cloth is remembered as data.stake until the round is over. */
   tableOf(id) { for (const t of this.tables.values()) if (t.seats.some(s => s?.id === id)) return t; return null; }
