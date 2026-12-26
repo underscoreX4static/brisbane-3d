@@ -117,6 +117,8 @@ class Body:
         m=mx(q); x,y,z=m[...,0],q[...,1],q[...,2]; base=U(.05,g.skull(q),ell(q,(0,-.245,.345),(.09,.055,.055))); rr=x/(.33*g.hw); my=-.243
         line=-.300+.075*ss(.20,.45,rr)+.29*ss(.62,1.02,rr); full=k=='pleine'; t=(.050 if full else .022)*ss(.02,-.30,y)+.006 if k!='trois' else .015
         jaw=I(.016,base-t,y-line) if k not in('bouc','boucmou') else I(.012,I(.016,base-t-.004,y-line),rr-.42); mo=seg(x,y,(.0,my+.066),(.105,my+.018),.020,.021); sid=seg(x,y,(.105,my+.018),(.120,my-.075),.021,.030); lip=I(.012 if k!='trois' else .004,base-(.015 if k=='trois' else .020+.012*full),mo if k=='moustache' else np.minimum(mo,sid))
+        if k=='boucmou':                                      # apart from each other: a drooping moustache, a tuft under the lip, a band along the chin
+            return I(.010,base-.022,np.minimum(np.minimum(seg(x,y,(.014,my+.066),(.118,my+.004),.017,.010),seg(x,y,(.0,my-.066),(.0,my-.090),.019,.010)),np.maximum(y+.392-.9*x*x,x-.150)))
         if k=='moustache': return I(.012,base-.030,np.minimum(mo,seg(x,y,(.09,my+.022),(.135,my-.004),.020,.010))-.004)
         o=np.minimum(jaw,lip) if k!='bouc' else jaw
         if full: o=U(.07,o,ell(q,(0,-.44,.19),(.15*g.J,.11,.13)))
@@ -240,6 +242,7 @@ def make(fem=0,low=0):
     if not fem: g.add('c.chignon',lambda p:tor(hu(p),(0,.335,-.325),.115,.026,-.80)*hh,FX,HB,vh*.8,160,'head',(.55,.12,.15),ink=0)
     if not fem:
         for k in('trois','courte','pleine','bouc','moustache','boucmou'): g.add('b.'+k,(lambda k:lambda p:g.beard(hu(p),k)*hh)(k),SV if k=='trois' else HR,(hb[0]-V(0,.03,0),hb[1]),vh*.95,(750 if k=='trois' else 480) if k!='moustache' else 200,'head',ink=k!='trois')
+    if not fem: g.add('b.boucmou',lambda p:g.beard(hu(p),'trois')*hh,SV,(hb[0]-V(0,.03,0),hb[1]),vh*.95,750,'head',(1.22,1.22,1.22),ink=0)
     # ==== things worn on the head
     def capd(p):
         q=hu(p); d=I(.02,g.skull(q)-.062,.185-.28*np.clip(-q[...,2],0,.5)*.6-q[...,1]); a=ell(q,(0,.175,.42),(.30*g.hw,.040,.30),.10); v=I(.01,a-.004,np.abs(q[...,1]-.185+.55*q[...,0]**2+.16*np.clip(q[...,2]-.3,0,1))-.014); return U(.02,d,np.maximum(v,-(q[...,2]-.20)),ell(q,(0,.555,-.04),(.03,.016,.03)))*hh
