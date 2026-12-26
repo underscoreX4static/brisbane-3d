@@ -139,3 +139,4 @@ body:not(.btnsteer) #arrows,body:not(.car) #arrows{display:none!important}.btnst
 @media(max-height:520px){#tip{max-width:calc(100vw - 372px)}}
 @media(max-width:759px) and (min-height:521px){.car #heure{display:none}}
 @media(max-width:759px) and (min-height:521px){body:not(.inroom) #heure{translate:0 10px}}
+#phone .jauge{display:block;height:6px;margin-top:7px;max-width:240px;border-radius:3px;background:linear-gradient(90deg,#ffd34a var(--n),#ffffff24 var(--n))}

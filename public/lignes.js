@@ -1,6 +1,7 @@
 // Phones on screen: what the shops sell, my numbers, my contacts, the messages. The rules are in telephone.js, the server decides.
 import { RANG, TEL, bill, cut, isShop, show, tels, works } from './telephone.js';
 import { panel } from './inside.js';
+import { byNum } from './filons.js';
 const { hypot } = Math, $ = id => document.getElementById(id), el = (t, p = {}, ...kids) => { const e = Object.assign(document.createElement(t), p); e.append(...kids); return e; }, low = i => RANG[i].toLowerCase();
 const WHY = { money: 'Il te manque de l’argent', far: 'Il faut être dans un EzyMart, un 7-Eleven, un hostel ou chez Mickey', have: 'Ce téléphone a déjà une carte SIM', four: `${TEL.max} téléphones, c’est le maximum`, num: 'Ce numéro ne va pas : 10 chiffres, et pas l’un des tiens', nom: 'Donne-lui un nom', plein: 'Ton répertoire est plein', plein2: 'Son répertoire est plein', ligne: 'Pas de ligne : il te faut une carte SIM active', slow: 'Doucement', away: 'Il n’est pas en ville', busy: 'Il ne veut pas être dérangé', perdu: 'Ce numéro n’est pas attribué, ou sa ligne est coupée', vide: 'Écris quelque chose', net: 'Pas de connexion, réessaie', none: 'Impossible' };
 
@@ -35,7 +36,7 @@ export function start(city, online, world) {
     if (L.length < TEL.max) R('Un téléphone de plus', `${TEL.p + TEL.sim} $ avec sa carte SIM, dans les EzyMart et les 7-Eleven`, ['Y aller', p.leave(lead)]);
     if (on?.friends.length) { H('Échanger les numéros'); for (const f of on.friends) R(f.name, i ? `Lui donner le ${num(i)}` : 'Il te faut une ligne', i && ['Donner', async () => { if ((await tel({ do: 'donner', i, to: f.id })).ok) { good(); tip(`${f.name} a ton numéro`, 3000); } }, 1]); }
     const T = threads(); if (T.length) { H('Messages'); for (const q of T) R(name(q.o) + (q.neuf ? ` (${q.neuf})` : ''), `${q.x.slice(0, 60)}${many ? ` · ${low(q.i)}` : ''}`, ['Ouvrir', () => talk(q.o, q.i), q.neuf > 0]); }
-    H('Contacts'); const C = Object.entries(v.rep ?? {}).sort((a, b) => a[1].localeCompare(b[1])); for (const [n, s] of C) R(s, show(n), ['Effacer', async () => { await vie({ do: 'oublier', num: n }); p.show('numeros', true); }], ['Appeler', () => ring(n)], ['Écrire', () => talk(n), 1]);
+    H('Contacts'); const C = Object.entries(v.rep ?? {}).sort((a, b) => a[1].localeCompare(b[1])); for (const [n, s] of C) if (byNum(n)) R(s, 'Un contact des clubs', ['Messages', () => talk(n)], ['Ses filons', () => p.show('filons'), 1]); else R(s, show(n), ['Effacer', async () => { await vie({ do: 'oublier', num: n }); p.show('numeros', true); }], ['Appeler', () => ring(n)], ['Écrire', () => talk(n), 1]);
     const a = el('input', { type: 'tel', maxLength: 16, placeholder: 'Numéro', ariaLabel: 'Numéro' }), b = el('input', { type: 'text', maxLength: 16, placeholder: 'Nom', ariaLabel: 'Nom du contact' }), f = el('form', { className: 'ajout' }, a, b, el('button', { textContent: 'Ajouter', className: 'hot' })); f.onsubmit = async e => { e.preventDefault(); if (!(await vie({ do: 'contact', num: a.value, n: b.value })).ok) return; document.activeElement?.blur(); good(); p.show('numeros', true); }; out.push(f); return out;
   }
   let sure = 0; async function ring(n) { const i = line(); if (!i) return tip(why(), 5000); if ((await tel({ do: 'appel', i, to: n })).ok) tip(`Ça sonne chez ${name(n)}`, 3000); }
@@ -45,7 +46,7 @@ export function start(city, online, world) {
   function fil(p) {
     if (!thread) return page(p); read(); const x = el('input', { type: 'text', maxLength: TEL.len, placeholder: 'Message', ariaLabel: 'Message', autocomplete: 'off' }), f = el('form', {}, x, el('button', { textContent: 'Envoyer', className: 'hot' })), known = V().rep?.[thread.o];
     f.onsubmit = async e => { e.preventDefault(); const s = x.value.trim(); if (!s) return; const r = await tel({ do: 'sms', i: thread.i, to: thread.o, x: s }); if (!r.ok) return; x.value = ''; (online.me.sms ??= []).push(r.sms); snd.play('tap'); draw(); }; down();
-    return [p.row(known ?? show(thread.o), `${known ? show(thread.o) + ', depuis' : 'Numéro inconnu, depuis'} ton ${low(thread.i)}`, ['Appeler', () => ring(thread.o), 1]), bulles(), f];
+    return [p.row(known ?? show(thread.o), `${known ? show(thread.o) + ', depuis' : 'Numéro inconnu, depuis'} ton ${low(thread.i)}`, byNum(thread.o) ? ['Voir les filons', () => p.show('filons'), 1] : ['Appeler', () => ring(thread.o), 1]), bulles(), ...(byNum(thread.o) ? [] : [f])];
   }
   function draw() { if (ph().open && ph().screen === 'fil') { read(); ph().body.querySelector('.bulles')?.replaceWith(bulles()); down(); } }
   online.sms = e => { (online.me.sms ??= []).push(e); const here = ph().open && ph().screen === 'fil' && thread?.o === e.o && thread.i === e.i; snd.play('good', .8); if (here) return draw(); tip(`${name(e.o)} : ${e.x}`, 7000); again(); };

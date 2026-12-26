@@ -1,12 +1,21 @@
 // "Filmer la rue": camera, position and compass of the phone, and the guide drawn over them. A page of its own: the game is closed meanwhile, which leaves its memory to the camera.
 // ?essai plays a walk along Felix Street, to see the guide without going out; such a film says so in its track.
-import { Guide, aim, turn, tail } from './filmer-guide.js';
+import { Guide, HOME, aim, local, osm, query, square, turn, tail } from './filmer-guide.js';
 const $ = id => document.getElementById(id), { PI, min, max, abs, hypot, round } = Math, RAD = PI / 180, KEEP = 'brisbane.filme', DEMO = new URLSearchParams(location.search).has('essai');
 const EAST = 11 * RAD;      // in Brisbane a compass points about 11° east of true north
 const LONG = 62 * RAD, SHORT = 37 * RAD;      // what the main camera sees in 16:9 video
 const load = () => { try { return JSON.parse(localStorage.getItem(KEEP)) || []; } catch { return []; } }, keep = L => { try { localStorage.setItem(KEEP, JSON.stringify(L)); } catch { /* private browsing */ } };
 const S = { gps: null, raw: null, a: null, off: null, spin: 0, pace: 0, dark: false, blur: false, rec: null, parts: [], track: [], t0: 0, lock: null, film: null }; let guide = null, stream = null, last = 0, loop = 0;
 const data = Promise.all(['city.json', 'valley.json'].map(f => fetch(f).then(r => { if (!r.ok) throw Error(f); return r.json(); }))).then(L => guide = new Guide(L.flat(), load())); data.catch(() => { });
+
+/* ---------- outside the game's map ---------- */
+const ROUND = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'], tiles = new Map(); let gap = '';
+async function beyond([lat, lon]) {
+  const [x, z] = local(lat, lon); gap = ''; if (x > HOME.x0 && x < HOME.x1 && z > HOME.z0 && z < HOME.z1) return; const q = square(lat, lon), k = q.join(), o = tiles.get(k); if (o === 1) return;
+  gap = o === 0 || o === undefined || performance.now() - o > 15000 ? 'Je charge ta rue…' : 'Ta rue ne charge pas. Je réessaie…'; if (o === 0 || o > performance.now() - 15000) return; tiles.set(k, 0);
+  for (const u of ROUND) try { const r = await fetch(u, { method: 'POST', body: new URLSearchParams({ data: query(q) }), signal: AbortSignal.timeout(30000) }); if (!r.ok) continue; const d = await r.json(), L = osm(d); if (d.remark && !L.length) continue; guide.add(L, true); tiles.set(k, 1); return; } catch { /* the next one */ }
+  tiles.set(k, performance.now());
+}
 
 /* ---------- sensors ---------- */
 function tilt(e) {
@@ -29,14 +38,16 @@ function played(t) { let d = t * 1.2; for (let i = 0; i + 1 < WALK.length; i++) 
 function step() {
   const now = performance.now(), dt = min(.5, (now - last) / 1000); last = now; const [light, sharp] = judge(); let q = null, h = SHORT, v = LONG;
   if (guide && !S.gps && S.raw) S.gps = guide.fix(...S.raw, Date.now() / 1000);      // the position came before the city had loaded
+  if (guide && S.raw && !DEMO) beyond(S.raw);
   if (DEMO) { q = played(S.rec ? (now - S.t0) / 1000 : 0); h = LONG; v = SHORT; S.gps = { x: q.x, z: q.z, acc: 5 }; S.spin = 0; S.blur = false; }
   else if (S.gps && S.a && S.off !== null) { q = { x: S.gps.x, z: S.gps.z, yaw: turn(S.a.yaw + S.off), pitch: S.a.pitch }; if (!S.a.upright) { h = LONG; v = SHORT; } }
   const dire = (t, k = '') => { if ($('dire').textContent !== t) $('dire').textContent = t; $('dire').className = k; }; let note = DEMO ? 'Démo : une marche jouée sur Felix Street' : S.dark ? 'Il fait trop sombre : les couleurs ne seront pas bonnes' : '';
   if (S.rec) { const s = (now - S.t0) / 1000; $('temps').textContent = `${s / 60 | 0}:${String(s % 60 | 0).padStart(2, '0')}`; S.track.push([+s.toFixed(2), ...(q ? [+q.x.toFixed(2), +q.z.toFixed(2), +q.yaw.toFixed(3), +q.pitch.toFixed(3)] : [null, null, null, null]), S.a && !S.a.upright ? 1 : 0, ...(S.raw ?? [null, null, null]), round(S.spin), light, sharp]); }
   if (!guide) return dire('Chargement de la ville…'); if (!q) return dire(!S.gps ? 'Je cherche ta position…' : !S.a && now - S.since > 5000 ? 'Mouvements bloqués : recharge la page et accepte' : 'Incline le téléphone vers le sol, puis relève-le');
+  if (gap) return dire(gap);
   const good = S.spin < 70 && S.gps.acc < 40 && !S.blur; guide.look({ ...q, h, v, dt, good: good && !!S.rec });
   if (S.rec) dire(...guide.say({ ...q, acc: S.gps.acc, spin: S.spin, pace: S.pace })); else dire('Appuie sur le bouton rouge pour filmer');
-  $('note').hidden = !note; $('note').textContent = note; const p = guide.share(q.x, q.z, 40), r = guide.street(q.x, q.z); $('part').textContent = p === null ? 'Hors des rues du jeu' : `${r?.d < 40 ? r.n : 'Ici'} : ${round(p * 100)} %`;
+  $('note').hidden = !note; $('note').textContent = note; const p = guide.share(q.x, q.z, 40), r = guide.street(q.x, q.z); $('part').textContent = p === null ? 'Pas d’immeuble connu ici' : `${r?.d < 40 ? r.n : 'Ici'} : ${round(p * 100)} %`;
   const c = $('mini'), u = min(2, devicePixelRatio || 1), W = c.clientWidth * u | 0, H = c.clientHeight * u | 0; if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } guide.draw(c.getContext('2d'), W, H, q);
 }
 

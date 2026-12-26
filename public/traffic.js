@@ -3,7 +3,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 import { col, clamp, hash, Geo } from './kit.js';
 import { trafficSedan } from './berlines.js';
 import { HIGH } from './decks.js';
-const { sin, cos, max, min, abs, PI, hypot, random, floor, atan2 } = Math, V3 = THREE.Vector3, wrap = a => atan2(sin(a), cos(a));
+const { sin, cos, max, min, abs, PI, hypot, random, floor, ceil, atan2 } = Math, V3 = THREE.Vector3, wrap = a => atan2(sin(a), cos(a));
 const LIMIT = { motorway: 22, trunk: 17, primary: 13.5, secondary: 13, tertiary: 12 }, PAINT = ['#e8e8e4', '#f0f0ec', '#c4c9cc', '#8d9498', '#5b646b', '#23282c', '#15181b', '#7f1f1c', '#2f4f74', '#e8e8e4', '#3f4d43', '#b9a98c'];
 
 /* ---------- bodies ---------- */
@@ -45,10 +45,11 @@ const TYPE = {
 export class Traffic {
   // w: { cars, peds, ways, nodes, me, view, drive(), along, groundY, roadY, nearest, inst, mat, small, snd, D, U, CAR, above }
   constructor(w) {
-    this.w = w; this.t = 0; const S = w.small, N = { car: S ? 24 : 36, ute: S ? 6 : 9, taxi: S ? 4 : 6, van: S ? 4 : 6, truck: S ? 3 : 4, bus: S ? 4 : 6 }, cars = w.cars, taxi = trafficSedan('s4'); taxi.box(0, 1.53, -.55, .62, .14, .2, col('#e4662c')); for (const s of [-1, 1]) taxi.box(s * .94, .80, -.2, .012, .24, 1.5, col('#e4552a'));
+    this.w = w; this.t = 0; const S = w.small, N = { car: S ? 14 : 22, ute: S ? 4 : 5, taxi: S ? 2 : 4, van: S ? 2 : 4, truck: 2, bus: S ? 3 : 4 }, cars = w.cars, taxi = trafficSedan('s4'); taxi.box(0, 1.53, -.55, .62, .14, .2, col('#e4662c')); for (const s of [-1, 1]) taxi.box(s * .94, .80, -.2, .012, .24, 1.5, col('#e4552a'));
     const DRIVER = { car: [[.38, 1.36, -.02], [.36, 1.13, -.02], [.37, 1.10, .02], [.34, 1.20, .02]], taxi: [[.37, 1.10, .02]], ute: [[.36, 1.46, .12]], van: [[.42, 1.60, .78]], truck: [[.46, 2.02, 2.45]], bus: [[.62, 1.95, 5.1]] }, geo = { car: [...['x3', 'a45', 's4'].map(k => trafficSedan(k)), hatch()], ute: [ute()], truck: [truck()], taxi: [taxi], van: [van()], bus: [bus()] }; let n = 0; for (const k in N) { const ms = geo[k].map((g, gi) => { const m = w.inst(g, w.mat, Math.ceil(N[k] / geo[k].length)); m.geometry.userData.part = g.part; { const c = m.geometry.attributes.position.count, a = new Float32Array(c * 3); for (let i = 0; i < c; i++) a.set(DRIVER[k][gi], i * 3); m.geometry.setAttribute('aD', new THREE.BufferAttribute(a, 3)); } if (k === 'ute') this.uteG = m.geometry; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); return m; }); if (k === 'car') { cars.m = ms[1]; this.shapes = ms.map(m => m.geometry); } for (let q = 0; q < N[k]; q++, n++) { const m = ms[q % ms.length], i = floor(q / ms.length); m.setColorAt(i, col(k === 'taxi' || k === 'bus' ? '#f2f2ee' : k === 'van' && q % 3 ? '#eeeeea' : PAINT[floor(hash(n * 3.7) * PAINT.length)])); cars.a.push({ m, i, k, T: TYPE[k], x: null, v: 0, lane: hash(n + 7) < .5 ? -1 : 1, brave: .86 + .28 * hash(n + 2), stun: 0, wait: 0, ox: 0, oz: 0, kx: 0, kz: 0, spin: 0, ks: 0 }); } } cars.n = n; this.shapes = [...this.shapes, this.uteG].map(g => { const c = g.clone(); c.setAttribute('aD', new THREE.BufferAttribute(new Float32Array(c.attributes.position.count * 3).fill(-9), 3)); return c; });      // parked: nobody at the wheel
    
     this.roads = w.ways.filter(o => this.ok(o) && o.len > 18 && o.c !== 'service'); for (const o of this.roads) { const p = w.along(o, o.len / 2); o.mx = p.x; o.mz = p.z; }
+    this.most = n; this.few = n; this.shut = null;                         // few: how many may be out at once; shut(x, z): a street closed for a race
     this.lamps = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), n * 6); this.lamps.frustumCulled = false; w.scene.add(this.lamps); this.lamps.setColorAt(0, col('#fff')); this.M = new THREE.Matrix4(); this.L = new THREE.Matrix4(); this.Q = new THREE.Quaternion(); this.E = new THREE.Euler(); this.P = new V3(); this.one = new V3(1, 1, 1); this.lights();
     for (const o of cars.a) this.place(o, true);
   }
@@ -70,9 +71,10 @@ export class Traffic {
 
   /* ---------- where they are ---------- */
   place(o, first) {                                                          // a new street for this car, around the player but not under the player's nose
+    if (this.few < this.most && this.w.cars.a.reduce((k, q) => k + (!q.own && q.x != null), 0) >= this.few) { o.x = null; o.idle = 1 + random(); return false; }
     const { me, view } = this.w, R = view.sky ? clamp(view.dist * 1.6, 260, 620) : me.car ? 300 : 210, near = first ? 25 : view.sky ? 0 : me.car ? 120 : 75, fast = me.car ? abs(this.w.drive().v) : 0, h = me.car ? this.w.drive().h : 0; let w = null;
     for (let k = 0; k < 40 && !w; k++) { const q = this.roads[floor(random() * this.roads.length)], d = hypot(q.mx - me.x, q.mz - me.z); if (d > R || d < near || (o.k === 'bus' && (q.len < 40 || q.w < 8)) || (fast > 8 && k < 25 && (q.mx - me.x) * sin(h) + (q.mz - me.z) * cos(h) < 0)) continue; w = q; }
-    if (!w) { o.x = null; o.idle = .4 + random(); return false; } this.take(o, null); o.w = w; o.f = w.o ? 1 : random() < .5 ? 1 : -1; o.s = w.len * (.2 + .6 * random()); o.next = o.plan = null; o.a = null; o.x = null; o.v = this.top(o) * .7; o.stun = o.wait = o.ox = o.oz = o.kx = o.kz = o.spin = o.ks = 0; o.panic = 0; this.step(o, 0);
+    if (!w) { o.x = null; o.idle = .4 + random(); return false; } this.take(o, null); o.w = w; o.f = w.o ? 1 : random() < .5 ? 1 : -1; o.s = w.len * (.2 + .6 * random()); o.next = o.plan = null; o.a = null; o.x = null; o.v = this.top(o) * .7; o.stun = o.wait = o.ox = o.oz = o.kx = o.kz = o.spin = o.ks = 0; o.panic = 0; this.step(o, 0); if (o.x == null || this.shut?.(o.x, o.z)) { this.gone(o); o.idle = .3; return false; }
     for (const q of this.w.cars.a) if (q !== o && q.x != null && hypot(q.x - o.x, q.z - o.z) < q.T.L + o.T.L + 2) { o.x = null; o.idle = .3; return false; } return true;
   }
   top(o) { return (o.panic > 0 ? 19 : (LIMIT[o.w.c] || 10.5) * o.brave) * (o.k === 'bus' ? .82 : 1); }
@@ -115,6 +117,9 @@ export class Traffic {
     const e = o.out, s = min(e.w.len * .8, 3 + o.T.L), p = this.w.along(e.w, e.f > 0 ? s : e.w.len - s), h = e.f > 0 ? p.a : p.a + PI; for (const q of this.w.cars.a) if (q !== o && q.x != null && q.v < 1.5 && abs(q.x - p.x) < 14 && abs(q.z - p.z) < 14 && cos(q.a - h) > .6 && hypot(q.x - p.x, q.z - p.z) < 3 + q.T.L) return false; return true;
   }
   gone(o) { this.take(o, null); o.x = null; }
+  race(shut) {                                                               // a race: its streets are closed, and few cars are left in the others. race(null): back to normal
+    this.shut = shut; this.few = shut ? ceil(this.most * .25) : this.most; if (shut) for (const o of this.w.cars.a) if (!o.own) { this.gone(o); o.idle = 3 * random(); }
+  }
   honk(o, v) { const { me, snd } = this.w, d = hypot(o.x - me.x, o.z - me.z); if (d > 70 || this.t - (this.honked || -9) < .5) return; this.honked = this.t; snd.horn?.(v * .16 / (1 + d / 12), 0, .18 + .5 * random()); }
   hit(o, nx, nz, dv) { o.stun = max(o.stun, 1.6 + min(2.5, dv * .3)); o.v = 0; const k = min(9, dv * (o.k === 'bus' ? .15 : .65)); o.kx -= nx * k; o.kz -= nz * k; o.ks += (random() - .5) * min(1.6, dv * .16); }
   scare(x, z) { for (const o of this.w.cars.a) if (o.x != null && hypot(o.x - x, o.z - z) < 70) { o.panic = 6 + 4 * random(); if (random() < .35) this.honk(o, .5); } }
