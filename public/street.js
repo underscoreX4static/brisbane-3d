@@ -46,6 +46,7 @@ export function furnish(scene, list, mat, nearest) {
   for (const k in FURNITURE) { const L = list.filter(f => f.k === k); if (!L.length) continue; const N = new Near(scene, FURNITURE[k]().build(), mat, 40, k === 'signal' || k === 'lamp' || k === 'bus' ? 150 : 90); for (const f of L) { const [x, z] = f.p, w = nearest(x, z, 25, w => CAR.has(w.c)) || nearest(x, z, 25); f.a = w ? atan2(w.x - x, w.z - z) : 0; N.add(x, z, groundY(x, z) + PAVE, f.a); } }
 }
 
+const QUIET = .61;      // of the free places along the kerb (.22 to 1), only the upper half has a car
 /* where things and people go, once the streets, the buildings and the shops stand */
 export function liveIn(w) {
   const { scene, ways, along, nearest, solidAt, wet, deckAt, signs, stops, furniture, plain, carMat, carGeo, doors = [], peds, walls, small } = w, parked = [], still = peds.still;
@@ -58,8 +59,9 @@ export function liveIn(w) {
     for (const e of [-1, 1]) for (let s = 15, run = 0; s < o.len - 15; s += 6.1) {
       const p = along(o, s), k = e * (o.w / 2 - 1.08), x = p.x - sin(p.a) * k, z = p.z + cos(p.a) * k, id = o.id * 7.7 + s * e; run++; if (hypot(x, z) < 62 || !onMap(x, z, 40)) continue; { const q = nearest(x, z, 10, q => q !== o && CAR.has(q.c) && q.n === o.n); if (q && q.d < q.w.w / 2 - .2) continue; }      // where a street splits in two, never in the middle of the other half
       if (hash(floor(id / 40) + e) < .30 || hash(id) < .22 || nearest(x, z, 12, q => q !== o && CAR.has(q.c) && q.t === 'r' && q.n !== o.n) || stops.some(q => hypot(q.x - x, q.z - z) < 13) || doors.some(q => q[2] && hypot(q[0] - x, q[1] - z) < 11.5) || deckAt(x, z, groundY(x, z)) !== null || solidAt(x, z)) continue;
-      const a = p.a + (e > 0 || o.o ? 0 : PI), j = (hash(id + 3) - .5) * .5, X = x + cos(p.a) * j, Z = z + sin(p.a) * j, h = PI / 2 - a, y = groundY(X, Z), ux = sin(h), uz = cos(h); parked.push({ x: X, z: Z, h, y, c: hash(id + 9) });
-      const q = [[2.1, .85], [2.1, -.85], [-2.1, -.85], [-2.1, .85]].map(([f, r]) => [X + ux * f + uz * r, Z + uz * f - ux * r]); q.forEach((A, i) => { const B = q[(i + 1) % 4]; walls.add(A[0], A[1], B[0], B[1], { s: [...A, ...B], y: y + 1.35, g: y, car: 1 }); });
+      const a = p.a + (e > 0 || o.o ? 0 : PI), j = (hash(id + 3) - .5) * .5, X = x + cos(p.a) * j, Z = z + sin(p.a) * j, h = PI / 2 - a, y = groundY(X, Z), ux = sin(h), uz = cos(h);
+      if (hash(id) > QUIET) { const o = { x: X, z: Z, h, y, c: hash(id + 9), w: [] }; parked.push(o);
+      const q = [[2.1, .85], [2.1, -.85], [-2.1, -.85], [-2.1, .85]].map(([f, r]) => [X + ux * f + uz * r, Z + uz * f - ux * r]); q.forEach((A, i) => { const B = q[(i + 1) % 4]; const W = { s: [...A, ...B], y: y + 1.35, g: y, car: 1 }; o.w.push(W); walls.add(A[0], A[1], B[0], B[1], W); }); }
       if (run % 6 === 1) { const D = e * (o.w / 2 + .45), sx = p.x - sin(p.a) * D, sz = p.z + cos(p.a) * D; if (walk(sx, sz)) signsP.push([sx, sz, e > 0 ? p.a + PI : p.a]); }
     }
   }
@@ -86,5 +88,8 @@ export function liveIn(w) {
   flat(pot(), pots, PAVE, plain, true); flat(shrub(), pots, PAVE, leaves, true);
   const cc = ['#e8e8e4', '#e6e6e2', '#c4c9cc', '#8d9498', '#5b646b', '#23282c', '#1b1d20', '#7f1f1c', '#2f4f74', '#46543f'].map(col), Cs = carGeo.map(g => new Near(scene, g, carMat, small ? 9 : 13, small ? 110 : 150)), Q = new THREE.Quaternion(), E = new THREE.Euler(), one = new THREE.Vector3(1, 1, 1); for (const C of Cs) C.m.setColorAt(0, cc[0]);
   for (const p of parked) { const a = groundY(p.x + sin(p.h) * 1.3, p.z + cos(p.h) * 1.3), b = groundY(p.x - sin(p.h) * 1.3, p.z - cos(p.h) * 1.3); (p.it = Cs[floor(p.c * 97) % Cs.length].add(p.x, p.z, 0, 0, cc[floor(p.c * cc.length)])).M.compose(new THREE.Vector3(p.x, (a + b) / 2 + .02, p.z), Q.setFromEuler(E.set(-atan2(a - b, 2.6), p.h, 0, 'YXZ')), one); }
-  return { parked, still, pools, lights, update(cam, sky) { const e = cam.matrixWorld.elements, l = hypot(e[8], e[10]) || 1; for (const n of all) n.update(cam.position, -e[8] / l, -e[10] / l, sky); } };
+  // a race takes the parked cars off its streets; they come back once the player is far enough not to see it, unless something else stands there
+  const clear = shut => { const mine = new Set(); for (const p of parked) if (!p.gone && !p.off && shut(p.x, p.z)) { p.off = true; p.it.x = 1e7; for (const W of p.w) mine.add(W); } if (mine.size) for (const L of walls.m.values()) for (let i = L.length - 1; i >= 0; i--) if (mine.has(L[i])) L.splice(i, 1); };
+  const back = (x, z, taken) => { for (const p of parked) if (p.off && hypot(p.x - x, p.z - z) > 160 && !taken(p.x, p.z)) { p.off = false; p.it.x = p.x; for (const W of p.w) walls.add(...W.s, W); } };
+  return { parked, still, pools, lights, clear, back, update(cam, sky) { const e = cam.matrixWorld.elements, l = hypot(e[8], e[10]) || 1; for (const n of all) n.update(cam.position, -e[8] / l, -e[10] / l, sky); } };
 }
