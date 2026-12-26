@@ -63,6 +63,7 @@ Tests : `node tests/lieux.cjs` (solo, de la porte au tapis vert), `node tests/in
 | `public/interieur.js`, `public/cercle.js`, `public/planque.js` | Marcher à l'intérieur, cercles de jeu, planques et miroir |
 | `public/lieux.js`, `tools/lieux.cjs` | Les portes en ville |
 | `public/vie.js`, `public/quotidien.js` | Vie quotidienne : loyers, factures, lits, boulots, ferme, visa, coffre, places de voiture. Règles (partagées avec le serveur) et écrans |
+| `public/minimap.js` | La carte : minicarte et grande carte du téléphone, icônes des lieux |
 | `public/hostel.js`, `public/boulot.js` | L’intérieur des hostels, les trois mini-jeux de travail |
 | `public/persos.js`, `public/solo.js` | À qui est quoi, monde sans serveur |
 | `public/fight.js` | Bagarre : coups, vie, passants qui fuient ou répondent, poches |
