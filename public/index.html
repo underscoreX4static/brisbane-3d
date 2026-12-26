@@ -10,7 +10,7 @@ addEventListener('error', e => { if (/^(SCRIPT|LINK)$/.test(e.target?.tagName) &
 </script>
 <link rel="manifest" href="jeu.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Brisbane"><meta name="theme-color" content="#14191e">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="hud.css"></head><body>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="hud.css"><link rel="stylesheet" href="ath.css"></head><body>
 <canvas id="view" aria-label="Vue 3D de la ville"></canvas>
 <div id="labels"></div>
 <header>
@@ -36,6 +36,17 @@ addEventListener('error', e => { if (/^(SCRIPT|LINK)$/.test(e.target?.tagName) &
 <div id="acts" class="onfoot"><button id="jump">Sauter</button><button id="run" aria-pressed="false">Courir</button></div>
 <dialog id="garage" aria-label="Choisir une voiture"><h2>Tu prends laquelle ?</h2><div><button data-car="mx5"><img alt=""><b>Mazda MX-5</b><small>Cabriolet, légère et joueuse</small></button><button data-car="gr"><img alt=""><b>Toyota GR Corolla</b><small>Plus rapide, accroche mieux</small></button><button data-car="moto"><img alt=""><b>Moto</b><small>Penche dans les virages, très rapide</small></button></div><button id="nocar">Rester à pied</button></dialog>
 <dialog id="settings" aria-label="Réglages"><h2>Réglages</h2>
+  <h3>Boutons et écran</h3>
+  <label>Taille des boutons<input type="range" min=".8" max="1.3" step=".05" data-set="taille"></label>
+  <label>Visibilité des boutons<input type="range" min=".35" max="1" step=".05" data-set="voile"></label>
+  <label>Noms sur les boutons<select data-set="noms"><option value="1">Les premières fois</option><option value="2">Toujours</option><option value="0">Jamais</option></select></label>
+  <label>Mode gaucher<input type="checkbox" data-set="gaucher"></label>
+  <label>Courir avec un bouton<input type="checkbox" data-set="courir"></label>
+  <label>Argent toujours visible<input type="checkbox" data-set="argent"></label>
+  <label>Aide à la visée<select data-set="visee"><option value="1">Légère</option><option value="2">Forte</option><option value="0">Aucune</option></select></label>
+  <label>Montrer la prochaine étape<input type="checkbox" data-set="etapes"></label>
+  <label class="souris">La souris tourne la caméra<input type="checkbox" data-set="souris"></label>
+  <h3>Caméra, conduite, son et image</h3>
   <label>Sensibilité de la caméra<input type="range" min=".5" max="2" step=".1" data-set="sens"></label>
   <label>Distance de la caméra<select data-set="dist"><option value="0">Proche</option><option value="1">Normale</option><option value="2">Loin</option></select></label>
   <label>Aide : la voiture suit la rue<input type="checkbox" data-set="suivi"></label>
@@ -53,12 +64,12 @@ addEventListener('error', e => { if (/^(SCRIPT|LINK)$/.test(e.target?.tagName) &
   <button id="auto" aria-pressed="false">Pilote auto</button><button id="uber" hidden></button><button id="stop" aria-label="Arrêter l'itinéraire"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </section>
 <button id="fast" aria-pressed="false" aria-label="Vitesse du trajet automatique">×1</button>
-<p id="tip"></p>
+<p id="tip" role="status"></p><p id="tip2" class="off"></p>
 <dialog id="sheet" aria-label="Chercher un lieu">
   <form><input id="q" type="search" placeholder="Une adresse, un café, une rue" autocomplete="off" aria-label="Chercher un lieu"><button type="button" id="close">Fermer</button></form>
   <ul id="list"></ul>
 </dialog>
 <footer><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>, <a href="https://overturemaps.org">Overture Maps</a>, Foursquare, Brisbane City Council, State of Queensland (relief, adresses, CC BY 4.0). Façades en partie imaginées. <a href="credits.html">Crédits</a></footer>
-<div id="load"><div id="film" aria-hidden="true"><figure style="--i:0"><img src="affiche-ville.jpg" alt="" fetchpriority=high><i></i><figcaption><b>BRISBANE</b><span>Une ville. Un visa. 1 000 $ en poche.</span></figcaption></figure><figure style="--i:1"><img src="affiche-hostel.jpg" alt=""><i></i><figcaption><b>ARRIVE</b><span>Un lit, des potes, et le reste se négocie.</span></figcaption></figure><figure style="--i:2"><img src="affiche-course.jpg" alt=""><i></i><figcaption><b>FONCE</b><span>Cinq courses. Une voiture en or au bout.</span></figcaption></figure><figure style="--i:3"><img src="affiche-perso.jpg" alt=""><i></i><figcaption><b>DEVIENS</b><span>Drice, Gas ou Mo : à toi de voir.</span></figcaption></figure><figure style="--i:4"><img src="affiche-armes.jpg" alt=""><i></i><figcaption><b>ÉQUIPE-TOI</b><span>Vingt-cinq armes. Garde ton cash à la banque.</span></figcaption></figure><figure style="--i:5"><img src="affiche-police.jpg" alt=""><i></i><figcaption><b>CAVALE</b><span>Cinq étoiles, et toute la ville à tes trousses.</span></figcaption></figure><figure style="--i:6"><img src="affiche-fleuve.jpg" alt=""><i></i><figcaption><b>LA NUIT</b><span>Le casino ferme rarement. Les ennuis, jamais.</span></figcaption></figure></div><div id="carton"><h1>Working Holiday Maker<small>Brisbane Edition</small></h1><p id="msg">Chargement du quartier de Felix Street</p><p id="fiction">Les rues sont vraies, l’histoire est inventée. Personnages, commerçants et parties cachées sont de la fiction, sans lien avec de vraies personnes.</p></div></div>
+<div id="load"><div id="film" aria-hidden="true"><figure style="--i:0"><img src="affiche-ville.jpg" alt="" fetchpriority=high><i></i><figcaption><b>BRISBANE</b><span>Une ville. Un visa. 1 000 $ en poche.</span></figcaption></figure><figure style="--i:1"><img src="affiche-hostel.jpg" alt=""><i></i><figcaption><b>ARRIVE</b><span>Un lit, des potes, et le reste se négocie.</span></figcaption></figure><figure style="--i:2"><img src="affiche-course.jpg" alt=""><i></i><figcaption><b>FONCE</b><span>Cinq courses. Une voiture en or au bout.</span></figcaption></figure><figure style="--i:3"><img src="affiche-perso.jpg" alt=""><i></i><figcaption><b>DEVIENS</b><span>Drice, Gas ou Mo : à toi de voir.</span></figcaption></figure><figure style="--i:4"><img src="affiche-armes.jpg" alt=""><i></i><figcaption><b>ÉQUIPE-TOI</b><span>Vingt-cinq armes. Garde ton cash à la banque.</span></figcaption></figure><figure style="--i:5"><img src="affiche-police.jpg" alt=""><i></i><figcaption><b>CAVALE</b><span>Cinq étoiles, et toute la ville à tes trousses.</span></figcaption></figure><figure style="--i:6"><img src="affiche-fleuve.jpg" alt=""><i></i><figcaption><b>LA NUIT</b><span>Le casino ferme rarement. Les ennuis, jamais.</span></figcaption></figure></div><div id="carton"><h1>Working Holiday Maker<small>Brisbane Edition</small></h1><p id="msg">Chargement du quartier de Felix Street</p><p id="fiction">Les rues sont vraies, l’histoire est inventée. Personnages, commerçants et parties cachées sont de la fiction, sans lien avec de vraies personnes. Carte © les contributeurs OpenStreetMap, Overture Maps.</p></div></div>
 <script type="module" src="main.js"></script>
 </body></html>
