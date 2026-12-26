@@ -2,6 +2,8 @@
 
 Une ville 3D navigable autour de Felix Street, dans le centre de Brisbane : à pied, vue du ciel, ou au volant d'une Mazda MX-5 ou d'une Toyota GR Corolla. Pensée d'abord pour l'iPad mini en paysage.
 
+Jouer en ligne : https://brisbane-3d.drice-mkd.workers.dev
+
 ## Jouer à plusieurs en local
 
 ```

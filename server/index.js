@@ -11,6 +11,8 @@ const MAX_ONLINE = 24, MAX_PLAYERS = 500, MAX_HIDEOUTS = 3, NEAR = 6, PICK = 6, 
    The Worker's CAST secret may hold the names to show, {"chauffeur":"…"}; they are only sent when an INVITE code protects the city. */
 const CAST = Object.keys(PERSOS), roleOf = who => who === 'chauffeur' ? 'pilote' : 'joueur';
 const TOPICS = new Set(['ball', 'shot', 'hit', 'stow', 'cars']), CAR = /^[a-z0-9]{1,12}$/, SCOOTER = 'lime', TAXI = 'uber';
+/* A phone that falls asleep can leave a dead connection behind: every client pings every 25 s, and one that has been silent this long is gone. */
+const SILENT = 150e3;
 const num = v => typeof v === 'number' && Number.isFinite(v), dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const text = (v, n) => String(v ?? '').replace(/[\p{C}<>]/gu, '').replace(/\s+/g, ' ').trim().slice(0, n);
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -37,13 +39,16 @@ export class World extends DurableObject {
     this.sql.exec('CREATE TABLE IF NOT EXISTS players (id TEXT PRIMARY KEY, tok TEXT UNIQUE, name TEXT, data TEXT, seen INTEGER)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS taken (id TEXT PRIMARY KEY, until INTEGER)');
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
-    for (const ws of ctx.getWebSockets()) { const a = ws.deserializeAttachment(), kept = a && this.load(a.id); if (kept) this.live.set(a.id, { ws, id: a.id, p: a.p, at: 0, ...kept }); }   // back from hibernation
+    for (const ws of ctx.getWebSockets()) { const a = ws.deserializeAttachment(), kept = a && this.load(a.id); if (kept) this.live.set(a.id, { ws, id: a.id, p: a.p, st: a.st, at: 0, seen: Date.now(), ...kept }); }   // back from hibernation
   }
   load(id) { const r = this.sql.exec('SELECT name, data FROM players WHERE id = ?', id).toArray()[0]; return r && { name: r.name, data: JSON.parse(r.data) }; }
   save(o) { o.data.pos = o.p?.slice(0, 4) ?? o.data.pos; this.sql.exec('UPDATE players SET name = ?, data = ?, seen = ? WHERE id = ?', o.name, JSON.stringify(o.data), Date.now(), o.id); }
   send(ws, m) { try { ws.send(JSON.stringify(m)); } catch { /* the socket is closing */ } }
   all(m, but) { const s = JSON.stringify(m); for (const o of this.live.values()) if (o.id !== but) try { o.ws.send(s); } catch { /* closing */ } }
-  card(o) { return { id: o.id, name: o.name, role: o.data.role, who: o.data.who ?? null, look: o.data.look, p: o.p }; }
+  card(o) { return { id: o.id, name: o.name, role: o.data.role, who: o.data.who ?? null, look: o.data.look, p: o.p, st: o.st ?? null }; }
+  note(o) { o.ws.serializeAttachment({ id: o.id, p: o.p, st: o.st }); }
+  sweep(now = Date.now()) { const T = +(this.env.SILENT ?? SILENT); for (const o of [...this.live.values()]) { const at = Math.max(o.seen ?? 0, +(this.ctx.getWebSocketAutoResponseTimestamp(o.ws) ?? 0)); if (now - at < T) continue; this.gone(o.ws); try { o.ws.close(4000, 'silence'); } catch { /* already dead */ } } }
+  async alarm() { this.sweep(); if (this.live.size) await this.ctx.storage.setAlarm(Date.now() + Math.min(60e3, +(this.env.SILENT ?? SILENT) / 2)); }
 
   // What one player may know. Someone else's hideout is only listed once its owner has brought them there.
   mine(o) {
@@ -60,7 +65,7 @@ export class World extends DurableObject {
     let m; try { m = JSON.parse(raw); } catch { return; } if (!m || typeof m !== 'object') return;
     const id = ws.deserializeAttachment()?.id, o = this.live.get(id);
     if (!id) return m.t === 'join' ? this.join(ws, m) : undefined;
-    if (!o || o.ws !== ws) return;
+    if (!o || o.ws !== ws) return; o.seen = now;
     if (m.t === 's') return this.moved(o, m.p, now);
     if (m.t === 'x') { if (TOPICS.has(m.k)) this.all({ t: 'x', i: id, k: m.k, d: m.d }, id); return; }
     if (m.t === 'pay' || m.t === 'add') { const n = m.n, ok = Number.isInteger(n) && n > 0 && n <= 1e6 && (m.t === 'add' || n <= this.money(o)); if (ok) { this.gain(o, m.t === 'add' ? n : -n); this.save(o); } return this.send(ws, { t: 'cash', r: m.r, ok, m: this.money(o) }); }
@@ -71,6 +76,10 @@ export class World extends DurableObject {
     if (m.t === 'unhide') { o.data.hide = o.data.hide.filter(h => h.id !== m.id); this.save(o); this.send(ws, this.mine(o)); for (const q of this.live.values()) if (q.data.keys.includes(`h:${id}:${m.id}`)) this.send(q.ws, this.mine(q)); return; }
     if (m.t === 'look') { o.name = text(m.name, 16) || o.name; o.data.look = cleanLook(m.look); this.save(o); this.send(ws, this.mine(o)); return this.all({ t: 'in', o: this.card(o) }, id); }
     if (m.t === 'who') return this.become(o, m.who);
+    // what I am up to: where, and whether friends may call me
+    if (m.t === 'st') { o.st = { at: text(m.at, 24), busy: m.busy === true, away: m.away === true }; this.note(o); return this.all({ t: 'st', i: id, s: o.st }, id); }
+    if (m.t === 'call') { const q = this.live.get(m.to); if (!q || q === o) return this.send(ws, { t: 'cant', why: 'away' }); if (q.st?.busy) return this.send(ws, { t: 'cant', why: 'busy' }); if (now - (o.called ?? 0) < 4000) return; o.called = now; return this.send(q.ws, { t: 'call', i: id, name: o.name }); }
+    if (m.t === 'later') { const q = this.live.get(m.to); if (q) this.send(q.ws, { t: 'later', by: o.name }); return; }
     if (m.t === 'ask') return this.ask(o, m);
     if (m.t === 'lend') return this.lend(o, m);
     if (m.t === 'deny') { const q = this.live.get(m.to); if (q?.data.asked?.of === id) { q.data.asked = null; this.save(q); this.send(q.ws, { t: 'deny', by: o.name }); } return; }
@@ -78,6 +87,7 @@ export class World extends DurableObject {
     if (m.t === 'forget') { if (o.data.loan) this.back(o, o.data.loan.car); for (const k of Object.keys(o.data.lent ?? {})) this.back(o, k); this.sql.exec('DELETE FROM players WHERE id = ?', id); this.live.delete(id); this.all({ t: 'out', i: id }); return ws.close(4003, 'effacé'); }
   }
   async join(ws, m) {
+    this.sweep();
     let row, token; const tok = typeof m.token === 'string' && m.token.length < 100 ? await digest(m.token) : null;
     if (tok) { row = this.sql.exec('SELECT id FROM players WHERE tok = ?', tok).toArray()[0]; if (!row) return this.send(ws, { t: 'no', why: 'token' }); }
     else {
@@ -91,7 +101,7 @@ export class World extends DurableObject {
     { const who = this.load(row.id).data.who, h = who && this.holder(who); if (h && h !== row.id) { this.send(ws, { t: 'cast', c: this.cast(m.code) }); return this.send(ws, { t: 'no', why: 'taken' }); } }
     const old = this.live.get(row.id); if (!old && this.live.size >= MAX_ONLINE) return this.send(ws, { t: 'no', why: 'full' });
     if (old) { this.live.delete(row.id); this.save(old); old.ws.close(4001, 'ouvert ailleurs'); }
-    const o = { ws, id: row.id, p: null, at: 0, ...this.load(row.id) }; o.p = o.data.pos ? [...o.data.pos, 0, '', 0, 0] : null; ws.serializeAttachment({ id: o.id, p: o.p }); this.live.set(o.id, o);
+    const o = { ws, id: row.id, p: null, st: null, at: 0, seen: Date.now(), ...this.load(row.id) }; o.p = o.data.pos ? [...o.data.pos, 0, '', 0, 0] : null; this.note(o); this.live.set(o.id, o); if (await this.ctx.storage.getAlarm() === null) await this.ctx.storage.setAlarm(Date.now() + Math.min(60e3, +(this.env.SILENT ?? SILENT) / 2));
     const now = Date.now(); this.sql.exec('DELETE FROM taken WHERE until < ?', now);
     this.send(ws, { t: 'welcome', v: VERSION, id: o.id, token, pos: o.data.pos, players: [...this.live.values()].filter(q => q !== o).map(q => this.card(q)), taken: this.sql.exec('SELECT id, until FROM taken').toArray().map(r => [r.id, r.until - now]) });
     this.send(ws, this.mine(o)); this.send(ws, { t: 'cast', c: this.cast(this.env.INVITE) }); this.all({ t: 'in', o: this.card(o) }, o.id);
@@ -99,7 +109,7 @@ export class World extends DurableObject {
   // who is playing a character right now
   holder(who) { for (const o of this.live.values()) if (o.data.who === who) return o.id; return null; }
   claim(who, me) { const h = this.holder(who); return !h || h === me; }
-  cast(code) { let names = {}; if (this.env.INVITE && code === this.env.INVITE) try { names = JSON.parse(this.env.CAST ?? '{}'); } catch { /* badly written secret */ } return Object.fromEntries(CAST.map(k => { const h = this.holder(k); return [k, { by: h, on: this.live.has(h), n: text(names[k], 16) || undefined }]; })); }
+  cast(code) { this.sweep(); let names = {}; if (this.env.INVITE && code === this.env.INVITE) try { names = JSON.parse(this.env.CAST ?? '{}'); } catch { /* badly written secret */ } return Object.fromEntries(CAST.map(k => { const h = this.holder(k); return [k, { by: h, on: this.live.has(h), n: text(names[k], 16) || undefined }]; })); }
   become(o, who) {
     if (!CAST.includes(who) || o.data.who === who) return; if (!this.claim(who, o.id)) { this.send(o.ws, { t: 'cast', c: this.cast(this.env.INVITE) }); return this.send(o.ws, { t: 'cant', why: 'taken' }); }
     if (o.data.loan) this.back(o, o.data.loan.car); for (const k of Object.keys(o.data.lent ?? {})) this.back(o, k);
@@ -109,7 +119,7 @@ export class World extends DurableObject {
   moved(o, p, now) {
     if (!Array.isArray(p) || p.length !== 8 || !p.every((v, i) => i === 5 ? typeof v === 'string' && /^[a-z0-9]{0,12}$/.test(v) : num(v) && Math.abs(v) < 5000)) return;
     if (!this.may(o, p[5])) p = p.with(5, '');
-    o.p = p; o.ws.serializeAttachment({ id: o.id, p }); this.all({ t: 's', i: o.id, p }, o.id);
+    o.p = p; this.note(o); this.all({ t: 's', i: o.id, p }, o.id);
     if (now - o.at < 1000) return; o.at = now; this.together(o); if (now - (o.saved ?? 0) > 60e3) { o.saved = now; this.save(o); }
   }
   /* Each character has their own cars. Anyone else drives one only while its owner lends it; e-scooters are for everyone. */

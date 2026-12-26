@@ -15,6 +15,8 @@ const a = new Player({ name: ' Ana<b> ', who: 'chauffeur', look: { jacket: '#b32
 assert.equal(a.me.name, 'Anab'); assert.deepEqual(a.me.look, { jacket: '#b3261e' }); assert.ok(wa.token);
 const b = new Player({ name: 'Bo', who: 'serveur', look: {} }), wb = await b.get('welcome'); assert.ok(wb.players.some(p => p.id === wa.id)); await a.get('in', m => m.o.id === wb.id); step('both see each other');
 b.at([100, 100]); const s = await a.get('s', m => m.i === wb.id); assert.equal(s.p[0], 100); step('movement is relayed');
+b.say({ t: 'st', at: 'Au cercle<b>', busy: false, away: false }); const st = await a.get('st', m => m.i === wb.id); assert.deepEqual(st.s, { at: 'Au cercleb', busy: false, away: false }); step('friends know what you are doing');
+a.say({ t: 'call', to: wb.id }); const rung = await b.get('call'); assert.equal(rung.i, wa.id); b.say({ t: 'later', to: wa.id }); await a.get('later'); b.say({ t: 'st', at: '', busy: true }); a.say({ t: 'call', to: wb.id }); await a.get('cant', m => m.why === 'busy'); b.say({ t: 'st', at: '' }); step('calling a friend, unless they are busy');
 b.say({ t: 's', p: [1, 2, 'x', 0, 0, '', 0, 0] }); b.say({ t: 's', p: [1, 2, 3, 0, 0, '<img>', 0, 0] }); b.say({ t: 'x', k: 'admin', d: 1 }); b.say({ t: 'x', k: 'ball', d: { p: [1, 2, 3] } }); await a.get('x', m => m.k === 'ball'); assert.equal(a.log.filter(m => m.t === 's' && m.i === wb.id).length, 1); assert.ok(!a.log.some(m => m.k === 'admin')); step('bad messages are ignored, the ball is relayed');
 
 assert.ok(!a.me.keys.includes(club.id)); a.at(club.p); await sleep(1100); a.at(club.p); await sleep(300); assert.ok(!a.me.keys.includes(club.id), 'alone, the club stays shut');
