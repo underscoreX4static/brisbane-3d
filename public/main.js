@@ -532,7 +532,7 @@ function fillList() {
 }
 function setSky(v) { view.sky = v; $('mode').setAttribute('aria-pressed', v); $('mode').lastElementChild.textContent = v ? (me.car ? 'Au volant' : 'Dans la rue') : 'Vue du ciel'; if (!v) me.pitch = me.cam === 'yeux' ? .03 : -.08; if (v) tip(phone ? 'Glisse pour tourner, pince pour zoomer, touche un endroit pour y aller' : 'Glisse pour tourner, molette pour zoomer, clique un endroit pour y aller'); }
 // player settings, kept on the device
-const set = { sens: 1, dist: 1, suivi: false, gazauto: false, btn: false, vol: 1, fps: false, graph: 1, heure: 1, taille: 1, voile: 1, gaucher: false, argent: false, courir: false, noms: 1, visee: 1, souris: true, etapes: true }, steerBtn = { v: 0 }; try { Object.assign(set, JSON.parse(localStorage.getItem('reglages') || '{}')); } catch { }
+const set = { sens: 1, dist: 1, suivi: false, gazauto: false, btn: false, vol: 1, fps: false, graph: 1, heure: 1, taille: 1, voile: 1, gaucher: false, courir: false, noms: 1, visee: 1, souris: true, etapes: true }, steerBtn = { v: 0 }; try { Object.assign(set, JSON.parse(localStorage.getItem('reglages') || '{}')); } catch { }
 function applySet() { if ($('heure')) $('heure').hidden = !set.heure; document.body.classList.toggle('btnsteer', set.btn); $('fps').hidden = !set.fps; dispatchEvent(new Event('reglages')); snd.volume(me.mute ? 0 : set.vol); try { localStorage.setItem('reglages', JSON.stringify(set)); } catch { } }
 function wireSettings() {
   const box = $('settings'); $('opts').onclick = () => { box.showModal(); document.body.classList.remove('menu'); }; $('shut').onclick = () => box.close(); box.onclick = e => { if (e.target === box) box.close(); };

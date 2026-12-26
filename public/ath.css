@@ -29,7 +29,11 @@ body.cine :is(#labels,#tags){display:block!important}.cine #labels button{pointe
 #jauges{position:fixed;right:calc(12px + var(--sr));top:calc(var(--under) + 2px);z-index:2;width:var(--mw);min-height:0;height:36px;padding:3px 0;display:grid;align-content:center;gap:5px;border-radius:8px;background:none;box-shadow:none;color:#fff}
 #jauges span{display:flex;align-items:center;gap:6px;width:100%}#jauges svg{width:14px;height:14px;fill:#fff;stroke:none;filter:drop-shadow(0 1px 2px #000c)}#jauges u{flex:1;height:9px;border-radius:5px;overflow:hidden;background:#0b0f13b8;box-shadow:0 0 0 1px #0006}#jauges b{display:block;height:100%;border-radius:5px;background:#4fe07a;transition:width .2s}#jauges span+span b{background:#ffd23f}#jauges .bas b{background:#ff5a43!important}
 .danger #jauges .bas{animation:alerte .8s steps(2,jump-none) infinite}@keyframes alerte{from{opacity:1}to{opacity:.45}}
-body:not(.attable) #cash{top:calc(var(--under) + 38px)!important;right:calc(12px + var(--sr));opacity:0;pointer-events:none;transition:opacity .3s}body:is(.argent,.riche) #cash,.shop #cash,.attable #cash{opacity:1;pointer-events:auto}
+body:not(.attable) #cash{top:calc(var(--under) + 38px)!important;right:calc(12px + var(--sr));}
+/* the money never leaves the screen: under the gauges, under the way out of a room, or on the left when the phone is open */
+#cash{display:flex!important;gap:0!important;padding:0!important;min-height:0;font-size:17px;line-height:20px!important}#cash span{display:flex;align-items:center;gap:6px}#cash b{font-weight:800}#cash i{font-style:normal;font-size:13px;font-weight:600;color:#d5dce3}#cash .banque b{font-size:15px;color:#bcd9ff}#cash .rouge b{color:#ff9d8a}
+.inroom #cash,body.tel #cash{visibility:visible!important}.inroom:not(.attable) #cash{top:calc(16px + var(--safe-t))!important}.inroom:not(.attable):has(#roomui .out) #cash{top:calc(64px + var(--safe-t))!important}.inroom:has(#roomui .panel.style:not([hidden])) #cash{visibility:hidden!important}
+body.tel:not(.inroom) #cash{right:auto;left:calc(12px + var(--sl));top:var(--mt)!important;align-items:flex-start;z-index:4}
 #flics,body:has(#job:not([hidden])) #flics{left:auto!important;right:calc(22px + var(--mw) + var(--sr))!important;top:var(--mt)!important;transform:none!important;padding:7px 13px 8px}#flics span{font-size:19px;letter-spacing:2px}#flics i{width:104px}
 #fresh{top:calc(var(--mt) + 56px)}#race{top:var(--mt)!important}#quit{top:var(--mt)!important;bottom:auto!important}
 /* two messages at most, the newest on top */
@@ -69,7 +73,7 @@ body:not(.boutoncourir) #run,.gun #run,body:not(.gun) #balles,body:not(.gun) #si
 .car #dash{top:auto!important;right:auto!important;left:50%!important;bottom:calc(12px + var(--safe-b))!important;transform:translateX(-50%)}#dash b{font-size:42px!important}
 @media(max-width:759px) and (min-height:521px){.car #dash{left:calc(26px + var(--sl))!important;transform:none;bottom:calc(180px + var(--safe-b))!important}.car #where{bottom:calc(240px + var(--safe-b))}.gaucher.car #dash{left:auto!important;right:26px!important}.car #agir{bottom:calc(250px + var(--safe-b))}body:not(.car) #agir{bottom:calc(226px + var(--safe-b))}
 #flics,body:has(#job:not([hidden])) #flics{right:auto!important;left:calc(12px + var(--sl))!important;top:calc(var(--mt) + 58px)!important}
-#pedals{scale:min(1,var(--t))}body #tip,body.working #tip,body:has(#flics:not([hidden])) #tip,.racing #tip{top:calc(var(--under) + 78px)!important}#tip2{top:calc(var(--under) + 78px)}body #tip,#tip2{max-width:calc(100vw - 32px)}.inroom #tip{top:calc(var(--mt) + 60px)!important}
+#pedals{scale:min(1,var(--t))}body #tip,body.working #tip,body:has(#flics:not([hidden])) #tip,.racing #tip{top:calc(var(--under) + 78px)!important}#tip2{top:calc(var(--under) + 78px)}body #tip,body.working #tip,body:has(#flics:not([hidden])) #tip,.racing #tip,#tip2{max-width:calc(100vw - 32px)}.inroom #tip{top:calc(var(--mt) + 60px)!important}
 .racing{--mt:calc(76px + var(--safe-t));--under:calc(var(--mt) + var(--mh))}.racing #race{top:calc(12px + var(--safe-t))!important}.racing #quit{top:calc(76px + var(--safe-t))!important}.ouvert #route,.ouvert.car #route,.ouvert.working #route{top:calc(var(--under) + 50px)!important}.ouvert #job{top:calc(var(--under) + 172px)!important}.ouvert:has(#route[hidden]) #job{top:calc(var(--under) + 50px)!important}}
 
 /* calm when it is hot: the city stops naming its shops */
@@ -101,3 +105,6 @@ dialog:not(#persos) :is(li button,form button){background:none;color:inherit}dia
 
 /* text messages */
 .bulles{display:flex;flex-direction:column;gap:6px;padding:10px 0}.bulles p{align-self:flex-start;max-width:78%;margin:0;padding:8px 13px;border-radius:17px;background:#ffffff1c;font-size:15.5px;line-height:1.3;overflow-wrap:anywhere}.bulles .moi{align-self:flex-end;background:#2f6f93}.bulles .say{align-self:center;background:none}#phone .ajout input{min-width:0}
+/* low screens: tighter; the lowest, where the buttons climb up to the gauges: the money beside the gauges, the messages on its left */
+@media(max-height:380px){#cash{font-size:15px;line-height:16px!important}#cash .banque b{font-size:14px}#cash .banque{line-height:15px}body:not(.attable) #cash{top:calc(var(--under) + 36px)!important}}
+@media(max-height:365px){body:not(.attable):not(.inroom):not(.tel) #cash{top:calc(var(--under) + 1px)!important;right:calc(22px + var(--mw) + var(--sr))}body:not(.inroom):not(.attable):is(body,.racing,.working,:has(#flics)) :is(#tip,#tip2){left:calc(68px + var(--sl))!important;transform:none!important;max-width:calc(100vw - 376px - var(--sl) - var(--sr))!important}}

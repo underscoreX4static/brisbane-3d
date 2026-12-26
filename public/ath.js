@@ -28,7 +28,7 @@ export function start(city) {
 
   /* ---------- settings ---------- */
   let taps = +store.get('gestes') || 0; const names = () => C.toggle('sansnom', set.noms === 0 || set.noms === 1 && taps > 14);
-  const apply = () => { const s = document.documentElement.style; s.setProperty('--t', set.taille); s.setProperty('--op', set.voile); C.toggle('gaucher', !!set.gaucher); C.toggle('riche', !!set.argent); C.toggle('boutoncourir', !!set.courir); if (set.courir === false && !stick.on) me.run = false; $('run').setAttribute('aria-pressed', !!me.run); names(); };
+  const apply = () => { const s = document.documentElement.style; s.setProperty('--t', set.taille); s.setProperty('--op', set.voile); C.toggle('gaucher', !!set.gaucher); C.toggle('boutoncourir', !!set.courir); if (set.courir === false && !stick.on) me.run = false; $('run').setAttribute('aria-pressed', !!me.run); names(); };
   addEventListener('reglages', apply); apply(); for (const b of [$('jump'), fists, ammo, $('sight')]) b?.addEventListener('pointerdown', () => { if (taps < 20) { store.set('gestes', ++taps); names(); } });
 
   /* ---------- one button for every weapon: touch to take it out or put it away, hold to choose ---------- */
