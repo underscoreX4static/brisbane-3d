@@ -13,6 +13,11 @@ const WISH = [
   { id: 'arm4', n: 'Armurerie de Mary Street', k: 'armurerie', for: '*', at: [-75, 45], r: 70, big: 1 },
   { id: 'hop1', n: 'Hôpital de Spring Hill', k: 'hopital', for: '*', at: [-771, -604], r: 60, big: 1 }, { id: 'hop2', n: 'Hôpital de South Brisbane', k: 'hopital', for: '*', at: [-560, 1180], r: 120, big: 1 }, { id: 'pol1', n: 'Poste de police du Centre', k: 'police', for: '*', at: [-410, 276], r: 60, big: 1 }, { id: 'pol2', n: 'Police de Roma Street', k: 'police', for: '*', at: [-1188, -442], r: 90, big: 1 },
   ...[['west1', 'Westpac', -110, -70], ['west2', 'Westpac', -271, -297], ['west3', 'Westpac', -506, -55], ['cba1', 'CommBank', -150, 60], ['cba2', 'CommBank', -300, -262], ['cba3', 'CommBank', -577, -144], ['anz1', 'ANZ', -202, -88], ['nab1', 'NAB', -398, -181], ['west4', 'Westpac', -620, 1060], ['cba4', 'CommBank', -960, -260]].map(([id, n, x, z]) => ({ id, n, k: 'banque', for: '*', at: [x, z], r: 80, big: 1 })),
+  ...[['resto1', 'La Plonge du Marché', -165, -120], ['resto2', 'Cantine de George Street', -520, -20], ['resto3', 'Cuisine de Roma Street', -900, -330]].map(([id, n, x, z]) => ({ id, n, k: 'resto', for: '*', at: [x, z], r: 90, big: 1 })),
+  { id: 'chant1', n: 'Chantier de Mary Street', k: 'chantier', for: '*', at: [-250, 110], r: 90, big: 1 }, { id: 'chant2', n: 'Chantier d’Ann Street', k: 'chantier', for: '*', at: [-520, -420], r: 110, big: 1 },
+  { id: 'depot', n: 'Le Dépôt', k: 'depot', for: '*', at: [-640, -300], r: 90, big: 1 }, { id: 'bijou', n: 'Bijoux Valou', k: 'bijou', for: '*', at: [-420, -170], r: 80, big: 1 },
+  // halls of buildings one can walk into: kept apart, nothing in the game says where they are
+  ...[[-70, 95], [-170, -190], [-250, 40], [-345, 60], [-390, -300], [-470, -200], [-640, 40], [-740, -380], [-880, -200], [-160, 210]].map(([x, z], i) => ({ id: 'hall' + i, n: 'Hall', k: 'hall', for: '*', at: [x, z], r: 70 })),
 ];
 (async () => {
   const { url, close } = await serve(), b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage(); p.on('pageerror', e => console.log(e.message));
@@ -33,5 +38,5 @@ const WISH = [
     const E = c.places.filter(q => /^ezymart$/i.test(q.n) && q.shop).sort((a, b) => Math.hypot(a.x, a.z) - Math.hypot(b.x, b.z)), L = []; for (const e of E) if (!L.some(q => Math.hypot(q.x - e.x, q.z - e.z) < 60) && L.length < 2) L.push(e); const south = E.find(e => Math.hypot(e.x + 667.6, e.z - 1144.6) < 40) ?? E.at(-1); L.push(south);      // the third one is across the river
     L.forEach((e, i) => done.push({ id: 'e' + (i + 1), n: `EzyMart ${i + 1}`, k: 'ezymart', for: 'epicier', p: [r1(e.x), r1(e.z)] })); return done;
   }, WISH);
-  const W = JSON.parse(fs.readFileSync(F)); W.places = out; fs.writeFileSync(F, JSON.stringify(W)); console.log(out); await b.close(); close();
+  const W = JSON.parse(fs.readFileSync(F)); W.places = out.filter(q => q.k !== 'hall'); W.halls = out.filter(q => q.k === 'hall').map(({ id, p, door }) => ({ id, p, door })); fs.writeFileSync(F, JSON.stringify(W)); console.log(out); await b.close(); close();
 })().catch(e => { console.error(e); process.exit(1); });

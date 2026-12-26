@@ -8,7 +8,8 @@ export const GOODS = {
 const pick = (table, of) => { let n = dice(of); for (const [k, w] of Object.entries(table)) if ((n -= w) < 0) return k; return null; };
 const POCKET = { tel: 330, telpro: 100, ecout: 110, vape: 100, montre: 60, mac: 40, tablette: 30, chaine: 20, sac: 12, montreor: 4 };
 const PARCEL = { livre: 150, tshirt: 190, parfum: 110, baskets: 140, ecout: 100, tel: 70, console: 70, tablette: 45, drone: 30, mac: 35, sac: 25, montreor: 10, lingot: 7 };
-export const inPocket = () => pick(POCKET, 1000), inParcel = () => pick(PARCEL, 1000);      // null: nothing but a used tissue, or bubble wrap
+const HALL = { livre: 60, tshirt: 110, parfum: 130, baskets: 150, ecout: 90, tel: 80, console: 110, tablette: 80, drone: 55, mac: 65, sac: 40, montre: 0, montreor: 18, lingot: 9 };
+export const inPocket = () => pick(POCKET, 1000), inParcel = () => pick(PARCEL, 1000), inHall = () => pick(HALL, 1000);      // null: nothing but a used tissue, or bubble wrap
 
 /* ---------- guns. BASE: everybody has them. c: ammunition, s: how the shape is built (arms.js), the rest as there ---------- */
 export const AMMO = { '9': { n: 'Balles de 9 mm', box: 30, price: 25, start: 120 }, '44': { n: 'Balles de .44', box: 12, price: 40, start: 0 }, '12': { n: 'Cartouches', box: 12, price: 30, start: 24 }, '556': { n: 'Balles de fusil', box: 30, price: 45, start: 120 }, '50': { n: 'Balles de sniper', box: 5, price: 50, start: 15 }, rk: { n: 'Roquette', box: 1, price: 250, start: 0 } };
@@ -43,7 +44,9 @@ export const ARMS = {
 };
 
 /* ---------- what a player owns, in inv: sac {good: n}, armes [gun], balles {ammo: n}, clopes, rep: how much was sold ---------- */
-export const RATE = { mo: { elec: 1, luxe: 1, divers: 1 }, mickey: { elec: .9, luxe: 1.2, divers: 1.05 } }, bonus = rep => Math.min(.25, .05 * Math.floor((rep ?? 0) / 2000));
+// two more buyers, who only deal with people they have heard of: rep is how much was sold so far
+export const BUYERS = { mo: 'Mo', mickey: 'Mickey', depot: 'Le Dépôt', bijou: 'Valou' }, NEEDS = { depot: 3000, bijou: 10000 };
+export const RATE = { depot: { elec: 1.3, luxe: .8, divers: 1.2 }, bijou: { elec: .5, luxe: 1.6, divers: .5 }, mo: { elec: 1, luxe: 1, divers: 1 }, mickey: { elec: .9, luxe: 1.2, divers: 1.05 } }, bonus = rep => Math.min(.25, .05 * Math.floor((rep ?? 0) / 2000));
 export const worth = (inv, who, g) => Math.round(GOODS[g].p * RATE[who][GOODS[g].k] * (1 + bonus(inv.rep)));
 export const rounds = (inv, c) => inv.balles?.[c] ?? AMMO[c].start, armed = inv => [...BASE, ...(inv.armes ?? [])], CLOPES = { n: 20, price: 45 };
 // money is in two places: jetons is the cash in your pocket, which can be stolen, banque is on your account, which cannot. A shop takes the cash first and the card for the rest.
@@ -64,7 +67,7 @@ export const gain = (inv, g) => { if (g) (inv.sac ??= {})[g] = Math.min(999, (in
 export function deal(inv, m, kinds) {
   const pay = n => spend(inv, n), n = m.n;
   if (m.do === 'sell') {
-    if (!RATE[m.to] || !kinds.includes(m.to === 'mo' ? 'ezymart' : 'mickey')) return { why: 'far' }; const L = m.g === '*' ? Object.keys(inv.sac ?? {}) : [String(m.g)]; let sum = 0, k = 0;
+    if (!Object.hasOwn(RATE, String(m.to)) || !kinds.includes(m.to === 'mo' ? 'ezymart' : m.to)) return { why: 'far' }; if ((inv.rep ?? 0) < (NEEDS[m.to] ?? 0)) return { why: 'closed' }; const L = m.g === '*' ? Object.keys(inv.sac ?? {}) : [String(m.g)]; let sum = 0, k = 0;
     for (const g of L) { const have = Object.hasOwn(GOODS, g) ? inv.sac?.[g] ?? 0 : 0; if (!have) continue; const q = m.g === '*' ? have : 1; sum += worth(inv, m.to, g) * q; k += q; if (have === q) delete inv.sac[g]; else inv.sac[g] = have - q; }
     if (!k) return { why: 'none' }; inv.jetons = Math.min(1e9, (inv.jetons ?? 0) + sum); inv.rep = (inv.rep ?? 0) + sum; return { ok: true, n: sum, k };
   }

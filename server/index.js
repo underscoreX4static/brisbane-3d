@@ -2,8 +2,9 @@
 import { DurableObject } from 'cloudflare:workers';
 import world from '../public/world.json';
 import { RICH, START, play, pockets } from '../public/rules.js';
-import { HOSPITAL, around, bill, collect, deal, fine, gain, hasMoney, inPocket, inParcel, openAccount, pieces, spend, strip } from '../public/trade.js';
+import { HOSPITAL, around, bill, collect, deal, fine, gain, hasMoney, inHall, inPocket, inParcel, openAccount, pieces, spend, strip } from '../public/trade.js';
 import courses from '../public/courses.json';
+import { work } from '../public/travail.js';
 import { race } from '../public/epreuves.js';
 import { PERSOS, has, owns, till } from '../public/persos.js';
 import { Table21, tableAt } from '../public/table21.js';
@@ -17,6 +18,8 @@ const CAST = Object.keys(PERSOS), roleOf = who => who === 'chauffeur' ? 'pilote'
 const TOPICS = new Set(['ball', 'shot', 'hit', 'act', 'stow', 'cars']), CAR = /^[a-z0-9]{1,12}$/, SCOOTER = 'lime', TAXI = 'uber';
 /* A phone that falls asleep can leave a dead connection behind: every client pings every 25 s, and one that has been silent this long is gone. */
 const SILENT = 150e3;
+// four parcels in each entrance hall: h…-0 to h…-3
+const inside = id => { const [h, n] = id.split('-'), q = /^[0-3]$/.test(n ?? '') && world.halls.find(q => q.id === h); return q ? { id, p: q.p, hall: 1 } : undefined; };
 const num = v => typeof v === 'number' && Number.isFinite(v), dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const text = (v, n) => String(v ?? '').replace(/[\p{C}<>]/gu, '').replace(/\s+/g, ' ').trim().slice(0, n);
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -103,6 +106,7 @@ export class World extends DurableObject {
     if (m.t === 'flics') { if (now - (o.held ?? 0) < 3000 || !['bust', 'search'].includes(m.do)) return this.send(ws, { t: 'cash', r: m.r, ok: false, m: this.money(o) }); o.held = now; const k = pieces(o.data.inv.sac), n = m.do === 'bust' ? bill(o.data.inv, fine(m.level, m.calm === true)) : 0; o.data.inv.sac = {}; this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: true, n, k, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'gang') return this.gang(o, m, now);
     if (m.t === 'course') { const r = race(o.data, m, now, courses.find(c => c.id === m.id)?.len); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
+    if (m.t === 'job') { const at = o.p && [o.p[0], o.p[2]], r = work(o.data, m, now, at, around(world.places, at)); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'play') { const g = String(m.g), r = play(g, o.data.play?.[g] ?? null, m.a, this.money(o)); if (!r.why && (r.delta || m.a.do !== 'look')) { this.gain(o, r.delta); (o.data.play ??= {})[g] = r.state; this.save(o); } return this.send(ws, { t: 'cash', r: m.r, ok: !r.why, why: r.why, v: r.view, m: this.money(o) }); }
     if (m.t === 'caisse') { const at = o.p && [o.p[0], o.p[2]], r = till(o.data, at && world.places.find(p => p.k === 'ezymart' && dist(p.p, at) < 14), now); if (!r) return; if (r.n) this.gain(o, r.n); this.save(o); this.send(ws, r); return this.send(ws, this.mine(o)); }
     if (m.t === 'pick') return this.pick(o, String(m.id), now);
@@ -203,10 +207,10 @@ export class World extends DurableObject {
   }
   pick(o, id, now) {
     if (!o.p) return; const at = [o.p[0], o.p[2]]; if (id[0] === 'd') { const q = this.sql.exec('SELECT * FROM loot WHERE id = ?', id).toArray()[0]; if (!q || q.until < now || dist(at, [q.x, q.z]) > PICK) return; this.sql.exec('DELETE FROM loot WHERE id = ?', id); const sac = JSON.parse(q.sac); collect(o.data.inv, { n: q.n, sac }); this.save(o); this.all({ t: 'undrop', id }); this.send(o.ws, { t: 'got', k: 'cash', n: q.n, g: pieces(sac) }); return this.send(o.ws, this.mine(o)); }
-    const bird = world.ibis.find(q => q.id === id), it = world.loot.find(q => q.id === id) ?? world.colis.find(q => q.id === id);
+    const bird = world.ibis.find(q => q.id === id), it = world.loot.find(q => q.id === id) ?? world.colis.find(q => q.id === id) ?? inside(id);
     if (bird) { if (o.data.ibis.includes(id) || dist(at, bird.p) > PICK) return; o.data.ibis.push(id); this.save(o); this.send(o.ws, { t: 'got', k: 'ibis', n: o.data.ibis.length, of: world.ibis.length }); return this.send(o.ws, this.mine(o)); }
     if (!it || dist(at, it.p) > PICK) return; const was = this.sql.exec('SELECT until FROM taken WHERE id = ?', id).toArray()[0]; if (was && was.until > now) return;
-    this.sql.exec('INSERT OR REPLACE INTO taken VALUES (?, ?)', id, now + RESPAWN); const g = it.k ? null : inParcel(); if (it.k) o.data.inv[it.k] = (o.data.inv[it.k] ?? 0) + it.n; else gain(o.data.inv, g); this.save(o);
+    this.sql.exec('INSERT OR REPLACE INTO taken VALUES (?, ?)', id, now + RESPAWN); const g = it.k ? null : it.hall ? inHall() : inParcel(); if (it.k) o.data.inv[it.k] = (o.data.inv[it.k] ?? 0) + it.n; else gain(o.data.inv, g); this.save(o);
     this.all({ t: 'taken', id, ms: RESPAWN }); this.send(o.ws, { t: 'got', k: it.k ?? 'colis', n: it.n, g }); this.send(o.ws, this.mine(o));
   }
   hide(o, m) {

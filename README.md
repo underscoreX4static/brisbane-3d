@@ -47,7 +47,7 @@ Déplacer une porte ou en ajouter une : la liste `WISH` de `tools/lieux.cjs`, pu
 - **Rien de décisif côté page.** Les règles sont dans `public/rules.js`, exécutées par le serveur. Une seule bourse, en dollars du jeu (`public/money.js`).
 - **Une table se joue assis.** Un nouveau jeu est une fonction de `public/rules.js` et une vue ouverte par `city.tables.open`, la même partout en ville.
 
-Tests : `node tests/lieux.cjs` (solo, de la porte au tapis vert), `node tests/inside.cjs` et `node tests/fuel.cjs` (intérieurs, essence), `node tests/drive.cjs` (adhérence), `node tests/race.cjs` (courses), `node tests/police.cjs` (police), `node tests/talal.cjs` (Talal), `node tests/shots.cjs` (balles), `node tests/trade.cjs` (armurerie, revente, colis), `node tests/table21.mjs` (blackjack partagé), `node tests/fight.cjs` (bagarre), `node tests/silence.mjs` (connexions mortes), `npm test` (à plusieurs), `node tests/build.mjs`.
+Tests : `node tests/lieux.cjs` (solo, de la porte au tapis vert), `node tests/inside.cjs` et `node tests/fuel.cjs` (intérieurs, essence), `node tests/drive.cjs` (adhérence), `node tests/race.cjs` (courses), `node tests/police.cjs` (police), `node tests/talal.cjs` (Talal), `node tests/boulots.cjs` (boulots, missions, halls), `node tests/shots.cjs` (balles), `node tests/trade.cjs` (armurerie, revente, colis), `node tests/table21.mjs` (blackjack partagé), `node tests/fight.cjs` (bagarre), `node tests/silence.mjs` (connexions mortes), `npm test` (à plusieurs), `node tests/build.mjs`.
 
 ## Fichiers
 
@@ -119,3 +119,5 @@ Pour refaire le fichier : `sh pipeline/places_fetch.sh && python3 pipeline/place
 Armes, prix, objets trouvés et règles de vente : `public/trade.js` (partagé avec le serveur). Courses : `public/epreuves.js` pour les prix, `node tools/courses.cjs` pour les tracés. Colis : `node tools/colis.cjs` après un changement de carte.
 
 Argent : le cash (`inv.jetons`) se vole et tombe par terre quand un joueur en met un autre K.O. ; le compte (`inv.banque`) est à l’abri. Banques, armureries et leurs portes : `tools/lieux.cjs`.
+
+Boulots et missions : `public/travail.js` pour les prix (partagé avec le serveur), `public/boulots.js` pour le jeu. Halls d’immeubles : `public/halls.js`, volontairement absents de la carte.

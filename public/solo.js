@@ -1,6 +1,7 @@
 // The same world without a server: speaks the protocol of server/index.js to online.js, and keeps the characters in this browser.
 import { RICH, START, play, pockets } from './rules.js';
-import { HOSPITAL, around, bill, deal, fine, gain, hasMoney, inPocket, inParcel, openAccount, pieces, spend } from './trade.js';
+import { HOSPITAL, around, bill, deal, fine, gain, hasMoney, inHall, inPocket, inParcel, openAccount, pieces, spend } from './trade.js';
+import { work } from './travail.js';
 import { race } from './epreuves.js';
 import { PERSOS, till } from './persos.js';
 import { cleanLook } from './look.js';
@@ -26,6 +27,7 @@ export function soloSocket(world, courses = []) {
       if (m.t === 'rob') { const rob = true, n = pockets(); d.inv.jetons = Math.max(0, Math.min(RICH, d.inv.jetons + (rob ? n : -n))); const g = rob ? inPocket() : null; gain(d.inv, g); this.save(); return this.tell({ t: 'cash', r: m.r, ok: true, n, g, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'deal') { const r = deal(d.inv, m, around(world.places, at)); if (r.ok) this.save(); return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'course') { const r = race(d, m, now, courses.find(c => c.id === m.id)?.len); if (r.ok) this.save(); return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }
+      if (m.t === 'job') { const r = work(d, m, now, at, around(world.places, at)); if (r.ok) this.save(); return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'play') { const g = String(m.g), r = play(g, d.play?.[g] ?? null, m.a, d.inv.jetons); if (!r.why) { d.inv.jetons = Math.max(0, Math.min(RICH, d.inv.jetons + r.delta)); (d.play ??= {})[g] = r.state; this.save(); } return this.tell({ t: 'cash', r: m.r, ok: !r.why, why: r.why, v: r.view, m: d.inv.jetons }); }
       if (m.t === 'tab') {
         if (m.do === 'sit') { const rule = tableAt(m.id, world.places, p => [].concat(p.for).includes(d.who) || d.keys.includes(p.id)); if (!rule) return this.tell({ t: 'tab', no: 'closed' }); this.table?.leave(this.k); const cash = () => { this.save(); this.tell({ t: 'cash', m: d.inv.jetons }); };
@@ -38,7 +40,7 @@ export function soloSocket(world, courses = []) {
       else if (m.t === 'hide') { if (!at || d.hide.length >= 3) return; d.hide.push({ id: rnd(1e9).toString(36), n: text(m.n, 24) || 'Planque', x: d.pos[0], y: d.pos[1], z: d.pos[2], h: d.pos[3] }); }
       else if (m.t === 'unhide') d.hide = d.hide.filter(h => h.id !== m.id);
       else if (m.t === 'forget') { delete this.all.players[this.k]; this.d = null; this.save(); return this.close(4003); }
-      else if (m.t === 'pick') { const bird = world.ibis.find(q => q.id === m.id), it = world.loot.find(q => q.id === m.id) ?? world.colis.find(q => q.id === m.id); if (!at || dist(at, (bird ?? it)?.p ?? [1e9, 0]) > 6) return; if (bird) { if (d.ibis.includes(bird.id)) return; d.ibis.push(bird.id); this.tell({ t: 'got', k: 'ibis', n: d.ibis.length, of: world.ibis.length }); } else { if (this.all.taken[it.id] > now) return; this.all.taken[it.id] = now + RESPAWN; const g = it.k ? null : inParcel(); if (it.k) d.inv.jetons = (d.inv.jetons ?? 0) + it.n; else gain(d.inv, g); this.tell({ t: 'taken', id: it.id, ms: RESPAWN }); this.tell({ t: 'got', k: it.k ?? 'colis', n: it.n, g }); } }
+      else if (m.t === 'pick') { const bird = world.ibis.find(q => q.id === m.id), it = world.loot.find(q => q.id === m.id) ?? world.colis.find(q => q.id === m.id) ?? (([h, n]) => { const q = /^[0-3]$/.test(n ?? '') && world.halls.find(q => q.id === h); return q ? { id: m.id, p: q.p, hall: 1 } : undefined; })(String(m.id).split('-')); if (!at || dist(at, (bird ?? it)?.p ?? [1e9, 0]) > 6) return; if (bird) { if (d.ibis.includes(bird.id)) return; d.ibis.push(bird.id); this.tell({ t: 'got', k: 'ibis', n: d.ibis.length, of: world.ibis.length }); } else { if (this.all.taken[it.id] > now) return; this.all.taken[it.id] = now + RESPAWN; const g = it.k ? null : it.hall ? inHall() : inParcel(); if (it.k) d.inv.jetons = (d.inv.jetons ?? 0) + it.n; else gain(d.inv, g); this.tell({ t: 'taken', id: it.id, ms: RESPAWN }); this.tell({ t: 'got', k: it.k ?? 'colis', n: it.n, g }); } }
       else if (m.t === 'caisse') { const r = till(d, at && world.places.find(p => p.k === 'ezymart' && dist(p.p, at) < 14), now); if (!r) return; if (r.n) d.inv.jetons = Math.min(RICH, d.inv.jetons + r.n); this.tell(r); }
       else return; this.save(); this.mine();
     }
