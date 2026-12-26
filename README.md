@@ -70,6 +70,7 @@ Tests : `node tests/pace.mjs` (qualité automatique), `node tests/loin.cjs` (obj
 | `public/ombre.js`, `public/combines.js` | Prêteur et fausses fiches de paie : règles (partagées avec le serveur) et écrans |
 | `public/energie.js` | Énergie : ce qui fatigue, la jauge, commander à manger devant les vrais restos et cafés (montants dans `vie.js`) |
 | `public/minimap.js` | La carte : minicarte et grande carte du téléphone, icônes des lieux |
+| `public/boite.js` | Boîte noire : une erreur ne fige plus le jeu, le dernier plantage se lit dans Téléphone > Réglages, et ce que demandent les premiers tirs est préparé au chargement. Test : `node tests/tir.cjs` |
 | `public/telephone.js`, `public/lignes.js` | Téléphones et numéros : jusqu’à quatre par joueur, cartes SIM dans les EzyMart, 7-Eleven, hostels et chez Mickey, contacts, messages entre joueurs. Règles (partagées avec le serveur) et écrans. Tests : `node tests/telephone.mjs [adresse]`, `node tests/telephone.cjs` |
 | `public/four.js`, `public/reseau.js` | Deuxième téléphone, clients réguliers, four avec vendeurs et guetteurs. Règles et écrans |
 | `public/drogue.js`, `public/marche.js` | Marché noir : grossiste qui change de coin, revente aux passants, amendes. Règles et écrans |

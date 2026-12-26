@@ -1,0 +1,26 @@
+// The black box: when the game dies on somebody's phone, the next start says what it was doing. Also draws once, out of sight, what the first shots need, so that nothing has to be built in the middle of a gunfight.
+import { pool } from './impacts.js';
+const NOW = 'brisbane.boite', LAST = 'brisbane.panne', get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private browsing */ } };
+let s = null, city = null;
+const save = () => { if (s) put(NOW, s); };
+// something went wrong in one picture: remembered, and the game goes on
+export function oops(e) { const m = String(e?.stack ?? e).replace(/https?:\/\/[^\s)]*\//g, '').split('\n').slice(0, 3).join(' | ').slice(0, 260); console.error(e); if (!s) return; s.n = (s.n ?? 0) + 1; if (s.err !== m) { s.err = m; save(); } }
+export function start(c, canvas) {
+  city = c; const was = get(NOW); if (was && (was.gl || !was.fin && !was.bg)) put(LAST, was); s = { at: Date.now() };
+  const beat = () => { if (document.hidden) return; const P = city.play, i = city.renderer.info; Object.assign(s, { t: Date.now(), arme: P.mode === 'gun' ? P.kind : '', tir: P.shot === undefined ? null : Math.round(P.t - P.shot), geo: i.memory.geometries, tex: i.memory.textures, prog: i.programs.length, net: +city.sharp.ratio.toFixed(2), pol: city.police?.units?.length ?? 0, gens: P.fight.L.length, joueurs: city.online?.players?.size ?? 0, auto: city.me.car ?? '' }); save(); }; setInterval(beat, 3000);
+  canvas.addEventListener('webglcontextlost', () => { s.gl = 1; save(); }); canvas.addEventListener('webglcontextrestored', () => { if (!document.hidden) return; s.gl = 0; save(); });
+  addEventListener('pagehide', () => { s.fin = 1; save(); }); addEventListener('pageshow', () => { s.fin = 0; save(); }); document.addEventListener('visibilitychange', () => { s.bg = document.hidden ? 1 : 0; save(); }); addEventListener('error', e => e.error && oops(e.error)); addEventListener('unhandledrejection', e => oops(e.reason));
+}
+// the last time it stopped by itself: [title, details]
+export function panne() {
+  const q = get(LAST); if (!q) return null; const d = new Date(q.t ?? q.at), h = `${d.getDate()}/${d.getMonth() + 1} à ${d.getHours()} h ${String(d.getMinutes()).padStart(2, '0')}`;
+  return [`Dernier plantage : ${h}`, `${q.gl ? 'La puce graphique a lâché' : 'Le téléphone a coupé le jeu'} après ${Math.round(((q.t ?? q.at) - q.at) / 60e3)} min.${q.arme ? ` Arme : ${q.arme}, dernier tir ${q.tir} s avant.` : ''} Code ${[q.geo, q.tex, q.prog, q.net, q.pol, q.gens, q.joueurs, q.auto || '-'].join('/')}.${q.err ? ` Erreur (${q.n}) : ${q.err}` : ''}`];
+}
+export function warm(draw) {
+  const P = city.play, F = P.fx, { scene } = city, L = [], own = P.flash.parent, was = [P.trace, F.sparks, F.puffs[0], P.flash].map(o => [o, o.visible]), n0 = city.renderer.info.programs.length;
+  try {
+    for (const k of ['metal', 'glass', 'brick', 'stone', 'tar']) F.set(k); for (const [o] of was) o.visible = true; scene.add(P.flash); L.push(pool(), ...(city.police?.models?.() ?? [])); for (const o of L) { scene.add(o); o.position.set(city.me.x, city.me.y - 60, city.me.z); o.traverse(m => { m.userData.cull = m.frustumCulled; m.frustumCulled = false; }); }
+    const cull = P.flash.frustumCulled; P.flash.frustumCulled = false; draw(); P.flash.frustumCulled = cull;
+  } catch (e) { oops(e); } finally { for (const [o, v] of was) o.visible = v; P.flash.removeFromParent(); own?.add(P.flash); for (const o of L) { o.removeFromParent(); o.free?.(); } }
+  return city.renderer.info.programs.length - n0;
+}
