@@ -10,7 +10,7 @@ import { work } from '../public/travail.js';
 import { race } from '../public/epreuves.js';
 import { PERSOS, has, owns, till } from '../public/persos.js';
 import { Table21, tableAt } from '../public/table21.js';
-import { cleanLook } from '../public/look.js';
+import { shop, wear } from '../public/mode.js';
 import { v as VERSION } from '../dist/version.json';
 
 const MAX_ONLINE = 24, MAX_PLAYERS = 500, MAX_HIDEOUTS = 3, NEAR = 6, PICK = 6, RESPAWN = 10 * 60e3, DROPLIFE = 5 * 60e3;
@@ -111,13 +111,14 @@ export class World extends DurableObject {
     if (m.t === 'dope') { const r = dope(o.data.inv, m, o.p && !o.p[5] ? [o.p[0], o.p[2]] : null, now); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'gang') return this.gang(o, m, now);
     if (m.t === 'course') { const r = race(o.data, m, now, courses.find(c => c.id === m.id)?.len); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
+    if (m.t === 'shop') { const at = o.p && [o.p[0], o.p[2]], r = shop(o.data.inv, o.data.who, m, close(world.places, at)); if (r.ok) { this.save(o); if (m.do === 'auto' || m.do === 'reprise') this.tellMine(o); } return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'job') { const at = o.p && [o.p[0], o.p[2]], r = work(o.data, m, now, at, around(world.places, at)); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'play') { const g = String(m.g), r = play(g, o.data.play?.[g] ?? null, m.a, this.money(o)); if (!r.why && (r.delta || m.a.do !== 'look')) { this.gain(o, r.delta); (o.data.play ??= {})[g] = r.state; this.save(o); } return this.send(ws, { t: 'cash', r: m.r, ok: !r.why, why: r.why, v: r.view, m: this.money(o) }); }
     if (m.t === 'caisse') { const at = o.p && [o.p[0], o.p[2]], r = till(o.data, at && world.places.find(p => p.k === 'ezymart' && dist(p.p, at) < 14), now); if (!r) return; if (r.n) this.gain(o, r.n); this.save(o); this.send(ws, r); return this.send(ws, this.mine(o)); }
     if (m.t === 'pick') return this.pick(o, String(m.id), now);
     if (m.t === 'hide') return this.hide(o, m);
     if (m.t === 'unhide') { o.data.hide = o.data.hide.filter(h => h.id !== m.id); this.save(o); this.send(ws, this.mine(o)); for (const q of this.live.values()) if (q.data.keys.includes(`h:${id}:${m.id}`)) this.send(q.ws, this.mine(q)); return; }
-    if (m.t === 'look') { o.name = text(m.name, 16) || o.name; o.data.look = cleanLook(m.look); this.save(o); this.send(ws, this.mine(o)); return this.all({ t: 'in', o: this.card(o) }, id); }
+    if (m.t === 'look') { o.name = text(m.name, 16) || o.name; o.data.look = wear(m.look, o.data.inv); this.save(o); this.send(ws, this.mine(o)); return this.all({ t: 'in', o: this.card(o) }, id); }
     if (m.t === 'who') return this.become(o, m.who);
     // what I am up to: where, and whether friends may call me
     if (m.t === 'st') { o.st = { at: text(m.at, 24), busy: m.busy === true, away: m.away === true }; this.note(o); return this.all({ t: 'st', i: id, s: o.st }, id); }
@@ -144,7 +145,7 @@ export class World extends DurableObject {
       if (this.sql.exec('SELECT COUNT(*) n FROM players').one().n >= MAX_PLAYERS) return this.send(ws, { t: 'no', why: 'full' });
       const who = CAST.includes(m.who) ? m.who : null; if (who && !this.claim(who)) { this.send(ws, { t: 'cast', c: this.cast(m.code) }); return this.send(ws, { t: 'no', why: 'taken' }); }
       token = secret(20); const th = await digest(token); row = { id: secret(5) };
-      this.sql.exec('INSERT INTO players VALUES (?, ?, ?, ?, ?)', row.id, th, name, JSON.stringify({ role: roleOf(who), who, born: Date.now(), look: cleanLook(m.look), hide: [], keys: [], inv: { jetons: START }, ibis: [], pos: null }), Date.now());
+      this.sql.exec('INSERT INTO players VALUES (?, ?, ?, ?, ?)', row.id, th, name, JSON.stringify({ role: roleOf(who), who, born: Date.now(), look: wear(m.look), hide: [], keys: [], inv: { jetons: START }, ibis: [], pos: null }), Date.now());
     }
     { const who = this.load(row.id).data.who, h = who && this.holder(who); if (h && h !== row.id) { this.send(ws, { t: 'cast', c: this.cast(m.code) }); return this.send(ws, { t: 'no', why: 'taken' }); } }
     const old = this.live.get(row.id); if (!old && this.live.size >= MAX_ONLINE) return this.send(ws, { t: 'no', why: 'full' });

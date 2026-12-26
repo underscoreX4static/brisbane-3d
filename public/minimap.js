@@ -22,8 +22,8 @@ export const KIND = {
   chantier: ['#eab308', '#15181b', 'Chantier', 'M4 16a8 8 0 0 1 16 0zM2.500 18.500h19M10 8.500V13M14 8.500V13'],
   bus: ['#14a38b', '#fff', 'Car pour les fermes', 'M5 5h14v12H5zM5 11.500h14M8 17v2.500M16 17v2.500M8.500 14.300h.1M15.500 14.300h.1'],
 };
-KIND.depot = ['#8b5cf6', '#fff', 'Le Dépôt', KIND.mickey[3]];
-const shapes = new Map(), shapeOf = d => shapes.get(d) ?? shapes.set(d, new Path2D(d)).get(d), RANK = ['armurerie', 'banque', 'hopital', 'planque', 'mickey', 'depot', 'bijou', 'police', 'hertz', 'parking', 'ezymart', 'hostel', 'cercle', 'cafe', 'chantier', 'bus'];
+KIND.mode = ['#0ea5b7', '#fff', 'Vêtements et baskets', 'M8.500 4 3 7l2 4 2-1v10h10V10l2 1 2-4-5.500-3c-.7 1.500-2 2.200-3.500 2.200S9.200 5.500 8.500 4z', 1]; KIND.auto = ['#f97316', '#fff', 'Vendeur de voitures', 'M3.500 17v-4l2-5.500h13l2 5.500v4zM3.500 13h17M7 17v2M17 17v2']; KIND.salon = ['#d6409f', '#fff', 'Salon', 'M12 20s-7.500-4.700-7.500-10A4.300 4.300 0 0 1 12 7.300 4.300 4.300 0 0 1 19.500 10c0 5.300-7.500 10-7.500 10z', 1]; KIND.depot = ['#8b5cf6', '#fff', 'Le Dépôt', KIND.mickey[3]];
+const shapes = new Map(), shapeOf = d => shapes.get(d) ?? shapes.set(d, new Path2D(d)).get(d), RANK = ['armurerie', 'banque', 'hopital', 'planque', 'mickey', 'depot', 'bijou', 'police', 'hertz', 'parking', 'auto', 'mode', 'ezymart', 'salon', 'hostel', 'cercle', 'cafe', 'chantier', 'bus'];
 
 export class Town {
   constructor(D, ways) {
