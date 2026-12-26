@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
-<title>Brisbane en 3D</title>
-<meta name="claude:search" content="Jeu en ville 3D autour de Felix Street, dans le centre de Brisbane. On choisit un des trois personnages, on marche, on conduit, on entre dans un parking souterrain, des cercles de jeu avec blackjack et roulette en jetons fictifs, et des planques où l'on change de visage et de tenue. Trajets automatiques en vitesse normale ou triple, circulation avec feux, jour, soir et nuit. Ambiance GTA-like, alternative ludique à une carte.">
+<title>Working Holiday Maker: Brisbane Edition</title>
+<meta name="claude:search" content="Working Holiday Maker, Brisbane Edition : un jeu en ville 3D dans le centre de Brisbane, en Australie, avec ses hostels de backpackers. On choisit un des trois personnages, on marche, on conduit, on entre dans un parking souterrain, des cercles de jeu avec blackjack et roulette en jetons fictifs, et des planques où l'on change de visage et de tenue. Trajets automatiques en vitesse normale ou triple, circulation avec feux, jour, soir et nuit. Ambiance GTA-like, alternative ludique à une carte.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <script>
 // a file that will not load (an update going online right now, a weak signal): start again once by itself, only before the game has started, then offer a button
@@ -14,7 +14,7 @@ addEventListener('error', e => { if (/^(SCRIPT|LINK)$/.test(e.target?.tagName) &
 <div id="labels"></div>
 <header>
   <button id="find"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Où veux-tu aller ?</span></button>
-  <p id="where">Felix Street</p>
+  <p id="where">Felix Street</p><p id="heure" hidden></p>
 </header>
 <nav aria-label="Affichage">
   <button id="drive"><svg viewBox="0 0 24 24"><path d="M3 16v-3l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v3M3 16h18M5 16v2.500M19 16v2.500M4 12h16"/></svg><span>Conduire</span></button>
@@ -40,6 +40,7 @@ addEventListener('error', e => { if (/^(SCRIPT|LINK)$/.test(e.target?.tagName) &
   <label>Accélération automatique<input type="checkbox" data-set="gazauto"></label>
   <label>Tourner avec deux flèches<input type="checkbox" data-set="btn"></label>
   <label>Volume du son<input type="range" min="0" max="1.6" step=".1" data-set="vol"></label>
+  <label>Heure du jour<select data-set="heure"><option value="1">Le temps passe (un jour en 24 min)</option><option value="2">Heure réelle de Brisbane</option><option value="0">Fixe, avec le bouton du ciel</option></select></label>
   <label>Graphismes<select data-set="graph"><option value="1">Automatique</option><option value="2">Réalistes</option><option value="0">Légers</option></select></label>
   <label>Afficher la fluidité<input type="checkbox" data-set="fps"></label>
   <button id="shut">Fermer</button></dialog>
@@ -56,6 +57,6 @@ addEventListener('error', e => { if (/^(SCRIPT|LINK)$/.test(e.target?.tagName) &
   <ul id="list"></ul>
 </dialog>
 <footer><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>, <a href="https://overturemaps.org">Overture Maps</a>, Foursquare, Brisbane City Council, State of Queensland (relief, adresses, CC BY 4.0). Façades en partie imaginées. <a href="credits.html">Crédits</a></footer>
-<div id="load"><h1>Brisbane en 3D</h1><p id="msg">Chargement du quartier de Felix Street</p><p id="fiction">Les rues sont vraies, l’histoire est inventée. Personnages, commerçants et parties cachées sont de la fiction, sans lien avec de vraies personnes.</p></div>
+<div id="load"><h1>Working Holiday Maker<small>Brisbane Edition</small></h1><p id="msg">Chargement du quartier de Felix Street</p><p id="fiction">Les rues sont vraies, l’histoire est inventée. Personnages, commerçants et parties cachées sont de la fiction, sans lien avec de vraies personnes.</p></div>
 <script type="module" src="main.js"></script>
 </body></html>

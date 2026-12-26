@@ -64,9 +64,24 @@ export function makeHero(look = {}, detail = 1) {
   root.userData.hero = true; root.J = S.J; root.pose(0, 0, 0); return root;
 }
 // the same movements, stored for the crowd
+// what people do when they stand about, and how those who live outside lie, sit and walk
+function gesture(S, kind, t) {
+  const p = t * 2 * PI, { hips, spine, chest, head, J } = S, R = J[-1], L = J[1], still = () => stance(S, { ph: 0, mv: 0, run: 0, T: p / .45 });
+  if (kind === 'phone') { still(); R.sh.rotation.set(-.62, .12, .10); R.el.rotation.set(-1.62 + .03 * sin(p * 3), 0, .35); L.sh.rotation.set(-.50, -.10, -.06); L.el.rotation.set(-1.45, 0, -.55); head.rotation.set(.46 + .03 * sin(p), .06, 0); chest.rotation.x += .08; return true; }
+  if (kind === 'talk') { still(); R.sh.rotation.set(-.35 - .28 * sin(p), .1, -.10 - .10 * sin(p * 2)); R.el.rotation.set(-1.15 + .40 * sin(p * 2 + 1), 0, .25); L.sh.rotation.set(-.12 - .22 * max(0, sin(p + 2)), 0, .10); L.el.rotation.set(-.45 - .55 * max(0, sin(p + 2)), 0, -.2); head.rotation.set(.04 + .07 * sin(p * 2), .22 * sin(p), .05 * sin(p)); chest.rotation.y = .08 * sin(p); return true; }
+  if (kind === 'coffee') { still(); const k = max(0, sin(p)) ** 3; R.sh.rotation.set(-.42 - .45 * k, .15, .08); R.el.rotation.set(-1.35 - .72 * k, 0, .30 * (1 - k)); head.rotation.set(-.12 * k + .05, .12 * sin(p + 2) * (1 - k), 0); L.sh.rotation.set(.05, 0, .16); L.el.rotation.set(-.62, 0, -.5); return true; }
+  if (kind === 'wait') { still(); for (const [j, s] of [[R, -1], [L, 1]]) { j.sh.rotation.set(-.55, 0, s * .05); j.el.rotation.set(-1.42, 0, -s * 1.12); } head.rotation.set(.02, .5 * sin(p), 0); hips.position.x += .02 * sin(p); return true; }
+  if (kind === 'slumpstand') { still(); spine.rotation.x = .30 + .05 * sin(p); chest.rotation.x = .28; head.rotation.set(.42 + .06 * sin(p), .1, 0); for (const j of [R, L]) { j.sh.rotation.x = -.50; j.el.rotation.x = -.22 + .05 * sin(p); } return true; }
+  if (kind === 'stagger') { stance(S, { ph: p, mv: .8, run: 0 }); hips.rotation.z += .10 * sin(p * .999 + 1); spine.rotation.x = .20; chest.rotation.set(.12, .10 * sin(p), -.12 * sin(p)); head.rotation.set(.22, .25 * sin(p + 1), .12 * sin(p)); return true; }
+  if (kind === 'beg') { still(); R.sh.rotation.set(-.88 + .04 * sin(p), 0, .05); R.el.rotation.set(-.62, 0, .1); L.sh.rotation.set(-.2, 0, .05); L.el.rotation.set(-1.0, 0, -.7); spine.rotation.x = .14; head.rotation.set(-.02, .08 * sin(p), .14); return true; }
+  if (kind === 'rage') { still(); const k = sin(p * 2); R.sh.rotation.set(-1.15 - .30 * k, 0, -.18); R.el.rotation.set(-.55 + .35 * k, 0, 0); L.sh.rotation.set(-.55 + .35 * k, 0, .45); L.el.rotation.set(-.75, 0, 0); spine.rotation.x = .16 + .06 * k; head.rotation.set(-.08, .10 * sin(p), .06 * k); return true; }
+  if (kind === 'lie') { still(); hips.position.set(0, .15, .05); hips.rotation.set(-1.50, 0, 0); spine.rotation.set(.05 + .02 * sin(p), 0, 0); chest.rotation.set(.04 + .02 * sin(p), 0, 0); head.rotation.set(.12, .55, 0); L.hp.rotation.set(-.62, .1, .12); L.kn.rotation.x = 1.15; R.hp.rotation.set(-.06, 0, -.08); R.kn.rotation.x = .10; for (const j of [L, R]) j.an.rotation.set(.45, 0, 0); R.sh.rotation.set(-.10, 0, -.30); R.el.rotation.set(-.35, 0, .2); L.sh.rotation.set(-.35, 0, .10); L.el.rotation.set(-1.35, 0, -.95); return true; }
+  if (kind === 'slump') { still(); hips.position.set(0, .15, -.22); hips.rotation.set(-.16, 0, 0); spine.rotation.set(.22 + .02 * sin(p), 0, .04); chest.rotation.set(.18, 0, 0); head.rotation.set(.48 + .05 * sin(p), .15, .10); R.hp.rotation.set(-1.42, 0, -.12); R.kn.rotation.x = .10; L.hp.rotation.set(-2.05, 0, .10); L.kn.rotation.x = 1.75; for (const j of [L, R]) j.an.rotation.set(.1, 0, 0); R.sh.rotation.set(-.35, 0, -.12); R.el.rotation.set(-.55, 0, .4); L.sh.rotation.set(-.95, 0, .10); L.el.rotation.set(-.70, 0, -.4); return true; }
+  return false;
+}
 export function crowdPoses() {
   const root = new THREE.Group(), S = skeleton(root); root.updateMatrixWorld(true); const rest = S.list.map(b => b.matrixWorld.clone().invert());
-  return bakeWalk((kind, t) => { if (kind === 'sit') { seated(S, false, 0); S.hips.position.y = .56; S.hips.rotation.x = -.12; } else stance(S, kind === 'idle' ? { ph: 0, mv: 0, run: 0, T: t * 2 * PI / .45 } : { ph: t * 2 * PI, mv: 1, run: kind === 'run' ? .75 : 0 }); root.updateMatrixWorld(true); return S.list.map((b, i) => b.matrixWorld.clone().multiply(rest[i])); });
+  return bakeWalk((kind, t) => { if (kind === 'sit') { seated(S, false, 0); S.hips.position.y = .56; S.hips.rotation.x = -.12; } else if (!gesture(S, kind, t)) stance(S, kind === 'idle' ? { ph: 0, mv: 0, run: 0, T: t * 2 * PI / .45 } : { ph: t * 2 * PI, mv: 1, run: kind === 'run' ? .75 : 0 }); root.updateMatrixWorld(true); return S.list.map((b, i) => b.matrixWorld.clone().multiply(rest[i])); });
 }
 
 /* ---------- film cameras: each shot sees the subject, or it is not used ---------- */

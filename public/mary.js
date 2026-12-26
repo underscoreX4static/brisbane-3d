@@ -33,10 +33,8 @@ function skyDeck({ mesh }) {
 }
 const glassy = () => new THREE.MeshLambertMaterial({ vertexColors: true, transparent: true, opacity: .35, side: THREE.DoubleSide, depthWrite: false });
 
-export function buildMary({ scene, D, mesh }) {
-  const { begin, wall, cap, flush } = maker({ scene, mesh });
-  // a front seen as a sheet of masonry with real openings: s along the wall, y above the footpath
-  function front(w, G) {
+// a front seen as a sheet of masonry with real openings: s along the wall, y above the footpath
+export function front(w, G) {
     const mir = Math.sign(w.n[1] * (w.at(1, 0)[0] - w.at(0, 0)[0]) - w.n[0] * (w.at(1, 0)[1] - w.at(0, 0)[1])) || 1, F = {
       L: w.L, box: (m, a, b, y0, y1, o0, o1, c, br) => w.box(br ? 'brick' : m, a, b, y0 + G, y1 + G, o0, o1, c), geo: (m, g, s, y, o, c) => w.geo(m, g, s, y + G, o, c), pane: (m, a, b, y0, y1, o, c) => w.pane(m, a, b, y0 + G, y1 + G, o, c), pic: (m, s, y, o, a, b) => w.pic(m, s, y + G, o, a, b),
       // opening: { s, y, w, h, arch } where arch is the rise of the curved head (w / 2 = half circle)
@@ -61,6 +59,8 @@ export function buildMary({ scene, D, mesh }) {
       name: (t, s, y, wd, h, c, k, o) => F.pic(signMat(tex(round(wd * 90), round(h * 90), (x, W, H) => { x.fillStyle = c; x.fillRect(0, 0, W, H); x.fillStyle = k; x.font = `600 ${H * .62}px Georgia,serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, W / 2, H * .54, W * .94); })), s, y, o, wd, h),
     }; return F;
   }
+export function buildMary({ scene, D, mesh }) {
+  const { begin, wall, cap, flush } = maker({ scene, mesh });
   const area2 = p => { let a = 0; for (let i = 0; i < p.length; i += 2) { const j = (i + 2) % p.length; a += p[i] * p[j + 1] - p[j] * p[i + 1]; } return a; };
   // sides: the walls that face a street get `f(front, i)`, the others plain masonry. The roof sits at H.
   function house(key, H, side, roof, fronts, ridge = 0, twin = 1) {
