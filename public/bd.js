@@ -39,7 +39,7 @@ function shape(L, name, x, y, z, nx, ny, nz, arm, out) {
     const k = exp(-(((y - 1.638) / .022) ** 2)) * exp(-((x / .020) ** 2)) * ss(.095, .112, z); z += k * n * .024; x *= 1 + k * n * .30; if (/sourcil/.test(name)) { const b = (L.sourcils - .5) * .005; y += ny * b * 2; z += nz * b; }
     out[0] = x; out[1] = y; out[2] = z; return;
   }
-  const push = arm ? .013 * f + .010 * c : .024 * f + .004 * c, wide = .055 * c * ss(1.15, 1.36, y) + .010 * f;
+  const push = (arm ? .013 * f + .010 * c : .024 * f + .004 * c) - (L.bain && /:h\./.test(name) ? .0125 : 0), wide = .055 * c * ss(1.15, 1.36, y) + .010 * f;
   if (arm) { x += s * (wide + .004 * f) * arm; x += nx * push; z += nz * push; } else { x += s * min(1, abs(x) / .15) * wide * ss(.98, 1.10, y); x += nx * push; y += ny * push * .3; z += nz * push; const b = exp(-(((y - 1.03) / .105) ** 2)) * max(0, nz) * ss(.02, .07, z); z += .115 * max(-.10, f) * b; }
   out[0] = x; out[1] = y; out[2] = z;
 }
@@ -50,14 +50,17 @@ function join(names, pal, L, slot) {
     const [a, c, b, r, parts] = q; for (let i = 0; i < c; i++) {
       const u = (a + i) * 3, v = (at + i) * 3; let arm = 0; for (let j = 0; j < 3; j++) { J[(at + i) * 4 + j] = S.B[u + j]; W[(at + i) * 4 + j] = S.W[u + j]; if (S.B[u + j] >= 4 && S.B[u + j] <= 7) arm += S.W[u + j]; N[v + j] = S.N[u + j]; }
       if (L) { shape(L, list[e], S.P[u], S.P[u + 1], S.P[u + 2], S.N[u], S.N[u + 1], S.N[u + 2], arm, out); P[v] = out[0]; P[v + 1] = out[1]; P[v + 2] = out[2]; } else { P[v] = S.P[u]; P[v + 1] = S.P[u + 1]; P[v + 2] = S.P[u + 2]; }
-      const t = slot ? slot(S.K[a + i], P[v + 1]) : pal[S.K[a + i]]; C[v] = t.r * S.C[u]; C[v + 1] = t.g * S.C[u + 1]; C[v + 2] = t.b * S.C[u + 2];
+      const t = slot ? slot(S.K[a + i], P[v + 1], arm) : pal[S.K[a + i]]; C[v] = t.r * S.C[u]; C[v + 1] = t.g * S.C[u + 1]; C[v + 2] = t.b * S.C[u + 2];
     }
     for (let i = 0; i < r; i++) I[w + i] = S.I[b + i] + at; let z = 0; for (const [l, on] of parts) { if (on) for (let i = 0; i < l; i++) ink.push(I[w + z + i]); z += l; } at += c; w += r;
   });
   const g = new THREE.BufferGeometry(), A = (k, v, s) => g.setAttribute(k, new THREE.BufferAttribute(v, s)); A('position', P, 3); A('normal', N, 3); A('color', C, 3); A('skinIndex', J, 4); A('skinWeight', W, 4); g.setIndex(new THREE.BufferAttribute(I, 1)); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, .9, 0), 1.7);
   const line = new THREE.BufferGeometry(); for (const k of ['position', 'normal', 'skinIndex', 'skinWeight']) line.setAttribute(k, g.attributes[k]); line.setIndex(new THREE.BufferAttribute(new Uint16Array(ink), 1)); line.boundingSphere = g.boundingSphere; return { g, line, L };
 }
-export function person(look) { const { L, l } = choose(look), r = join(l, colours(L, look.fem), L); r.scale = .94 + L.taille * .12; return r; }
+// in swimwear: the shirt is drawn in to the body and takes the colour of the skin. bain: trunks, or a one-piece with fem
+export function person(look) {
+  if (look.bain) { const k = look.peau || look.skin || SKINS[1]; look = { ...look, ...(look.fem ? { short: 1, shorts: 1, skirt: 0 } : { short: 1, shorts: 1, haut: 1, bas: 2, pieds: 0 }), jean: look.bain === 1 ? '#12a5b4' : look.bain, jacket: look.fem ? look.bain : k, shoe: k, shoe2: k }; }
+  const { L, l } = choose(look), pal = colours(L, look.fem); if (look.bain) L.bain = 1; const suit = look.bain && ((k, y, arm) => k === 2 ? look.fem && arm < .30 && y < 1.415 ? pal[2] : pal[0] : k === 6 || k === 7 || k === 8 && y < .1 ? pal[0] : pal[k]), r = join(l, pal, L, suit); r.scale = .94 + L.taille * .12; return r; }
 // the light body of the passers-by, for people who only fill a room
 export function extra(look) {
   const fem = look.fem ? 1 : 0, has = [0, look.long, look.bag, look.skirt, look.hat, look.bun, look.curls, look.beard], c = [look.skin || SKINS[1], look.hair || '#2a1f18', look.jacket || '#2b3440', look.jean || '#414956', look.shoe || '#d8d4ca', '#fff'].map(col); c[6] = c[2]; c[7] = c[3];

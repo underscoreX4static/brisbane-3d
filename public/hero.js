@@ -60,7 +60,7 @@ export function makeHero(look = {}) {
   };
   // behind a table or a bar, hands in front
   root.deal = (T = 0) => { root.pose(.016, 0, 0, 0, T); for (const s of [-1, 1]) { S.J[s].sh.rotation.set(-.62, 0, s * .10); S.J[s].el.rotation.set(-.97, 0, -s * .32); } };
-  root.userData.hero = true; root.J = S.J; root.pose(0, 0, 0); return root;
+  root.userData.hero = true; root.J = S.J; root.bones = S; root.pose(0, 0, 0); return root;
 }
 // the same movements, stored for the crowd
 // what people do when they stand about, and how those who live outside lie, sit and walk
