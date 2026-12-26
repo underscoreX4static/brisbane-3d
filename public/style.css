@@ -138,3 +138,4 @@ body:not(.btnsteer) #arrows,body:not(.car) #arrows{display:none!important}.btnst
 .legend{position:absolute;left:0;right:0;bottom:0;display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:linear-gradient(#11161a00,#11161ae0 40%);scrollbar-width:none}.legend::-webkit-scrollbar{display:none}.legend button{flex:none;display:flex;align-items:center;gap:7px;min-height:40px;padding:0 12px 0 6px;border-radius:20px;background:#11161ad9;color:#fff;font-size:13px;font-weight:600;box-shadow:none}.legend i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;flex:none}.legend svg{width:18px;height:18px;margin:0}
 @media(max-height:520px){#tip{max-width:calc(100vw - 372px)}}
 @media(max-width:759px) and (min-height:521px){.car #heure{display:none}}
+@media(max-width:759px) and (min-height:521px){body:not(.inroom) #heure{translate:0 10px}}

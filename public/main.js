@@ -357,7 +357,7 @@ function jump() { if (!me.car && !view.sky && me.jy <= 0) { me.vy = 4.3; me.jy =
 function rescue(dt) { me.jam = !view.sky && !route.auto && me.y - groundY(me.x, me.z) < 1.5 && solidAt(me.x, me.z) ? (me.jam || 0) + dt : 0; if (me.jam < .25) return; me.jam = 0; const n = nearest(me.x, me.z, 90, w => w.t !== 'd' && w.net && !solidAt(w.p[0], w.p[1])) || nearest(me.x, me.z, 300, w => w.t !== 'd' && CAR.has(w.c)); if (!n) return; glide(); me.x = n.x; me.z = n.z; if (solidAt(n.x, n.z)) { me.x = n.w.p[0]; me.z = n.w.p[1]; } me.vx = me.vz = 0; me.y = me.ty = groundY(me.x, me.z) + PAVE; }
 function walk(dt) {
   if (me.car) return driving(dt); rescue(dt);
-  const f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - stick.y, s = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0) + stick.x, l = hypot(f, s), run = me.run || keys.ShiftLeft || keys.ShiftRight;
+  const f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - stick.y, s = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0) + stick.x, l = hypot(f, s), run = (me.run || keys.ShiftLeft || keys.ShiftRight) && !window.city?.energy?.low;
   const turn = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0); me.yaw -= turn * dt * 1.9; let sp = 0;
   if (l > .08) { if (route.auto) setAuto(false); sp = view.sky ? 9 : me.ride ? 2 + 8 * min(1, l) : run ? 7.4 : l > .93 ? 4.4 : .8 + l * 2.4; }
   if (play.fight.ko) sp = 0; else if (play.fight.act || play.fight.guard > .5) sp = min(sp, 1.4); const ux = l ? (-sin(me.yaw) * f + cos(me.yaw) * s) / l * sp : 0, uz = l ? (-cos(me.yaw) * f - sin(me.yaw) * s) / l * sp : 0, a = min(1, dt * (me.jy > 0 ? 1.5 : sp ? 8 : 11)); me.vx += (ux - me.vx) * a; me.vz += (uz - me.vz) * a;

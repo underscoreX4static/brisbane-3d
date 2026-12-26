@@ -1,5 +1,6 @@
 // Shops: clothes and trainers kept in the wardrobe, second-hand and prestige cars, and the massage parlour. Prices and rules, shared by the game, the server and solo.js. Play money only.
 import { spend } from './trade.js';
+import { rest } from './vie.js';
 import { owns } from './persos.js';
 import { BASIC, cleanLook } from './look.js';
 // slot: the part of the look it fills; v: the cut (look.js), then its two colours
@@ -22,6 +23,6 @@ export function shop(inv, who, m, near) {
   if (m.do === 'auto') { const s = DEALERS[at('auto')]; if (!s) return no('far'); if (!Object.hasOwn(s.L, id)) return no('none'); if (owns(who, id, inv)) return no('have'); if (!spend(inv, s.L[id])) return no('money'); (inv.autos ??= []).push(id); return { ok: true, n: s.L[id] }; }
   // a dealer takes back the cars one has bought, never those a character came with
   if (m.do === 'reprise') { const s = DEALERS[at('auto')]; if (!s) return no('far'); if (!Object.hasOwn(s.L, id) || !inv.autos?.includes(id)) return no('none'); inv.autos = inv.autos.filter(k => k !== id); const n = Math.round(s.L[id] * s.back); inv.banque = Math.min(1e9, (inv.banque ?? 0) + n); return { ok: true, n }; }
-  if (m.do === 'salon') { if (!near.some(p => p.k === 'salon')) return no('far'); if (!spend(inv, SALON)) return no('money'); if (inv.vie) inv.vie.fat = 0; return { ok: true, n: SALON }; }
+  if (m.do === 'salon') { if (!near.some(p => p.k === 'salon')) return no('far'); if (!spend(inv, SALON)) return no('money'); rest(inv); return { ok: true, n: SALON }; }
   return no('none');
 }

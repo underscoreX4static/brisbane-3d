@@ -3,7 +3,7 @@ import { DurableObject } from 'cloudflare:workers';
 import world from '../public/world.json';
 import { RICH, START, play, pockets } from '../public/rules.js';
 import { HOSPITAL, dopeFine, around, bill, collect, deal, fine, gain, hasMoney, inHall, inPocket, inParcel, openAccount, pieces, spend, strip } from '../public/trade.js';
-import { begin, close, live, pass, usable } from '../public/vie.js';
+import { begin, close, live, pass, rest, usable } from '../public/vie.js';
 import { shade } from '../public/ombre.js';
 import { dope } from '../public/drogue.js';
 import courses from '../public/courses.json';
@@ -101,6 +101,7 @@ export class World extends DurableObject {
     if (m.t === 'deal') { const r = deal(o.data.inv, m, around(world.places, o.p && [o.p[0], o.p[2]])); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     // knocked out: by a player, everything you carry falls to the ground, for whoever picks it up first; then the hospital sends its bill
     if (m.t === 'ko') {
+      rest(o.data.inv, 50);
       if (now - (o.koed ?? 0) < 5000) return this.send(ws, { t: 'cash', r: m.r, ok: true, n: 0, m: this.money(o), inv: o.data.inv }); o.koed = now; const by = o.hitBy && now - o.hitBy.at < 20e3 ? this.live.get(o.hitBy.id) : null, q = by ? strip(o.data.inv) : null, k = q ? pieces(q.sac) : 0; o.hitBy = null; const bill_ = bill(o.data.inv, HOSPITAL); this.save(o);
       if (q && (q.n || k) && o.p) { const e = { id: 'd' + secret(6), p: [o.p[0], o.p[1], o.p[2]], n: q.n, k }; this.sql.exec('INSERT INTO loot VALUES (?, ?, ?, ?, ?, ?, ?)', e.id, ...e.p, q.n, JSON.stringify(q.sac), now + DROPLIFE); this.all({ t: 'drop', ...e, of: o.name }); } if (by) this.send(by.ws, { t: 'down', name: o.name, n: q.n, k });
       return this.send(ws, { t: 'cash', r: m.r, ok: true, n: q?.n ?? 0, k, bill: bill_, by: by?.name, m: this.money(o), inv: o.data.inv });
@@ -108,7 +109,7 @@ export class World extends DurableObject {
     // arrested: a fine and the stolen goods; searched: only the goods
     if (m.t === 'flics') { if (now - (o.held ?? 0) < 3000 || !['bust', 'search'].includes(m.do)) return this.send(ws, { t: 'cash', r: m.r, ok: false, m: this.money(o) }); o.held = now; const k = pieces(o.data.inv.sac), n = m.do === 'bust' ? bill(o.data.inv, fine(m.level, m.calm === true) + dopeFine(o.data.inv.sac)) : bill(o.data.inv, dopeFine(o.data.inv.sac)); o.data.inv.sac = {}; this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: true, n, k, m: this.money(o), inv: o.data.inv }); }
     // rent, bills, bed, jobs, farm, visa: vie.js knows the rules
-    if (m.t === 'vie') { const at = o.p && [o.p[0], o.p[2]], r = live(o.data.inv, o.data.who, m, close(world.places, at), world.places, at, now); if (r.ok && m.do !== 'tick') this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
+    if (m.t === 'vie') { const at = o.p && [o.p[0], o.p[2]], r = live(o.data.inv, o.data.who, m, close(world.places, at), world.places, at, now); if (r.ok && (m.do !== 'tick' || r.keep)) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'dope') { const r = dope(o.data.inv, m, o.p && !o.p[5] ? [o.p[0], o.p[2]] : null, now); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'gang') return this.gang(o, m, now);
     if (m.t === 'course') { const r = race(o.data, m, now, courses.find(c => c.id === m.id)?.len); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
