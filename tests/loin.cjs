@@ -3,7 +3,7 @@ const { chromium } = require('playwright'), assert = require('assert/strict'), {
 (async () => {
   const { url, close } = await serve(), b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), c = await b.newContext({ viewport: { width: 844, height: 390 }, screen: { width: 844, height: 390 }, hasTouch: true, isMobile: true, deviceScaleFactor: 3 }), p = await c.newPage(), bad = []; p.on('pageerror', e => bad.push(e.stack)); await local(p); await p.addInitScript(() => { window.__still = window.__essai = true; });
   await p.goto(url); await p.waitForFunction(() => window.city?.online && window.city.many && window.city.fleet?.stand && document.querySelector('#persos[open]'), null, { timeout: 120000 }); await p.click('[data-who=chauffeur]'); await p.waitForTimeout(2500);
-  const js = (f, x) => p.evaluate(f, x), names = await js(() => { document.getElementById('load')?.remove(); city.set.heure = 0; city.setLook('jour'); return city.many.L.map(q => [q.o.geometry.attributes.position.count / 3, q.o.instanceMatrix.count, ...q.D.slice(1).map(m => m.geometry.index.count / 3)]); });
+  const js = (f, x) => p.evaluate(f, x), names = await js(() => { document.getElementById('load')?.remove(); city.set.heure = 0; city.setLook('jour'); return city.many.L.map(q => [q.o.geometry.attributes.position.count / 3, q.o.instanceMatrix.count, ...q.D.slice(1).map(m => (m.geometry.index ?? m.geometry.attributes.position).count / 3)]); });
   console.log('copies, triangles then far shapes:', JSON.stringify(names)); assert.ok(names.length > 8);
   // the same picture drawn both ways: everything in full, then sorted
   const R = await js(async () => {
