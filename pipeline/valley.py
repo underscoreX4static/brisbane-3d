@@ -140,7 +140,7 @@ for r in [r for r in recs if r['t']=='b' and 'fait' not in r]:
     q=[uv(*r['p'][i:i+2]) for i in range(0,8,2)]; mu,mv=sum(p[0] for p in q)/4,sum(p[1] for p in q)/4
     if MET[0]-1<mu<MET[2]+1 and MET[1]<mv<MET[3]: recs.remove(r)
 done=[d for d in done if not(MET[0]-1<(d[0]+d[2])/2<MET[2]+1 and MET[1]<(d[1]+d[3])/2<MET[3])]+[MET]
-recs.append({'t':'b','y':16.5,'s':12,'c':'nightclub','fait':1,'n':'The MET','p':flat([xz(*q) for q in ((MET[0],MET[1]),(MET[2],MET[1]),(MET[2],MET[3]),(MET[0],MET[3]))],r2)})
+recs.append({'t':'b','y':10.6,'s':12,'c':'nightclub','fait':1,'n':'The MET','p':flat([xz(*q) for q in ((MET[0],MET[1]),(MET[2],MET[1]),(MET[2],MET[3]),(MET[0],MET[3]))],r2)})
 # ---------- trees, lamps, benches
 def thing(t,u,v,**k):
     x,z=xz(u,v)
