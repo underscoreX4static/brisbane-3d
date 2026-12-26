@@ -5,7 +5,7 @@ import { Geo, col, hash, groundY, PAVE, plain, U, CAR } from './kit.js';
 import { OPT, SKINS } from './bd.js';
 import { HAIRS } from './people.js';
 import { at } from './valley.js';
-const { sin, cos, hypot, floor, random, PI } = Math, A = .844, ZONE = { u: [1000, 1470], v: [-880, -420] };
+const { sin, cos, hypot, floor, random, PI } = Math, A = .844, ZONE = { u: [1000, 1540], v: [-880, -400] };
 export const inValley = (x, z, m = 0) => { const u = x * cos(A) - z * sin(A), v = x * sin(A) + z * cos(A); return u > ZONE.u[0] - m && u < ZONE.u[1] + m && v > ZONE.v[0] - m && v < ZONE.v[1] + m; };
 const DRESS = ['#c2185b', '#111114', '#b3122a', '#d4af37', '#5b2a86', '#0f7f86', '#f2eee6', '#1f3fae', '#e36a94', '#14654a'], SHIRT = ['#f5f3ee', '#101114', '#5a1022', '#1b2a4a', '#2c2c33', '#7a1f4d', '#c9b48a', '#23463c'], PANTS = ['#0f1013', '#1a1d26', '#2a2320', '#23262c'];
 // person number i dressed to go out: a dress or a skirt and heels, or a good shirt and dark trousers
@@ -23,7 +23,7 @@ export async function start(city) {
   /* one door for each bar on the street; upstairs and cellar bars share the one of their building */
   const L = places.filter(p => /^(bar|club|pub)$/.test(p.k) && p.a !== undefined && inValley(p.x, p.z)); let n = 0;
   for (const p of L) {
-    const club = p.n === 'Prohibition', own = real.find(q => p.n.startsWith(q.n)), [bx, bz] = own ? own.door : [p.x, p.z], s = sin(p.a), c = cos(p.a), P = (t, o) => [bx + c * t + s * o, bz - s * t + c * o]; if (doors.some(d => hypot(d.x - bx, d.z - bz) < 4.5)) continue;
+    const club = p.n === 'Prohibition', own = real.find(q => p.n.startsWith(q.n)), [bx, bz] = own ? own.door : [p.x, p.z], s = sin(p.a), c = cos(p.a), P = (t, o) => [bx + c * t + s * o, bz - s * t + c * o]; if (doors.some(d => hypot(d.x - bx, d.z - bz) < 3.6)) continue;
     let o0 = .4; while (o0 < 3 && city.solidAt(...P(0, o0))) o0 += .3; const i = n++, m = add(staff, ...P(-1.35, o0 + .75), p.a + .12, doorman(i), 'wait', { rue: 1, role: 'videur', bar: p.n }), w = add(staff, ...P(1.35, o0 + .75), p.a - .15, hostess(i), 'idle', { rue: 1, role: 'hotesse', bar: p.n }); if (!m && !w) continue; doors.push({ n: p.n, x: bx, z: bz, m, w });
     if (w) { const [x, z] = P(1.35, o0 + 1.25), y = Y(x, z); g.box(x, y + .52, z, .5, 1.04, .32, col('#17181c'), p.a); g.box(x, y + 1.06, z, .58, .05, .42, col('#c8a052'), p.a); } const rp = [P(-2.1, o0 + .3), P(-2.1, o0 + 1.7)]; if (rp.every(q => free(...q))) { rp.forEach(q => post(...q)); rope(...rp[0], ...rp[1]); }
     if (club) continue; const k = 2 + floor(hash(i * 7) * 3) + (p.k === 'club' ? 2 : 0); for (let j = 0; j < k; j++) add(crowd, ...P(-3 - j * .72, o0 + .8 + .3 * hash(i + j * 3)), p.a + PI / 2 + (j % 2 ? .5 : -.2), party(i * 20 + j), j % 2 ? 'talk' : ['phone', 'wait', 'idle'][(i + j) % 3], { t: hash(i * 9 + j) });
