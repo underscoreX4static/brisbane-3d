@@ -39,7 +39,7 @@ export function start(city) {
   city.hooks.push(dt => {
     if (act?.k === 'clope' && city.room) { if (city.room.door?.name !== 'EzyMart') end(act.o); else if (act.said) act.hit = max(act.hit, GRACE); }
     if (city.room || city.view.sky) { bub.hidden = true; return; } T += dt; pause -= dt; for (const o of crew) {
-      if (o.x == null) { if ((o.wait -= dt) < 0) land(o); continue; } const d = hypot(o.x - me.x, o.z - me.z); if (d > 95) { o.x = null; o.hidden = true; o.wait = 1 + random() * 5; if (act?.o === o) act = null; continue; }
+      if (o.x == null) { if ((o.wait -= dt) < 0) land(o); continue; } const d = hypot(o.x - me.x, o.z - me.z) + (Math.abs((o.y ?? me.y) - me.y) > 3 ? 40 : 0); if (d > 135) { o.x = null; o.hidden = true; o.wait = 1 + random() * 5; if (act?.o === o) act = null; continue; }
       if (act?.o === o && act.k === 'clope') { chase(o, d, dt); continue; }
       if (act?.o === o) {        // the quarrel: comes up, shouts, follows a little, gives up
         act.t -= dt; const vq = hypot(me.vx, me.vz); if (me.car || d > 13 || act.t < 0) { say(o, any(SAY.part), 2.4); end(o); continue; } if (d > 1.15) go(o, me.x, me.z, min(2.1, 1.25 + vq * .35), dt); else { o.a = turn(o.a, atan2(me.x - o.x, me.z - o.z), min(1, dt * 5)); o.kind = 'rage'; o.t += dt * .5; if (!act.said) { act.said = 1; say(o, any(SAY.ouvre), 3.6); act.next = 4.4; } else if ((act.next -= dt) < 0) { act.next = 4 + random() * 2; say(o, any(SAY.monte), 3); if (d < 1.4) { const a = atan2(me.x - o.x, me.z - o.z); city.tryMove(sin(a) * .35, cos(a) * .35); city.snd.play?.('kick', .4); } } } continue;

@@ -6,11 +6,13 @@ import { makeHero } from './hero.js';
 import { Room, Atlas, Build, materials, picture, write, crowd, contact, sitDown, cash, door, rooms, outside } from './inside.js';
 import { buy, play, ready, tableOval } from './ezymart.js';
 import { pompette } from './pompette.js';
+import { atrium, hotel, liftPanel, FLOORS } from './atrium.js';
 const { PI, sin, cos, floor, abs } = Math, GOLD = '#d8a94c', BRASS = '#c8963e', white = '#fff';
 const BAR = [['Limonade maison', 'Citron et menthe', 9, '#e8d44c', 45], ['Mocktail Story Bridge', 'Fruit de la passion, gingembre', 14, '#f08a24', 70], ['Café glacé', 'Double dose', 8, '#5b3420', 70], ['Eau pétillante', 'Avec une rondelle de citron vert', 6, '#a9d4e8', 25], ['Olives et amandes', 'À grignoter', 11, '#7d8f3a', 60]].map(([n, s, price, a, e], i) => ({ n, s, price, a, e, t: i > 3 ? 'food' : 'drink' }));
+const MENU = Object.fromEntries(Object.entries({ 'LE QUAI': [['Huîtres du Queensland', 'La demi-douzaine', 27, '#c9d3d0', 60], ['Barramundi grillé', 'Citron, herbes', 34, '#d9a15c', 90]], GELATO: [['Cornet mangue', 'Deux boules', 9, '#f2a531', 35], ['Pot pistache', 'Trois boules', 12, '#9cb06a', 45]], BRAISE: [['Entrecôte à la braise', 'Frites, sauce au poivre', 42, '#7a3b22', 110], ['Maïs fumé', 'Beurre épicé', 14, '#e8c23c', 50]], 'SOUS LE PONT': [['Assiette du pont', 'À partager', 26, '#b98455', 80], ['Calamars croustillants', 'Aïoli', 19, '#e3c58a', 65]], 'THÉ VERT': [['Thé glacé au jasmin', 'Grand verre', 8, '#c9d37a', 40], ['Mochi', 'Trois pièces', 10, '#e6c3cf', 35]] }).map(([k, l]) => [k, l.map(([n, s, price, a, e]) => ({ n, s, price, a, e, t: k === 'THÉ VERT' && /^Thé/.test(n) ? 'drink' : 'food' }))]));
 const REELS = [['CROC KING', '#0f5c3a', '#b9e234'], ['GOLD MOON', '#2a1255', '#ffd24a'], ['BLACK PEARL', '#0c2b4a', '#6fe0ff'], ['ROYAL IBIS', '#6d0f22', '#ffd9a0'], ['RED FIRE', '#7a1405', '#ffb52e'], ['OPAL', '#134a55', '#ff9ae0']];
 
-export function casino(city) {
+export function casino(city, go) {
   const r = new Room(city, { x0: -20, x1: 20, z0: -17, z1: 15, h: 6.2, enter: [0, 13.2], heart: [0, 2.2, 5], shine: .8, exposure: 1.1, reach: 3.3, hum: .2 }), S = r.scene, A = new Atlas(2048), b = new Build(); S.background = col('#0b0806');
   const plane = (w, h, m, x, y, z, rx, ry = 0) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); o.position.set(x, y, z); o.rotation.set(rx, ry, 0, 'YXZ'); o.receiveShadow = true; S.add(o); return o; }, rep = (t, x, y) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(x, y); return t; };
 
@@ -88,8 +90,8 @@ export function casino(city) {
   const near = (x, z, R, label, act) => r.spots.push({ x, z, r: R, label, act }), bar = buy('Cherry', 'Le bar rond, au milieu du casino.', BAR); for (let k = 0; k < 8; k++) { const a = k * PI / 4 + .1; near(cos(a) * 4.5, sin(a) * 4.5, 1.1, 'Commander au bar', bar); } near(-14.45, 13.6, 1.3, () => city.money ? 'Retirer de l’argent' : null, cash('Distributeur The Star'));
   for (const s of slots) near(s.x + s.e * .2, s.z, .62, ready(r, 'slots', 'Jouer à la machine'), () => play(r, 'slots', { x: s.x, z: s.z, yaw: s.e * PI / 2, high: .6, eye: [s.x + s.e * .02, 1.42, s.z], look: [s.x - s.e * .8, 1.3, s.z], back: [s.x + s.e * .5, s.z] }, { name: 'The Star', min: 1 }));
   r.dress = d => { r.shot?.dispose(); r.shot = d.view ? d.view(city, d) : null; view.map = r.shot?.texture ?? null; view.color.setScalar(city.renderer.toneMappingExposure / r.exposure); view.needsUpdate = true; };
-  let resto = null; near(18.6, 11.4, 1.7, 'Entrer chez Pompette', () => city.inside.go({ name: 'Pompette', open: () => { const d = r.door; if (!resto) { resto = pompette(city, r); rooms.push(resto); } r.close(); resto.open(d); } }));
-  r.people = []; return r;
+  near(18.6, 11.4, 1.7, 'Entrer chez Pompette', () => go.to('pompette')); near(0, 13.9, 1.3, 'Prendre l’ascenseur', () => go.lift('l5'));
+  r.back = () => go.home(); r.people = []; return r;
 }
 
 /* the George Street entrance: tall glass, bronze fins and a curved canopy over the footpath */
@@ -107,8 +109,20 @@ function portal(city, x, z, nx, nz) {
   M(4.4, .5, picture(512, 58, (c, W, H) => { c.fillStyle = '#7d5a34'; c.fillRect(0, 0, W, H); write(c, 'THE STAR BRISBANE', W / 2, H / 2, W * .8, 34, '#fff'); }), 0, 4.1, 5.13); 
 }
 
+/* every way in, and the lifts between them: rooms are made the first time one goes in; the floors in the open are wharf.js */
 export async function start(city) {
-  let room = null; const open = d => { if (!room) { room = casino(city); rooms.push(room); } room.open(d); }, D = [];
-  portal(city, -415.5, 340, .745, -.667); D.push(door({ n: 'The Star, George Street', x: -415.5, z: 340 }, 'Entrer à The Star', open, 5)); const p = city.places.find(p => p.n === 'The Star Brisbane'); if (p) D.push(door(p, 'Entrer à The Star', open, 4)); for (const d of D) if (d) { d.name = 'The Star'; d.view = outside; } city.inside.star = D[0];
-  city.places.push({ n: 'The Star, entrée George Street', c: 'attraction', x: -408, z: 333, shop: 1 });
+  const w = city.wharf, { me } = city, made = {}, IN = {}, api = city.inside, out = (n, [s, r, a], y, label, open, R = 2.6, view) => { const [x, z] = w.at(s, r), d = { x, z, y, nx: Math.sin(a), nz: Math.cos(a), name: n, label, open, r: R, view, place: { n } }; api.doors.push(d); return d; };
+  const room = k => { if (!made[k]) { made[k] = { atrium, hotel, l5: casino, pompette }[k](city, go); rooms.push(made[k]); } return made[k]; };
+  // to a floor, from a room or from the open
+  const land = ([s, r, a], y) => { const [x, z] = w.at(s, r), nx = Math.sin(a), nz = Math.cos(a), d = { x, z, nx, nz }; me.y = me.ty = y; if (city.room) { city.room.door = d; city.room.close(); } else { me.x = x + nx * .5; me.z = z + nz * .5; me.yaw = me.face = Math.atan2(-nx, -nz); me.vx = me.vz = me.sp = 0; } me.y = me.ty = y; }, into = (k, at, yaw = 0) => { const q = room(k); city.room?.close(); q.open(IN[k]); if (at) { q.p.x = at[0]; q.p.z = at[1]; me.yaw = yaw; q.p.face = yaw; q.p.y = undefined; q.update(0); } return q; };
+  const TO = { sky: () => land(w.spots.sky, w.Y.sky), l7: () => land(w.spots.l7, w.Y.l7), l4: () => land(w.spots.l4, w.Y.l4), atrium: () => into('atrium', [-10.8, 9.6], -PI / 2), hotel: () => into('hotel', [-10.8, -2.4], -PI / 2), l5: () => into('l5'), pompette: from => { const c = city.room === made.l5; into('pompette').from = from ?? (c ? () => into('l5', [17.6, 11.4], PI / 2) : () => land(w.shops.POMPETTE, w.Y.l4)); } };
+  const go = { to: k => api.go({ name: k === 'pompette' ? 'Pompette' : k === 'l5' ? 'Casino' : k === 'sky' ? 'Sky Deck' : k === 'l7' ? 'Niveau 7' : k === 'l4' ? 'The Terrace' : 'The Star', open: () => TO[k]() }), lift: here => liftPanel(here, go.to), plan: h => api.panel(h ? 'The Star Grand' : 'Accueil', h ? 'Bienvenue. L’ascenseur est à gauche, voici ce qu’on trouve dans les étages.' : 'Bonjour. Voici ce qu’on trouve ici.', FLOORS.map(([k, n, s]) => ({ n, s, pic: '#c8963e', act: () => { go.to(k); return true; } }))), bar: (n, s) => buy(n, s, BAR) }; w.go = go;
+  portal(city, -415.5, 340, .745, -.667); const D = door({ n: 'The Star, George Street', x: -415.5, z: 340 }, 'Entrer à The Star', () => into('atrium'), 5); Object.assign(D, { name: 'The Star', view: outside, y: city.height(D.x, D.z, 14) }); api.star = IN.atrium = D; IN.l5 = { ...D, name: 'Casino du Star', view: (c, d) => outside(c, { ...d, up: 9 }) }; IN.pompette = { ...D, name: 'Pompette' };
+  const g = w.at(71, 21), H = IN.hotel = out('Hôtel The Star Grand', [71, 21.6, Math.atan2(.75023, -.66117)], city.height(...g, 10), 'Entrer à l’hôtel', () => into('hotel'), 4.5, outside); void H;
+  // the open floors: lifts, bars, restaurant fronts
+  const lift = here => () => liftPanel(here, go.to), up = 'Prendre l’ascenseur'; for (const q of w.lifts) out('Sky Deck', q, w.Y.sky, up, lift('sky'), 3); for (const q of [w.spots.l7, ...w.cores]) out('Niveau 7', q, w.Y.l7, up, lift('l7'), 3); out('The Terrace', w.spots.l4, w.Y.l4, up, lift('l4'), 3); out('Atrium', w.spots.steps, w.Y.l4, 'Entrer dans l’atrium', () => into('atrium', [-11, -7], -PI / 2), 3);
+  for (const [i, q] of w.bars.entries()) out('Sky Deck', q, w.Y.sky, 'Commander au bar', go.bar(i ? 'Bar du Fleuve' : 'Bar Horizon', 'Un verre, et toute la ville en dessous.'), 3); out('Piscine', w.poolBar, w.Y.l7, 'Commander au bar', go.bar('Bar de la piscine', 'Servi au bord de l’eau.'), 3.4);
+  out('Pompette', w.shops.POMPETTE, w.Y.l4, 'Entrer chez Pompette', () => TO.pompette(() => land(w.shops.POMPETTE, w.Y.l4)), 3); const kitchen = { 'LE QUAI': 'Fruits de mer et vue sur le fleuve.', GELATO: 'Glaces et sorbets.', BRAISE: 'Tout passe par le feu.', 'SOUS LE PONT': 'Petites assiettes à partager.', 'THÉ VERT': 'Thés glacés et douceurs.' }; for (const n in kitchen) out(n, w.shops[n], w.Y.l4, `Commander, ${n[0]}${n.slice(1).toLowerCase()}`, buy(n[0] + n.slice(1).toLowerCase(), kitchen[n], MENU[n]), 2.6);
+  go.home = () => into('atrium', [0, -24.6], PI);
+  city.places.push({ n: 'The Star, entrée George Street', c: 'attraction', x: -408, z: 333, shop: 1 }, { n: 'Hôtel The Star Grand, William Street', c: 'attraction', x: w.at(71, 9)[0], z: w.at(71, 9)[1], shop: 1 });
 }

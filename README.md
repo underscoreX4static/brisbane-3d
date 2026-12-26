@@ -97,8 +97,12 @@ Tests : `node tests/pace.mjs` (qualité automatique), `node tests/loin.cjs` (obj
 | `public/parking.js` | Parking souterrain |
 | `public/inside.js` | Lieux où l'on entre : marche, caméra, comptoirs, sac, portes dans la rue |
 | `public/ezymart.js` | Intérieur des EzyMart et arrière-boutique (inventés) |
-| `public/mary.js` | Mary Street : façades classées, arbres, tours de Queen's Wharf et Sky Deck |
-| `public/star.js` | The Star : entrée sur George Street et salle de casino (inventées) |
+| `public/mary.js` | Mary Street : façades classées, arbres, tour One William Street |
+| `public/wharf.js` | The Star Brisbane en plein air : podium, William Street couverte, deux tours courbes, terrasse du niveau 4 et pont, niveau 7 (pelouse, jardins, trois bassins), Sky Deck du niveau 23 |
+| `public/atrium.js` | L'atrium de George Street (grand escalier, escalators), le hall de l'hôtel sur William Street, les ascenseurs |
+| `public/star.js` | The Star : portes, liaisons entre les étages et salle de casino (inventée) |
+| `public/wharf.json`, `pipeline/wharf.py` | William Street prolongée sous le podium et les trottoirs recoupés |
+| `tools/star.cjs` | Exporte The Star en GLB, un nom par zone (`node tools/star.cjs dossier`) |
 | `public/pompette.js` | Le restaurant Pompette, dans The Star (plan, carte et prix inventés) |
 | `public/filons.js`, `public/filonier.js` | Les filons : six contacts dans les trois clubs (Jack, Maya, Ghost, Vince, Marcus, Dylan), 18 missions, réputation, SMS, soirées spéciales. Règles (partagées avec le serveur) et écrans. Adresses possibles : `public/filons-lieux.js`, fabriqué par `node tools/filons.cjs`, à relancer après un changement de carte ou de `tools/lieux.cjs`. Tests : `node tests/filons.mjs`, `node tests/filons.cjs`, `node tools/build.mjs && node tests/filons-serveur.mjs` |
 | `public/fuel.js` | Essence : réservoir par voiture, jauge, huit stations inventées (aucune vraie sur la carte) |
@@ -154,3 +158,11 @@ Armes, prix, objets trouvés et règles de vente : `public/trade.js` (partagé a
 Argent : le cash (`inv.jetons`) se vole et tombe par terre quand un joueur en met un autre K.O. ; le compte (`inv.banque`) est à l’abri. Banques, armureries et leurs portes : `tools/lieux.cjs`.
 
 Boulots et missions : `public/travail.js` pour les prix (partagé avec le serveur), `public/boulots.js` pour le jeu. Halls d’immeubles : `public/halls.js`, volontairement absents de la carte.
+
+## The Star Brisbane : ce qui est connu et ce qui est supposé
+
+- Relevé (données cartographiques) : contours des deux tours, du podium, de l'ovale au-dessus de William Street et de la verrière de l'atrium.
+- Lu sur une coupe indicative de 2020 (document de projet, pas un relevé) : George Street RL 17, niveau 4 RL 21, niveau 5 RL 27, niveau 7 RL 47, Sky Deck RL 110. Dans le jeu, hauteur = RL - 5,5 (hypothèse calée sur George Street).
+- Estimé d'après photos : largeur de l'anneau (17,6 m) et sa longueur (environ 250 m), toiture, trame des façades, position des trois bassins, pelouse en trois terrasses, avancée de la terrasse (6,5 m), arrivée du pont.
+- Inventé : plan et dimensions de l'atrium, du hall et du casino, noms des commerces autres que Pompette, bars, prix. Les logos et les photos ne sont pas repris. L'Event Centre (niveau 6) n'a pas d'intérieur.
+- Les pièces portent un nom (`star_podium`, `star_hotel_tower_a`, `star_skydeck_l23`...). Dans la console : `city.wharf.show('hotel_tower', false)` cache les tours, `city.wharf.show('skydeck', false)` le Sky Deck.

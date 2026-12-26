@@ -22,7 +22,7 @@ const MENU = [
   ['Café gourmand', 'Trois petites douceurs', 16, 'dessert', 70, g => { disc(g, -.25, -.1, .27, '#fff'); disc(g, -.25, -.1, .21, '#3b2114'); for (const [x, y, c] of [[.3, -.3, '#e79aa8'], [.42, .08, '#9bb56a'], [.15, .4, '#6b3a20']]) disc(g, x, y, .16, c); }],
 ].map(([n, s, price, k, e, draw]) => ({ n, s, price, k, e, draw, t: k === 'verre' ? 'drink' : 'food', c: { plat: '#a8553a', dessert: '#d99a3c', verre: '#e8d44c' }[k] }));
 
-export function pompette(city, casino) {
+export function pompette(city) {
   const r = new Room(city, { x0: -9, x1: 9, z0: -10, z1: 8, h: 4.4, enter: [0, 6.9], heart: [1, 1.9, 0], shine: .7, exposure: 1.08, reach: 2.9, hum: .16 }), S = r.scene, A = new Atlas(2048), b = new Build(), rep = (t, x, y) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(x, y); return t; }; S.background = col('#0c0a0c');
   const plane = (w, h, m, x, y, z, rx, ry = 0) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); o.position.set(x, y, z); o.rotation.set(rx, ry, 0, 'YXZ'); o.receiveShadow = true; S.add(o); return o; };
 
@@ -82,7 +82,8 @@ export function pompette(city, casino) {
   /* the waiter: one of the three characters when nobody is playing him, else someone invented */
   r.opened = () => { if (city.online?.who?.() === 'serveur') city.tip('Toute l’équipe te salue. Ta salle est prête.', 4000); if (r.host) { S.remove(r.host); r.people = r.people.filter(p => p !== r.host); } const h = r.host = city.cast ? city.cast('serveur') : makeHero(staff); if (!h) return; h.position.set(1.75, 0, 5.75); h.rotation.y = -.5; h.seed = 2; h.visible = true; S.add(h); r.people.push(h); };
   r.tick = (dt, T) => { for (const o of C) o.time.value = T; };
-  r.dress = () => { r.shot?.dispose(); r.shot = outside(city, { x: -496, z: 408, nx: -.745, nz: .667, up: 34 }, 1536, 512, 46); view.map = r.shot.texture; view.color.setScalar(city.renderer.toneMappingExposure / r.exposure); view.needsUpdate = true; };
-  const shut = r.close; r.close = function () { const d = this.door; shut.call(this); casino.open(d); casino.p.x = 17.6; casino.p.z = 11.4; city.me.yaw = PI / 2; casino.update(0); };
+  r.dress = () => { r.shot?.dispose(); const v = city.wharf.front; r.shot = outside(city, { ...v, up: 17.4 - city.height(v.x, v.z, city.me.y) }, 1536, 512, 46); view.map = r.shot.texture; view.color.setScalar(city.renderer.toneMappingExposure / r.exposure); view.needsUpdate = true; };
+  // out by the way one came in: the casino, or the terrace on level 4
+  r.back = () => { const w = r.from; r.close(); w?.(); };
   return r;
 }
