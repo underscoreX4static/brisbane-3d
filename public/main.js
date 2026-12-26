@@ -14,6 +14,7 @@ import { Assist } from './assist.js';
 import { Phone } from './phone.js';
 import { makeHero, crowdPoses, Cine } from './hero.js';
 import { Crowd } from './people.js';
+import { loadPeople } from './bd.js';
 import { bakePools, Glare, makeRain } from './mood.js';
 import { Finish } from './post.js';
 import { bakeLawn, makeGrass } from './grass.js';
@@ -605,7 +606,7 @@ function portrait(look, w = 300, h = 380) {      // head and shoulders of a char
 }
 async function main(saved) {
   try {
-    [D] = await Promise.all([load(), document.fonts?.load('700 52px Figtree').catch(() => 0)]); $('msg').textContent = 'Construction des rues'; await new Promise(r => setTimeout(r, 30));
+    [D] = await Promise.all([load(), loadPeople(), document.fonts?.load('700 52px Figtree').catch(() => 0)]); $('msg').textContent = 'Construction des rues'; await new Promise(r => setTimeout(r, 30));
     prepare(D); prepareTown(D); prepareVille(D); buildGround(); buildRoads(); buildDecks(); $('msg').textContent = 'Construction des immeubles'; await new Promise(r => setTimeout(r, 30)); buildBuildings(); await new Promise(r => setTimeout(r, 30)); front = buildFelix({ scene, D, mesh, walls }).front; buildMary({ scene, D, mesh }); buildLandmarks({ scene, D, mesh, ways }); ville = buildVille({ scene, D, mesh, walls, small, nearest, solidAt: (x, z) => !!solidAt(x, z), afar: (o, x, z, d) => afar.push([o, x, z, d]) }); for (const p of ville.people) peds.still.push(p); $('msg').textContent = 'Préparation des voitures'; await new Promise(r => setTimeout(r, 30)); buildThings(); buildPlaces(); mainNet();
     for (const S of SHOPS) { const [x, z] = front.at((S.a + S.b) / 2, .7), t = { mart: ['EzyMart', 'convenience_store'], bws: ['BWS', 'bottle_shop'], sushi: ['LR Sushi', 'restaurant'], barber: ['Bogarts on Felix', 'barber'] }[S.k]; if (t) places.push({ n: t[0], c: t[1], x, z, shop: 1 }); }
     const wg = new Grid(40); for (const o of D.w) { for (const r of [o.p]) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let i = 0; i < r.length; i += 2) { a = min(a, r[i]); c = max(c, r[i]); b = min(b, r[i + 1]); d = max(d, r[i + 1]); } wg.add(a, b, c, d, o); } } wet = (x, z) => [...wg.at(x, z)].some(o => inPoly(o, x, z)) && !D.p.some(o => inPoly(o, x, z));

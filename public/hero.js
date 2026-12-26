@@ -1,8 +1,8 @@
 // The character: a jointed body moved by code (idle, walk, jog, sprint, jump, sit), and the film cameras.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
-import { clamp, pbr, CLOTHES, SKIN } from './kit.js';
-import { BONES, dressed, bakeWalk } from './people.js';
-import { BONES as FLESH, flesh } from './corps.js';
+import { clamp } from './kit.js';
+import { BONES, bakeWalk } from './people.js';
+import { BONES as FLESH, person, extra, FLESH as TONES, INK } from './bd.js';
 const { sin, cos, max, min, abs, PI, hypot, exp } = Math;
 
 const joint = (parent, x, y, z) => { const o = new THREE.Bone(); o.position.set(x, y, z); parent.add(o); return o; };
@@ -36,13 +36,12 @@ function seated(S, wheel, turn) {
   const { hips, spine, chest, head, J } = S; hips.position.set(0, .93, 0); hips.rotation.set(-.30, 0, 0); spine.rotation.set(.04, 0, 0); chest.rotation.set(.02, 0, 0); head.rotation.set(.22, clamp(turn, -.5, .5), 0);
   for (const s of [-1, 1]) { const j = J[s]; j.hp.rotation.set(-1.22, 0, s * .07); j.kn.rotation.x = wheel ? .30 : 1.45; j.an.rotation.set(wheel ? -.15 : .05, 0, 0); j.sh.rotation.set(wheel ? -.98 - s * turn * .35 : -.52, 0, s * .06); j.el.rotation.set(wheel ? -.42 : -.85, 0, wheel ? -s * .22 : -s * .35); }
 }
-// two kinds of bodies on the same skeleton: the full one of corps.js, whose face and clothes can be changed (look.peau), and the light one of people.js for those who fill a room
-const cloth = pbr({ roughness: .88, envMapIntensity: .45 }, CLOTHES), flesh_ = pbr({ roughness: .48, envMapIntensity: .55 }, SKIN);
-export function makeHero(look = {}, detail = 1) {
-  const root = new THREE.Group(), full = !!look.peau, rig = full ? new THREE.Group() : root; if (full) root.add(rig); const S = skeleton(rig); root.updateMatrixWorld(true);
-  if (full) { const F = flesh(look, detail), sk = new THREE.Skeleton(FLESH.map(n => S[n] ?? S.J[n.endsWith('R') ? -1 : 1][n.slice(0, 2)])); for (const [f, m] of [[F.cloth, cloth], [F.skin, flesh_]]) { const o = new THREE.SkinnedMesh(f.build(), m); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; rig.add(o); o.bind(sk, new THREE.Matrix4()); } rig.scale.setScalar(.94 + F.L.taille * .12); }
-  else { const body = dressed(S.list, look); root.add(body); root.updateMatrixWorld(true); body.bind(new THREE.Skeleton(S.list)); }
-  root.hips = S.hips; root.free = () => { if (full) rig.traverse(o => o.geometry?.dispose()); };
+// one body, drawn like a comic: flat tones, then the same shape a little larger and black behind it for the line. look.plain: the light one, for those who fill a room
+export function makeHero(look = {}) {
+  const root = new THREE.Group(), rig = new THREE.Group(); root.add(rig); const S = skeleton(rig); root.updateMatrixWorld(true);
+  const F = look.plain && !look.peau ? extra(look) : person(look), sk = new THREE.Skeleton(FLESH.map(n => S[n] ?? S.J[n.endsWith('R') ? -1 : 1][n.slice(0, 2)]));
+  for (const [g, m] of [[F.g, TONES], [F.line, INK]]) { const o = new THREE.SkinnedMesh(g, m); o.castShadow = o.receiveShadow = m === TONES; o.userData.ink = m === INK; o.frustumCulled = false; rig.add(o); o.bind(sk, new THREE.Matrix4()); } rig.scale.setScalar(F.scale);
+  root.hips = S.hips; root.free = () => rig.traverse(o => o.geometry?.dispose());
   let ph = 0, run = 0, mv = 0, air = 0, lean = 0;
   root.pose = (dt, speed, up, turn = 0, T = 0) => {                 // up: height above the ground, or null when sitting
     if (up === null) return seated(S, true, turn);

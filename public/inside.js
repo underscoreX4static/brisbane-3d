@@ -2,6 +2,7 @@
 // this file holds the walking, the camera, the action button, the shop panel, the bag, and the doors in the street.
 // The rooms themselves are in ezymart.js and star.js, petrol in fuel.js.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+import { toon, inked } from './bd.js';
 import { col, clamp, project, U } from './kit.js';
 const { sin, cos, atan2, hypot, min, max, abs, PI, exp, random, ceil } = Math, V3 = THREE.Vector3;
 export const el = (t, p = {}, ...kids) => { const e = Object.assign(document.createElement(t), p); e.append(...kids); return e; };
@@ -103,12 +104,12 @@ export function sitDown(h, seat = .5) { const J = h.J, hips = h.hips ?? h.childr
 // people who only fill the room: bodies frozen in a pose and merged, with a slow sway added on the graphics card
 export function crowd(list) {
   const g = { p: [], n: [], c: [], s: [] }, v = new V3(), q = new V3(), nm = new THREE.Matrix3(); list.forEach((h, i) => { h.updateMatrixWorld(true); h.traverse(o => {
-    if (!o.isMesh) return; const a = o.geometry.attributes, I = o.geometry.index?.array, N = a.position.count, at = new Float32Array(N * 3), no = new Float32Array(N * 3), skin = o.isSkinnedMesh; nm.getNormalMatrix(o.matrixWorld);
+    if (!o.isMesh || o.userData.ink) return; const a = o.geometry.attributes, I = o.geometry.index?.array, N = a.position.count, at = new Float32Array(N * 3), no = new Float32Array(N * 3), skin = o.isSkinnedMesh; nm.getNormalMatrix(o.matrixWorld);
     // bodies bend with their skeleton: the pose has to be worked out here, since the merged copy has no bones
     for (let k = 0; k < N; k++) { v.fromBufferAttribute(a.position, k); q.fromBufferAttribute(a.normal, k); if (skin) { q.multiplyScalar(.01).add(v); o.applyBoneTransform(k, v); o.applyBoneTransform(k, q); q.applyMatrix4(o.matrixWorld); v.applyMatrix4(o.matrixWorld); q.sub(v); } else { v.applyMatrix4(o.matrixWorld); q.applyMatrix3(nm); } q.normalize(); v.toArray(at, k * 3); q.toArray(no, k * 3); }
     for (let m = 0, M = I?.length ?? N; m < M; m++) { const k = I ? I[m] : m; g.p.push(at[k * 3], at[k * 3 + 1], at[k * 3 + 2]); g.n.push(no[k * 3], no[k * 3 + 1], no[k * 3 + 2]); g.c.push(a.color.getX(k), a.color.getY(k), a.color.getZ(k)); g.s.push(i * 1.7); } }); });
-  const G = new THREE.BufferGeometry(); for (const [k, a, s] of [['position', g.p, 3], ['normal', g.n, 3], ['color', g.c, 3], ['sway', g.s, 1]]) G.setAttribute(k, new THREE.Float32BufferAttribute(a, s)); const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .8 }), time = { value: 0 };
-  m.onBeforeCompile = s => { s.uniforms.uT = time; s.vertexShader = 'attribute float sway;uniform float uT;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat sk=max(0.,position.y-.5);transformed.x+=sin(uT*.8+sway)*.022*sk;transformed.z+=sin(uT*.57+sway*2.3)*.026*sk;transformed.y+=sin(uT*1.5+sway)*.003*sk;'); };
+  const G = new THREE.BufferGeometry(); for (const [k, a, s] of [['position', g.p, 3], ['normal', g.n, 3], ['color', g.c, 3], ['sway', g.s, 1]]) G.setAttribute(k, new THREE.Float32BufferAttribute(a, s)); const m = toon(), time = { value: 0 };
+  m.onBeforeCompile = s => { s.uniforms.uT = time; s.vertexShader = 'attribute float sway;uniform float uT;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat sk=max(0.,position.y-.5);transformed.x+=sin(uT*.8+sway)*.022*sk;transformed.z+=sin(uT*.57+sway*2.3)*.026*sk;transformed.y+=sin(uT*1.5+sway)*.003*sk;'); }; inked(m);
   const o = new THREE.Mesh(G, m); o.castShadow = o.receiveShadow = true; o.time = time; return o;
 }
 
