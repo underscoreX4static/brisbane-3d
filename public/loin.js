@@ -30,8 +30,9 @@ export function simpler(g, cell) {
 
 const shapes = new WeakMap(), farShapes = g => { let L = shapes.get(g); if (!L) { const n = (g.index?.count ?? g.attributes.position.count) / 3; let last = n; L = []; for (const c of CELLS) { const q = simpler(g, c), t = q.index.count / 3; if (t < last * .8) { L.push([c, q]); last = t; } } shapes.set(g, L); } return L; };
 export class Many {
-  constructor(scene, sun) {
-    this.L = []; this.scene = scene; this.sun = sun; this.F = new THREE.Frustum(); this.S = new THREE.Frustum(); this.V = new THREE.Matrix4(); this.C = new THREE.Vector3(); this.B = new THREE.Sphere();
+  // lands: squares of ground { near: [meshes], far: mesh, box, err: metres between the two }
+  constructor(scene, sun, lands = []) {
+    this.lands = lands; this.L = []; this.scene = scene; this.sun = sun; this.F = new THREE.Frustum(); this.S = new THREE.Frustum(); this.V = new THREE.Matrix4(); this.C = new THREE.Vector3(); this.B = new THREE.Sphere();
     scene.onBeforeRender = (r, s, cam) => { if (cam.layers.mask & 1) this.sort(r, cam); };      // for whichever camera is about to look
   }
   // o keeps its matrices and stays the one everybody moves; what is drawn are copies of it, one mesh for each shape
@@ -43,6 +44,7 @@ export class Many {
   sort(r, cam) {
     const { F, S, B, C } = this, t = r.getRenderTarget(), high = t ? t.height : r.domElement.height, px = cam.isPerspectiveCamera ? 2 * tan(cam.fov * Math.PI / 360) / cam.zoom / high : 0, shade = r.shadowMap.enabled && r.shadowMap.needsUpdate && this.sun.castShadow;
     F.setFromProjectionMatrix(this.V.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); C.setFromMatrixPosition(cam.matrixWorld); if (shade) { this.sun.shadow.updateMatrices(this.sun); S.copy(this.sun.shadow.getFrustum()); }
+    for (const q of this.lands) { const far = q.box.distanceToPoint(C) * px * FINE >= q.err; if (q.far.visible !== far) { q.far.visible = far; for (const m of q.near) m.visible = !far; } }
     for (const { o, D } of this.L) {
       for (const m of D) m.count = 0; if (!o.visible) { for (const m of D) m.visible = false; continue; } const a = o.instanceMatrix.array, c = o.instanceColor?.array, s = o.geometry.boundingSphere, x = s.center.x, y = s.center.y, z = s.center.z;
       for (let i = 0, e = 0; i < o.count; i++, e += 16) {
