@@ -7,7 +7,7 @@ import { makeHero } from './hero.js';
 import { panel } from './inside.js';
 import { fine } from './trade.js';
 const { hypot, sin, cos, atan2, min, max, abs, PI, random, ceil, round, floor } = Math, wrap = a => atan2(sin(a), cos(a)), el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; }, usd = n => `${n.toLocaleString('fr')} $`;
-export const CRIMES = { shot: 9, hurt: 16, kill: 30, cop: 40, punch: 8, rob: 14, parcel: 12, boom: 45, louche: 26 }, stars = h => h <= 0 ? 0 : min(5, ceil(h / 20));
+export const CRIMES = { shot: 9, hurt: 16, kill: 30, cop: 40, punch: 8, rob: 14, parcel: 12, boom: 45, louche: 26, deal: 24 }, stars = h => h <= 0 ? 0 : min(5, ceil(h / 20));
 
 export function start(city) {
   const { me, drive, scene, tip, snd, garage } = city, fight = city.play.fight, W = city.play.w, online = () => city.online, wild = () => !!city.race?.now;
@@ -69,7 +69,7 @@ export function start(city) {
   const bagOf = () => Object.values(online()?.me?.inv?.sac ?? {}).reduce((s, n) => s + n, 0);
   function control(u) {
     check = { u }; const armed = city.play.mode === 'gun', n = bagOf(); if (me.car) { drive.vx = drive.vz = drive.v = 0; } snd.siren?.(.3); panel('Contrôle de police', armed ? '« Pose ton arme et montre ton sac. »' : '« Bonjour. Simple contrôle. Tu as quoi dans ton sac ? »', [
-      { n: 'Ouvrir ton sac', s: n ? `Il y a ${n} objet${n > 1 ? 's' : ''} volé${n > 1 ? 's' : ''} dedans` : 'Tu n’as rien à te reprocher', tag: '', pic: '#2f7d4f', ic: 'O', act: async () => { check = null; calm = 420; if (!n) { tip('« C’est bon, bonne journée. »', 3500); return true; } const r = await online()?.call?.({ t: 'flics', do: 'search' }); tip(r?.ok ? `Ils gardent tes ${r.k} objets et te laissent partir` : '« Circule. »', 4500); return true; } },
+      { n: 'Ouvrir ton sac', s: n ? `Il y a ${n} chose${n > 1 ? 's' : ''} à cacher dedans` : 'Tu n’as rien à te reprocher', tag: '', pic: '#2f7d4f', ic: 'O', act: async () => { check = null; calm = 420; if (!n) { tip('« C’est bon, bonne journée. »', 3500); return true; } const r = await online()?.call?.({ t: 'flics', do: 'search' }); tip(r?.ok ? `Ils saisissent tout ce que tu portes (${r.k})${r.n ? `, et l’amende pour la drogue est de ${usd(r.n)}` : ''}` : '« Circule. »', 4500); return true; } },
       { n: 'Baratiner', s: 'Une chance sur deux que ça passe', tag: '', pic: '#a87b1e', ic: 'B', act: () => { check = null; calm = 420; if (random() < .5) tip('« Mouais… allez, file. »', 3500); else { tip('« Il se moque de nous ! »', 3000); heat = 24; spot(); } return true; } },
       { n: 'Prendre la fuite', s: 'Ils vont te courir après', tag: '', pic: '#c8242b', ic: 'F', act: () => { check = null; calm = 420; heat = 30; spot(); u.plan = 0; return true; } }]);
     const D = document.getElementById('counter'); D.addEventListener('close', () => { if (check) { check = null; calm = 420; heat = max(heat, 22); spot(); tip('Tu pars sans répondre : ils te suivent', 3000); } }, { once: true });

@@ -1,6 +1,6 @@
 // Everyday life: rent, bills, a bed, jobs, the farm and the visa. Play money only. Shared by the game, the server and solo.js: the server decides.
 // Everything a player owns here is in inv.vie. Time (vie.t) is the time spent in town, in ms: nothing runs while you are away.
-import { GOODS, spend, hasMoney } from './trade.js';
+import { DOSES, GOODS, dopey, doses, spend, hasMoney } from './trade.js';
 import { PERSOS, owns } from './persos.js';
 export const DAY = 24 * 60e3, WEEK = 7 * DAY, GRACE = 3 * DAY, YEAR = 365 * DAY, FARM = 88, SHIFTDAYS = 2, VISA = 650, TIRED = 4;
 export const SIZE = { 1: { n: 'Petite planque', p: 1200, cash: 20000, of: 60 }, 2: { n: 'Planque moyenne', p: 3000, cash: 100000, of: 200 }, 3: { n: 'Grande planque', p: 8000, cash: 1000000, of: 900 } };
@@ -48,7 +48,7 @@ export function live(inv, who, m, near, places, at, now) {
   if (m.do === 'coffre') {      // cash and goods, in or out of the safe of a hideout: safe from everybody
     const p = one(m.id); if (!p || !homes(v, who).includes(p.id)) return no('far'); if (shut(v, p.id)) return no('shut'); const S = SIZE[p.taille ?? 1], c = v.coffre[p.id] ??= { n: 0, sac: {} };
     if (m.g === undefined) { const a = m.in ? inv.jetons ?? 0 : c.n, n = m.n === '*' ? Math.min(a, m.in ? S.cash - c.n : a) : m.n; if (!whole(n)) return no(m.in && c.n >= S.cash ? 'room' : 'none'); if (n > a) return no('money'); if (m.in && c.n + n > S.cash) return no('room'); c.n += m.in ? n : -n; inv.jetons = (inv.jetons ?? 0) + (m.in ? -n : n); return { ok: true, n }; }
-    const g = String(m.g); if (!Object.hasOwn(GOODS, g)) return no('none'); inv.sac ??= {}; const a = m.in ? inv.sac : c.sac, b = m.in ? c.sac : inv.sac; let n = a[g] ?? 0; if (!n) return no('none'); if (m.in) n = Math.min(n, S.of - count(c)); if (n < 1) return no('room'); a[g] -= n; if (!a[g]) delete a[g]; b[g] = (b[g] ?? 0) + n; return { ok: true, n };
+    const g = String(m.g); if (!Object.hasOwn(GOODS, g)) return no('none'); inv.sac ??= {}; const a = m.in ? inv.sac : c.sac, b = m.in ? c.sac : inv.sac; let n = a[g] ?? 0; if (!n) return no('none'); if (m.in) n = Math.min(n, S.of - count(c)); else if (dopey(g)) { n = Math.min(n, DOSES - doses(inv.sac)); if (n < 1) return no('heavy'); } if (n < 1) return no('room'); a[g] -= n; if (!a[g]) delete a[g]; b[g] = (b[g] ?? 0) + n; return { ok: true, n };
   }
   if (m.do === 'place') { const k = String(m.car); if (!cars(inv, who).all.includes(k)) return no('none'); if (m.on) { if (!v.depot.includes(k)) return no('have'); if (v.du.parking) return no('du'); v.depot = v.depot.filter(q => q !== k); const n = cars(inv, who).paid.includes(k) ? Math.ceil(PRICE.parking * Math.max(0, v.due - v.t) / WEEK) : 0; if (n && !spend(inv, n)) { v.depot.push(k); return no('money'); } return { ok: true, n }; } if (!v.depot.includes(k)) v.depot.push(k); return { ok: true, n: 0 }; }
   if (m.do === 'garer') { const k = String(m.car), c = cars(inv, who); if (!c.paid.includes(k) || !c.home.length) return no('none'); if (late(v, 'parking')) return no('du'); v.ordre = [k, ...v.ordre.filter(q => q !== k)]; return { ok: true }; }
