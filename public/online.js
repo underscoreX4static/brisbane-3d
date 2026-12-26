@@ -29,11 +29,23 @@ const LATE = 160;
 const el = (t, p = {}, ...kids) => { const e = Object.assign(document.createElement(t), p); e.append(...kids); return e; };
 const turn = (a, b, t) => a + atan2(sin(b - a), cos(b - a)) * t;
 // one key per character, and the one being played; the single key of earlier versions is still understood
-const keep = { all() { try { return JSON.parse(localStorage.getItem('brisbane.persos.2')) || { keys: {}, cur: null, old: localStorage.getItem('brisbane.token') }; } catch { return { keys: {}, cur: null }; } }, save(v) { try { localStorage.setItem('brisbane.persos.2', JSON.stringify(v)); localStorage.removeItem('brisbane.token'); } catch { /* private browsing: the characters last for this visit */ } } };
+// the offline world has its own set, so that it never touches the keys of the shared world. A refused key goes to `lost`: it is the only way back to a character, so it is never thrown away
+const keep = { at: 'brisbane.persos.2', read(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  all(solo) {
+    const v = this.read('brisbane.persos.2') || { keys: {}, cur: null }, own = k => typeof k === 'string' && k.startsWith('solo-'), only = f => Object.fromEntries(Object.entries(v.keys ?? {}).filter(([, k]) => f(k)));
+    if (solo) { this.at = 'brisbane.persos.solo'; const s = this.read(this.at); if (s) return s; const keys = only(own); return { keys, cur: keys[v.cur] ? v.cur : Object.keys(keys)[0] ?? null }; }
+    let old; try { old = localStorage.getItem('brisbane.token') ?? undefined; } catch { /* private browsing */ } const keys = only(k => !own(k)); return { ...v, keys, cur: keys[v.cur] ? v.cur : Object.keys(keys)[0] ?? null, old: v.old ?? old };
+  },
+  save(v) { try { localStorage.setItem(this.at, JSON.stringify(v)); if (this.at === 'brisbane.persos.2') localStorage.removeItem('brisbane.token'); } catch { /* private browsing: the characters last for this visit */ } } };
+// is there a shared world here? Only an answer that says no (a plain file server) opens the offline one. Silence is asked again, then believed to be a bad connection: the socket keeps trying
+async function offline() {
+  for (let i = 0; i < 3; i++) { if (i) await new Promise(r => setTimeout(r, 700 * i)); try { const c = new AbortController(), k = setTimeout(() => c.abort(), 7000), r = await fetch('/api/health', { cache: 'no-store', signal: c.signal }); clearTimeout(k); if (r.status >= 500 || r.status === 429) continue; return !(r.ok && (await r.json().catch(() => null))?.online); } catch { /* asked again */ } }
+  return !/\.workers\.dev$/.test(location.hostname) && !Object.keys(keep.all(false).keys).length && !keep.all(false).old;
+}
 
 export async function start(city) {
-  const ok = await fetch('/api/health').then(r => r.ok && r.json()).catch(() => null), solo = !ok?.online;
-  const [world, courses] = await Promise.all(['world.json', 'courses.json'].map(u => fetch(u).then(r => r.json()))), Socket = solo ? soloSocket(world, courses) : WebSocket, bag = keep.all(), { me, scene, cam, tip } = city, V = new THREE.Vector3();
+  const solo = await offline();
+  const [world, courses] = await Promise.all(['world.json', 'courses.json'].map(u => fetch(u).then(r => r.json()))), Socket = solo ? soloSocket(world, courses) : WebSocket, bag = keep.all(solo), { me, scene, cam, tip } = city, V = new THREE.Vector3();
   document.head.append(el('link', { rel: 'stylesheet', href: 'online.css' }), el('link', { rel: 'stylesheet', href: 'hud.css' }));
 
   /* ---------- connection ---------- */
@@ -58,7 +70,7 @@ export async function start(city) {
       (online.later ??= []).push(...(m.drops ?? [])); if (online.trade) for (const q of online.later.splice(0)) online.trade.drop(q); if (m.saved) setTimeout(() => tip(`Nouveau : tu as un compte en banque. ${m.saved.toLocaleString('fr')} $ y sont déjà à l’abri, le reste est sur toi en cash.`, 9000), 5000);
       fresh_ = first && !m.pos; if (first && m.pos && !me.car) { if (!city.solidAt(m.pos[0], m.pos[2])) teleport(m.pos[0], m.pos[1], m.pos[2], m.pos[3]); } first = false; badge(); pickBox.close(); if (crew.open && crew.querySelector('.perso')) crew.close(); if (!back) tip(players.size ? `Tu es en ligne avec ${[...players.values()].map(p => p.name).join(', ')}` : solo ? 'Bienvenue en ville' : 'Tu es en ligne. Invite un pote depuis le téléphone.');
     },
-    no(m) { stopped = true; ws.close(); if (m.why === 'token') { for (const k in bag.keys) if (bag.keys[k] === token) delete bag.keys[k]; delete bag.old; keep.save(bag); token = null; } draft = null; choose(); pickErr.textContent = { token: 'Ce perso n’existe plus. Crée-en un nouveau.', name: 'Choisis un pseudo.', taken: 'Ce perso est déjà en ville avec un autre joueur. Prends-en un autre.', reserve: 'Ce perso est à quelqu’un. Crée le tien.', code: 'Il faut le lien d’invitation pour entrer.', full: 'La ville est pleine pour l’instant.' }[m.why] ?? 'Impossible d’entrer.'; },
+    no(m) { stopped = true; ws.close(); if (m.why === 'token') { for (const k in bag.keys) if (bag.keys[k] === token) delete bag.keys[k]; if (token) (bag.lost = (bag.lost ?? []).filter(l => l.k !== token)).push({ k: token, id: bag.ids?.[bag.cur], who: bag.cur, at: Date.now() }); delete bag.old; keep.save(bag); token = null; } draft = null; choose(); pickErr.textContent = { token: 'Ce perso n’existe plus. Crée-en un nouveau.', name: 'Choisis un pseudo.', taken: 'Ce perso est déjà en ville avec un autre joueur. Prends-en un autre.', reserve: 'Ce perso est à quelqu’un. Crée le tien.', code: 'Il faut le lien d’invitation pour entrer.', full: 'La ville est pleine pour l’instant.' }[m.why] ?? 'Impossible d’entrer.'; },
     me(m) { const old = mine; mine = m; if (!m.who) { dress(); if (!pickBox.open) choose(); return; } if (token && bag.keys[m.who] !== token || bag.cur !== m.who) { bag.keys[m.who] = token; bag.cur = m.who; (bag.ids ??= {})[m.who] = id; delete bag.old; keep.save(bag); } dress(); sortCars(); if (fresh_) { fresh_ = false; arrive(); } if (crew.open && !crew.querySelector('form')) home(); if (old && m.ibis.length === world.ibis.length && old.ibis.length < m.ibis.length) tip('Tous les ibis trouvés. La veste dorée est à toi, dans « Mon perso ».', 9000); },
     in(m) { const fresh = !players.has(m.o.id); join(m.o); if (fresh) { tip(`${m.o.name} vient de se connecter`, 5000); city.snd.play('good', .8); } badge(); setTimeout(() => tellCars(), 400); }, out(m) { const p = players.get(m.i); if (p) tip(`${p.name} s’est déconnecté`, 4000); drop(m.i); badge(); },
     st(m) { const p = players.get(m.i); if (p) p.st = m.s; badge(); }, tab(m) { for (const f of heard.get('tab') ?? []) f(m); }, r(m) { const p = players.get(m.i); if (p) { if (p.r?.[0] !== m.p?.[0]) p.rx = undefined; p.r = m.p; } }, later(m) { tip(`${m.by} ne peut pas venir tout de suite`, 4000); },

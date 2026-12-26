@@ -17,6 +17,7 @@ import { Table21, tableAt } from '../public/table21.js';
 import { shop, wear } from '../public/mode.js';
 import { filon, pulse, raced } from '../public/filons.js';
 import { give } from './dons.js';
+import { holds, spare } from './cles.js';
 import { v as VERSION } from '../dist/version.json';
 
 const MAX_ONLINE = 24, MAX_PLAYERS = 500, MAX_HIDEOUTS = 3, NEAR = 6, PICK = 6, RESPAWN = 10 * 60e3, DROPLIFE = 5 * 60e3;
@@ -56,7 +57,7 @@ export class World extends DurableObject {
     this.sql.exec('CREATE TABLE IF NOT EXISTS gangs (id TEXT PRIMARY KEY, name TEXT UNIQUE, data TEXT)');      // data: { c: colour, boss, m: [player ids] }
     this.sql.exec('CREATE TABLE IF NOT EXISTS taken (id TEXT PRIMARY KEY, until INTEGER)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS lignes (num TEXT PRIMARY KEY, id TEXT)');      // which player a phone number belongs to
-    try { give(this.sql); } catch (e) { console.error('dons.js', e); }      // before anybody is loaded
+    try { give(this.sql); } catch (e) { console.error('dons.js', e); } spare(this.sql);      // before anybody is loaded
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
     for (const ws of ctx.getWebSockets()) { const a = ws.deserializeAttachment(), kept = a && this.load(a.id); if (kept) this.live.set(a.id, { ws, id: a.id, p: a.p, st: a.st, r: a.r, tab: null, at: 0, seen: Date.now(), ...kept }); }
     // only an idle table goes to sleep with the world: whoever sat there finds the same seat again
@@ -156,7 +157,7 @@ export class World extends DurableObject {
   async join(ws, m) {
     this.sweep();
     let row, token; const tok = typeof m.token === 'string' && m.token.length < 100 ? await digest(m.token) : null;
-    if (tok) { row = this.sql.exec('SELECT id FROM players WHERE tok = ?', tok).toArray()[0]; if (!row) return this.send(ws, { t: 'no', why: 'token' }); }
+    if (tok) { row = holds(this.sql, tok); if (!row) return this.send(ws, { t: 'no', why: 'token' }); }
     else {
       const name = text(m.name, 16); if (!name) return this.send(ws, { t: 'no', why: 'name' });
       if (this.env.INVITE && m.code !== this.env.INVITE) return this.send(ws, { t: 'no', why: 'code' });
