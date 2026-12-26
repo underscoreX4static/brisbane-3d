@@ -23,7 +23,7 @@ import { Crowd } from './people.js';
 import { loadPeople } from './bd.js';
 import { bakePools, Glare, makeRain } from './mood.js';
 import { Finish } from './post.js';
-import { Pace } from './pace.js';
+import { Beat, Pace } from './pace.js';
 import { bakeLawn, makeGrass } from './grass.js';
 import { prepareTown, species, figRoots, startTown, RIVER } from './brisbane.js';
 import { prepareVille, buildVille } from './ville.js';
@@ -556,7 +556,7 @@ function fillList() {
 }
 function setSky(v) { view.sky = v; $('mode').setAttribute('aria-pressed', v); $('mode').lastElementChild.textContent = v ? (me.car ? 'Au volant' : 'Dans la rue') : 'Vue du ciel'; if (!v) me.pitch = me.cam === 'yeux' ? .03 : -.08; if (v) tip(phone ? 'Glisse pour tourner, pince pour zoomer, touche un endroit pour y aller' : 'Glisse pour tourner, molette pour zoomer, clique un endroit pour y aller'); }
 // player settings, kept on the device
-const set = { sens: 1, dist: 1, suivi: false, gazauto: false, btn: false, vol: 1, fps: false, graph: 1, heure: 1, taille: 1, voile: 1, gaucher: false, courir: false, noms: 1, visee: 1, souris: true, etapes: true }, steerBtn = { v: 0 }; try { Object.assign(set, JSON.parse(localStorage.getItem('reglages') || '{}')); } catch { }
+const set = { sens: 1, dist: 1, suivi: false, gazauto: false, btn: false, vol: 1, fps: false, cadence: 60, graph: 1, heure: 1, taille: 1, voile: 1, gaucher: false, courir: false, noms: 1, visee: 1, souris: true, etapes: true }, steerBtn = { v: 0 }; try { Object.assign(set, JSON.parse(localStorage.getItem('reglages') || '{}')); } catch { }
 function applySet() { if ($('heure')) $('heure').hidden = !set.heure; document.body.classList.toggle('btnsteer', set.btn); $('fps').hidden = !set.fps; dispatchEvent(new Event('reglages')); snd.volume(me.mute ? 0 : set.vol); try { localStorage.setItem('reglages', JSON.stringify(set)); } catch { } }
 function wireSettings() {
   const box = $('settings'); $('opts').onclick = () => { box.showModal(); document.body.classList.remove('menu'); }; $('shut').onclick = () => box.close(); box.onclick = e => { if (e.target === box) box.close(); };
@@ -605,7 +605,7 @@ function wire() {
 // sharpness follows the device: start crisp, ease off if frames get long
 const sharp = new Pace(sharpest(innerWidth, innerHeight, min(devicePixelRatio || 1, phone ? 1.7 : 1.75)) * [1, .85, .7][prudent]);
 function size() { renderer.setPixelRatio(sharp.ratio); renderer.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }
-function pace(ms) { if (ms > 200) return; if (set.fps && tick % 30 === 0) $('fps').textContent = `${round(1000 / max(1, ms))} images/s`; if (sharp.tick(ms, set.graph === 2)) size(); }
+function pace(ms) { if (ms > 200) return; if (set.cadence === 30) sharp.known = true; if (set.fps && tick % 30 === 0) $('fps').textContent = `${round(1000 / max(1, ms))} images/s`; if (sharp.tick(ms, set.graph === 2)) size(); }
 
 /* ---------- loop ---------- */
 let T = 0, last = 0, tick = 0, even = .016; const hooks = [];      // hooks: online.js runs after each frame's update; city.room replaces the street with an indoor scene
@@ -615,7 +615,8 @@ canvas.addEventListener('webglcontextrestored', () => { if (!window.city) return
 // refresh what glass and water mirror, one face per frame, when the player has moved on
 function mirrorCity() { if (probe.face < 0 && hypot(me.x - probe.at.x, me.z - probe.at.z) > (me.car ? 45 : 22)) { probe.start(me.x, me.y + 14, me.z); if (!U.uEnvOn.value) probe.all(me.x, me.y + 14, me.z); } else if (tick % 2) probe.step(); }
 function update(dt) { const n = rush(); DT = dt; pass(dt); for (let i = 0; i < n; i++) { T += dt; walk(dt); traffic(dt, T); if (i && tick % 4 === 0) hud(); } U.uTime.value = T; if (tick % 2 === 0) touch(); camera(T); play.update(dt); tyres.update(dt, me.car && !route.auto ? drive : null, me.car && drive.input.hand && drive.input.gas > .3 && abs(drive.v) < 1.5); hear(dt); tel?.update(tick); moveSun(); mirrorCity(); if (tick % 8 === 0) { thin(); street.update(cam, view.k > .1); glare.choose(cam.position); } glare.begin(); if (glare.on) { for (const o of cars.a) if (o.x != null) glare.car(o.x, o.y, o.z, PI / 2 - o.a, cam.position, o.brk > 0); if (me.car && !garage[me.car].S.moto) glare.car(drive.x, drive.y, drive.z, drive.h, cam.position, drive.input.brake > 0); } glare.end(); if (tick % 20 === 0) $('drive').lastElementChild.textContent = me.car ? 'Descendre' : nearCar() ? 'Monter' : 'Conduire'; if (U.uNight.value > .2 && me.car) { beamL.intensity = 160 * U.uNight.value; beamL.position.set(drive.x + sin(drive.h) * 2.4, drive.y + .8, drive.z + cos(drive.h) * 2.4); beamL.target.position.set(drive.x + sin(drive.h) * 14, drive.y - .3, drive.z + cos(drive.h) * 14); beamL.target.updateMatrixWorld(); } else beamL.intensity = 0; if (beacon.visible) beacon.children[0].position.y = 7 + sin(T * 2.4) * .5, beacon.scale.setScalar(max(1, view.dist * view.k / 70)); if (tick++ % 12 === 0) { chooseLabels(); hud(); } moveLabels(); for (const f of hooks) f(dt, T); }
-function frame(t) { requestAnimationFrame(frame); const raw = min(.06, (t - last) / 1000 || 0), dt = even = abs(raw - even) < .006 ? even + (raw - even) * .15 : raw; pace(t - last); last = t; const room = window.city.room; try { if (room) { room.update(dt); for (const f of hooks) f(dt, T); } else update(dt); } catch (e) { oops(e); } try { paint(); } catch (e) { oops(e); } }      // one bad picture never stops the game (boite.js)
+const beat = new Beat();
+function frame(t) { requestAnimationFrame(frame); if (!beat.due(t, set.cadence)) return; const raw = min(.06, (t - last) / 1000 || 0), dt = even = abs(raw - even) < .006 ? even + (raw - even) * .15 : raw; pace(t - last); last = t; const room = window.city.room; try { if (room) { room.update(dt); for (const f of hooks) f(dt, T); } else update(dt); } catch (e) { oops(e); } try { paint(); } catch (e) { oops(e); } }      // one bad picture never stops the game (boite.js)
 function paint() { const room = window.city.room; U.uLitOn.value = room ? 0 : 1; finish.level = quality(); finish.fast = me.car && me.cam !== 'cine' && !view.sky ? min(1, abs(drive.v) / 22) * .6 : 0; const out = room?.scope; if (out) U.uLitOn.value = 1; finish.draw(room && !out ? room.scene : scene, out || (room ? room.cam : cam), plainly(), !!room && !out); }
 const plainly = () => set.graph === 0 || set.graph !== 2 && sharp.slow && sharp.ratio <= .86, quality = () => set.graph === 2 ? 2 : sharp.lite ? 1 : 2;      // a device that cannot keep up first loses the light in the air, then sharpness, then the rest
 let studioScene;

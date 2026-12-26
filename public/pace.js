@@ -23,3 +23,12 @@ export class Pace {
   less(best) { if (!this.lite && !best) return this.lite = true; if (this.ratio <= this.min) return false; this.ratio = Math.max(this.min, this.ratio * .88); return true; }
   more() { this.calm = 0; if (this.ratio < this.max) this.ratio = Math.min(this.max, this.ratio * 1.1); else if (this.lite) this.lite = false; else return; this.asked = 3; }
 }
+// Which refreshes of the screen get a new picture. A 120 Hz screen asks for twice as many as anybody needs, and the device only gets hot:
+// one in two is drawn there, always the same number apart so that it stays smooth. want: pictures a second, 60 or 30
+export class Beat {
+  constructor() { this.d = []; this.p = 1000 / 60; this.t = 0; this.drawn = -1e9; }
+  due(t, want = 60) {
+    const d = t - this.t; this.t = t; if (d > 2 && d < 100) { this.d.push(d); if (this.d.length === 40) { this.p = this.d.sort((a, b) => a - b)[20]; this.d = []; } }      // how far apart the screen's own refreshes are, late ones left out
+    const n = Math.max(1, Math.floor(1000 / want / this.p + .3)); if (t - this.drawn < (n - .5) * this.p) return false; this.drawn = t; return true;
+  }
+}
