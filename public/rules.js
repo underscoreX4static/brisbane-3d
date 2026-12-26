@@ -10,25 +10,6 @@ const draw = (st, decks) => { const left = decks * 52 - st.used.length; let n = 
 export const total = c => { let n = 0, aces = 0; for (const k of c) { const v = k % 13; n += v === 0 ? 1 : min(10, v + 1); aces += v === 0; } return aces && n <= 11 ? { n: n + 10, soft: true } : { n, soft: false }; };
 const natural = h => h.c.length === 2 && total(h.c).n === 21;
 
-/* ---------- blackjack: six decks, dealer stands on all 17s, naturals pay 3 to 2, double on any two cards, one split ---------- */
-function blackjack(st, a, bal) {
-  let delta = 0, why; const live = st && !st.over, h = live && st.hands[st.at];
-  const next = () => { while (st.at < st.hands.length && (st.hands[st.at].done || total(st.hands[st.at].c).n >= 21)) st.at++; if (st.at >= st.hands.length) end(); };
-  const end = () => {
-    st.over = true; const alive = st.hands.some(q => total(q.c).n <= 21 && !(natural(q) && st.hands.length === 1)); if (alive) while (total(st.d).n < 17) st.d.push(draw(st, 6));
-    const D = total(st.d).n, dn = natural({ c: st.d }); for (const q of st.hands) { const n = total(q.c).n, bj = natural(q) && st.hands.length === 1; q.res = n > 21 ? 'bust' : bj && !dn ? 'blackjack' : dn && !bj ? 'lose' : D > 21 || n > D ? 'win' : n === D ? 'push' : 'lose'; q.pay = q.res === 'blackjack' ? q.bet + floor(q.bet * 1.5) : q.res === 'win' ? q.bet * 2 : q.res === 'push' ? q.bet : 0; delta += q.pay; }
-  };
-  const can = () => { if (!st || st.over) return ['deal']; const q = st.hands[st.at], left = bal + delta >= q.bet, two = q.c.length === 2; return ['hit', 'stand', ...(two && left ? ['double'] : []), ...(two && left && st.hands.length === 1 && min(9, q.c[0] % 13) === min(9, q.c[1] % 13) ? ['split'] : [])]; };
-  if (a.do === 'deal') { if (live) return { why: 'playing' }; if (why = stake(a.bet, bal)) return { why }; st = { used: [], hands: [{ c: [], bet: a.bet }], d: [], at: 0 }; delta -= a.bet; const c = st.hands[0].c; c.push(draw(st, 6)); st.d.push(draw(st, 6)); c.push(draw(st, 6)); st.d.push(draw(st, 6)); if (natural(st.hands[0]) || natural({ c: st.d })) { st.hands[0].done = true; end(); } }
-  else if (a.do !== 'look') {
-    if (!live || !can().includes(a.do)) return { why: 'move' };
-    if (a.do === 'hit') h.c.push(draw(st, 6)); else if (a.do === 'stand') h.done = true; else if (a.do === 'double') { delta -= h.bet; h.bet *= 2; h.c.push(draw(st, 6)); h.done = true; }
-    else { delta -= h.bet; const c = h.c.pop(), ace = c % 13 === 0; h.c.push(draw(st, 6)); st.hands.push({ c: [c, draw(st, 6)], bet: h.bet, done: ace }); h.done = ace; }
-    next();
-  }
-  return { state: st, delta, view: st ? { hands: st.hands.map(q => ({ c: q.c, bet: q.bet, n: total(q.c).n, soft: total(q.c).soft, res: q.res, pay: q.pay })), d: st.over ? st.d : [st.d[0], -1], dn: total(st.over ? st.d : [st.d[0]]).n, at: st.at, over: !!st.over, can: can() } : { over: true, hands: [], d: [], can: ['deal'] } };
-}
-
 /* ---------- baccarat: eight decks, banker pays 19 to 20, tie pays 8 to 1 ---------- */
 function baccarat(st, a, bal) {
   if (a.do === 'look') return { state: null, delta: 0, view: { over: true } }; const bets = Object.fromEntries(['p', 'b', 't'].map(k => [k, a[k] ?? 0])), all = bets.p + bets.b + bets.t; if (a.do !== 'deal' || Object.values(bets).some(v => v !== 0 && !whole(v))) return { why: 'bet' }; const why = stake(all, bal); if (why) return { why };
@@ -105,6 +86,6 @@ function roulette(st, a, bal) {
   if (a.do === 'look') return { state: null, delta: 0, view: { over: true } }; const L = Object.entries(a.bets && typeof a.bets === 'object' ? a.bets : {}), group = k => Object.hasOwn(GROUPS, k); if (a.do !== 'spin' || !L.length || L.length > 16 || !L.every(([k, n]) => (group(k) || /^(\d|[12]\d|3[0-6])$/.test(k)) && whole(n))) return { why: 'bet' };
   const bet = L.reduce((t, [, n]) => t + n, 0), why = stake(bet, bal); if (why) return { why }; const n = dice(37), pay = L.reduce((t, [k, v]) => t + (group(k) ? GROUPS[k][0](n) ? v * GROUPS[k][1] : 0 : +k === n ? v * 36 : 0), 0); return { state: null, delta: pay - bet, view: { over: true, n, pay, bet } };
 }
-const GAMES = { blackjack, baccarat, slots, keno, poker, dogs, roulette };
+const GAMES = { baccarat, slots, keno, poker, dogs, roulette };
 export const known = g => Object.hasOwn(GAMES, g);
 export const play = (g, st, a, bal) => known(g) && a && typeof a === 'object' ? GAMES[g](st && structuredClone(st), a, bal) : { why: 'game' };

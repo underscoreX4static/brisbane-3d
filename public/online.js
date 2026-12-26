@@ -22,7 +22,7 @@ export async function start(city) {
 
   /* ---------- connection ---------- */
   const UBER = 'm4', SHOP = [-747, 1082], players = new Map(), heard = new Map(), taken = new Map(); let ws, id = null, mine = null, token = bag.keys[bag.cur] ?? bag.old ?? null, draft = null, wait = 1000, retry, stopped = false, fresh_ = false, code = null, first = true, lostAt = -1e9, alive = 0;
-  const online = city.online = { players, get id() { return id; }, get me() { return mine; }, on: (k, f) => { (heard.get(k) ?? heard.set(k, []).get(k)).push(f); }, send: (k, d) => say({ t: 'x', k, d }), solo, style: look => say({ t: 'look', name: mine.name, look }) };
+  const online = city.online = { players, get id() { return id; }, get me() { return mine; }, on: (k, f) => { (heard.get(k) ?? heard.set(k, []).get(k)).push(f); }, off: (k, f) => { const L = heard.get(k), i = L?.indexOf(f) ?? -1; if (i >= 0) L.splice(i, 1); }, send_: m => say(m), send: (k, d) => say({ t: 'x', k, d }), solo, style: look => say({ t: 'look', name: mine.name, look }) };
   const say = m => { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); };
   { const h = new URLSearchParams(location.hash.slice(1)); if (h.has('invite')) code = h.get('invite'); if (h.has('perso')) token = h.get('perso'); if (h.has('invite') || h.has('perso')) history.replaceState(null, '', location.pathname + location.search); }
   function connect() {
@@ -38,13 +38,13 @@ export async function start(city) {
     cash(m) { if (mine) mine.inv.jetons = m.m; waiting.get(m.r)?.(m); waiting.delete(m.r); changed(); },
     welcome(m) {
       if (VERSION && m.v && m.v !== VERSION) fresh.hidden = false; const back = !first && performance.now() - lostAt < 15000;
-      id = m.id; wait = 1000; if (m.token) token = m.token; draft = null; for (const p of m.players) join(p); taken.clear(); for (const [k, ms] of m.taken) taken.set(k, performance.now() + ms); sent = null;
+      id = m.id; wait = 1000; if (m.token) token = m.token; draft = null; for (const p of m.players) join(p); taken.clear(); for (const [k, ms] of m.taken) taken.set(k, performance.now() + ms); sent = null; gone = null;
       fresh_ = first && !m.pos; if (first && m.pos && !me.car) { if (!city.solidAt(m.pos[0], m.pos[2])) teleport(m.pos[0], m.pos[1], m.pos[2], m.pos[3]); } first = false; badge(); pickBox.close(); if (crew.open && crew.querySelector('.perso')) crew.close(); if (!back) tip(players.size ? `Tu es en ligne avec ${[...players.values()].map(p => p.name).join(', ')}` : solo ? 'Bienvenue en ville' : 'Tu es en ligne. Invite un pote depuis le téléphone.');
     },
     no(m) { stopped = true; ws.close(); if (m.why === 'token') { for (const k in bag.keys) if (bag.keys[k] === token) delete bag.keys[k]; delete bag.old; keep.save(bag); token = null; } draft = null; choose(); pickErr.textContent = { token: 'Ce perso n’existe plus. Crée-en un nouveau.', name: 'Choisis un pseudo.', taken: 'Ce perso est déjà en ville avec un autre joueur. Prends-en un autre.', code: 'Il faut le lien d’invitation pour entrer.', full: 'La ville est pleine pour l’instant.' }[m.why] ?? 'Impossible d’entrer.'; },
     me(m) { const old = mine; mine = m; if (!m.who) { dress(); if (!pickBox.open) choose(); return; } if (token && bag.keys[m.who] !== token || bag.cur !== m.who) { bag.keys[m.who] = token; bag.cur = m.who; (bag.ids ??= {})[m.who] = id; delete bag.old; keep.save(bag); } dress(); sortCars(); if (fresh_) { fresh_ = false; arrive(); } if (crew.open && !crew.querySelector('form')) home(); if (old && m.ibis.length === world.ibis.length && old.ibis.length < m.ibis.length) tip('Tous les ibis trouvés. La veste dorée est à toi, dans « Mon perso ».', 9000); },
     in(m) { const fresh = !players.has(m.o.id); join(m.o); if (fresh) { tip(`${m.o.name} vient de se connecter`, 5000); city.snd.play('good', .8); } badge(); setTimeout(() => tellCars(), 400); }, out(m) { const p = players.get(m.i); if (p) tip(`${p.name} s’est déconnecté`, 4000); drop(m.i); badge(); },
-    st(m) { const p = players.get(m.i); if (p) p.st = m.s; badge(); }, later(m) { tip(`${m.by} ne peut pas venir tout de suite`, 4000); },
+    st(m) { const p = players.get(m.i); if (p) p.st = m.s; badge(); }, tab(m) { for (const f of heard.get('tab') ?? []) f(m); }, r(m) { const p = players.get(m.i); if (p) { if (p.r?.[0] !== m.p?.[0]) p.rx = undefined; p.r = m.p; } }, later(m) { tip(`${m.by} ne peut pas venir tout de suite`, 4000); },
     call(m) { if (asks.some(a => a.call && a.i === m.i)) return; asks.push({ call: true, at: performance.now(), ...m }); city.snd.play('good', 1); if (city.room) tip(`${m.name} t’appelle. Sors pour le rejoindre.`, 6000); nextAsk(); },
     s(m) { const p = players.get(m.i); if (p) heardAt(p, m.p); }, x(m) { const p = players.get(m.i); if (p) for (const f of heard.get(m.k) ?? []) try { f(m.d, p); } catch (e) { console.info('message ignoré', m.k, e); } },
     open(m) { tip(`${m.by} t’a ouvert ${m.name}. Tu peux y revenir quand tu veux.`, 8000); }, opened(m) { tip(`Tu as fait entrer ${m.to} : ${m.name}`, 6000); },
@@ -57,10 +57,10 @@ export async function start(city) {
   const tags = el('div', { id: 'tags' }); document.getElementById('labels').after(tags); const tag = c => { const s = el('span', { className: c, hidden: true }); tags.append(s); return s; };
   function join(o) {
     let p = players.get(o.id); if (p) { scene.remove(p.body); p.body.removeFromParent(); } else { p = { id: o.id, q: [], tag: tag(''), cars: {}, sp: 0 }; players.set(o.id, p); }
-    Object.assign(p, { st: o.st ?? null, name: o.name, role: o.role, who: o.who, look: o.look, body: makeHero({ ...o.look, who: o.who }) }); p.body.visible = false; scene.add(p.body); if (o.p && !p.q.length) heardAt(p, o.p);
+    Object.assign(p, { st: o.st ?? null, r: o.r ?? null, name: o.name, role: o.role, who: o.who, look: o.look, body: makeHero({ ...o.look, who: o.who }) }); p.body.visible = false; scene.add(p.body); if (o.p && !p.q.length) heardAt(p, o.p);
   }
   function heardAt(p, s) { const now = performance.now(), l = p.q.at(-1); if (l && (now - l.at > 1000 || hypot(s[0] - l.s[0], s[2] - l.s[2]) > 40)) p.q = hypot(s[0] - l.s[0], s[2] - l.s[2]) > 40 ? [] : [{ at: now - 100, s: l.s }]; p.q.push({ at: now, s }); if (p.q.length > 12) p.q.shift(); }
-  function drop(k) { const p = players.get(k); if (!p) return; p.body.removeFromParent(); for (const c in p.cars) scene.remove(p.cars[c]); p.lime?.removeFromParent(); p.tag.remove(); players.delete(k); }
+  function drop(k) { const p = players.get(k); if (!p) return; p.body.removeFromParent(); for (const c in p.cars) scene.remove(p.cars[c]); p.lime?.removeFromParent(); p.tag.remove(); p.rtag?.remove(); players.delete(k); }
   function carOf(p, k) {                             // same model as in the garage, sharing its geometry
     if (p.cars[k]) return p.cars[k]; const model = k === 'uber' ? UBER : k, src = city.garage[model]; if (!src) { if (F.all[model]) F.load(model).catch(() => 0); return null; } const c = p.cars[k] = F.copy(src); c.visible = true; return c;
   }
@@ -71,7 +71,7 @@ export async function start(city) {
     if (c) {
       const f = 1.2, up = atan2(city.height(p.x + sin(p.h) * f, p.z + cos(p.h) * f, p.y) - city.height(p.x - sin(p.h) * f, p.z - cos(p.h) * f, p.y), 2 * f); c.position.set(p.x, p.y, p.z); p.lean = (p.lean || 0) + ((c.S.moto && Math.abs(p.v) > .6 ? leanOf(c.S, Math.abs(p.v), st) : 0) - (p.lean || 0)) * min(1, dt * 7); c.rotation.set(-up, p.h, p.lean, 'YXZ'); c.rims.forEach((w, i) => { w.rotation.y = i < 2 ? -st : 0; w.children[0].rotation.x += p.v * dt / c.S.R; });
       const seat = !!c.S.cock; p.body.visible = seat || !!c.S.moto; if (c.S.moto) { if (p.body.parent !== c.shell) c.shell.add(p.body); p.body.scale.setScalar(1); p.body.position.set(...c.S.seat); p.body.rotation.y = 0; p.body.ride(st, Math.abs(p.v) < 1.2 ? 1 : 0); } else if (seat) { if (p.body.parent !== c.shell) c.shell.add(p.body); p.body.scale.setScalar(.92); p.body.position.set(...c.S.seat || [-.36, -.45, -.52]); p.body.rotation.y = 0; p.body.pose(dt, 0, null, -st); }
-    } else { if (p.body.parent !== scene) scene.add(p.body); p.body.visible = true; p.body.scale.setScalar(1); p.body.position.set(p.x, p.y + jy, p.z); p.body.rotation.y = p.h; p.body.pose(dt, lime ? 0 : p.sp, jy, 0, T); if (p.st?.at) p.body.visible = false; if (lime) F.pose(p.body, p.lime ??= F.makeScooter(), p.x, p.y, p.z, p.h); } if (!lime && p.lime) p.lime.visible = false;
+    } else { if (p.body.parent !== scene) scene.add(p.body); p.body.visible = true; p.body.scale.setScalar(1); p.body.position.set(p.x, p.y + jy, p.z); p.body.rotation.y = p.h; p.body.pose(dt, lime ? 0 : p.sp, jy, 0, T); if (p.r || p.st?.at) p.body.visible = false; if (lime) F.pose(p.body, p.lime ??= F.makeScooter(), p.x, p.y, p.z, p.h); } if (!lime && p.lime) p.lime.visible = false;
     label(p.tag, p.x, p.y + jy + (c ? 1.9 : 2.05), p.z, p.st?.at || p.st?.away || p.st?.busy ? `${p.name} (${state(p).t.toLowerCase()})` : p.name, 4000);
   }
   function label(e, x, y, z, name, reach) {
@@ -89,10 +89,26 @@ export async function start(city) {
   function joinFriend(p) { if (p.x === undefined) return; for (const [a, b] of [[1.6, 0], [-1.6, 0], [0, 1.6], [0, -1.6], [0, 0]]) if (!city.solidAt(p.x + a, p.z + b) && !city.wet(p.x + a, p.z + b)) return teleport(p.x + a, p.y, p.z + b, atan2(-a, -b)); }
   // is a friend free, and what are they doing
   const state = p => p.st?.away ? { c: 'away', t: 'Absent' } : p.st?.busy ? { c: 'busy', t: 'Occupé' } : { c: 'free', t: p.st?.at || (p.car && p.car !== 'lime' ? 'En voiture' : p.car ? 'En trottinette' : 'Libre') };
-  let busy = false, told = '', inside = ''; try { busy = localStorage.getItem('brisbane.busy') === '1'; } catch { /* private browsing */ }
+  let busy = false, told = '', inside = '', insideId = ''; try { busy = localStorage.getItem('brisbane.busy') === '1'; } catch { /* private browsing */ }
   const IN = { parking: 'Au parking', hertz: 'Au garage Hertz', cercle: 'Au cercle', planque: 'Dans sa planque' }, doing = () => !city.room ? '' : document.body.classList.contains('attable') ? 'À une table de jeu' : city.room.door?.name ? `Dans ${city.room.door.name}` : IN[inside] || 'À l’intérieur';
   function tellState() { if (!id) { told = ''; return; } const s = { at: doing(), busy, away: document.hidden }, k = id + JSON.stringify(s); if (k !== told) { told = k; say({ t: 'st', ...s }); } }
   setInterval(() => { tellState(); badge(); }, 700); addEventListener('visibilitychange', tellState);
+  /* inside a building: which room I am in and where, and the friends who are in there with me */
+  const flat = city.inroomTags = el('div', { id: 'rtags' }); document.body.append(flat); let gone = null, goneAt = 0;
+  function whereIn() {
+    const top = city.room, R = top?.under ?? top; if (!R) return null; const r = v => Math.round(v * 100) / 100, W = R.walker, S = R.seated && top !== R ? R.seated : null;
+    if (W) return S ? [insideId, r(S.x), r(S.z), r(S.h), 0, 1] : R.mode && R.mode !== 'foot' ? [insideId, 0, 0, 0, 0, 2] : [insideId, r(W.x), r(W.z), r(W.face), r(W.sp), 0];
+    if (R.p && R.door) { const s = R.seat, k = `${(R.door.name || 'x').toLowerCase().replace(/[^a-z]/g, '').slice(0, 12)}:${round(R.door.x)}.${round(R.door.z)}`; return s ? [k, r(s.x), r(s.z), r(s.yaw + PI), 0, s.high > .6 ? 3 : 1] : [k, r(R.p.x), r(R.p.z), r(R.p.face + PI), r(R.p.sp), 0]; } return null;
+  }
+  function tellRoom(now) { if (!id || now - goneAt < 100) return; const w = whereIn(), k = JSON.stringify(w); if (k === gone) return; gone = k; goneAt = now; say({ t: 'r', p: w }); }
+  function together(dt, T) {
+    const top = city.room, R = top?.under ?? top, w = top && whereIn(); for (const p of players.values()) {
+      const q = p.r, here = w && top === R && q && q[0] === w[0] && q[5] !== 2; if (p.rtag) p.rtag.hidden = true; if (!here) { if (R && p.body.parent === R.scene) p.body.removeFromParent(); continue; }
+      const first = p.rx === undefined, e = first ? 1 : min(1, dt * 9); if (first) { p.rx = q[1]; p.rz = q[2]; p.rh = q[3]; p.rs = 0; } p.rx += (q[1] - p.rx) * e; p.rz += (q[2] - p.rz) * e; p.rh = turn(p.rh, q[3], e); p.rs += (q[4] - p.rs) * e;
+      if (p.body.parent !== R.scene) R.scene.add(p.body); p.body.visible = true; p.body.scale.setScalar(1); p.body.rotation.set(0, p.rh, 0); p.body.position.set(p.rx, q[5] === 3 ? .18 : 0, p.rz); q[5] ? p.body.sit?.(T, .5) : p.body.pose(dt, p.rs, 0, 0, T);
+      const t = p.rtag ??= flat.appendChild(el('span')); V.set(p.rx, q[5] ? 1.62 : 2.02, p.rz).project(R.cam); const on = V.z < 1 && abs(V.x) < 1.05 && abs(V.y) < 1; t.hidden = !on; if (on) { if (t.textContent !== p.name) t.textContent = p.name; t.style.transform = `translate(${((V.x + 1) / 2 * innerWidth).toFixed(1)}px,${((1 - V.y) / 2 * innerHeight).toFixed(1)}px) translate(-50%,-100%)`; }
+    }
+  }
   const callFriend = p => { say({ t: 'call', to: p.id }); tip(`Tu appelles ${p.name}`, 3000); };
   let dressed = '';
   city.wear = look => { const k = JSON.stringify(look); if (k === dressed) return; dressed = k; const n = makeHero(look), old = city.avatar; old.free?.(); for (const c of [...old.children]) old.remove(c); old.add(...n.children); for (const f of Object.keys(n)) if (typeof n[f] === 'function' || f === 'J' || f === 'hips') old[f] = n[f]; if (city.play?.mode === 'gun') old.J[-1].el.add(city.play.gun); if (city.play?.cell) old.J[1].el.add(city.play.cell); };
@@ -128,7 +144,7 @@ export async function start(city) {
   const VERB = { parking: 'Entrer au parking', hertz: 'Entrer au garage Hertz', cercle: 'Entrer au cercle', planque: 'Entrer dans la planque' }, rooms = {}; let going = false;
   // through a door: the room is made the first time, then kept
   async function go(s) {
-    if (going || city.room) return; going = true; inside = s.k; try {
+    if (going || city.room) return; going = true; inside = s.k; insideId = s.id; try {
       if (city.route.path) document.getElementById('stop').click();
       if (s.k === 'parking' || s.k === 'hertz') { tellNow(); return await F.enter(s.id); } if (me.car) city.leaveCar(true); if (!rooms[s.id]) { tip('Une seconde', 900); const { makeCercle } = s.k === 'cercle' ? await import('./cercle.js') : {}, { makePlanque } = s.k === 'planque' ? await import('./planque.js') : {}; await new Promise(r => setTimeout(r, 30)); rooms[s.id] = (makeCercle ?? makePlanque)(city, s, online); }
       const a = s.door[2]; me.x = s.p[0] + sin(a) * .3; me.z = s.p[1] + cos(a) * .3; me.y = me.ty = city.height(me.x, me.z, s.y); me.vx = me.vz = 0; tellNow(); rooms[s.id].enter(); me.face = me.yaw; rooms[s.id].walker.kept = { yaw: a + PI, pitch: -.08, face: a + PI };
@@ -217,7 +233,7 @@ export async function start(city) {
   } : null;
   online.open = () => friends.onclick(); online.enterParking = enter; online.look = () => mine?.look; Object.defineProperty(online, 'token', { get: () => token });
 
-  city.hooks.push((dt, T) => { const now = performance.now(); tell(now); if (city.room) return; for (const p of players.values()) show(p, dt, T); items(T, now); nearby(T, now); });
+  city.hooks.push((dt, T) => { const now = performance.now(); tell(now); tellRoom(now); together(dt, T); if (city.room) return; for (const p of players.values()) show(p, dt, T); items(T, now); nearby(T, now); });
   import('./friends.js').then(m => m.start(city, online)).catch(e => console.error('friends.js', e));
   badge(); if (token) connect(); else choose();
 }
