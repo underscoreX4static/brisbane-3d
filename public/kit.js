@@ -82,7 +82,11 @@ export const project = (x, z, s) => { const dx = s[2] - s[0], dz = s[3] - s[1], 
 export const U = { uTime: { value: 0 }, uNight: { value: 0 }, uSun: { value: new V3(0, 1, 0) }, uSunC: { value: col('#fff') }, uTop: { value: col('#3b78b5') }, uHor: { value: col('#cfe2ea') }, uWalk: { value: 0 }, uCut: { value: new THREE.Vector4(0, 0, 0, 0) }, uBase: { value: 0 }, uSight: { value: new THREE.Vector4() }, uSightY: { value: new V3() },
   uLit: { value: null }, uLitB: { value: new THREE.Vector4(0, 0, 1, 1) }, uLitOn: { value: 0 }, uNear: { value: new V3(0, 0, 0) }, uEnv: { value: null }, uEnvOn: { value: 0 }, uFog: { value: .00085 }, uCloud: { value: col('#fff') },
   uWet: { value: 0 }, uRain: { value: 0 }, uPool: { value: null }, uTall: { value: null }, uScr: { value: null }, uScrOn: { value: 0 }, uVP: { value: new THREE.Matrix4() }, uExp: { value: 1 }, uVol: { value: 0 },
-  tAsph: { value: null }, tPave: { value: null }, tBrick: { value: null }, tStone: { value: null }, tConc: { value: null }, tGrass: { value: null } };
+  tAsph: { value: null }, tPave: { value: null }, tBrick: { value: null }, tStone: { value: null }, tConc: { value: null }, tGrass: { value: null }, tNoise: { value: null } };
+{ // NOISE: h1 of the shaders at 256 x 256 whole numbers, -128 to 127, worked out with the same precision; it repeats beyond
+  const R = Math.fround, fr = v => R(v - Math.floor(v)), d = new Uint8Array(65536); for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) { let a = fr(R((x < 128 ? x : x - 256) * R(.1031))), b = fr(R((y < 128 ? y : y - 256) * R(.1030))); const e = R(R(a * R(b + R(33.33))) + R(b * R(a + R(33.33)))); a = R(a + e); b = R(b + e); d[y * 256 + x] = Math.round(fr(R(R(a + b) * a)) * 255); }
+  const t = U.tNoise.value = new THREE.DataTexture(d, 256, 256, THREE.RedFormat); t.magFilter = t.minFilter = THREE.LinearFilter; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.needsUpdate = true;
+}
 export const LOOK = {
   jour: { top: '#2f69b0', hor: '#b4cee6', sun: '#ffe9c4', si: 7.4, amb: 3.3, ac: '#c6d5ea', ground: '#a8957c', cloud: '#ffffff', dir: [-.52, .74, -.46], night: 0, exp: .80, fog: .00046, vol: .0042 },
   // the sun goes down at the end of Mary Street, a shower has just passed
@@ -93,7 +97,9 @@ export const LOOK = {
 export const GLSL = `
 uniform float uTime,uNight,uLitOn,uEnvOn,uFog; uniform vec3 uSun,uSunC,uTop,uHor,uCloud; uniform vec4 uCut,uLitB; uniform vec3 uNear;uniform float uBase; uniform sampler2D uLit,uPool,uTall,uScr; uniform samplerCube uEnv; uniform float uWet,uRain,uScrOn,uExp; uniform mat4 uVP; varying vec3 vW;
 float h1(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
-float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+// soft noise: h1 at whole numbers and a smooth blend between. The values are in a small picture (NOISE), so that one look replaces four hashes
+uniform sampler2D tNoise;
+float ns(vec2 p){vec2 i=floor(p),f=p-i;return textureLod(tNoise,(i+f*f*(3.-2.*f)+.5)/256.,0.).r;}
 vec3 skyC(vec3 d){float y=clamp(d.y,0.,1.),m=max(dot(d,uSun),0.);vec3 c=mix(uHor,uTop,1.-pow(1.-y,3.2));c=mix(c,uHor*1.12,pow(1.-y,9.)*.55);c+=uSunC*(pow(m,6.)*.10+pow(m,48.)*.30)*(1.-.7*uNight);return c;}
 // what a shiny surface sees: the real surroundings once they are photographed, a plain sky before that
 vec3 mirror(vec3 d,float lod){return uEnvOn>.5?textureLod(uEnv,vec3(-d.x,d.y,d.z),lod).rgb:skyC(vec3(d.x,abs(d.y),d.z));}
@@ -232,8 +238,9 @@ export const ground = patch(lam(), {
     if(damp>0.){ vec2 rp=vec2(0.); if(uRain>.5&&px<.05){ vec2 rq=q*2.6,rc=floor(rq),ro=fract(rq)-.5; float rh=h1(rc),rt=fract(uTime*1.3+rh),rd=length(ro+(vec2(rh,h1(rc+7.))-.5)*.5); rp=ro/max(rd,.02)*sin((rd-rt*.42)*60.)*smoothstep(.09,.0,abs(rd-rt*.42))*(1.-rt)*.10*smoothstep(.05,.02,px); }
       vec2 gn=(vec2(ns(q*3.1),ns(q*3.1+9.))-.5)*.05+(vec2(h1(floor(q*28.)),h1(floor(q*28.)+5.))-.5)*.05*near; vec3 n=normalize(vec3(gn*(1.-pud)+rp,1.).xzy),R=reflect(V,n); R.y=abs(R.y)+.012; float c=1.-max(0.,-dot(V,n)),fr=mix((.025+.50*pow(c,4.))*damp,.03+.97*pow(c,5.),pud);
       glow+=cityMirror(vW,normalize(R),mix(3.6,.8,pud),mix(.05,.004,pud))*fr; g*=1.-fr; shine*=1.-uWet; } }
-  diffuseColor.rgb=g; if(shine>0.){ float c=1.-max(0.,-V.y); glow+=mirror(normalize(vec3(V.x,abs(V.y)+.05,V.z)),4.5)*pow(c,6.)*shine*cityLight(vW,vec3(0.,1.,0.)).y; }
-  if(vK<1.5&&uNight<.9){ vec3 hn=normalize(vec3((ns(q*9.)-.5)*.10,1.,(ns(q*9.+5.)-.5)*.10)),hv=normalize(uSun-V); float hs=max(0.,dot(hn,hv)); glow+=uSunC*(pow(hs,26.)*.5+pow(hs,140.)*2.2)*(.05+.95*pow(1.-max(0.,dot(-V,hv)),4.))*cityLight(vW,vec3(0.,1.,0.)).x*(1.-uNight)*(1.+2.5*uWet); }      // the sun low on the street
+  diffuseColor.rgb=g; vec3 hv=normalize(uSun-V); float c6=1.-max(0.,-V.y); bool sheen=shine>0.&&c6>.25,low=vK<1.5&&uNight<.9&&hv.y>.68; vec3 cg=sheen||low?cityLight(vW,vec3(0.,1.,0.)):vec3(0.);      // c6 and hv.y: below that the result is under a thousandth
+  if(sheen)glow+=mirror(normalize(vec3(V.x,abs(V.y)+.05,V.z)),4.5)*pow(c6,6.)*shine*cg.y;
+  if(low){ vec3 hn=normalize(vec3((ns(q*9.)-.5)*.10,1.,(ns(q*9.+5.)-.5)*.10)); float hs=max(0.,dot(hn,hv)); glow+=uSunC*(pow(hs,26.)*.5+pow(hs,140.)*2.2)*(.05+.95*pow(1.-max(0.,dot(-V,hv)),4.))*cg.x*(1.-uNight)*(1.+2.5*uWet); }      // the sun low on the street
   `,
 });
 // worn into the carriageway: wheel tracks, oil down the middle of a lane, the concrete gutter. aT = across the strip (-1 to 1), what it is
