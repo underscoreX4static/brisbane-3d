@@ -142,5 +142,5 @@ export async function play(r, game, seat, opt) {
 }
 export function start(city) {
   let room = null; rooms.city = city; const open = d => { if (!room) { room = build(city); rooms.push(room); } room.open(d); };
-  city.marts = []; for (const p of city.places) if (/^ezy ?mart/i.test(p.n)) { const d = door(p, 'Entrer dans l’EzyMart', open); if (d) { d.name = 'EzyMart'; city.marts.push(d); } }
+  city.marts = []; for (const p of city.places) { const seven = /^7-eleven/i.test(p.n); if (!seven && !/^ezy ?mart/i.test(p.n)) continue; const d = door(p, seven ? 'Entrer au 7-Eleven' : 'Entrer dans l’EzyMart', open); if (d) { d.name = seven ? '7-Eleven' : 'EzyMart'; if (!seven) city.marts.push(d); } }
 }

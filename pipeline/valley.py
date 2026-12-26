@@ -15,11 +15,16 @@ BARS=[('Honky Tonks','bar','204 Wickham Street',1228.5,-705,'SE',8),('La La Land
  ('Greaser','bar','259A Brunswick Street',1308.2,-729,'NE',8),
  ('Jolly Roger Bar','bar','187 Wickham Street',1273.4,-685,'NW',8.7),('El Ritmo Gin Bar','bar','153 Wickham Street',1173.2,-685,'NW',6.8),('Hey Chica','bar','Brunswick Street Mall',1308.2,-602,'NE',5.7),
  ("O'Skulligans",'pub','38 Warner Street',1405,-659,'NE',9),('Sky and Lotus Brisbane','club','corner of Wickham and Brunswick streets',1303.5,-705,'SE',7)]
+# Shops, the same way: McDonald's is the first door of the mall, on the corner of Wickham Street, with the EzyMart round the corner; Hungry Jack's holds the corner opposite, under McWhirters
+BARS+=[("McDonald's",'fastfood','275 Brunswick Street',1308.2,-678,'NE',11),('EzyMart','convenience','shop 4, 201 Wickham Street',1300,-685,'NW',8),('Lin and Co Thai Supermarket','supermarket','Wickham Street',1290.5,-685,'NW',7),
+ ('Zambrero','fastfood','Brunswick Street Mall',1308.2,-669,'NE',6),('Oporto','fastfood','281 Brunswick Street, about',1308.2,-662.5,'NE',6.5),("Hungry Jack's",'fastfood','unit 215, 247 Wickham Street',1327.7,-678.5,'SW',10),('8848 Momo House','restaurant','Brunswick Street Mall',1327.7,-667,'SW',9),
+ ('NightOwl','convenience','301 Brunswick Street',1308.2,-638.5,'NE',7),('Shah Kebabs','fastfood','Brunswick Street Mall',1308.2,-631.5,'NE',6),('The Causeway','bar','Brunswick Street Mall',1308.2,-625,'NE',6)]
+CHAIN={'EzyMart'}
 GONE={'Proud Henry','Sabotage Social'}      # the first is the former name of El Ritmo, the second has closed
 P[:]=[q for q in P if q['n'] not in GONE or q['z']>-1000]
 for n,k,ad,u,v,sd,w in BARS:
     o=next((q for q in P if q['n']==n and q['z']<-1000),None)
-    if o is None: o={'n':n}; P.append(o)
+    if o is None: o={'n':n,**({'b':n} if n in CHAIN else {})}; P.append(o)
     x,z=xz(u,v); new=dict(k=k,x=round(x,1),z=round(z,1),r=3,src='adresse',a=round(SIDE[sd],3),w=w); o.pop('in',None); o.update(new)
 json.dump(PL,open('public/places.json','w'),separators=(',',':'),ensure_ascii=False)
 OLD=json.load(open('public/city.json'))
