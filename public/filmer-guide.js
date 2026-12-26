@@ -16,8 +16,12 @@ export function aim(alpha, beta, gamma) {
 
 export class Guide {
   constructor(recs, done = []) {
-    this.walls = []; this.houses = []; this.trees = new Map(); this.roads = []; this.grid = new Map(); this.done = new Set(done); this.p = null; this.at = null;
+    this.walls = []; this.houses = []; this.trees = new Map(); this.roads = []; this.grid = new Map(); this.done = new Set(done); this.p = null; this.at = null; this.add(recs);
+  }
+  /* More of the city, while filming. A house that is already there stays as it is. */
+  add(recs, twice = false) {
     const put = (m, x, z, v) => { const k = floor(x / G) + ',' + floor(z / G); let L = m.get(k); if (!L) m.set(k, L = []); L.push(v); };
+    if (twice) { recs = recs.filter(r => { if (r.t !== 'b') return true; let x = 0, z = 0; const n = r.p.length / 2; for (let i = 0; i < n; i++) { x += r.p[2 * i] / n; z += r.p[2 * i + 1] / n; } return !this.inside(x, z); }); for (const w of this.walls) for (const c of w.cells) c.need = null; }
     for (const r of recs) {
       const p = r.p;
       if (r.t === 't') put(this.trees, p[0], p[1], p);
@@ -75,7 +79,7 @@ export class Guide {
   /* The one thing to do now. */
   say({ x, z, yaw, acc = 5, spin = 0, pace = 0 }) {
     if (spin > 70) return ['Doucement, tourne moins vite', 'non']; if (pace > 2.3) return ['Ralentis, marche normalement', 'non']; if (acc > 40) return ['Position imprécise, continue à découvert', 'non'];
-    const m = this.mid, L = this.around(x, z, 40); if (!L.length) return ['Pas de façade du jeu ici, avance', ''];
+    const m = this.mid, L = this.around(x, z, 40); if (!L.length) return ['Pas de façade connue ici, avance', ''];
     if (m && this.needs(m.c) && this.level(m.c) < 2) {
       const c = m.c; if (m.d < 4 && c.w.h > 8) return ['Recule un peu', '']; if (m.tree) return ['Un arbre cache la façade, décale-toi', ''];
       const i = c.seen.findIndex(s => s < HOLD); if (i >= 0) { const low = c.seen.slice(0, i).every(s => s >= HOLD) && i > 0; if (low) return ['Lève doucement le téléphone', '']; return [c.seen.some(s => s >= HOLD) ? 'Baisse un peu le téléphone' : 'Vise la façade, sans bouger trop vite', '']; }
@@ -96,6 +100,18 @@ export class Guide {
       g.fillStyle = '#39444f'; g.beginPath(); for (let i = 0; i < h.p.length; i += 2) g.lineTo(X(h.p[i], h.p[i + 1]), Y(h.p[i], h.p[i + 1], t)); g.fill(); g.lineWidth = max(2, S * .9); for (const w of h.walls) for (const q of w.cells) if (this.needs(q)) { g.strokeStyle = C[this.level(q)]; g.beginPath(); g.moveTo(X(w.x + w.dx * q.f0, w.z + w.dz * q.f0), Y(w.x + w.dx * q.f0, w.z + w.dz * q.f0, t)); g.lineTo(X(w.x + w.dx * q.f1, w.z + w.dz * q.f1), Y(w.x + w.dx * q.f1, w.z + w.dz * q.f1, t)); g.stroke(); } }
     g.fillStyle = '#ffffff30'; g.beginPath(); g.moveTo(ox, oz); g.lineTo(ox - 17 * S, oz - 25 * S * sq); g.lineTo(ox + 17 * S, oz - 25 * S * sq); g.fill(); g.fillStyle = '#fff'; g.strokeStyle = '#14191e'; g.lineWidth = 2; g.beginPath(); g.arc(ox, oz, max(5, S * 1.6), 0, 7); g.fill(); g.stroke();
   }
+}
+
+/* Outside the game's map: streets, houses and trees of OpenStreetMap (Overpass), in the shape of city.json. */
+export const HOME = { x0: -1540, x1: 780, z0: -1010, z1: 1310 }, SQUARE = .005;
+// the square of about 500 m one stands in: only the square is ever asked for, never the exact place
+export const square = (lat, lon) => [floor(lat / SQUARE), floor(lon / SQUARE)];
+export const query = ([a, b]) => { const m = .0012, B = [a * SQUARE - m, b * SQUARE - m, (a + 1) * SQUARE + m, (b + 1) * SQUARE + m].map(v => v.toFixed(4)).join(','); return `[out:json][timeout:25];(way[building](${B});relation[building](${B});way[highway](${B});node[natural=tree](${B}););out geom;`; };
+const WIDE = { motorway: 11, trunk: 12, primary: 13, secondary: 12, tertiary: 10.5, residential: 8.5, unclassified: 8, living_street: 6, pedestrian: 7 };
+export function osm(d) {
+  const out = [], flat = g => g.flatMap(p => local(p.lat, p.lon)), house = (g, t) => { const p = flat(g), n = p.length; if (n >= 8 && hypot(p[0] - p[n - 2], p[1] - p[n - 1]) < .1) p.length = n - 2; if (p.length < 6) return; const h = parseFloat(t.height), l = parseFloat(t['building:levels']); out.push({ t: 'b', y: h > 0 ? h : l > 0 ? l * 3.2 + 1 : /^(garage|garages|shed|carport)$/.test(t.building) ? 3 : 6.5, p, ...(t.building === 'roof' ? { c: 'roof' } : {}) }); };
+  for (const e of d.elements ?? []) { const t = e.tags ?? {}; if (e.type === 'node') out.push({ t: 't', p: local(e.lat, e.lon) }); else if (t.building && e.type === 'relation') { for (const m of e.members ?? []) if (m.role === 'outer' && m.geometry) house(m.geometry, t); } else if (t.building && e.geometry) house(e.geometry, t); else if (t.highway && e.geometry) out.push({ t: 'r', c: t.highway, n: t.name ?? '', w: WIDE[t.highway] ?? 5, p: flat(e.geometry) }); }
+  return out;
 }
 
 /* One file only: the path of the phone is added at the end of the video, in a box that players skip (mp4 "free", webm "Void"). Read by pipeline/film.py. */

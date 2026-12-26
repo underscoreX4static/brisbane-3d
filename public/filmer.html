@@ -12,7 +12,7 @@ video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:
 button,a.b{font:inherit;font-weight:700;color:#14191e;background:#fffdf9;border:0;border-radius:26px;min-height:52px;padding:0 24px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button.hot{background:#e8432e;color:#fff}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .page{position:fixed;inset:0;display:grid;place-content:center;justify-items:start;gap:14px;padding:calc(20px + var(--t)) calc(24px + var(--r)) calc(20px + var(--b)) calc(24px + var(--l));background:#14191e;overflow:auto}
-.page>*{max-width:460px}.page h1{margin:0;font-size:30px;line-height:1.1}.page p{margin:0;color:#c9d1d8}.page .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}button.quiet,a.b.quiet{background:#2b353f;color:#fff}
+.page>*{max-width:460px}.page h1{margin:0;font-size:30px;line-height:1.1}.page p{margin:0;color:#c9d1d8}.page p a{color:inherit}.page .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}button.quiet,a.b.quiet{background:#2b353f;color:#fff}
 #haut{position:fixed;top:calc(14px + var(--t));left:calc(66px + var(--l));right:calc(66px + var(--r));display:grid;justify-items:center;gap:8px;pointer-events:none}
 #dire{margin:0;padding:11px 22px;border-radius:24px;background:#14191ee6;font-size:19px;font-weight:700;line-height:1.25;text-align:center}
 #dire.oui{background:#1f8a47}#dire.non{background:#b8321f}
@@ -30,7 +30,7 @@ button.hot{background:#e8432e;color:#fff}button:focus-visible,a:focus-visible{ou
   <div id="bas"><canvas id="mini" aria-label="La rue du jeu en miniature"></canvas><p id="part"></p></div>
   <button id="rec" aria-label="Filmer"><i></i></button>
 </main>
-<section class="page" id="debut"><h1>Filmer la rue</h1><p>Marche normalement en visant les façades. Le guide te dit quoi faire, et la rue passe au vert quand il y a assez d’images.</p><p>La vidéo est sans son et reste sur ton téléphone tant que tu ne l’envoies pas.</p><div class="go"><button class="hot" id="oui">Ouvrir la caméra</button><a class="b quiet" href="/">Retour au jeu</a></div><p id="souci" role="alert"></p></section>
+<section class="page" id="debut"><h1>Filmer la rue</h1><p>Marche normalement en visant les façades. Le guide te dit quoi faire, et la rue passe au vert quand il y a assez d’images.</p><p>La vidéo est sans son et reste sur ton téléphone tant que tu ne l’envoies pas. Hors de la carte du jeu, les rues du quartier viennent d’<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, qui reçoit le quartier, pas ta position exacte.</p><div class="go"><button class="hot" id="oui">Ouvrir la caméra</button><a class="b quiet" href="/">Retour au jeu</a></div><p id="souci" role="alert"></p></section>
 <section class="page" id="fin" hidden><h1 id="bravo"></h1><p id="bilan"></p><div class="go"><button class="hot" id="garder">Enregistrer la vidéo</button><button class="quiet" id="encore">Continuer à filmer</button><a class="b quiet" href="/">Retour au jeu</a></div><p id="suite" role="status"></p></section>
 <script type="module" src="filmer.js"></script>
 </body></html>
