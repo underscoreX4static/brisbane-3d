@@ -58,7 +58,9 @@ export class Room {
   constructor(city, o) { this.city = city; this.scene = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(60, 1, .08, 120); this.solids = []; this.spots = []; this.people = []; this.exposure = 1; this.reach = 2.5; Object.assign(this, o); this.p = { x: 0, z: 0, vx: 0, vz: 0, sp: 0, face: 0, stride: 0 }; this.d = 2; this.t = 0; }
   solid(x0, z0, x1, z1, h = 1) { const s = [min(x0, x1), min(z0, z1), max(x0, x1), max(z0, z1), h]; this.solids.push(s); return s; }
   hits(x, z, r) { return x < this.x0 + r || x > this.x1 - r || z < this.z0 + r || z > this.z1 - r || this.solids.some(s => { const dx = x - clamp(x, s[0], s[2]), dz = z - clamp(z, s[1], s[3]); return dx * dx + dz * dz < r * r; }); }
-  hides(x, y, z) { return x < this.x0 + .14 || x > this.x1 - .14 || z < this.z0 + .14 || z > this.z1 - .14 || y > this.h - .1 || this.solids.some(s => y < s[4] + .1 && x > s[0] - .12 && x < s[2] + .12 && z > s[1] - .12 && z < s[3] + .12); }
+  // rooms on several levels give floor(x, z), one height for each point, or null where one cannot stand
+  steps(x, z) { if (!this.floor) return true; const a = this.floor(x, z), b = this.floor(this.p.x, this.p.z); return a !== null && abs(a - (b ?? a)) < .32; }
+  hides(x, y, z) { return this.floor && y < (this.floor(x, z) ?? -9) + .15 || x < this.x0 + .14 || x > this.x1 - .14 || z < this.z0 + .14 || z > this.z1 - .14 || y > this.h - .1 || this.solids.some(s => y < s[4] + .1 && x > s[0] - .12 && x < s[2] + .12 && z > s[1] - .12 && z < s[3] + .12); }
   // what glossy things mirror is the room itself, taken once from its middle
   mirror(at = [0, 1.7, 0], k = .55) { const pm = new THREE.PMREMGenerator(this.city.renderer), sh = this.city.renderer.shadowMap.enabled, g = this.scene.position, lit = U.uLitOn.value; U.uLitOn.value = 0; this.city.renderer.shadowMap.enabled = false; this.scene.environment = null; g.set(-at[0], -at[1], -at[2]); this.scene.updateMatrixWorld(true); const rt = pm.fromScene(this.scene, .02, .1, 60); g.set(0, 0, 0); this.scene.updateMatrixWorld(true); this.env?.dispose(); this.env = rt; this.scene.environment = rt.texture; this.scene.environmentIntensity = k; this.city.renderer.shadowMap.enabled = sh; U.uLitOn.value = lit; pm.dispose(); }
 
@@ -81,10 +83,10 @@ export class Room {
     if (!this.seat) {
       const f = busy ? 0 : (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - stick.y, s = busy ? 0 : (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0) + stick.x, l = hypot(f, s), run = (me.run || keys.ShiftLeft || keys.ShiftRight) && !city.energy?.low; if (!busy) me.yaw -= ((keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0)) * dt * 1.9;
       const sp = l > .08 ? run ? 4.2 : l > .93 ? 2.6 : .6 + l * 1.7 : 0, ux = l ? (-sin(me.yaw) * f + cos(me.yaw) * s) / l * sp : 0, uz = l ? (-cos(me.yaw) * f - sin(me.yaw) * s) / l * sp : 0, a = min(1, dt * (sp ? 9 : 13)); p.vx += (ux - p.vx) * a; p.vz += (uz - p.vz) * a;
-      const n = max(1, ceil(hypot(p.vx, p.vz) * dt / .1)), ox = p.x, oz = p.z; for (let i = 0; i < n; i++) { const x = p.x + p.vx * dt / n, z = p.z + p.vz * dt / n; if (!this.hits(x, z, BODY)) { p.x = x; p.z = z; } else if (!this.hits(x, p.z, BODY)) p.x = x; else if (!this.hits(p.x, z, BODY)) p.z = z; }
+      const n = max(1, ceil(hypot(p.vx, p.vz) * dt / .1)), ox = p.x, oz = p.z; for (let i = 0; i < n; i++) { const x = p.x + p.vx * dt / n, z = p.z + p.vz * dt / n; if (!this.hits(x, z, BODY) && this.steps(x, z)) { p.x = x; p.z = z; } else if (!this.hits(x, p.z, BODY) && this.steps(x, p.z)) p.x = x; else if (!this.hits(p.x, z, BODY) && this.steps(p.x, z)) p.z = z; }
       let bend = 0; if (sp) { const w = atan2(-ux, -uz); bend = atan2(sin(w - p.face), cos(w - p.face)); p.face += bend * min(1, dt * 10); const lag = atan2(sin(p.face - me.yaw), cos(p.face - me.yaw)); if (city.drag.on) this.held = T; if (T - (this.held ?? -9) > 1.1 && matchMedia('(pointer:coarse)').matches && me.cam !== 'yeux' && abs(lag) < 2) me.yaw += clamp(lag, -.7, .7) * dt * 1.2; }
       p.sp += (hypot(p.x - ox, p.z - oz) / (dt || 1) - p.sp) * min(1, dt * 12); if (p.sp > .5 && (p.stride += p.sp * dt / .74) > 1) { p.stride -= 1; city.snd.play('step', .4); }
-      avatar.position.set(p.x, 0, p.z); avatar.rotation.set(0, p.face + PI, 0); avatar.pose(dt, p.sp, 0, bend, T);
+      const fy = this.floor?.(p.x, p.z) ?? 0; p.y = !dt || p.y === undefined ? fy : p.y + (fy - p.y) * min(1, dt * 14); avatar.position.set(p.x, p.y, p.z); avatar.rotation.set(0, p.face + PI, 0); avatar.pose(dt, p.sp, 0, bend, T);
     } else { const s = this.seat; avatar.position.set(s.x, 0, s.z); avatar.rotation.set(0, s.yaw + PI, 0); avatar.pose(dt, 0, 0, 0, T); sitDown(avatar, s.high); }
     bag.hands(avatar, dt); for (const q of this.people) { q.pose(dt, 0, 0, 0, T * .9 + q.seed); if (q.sits) sitDown(q, q.sits); q.act?.(q, T); } this.tick?.(dt, T); this.look(dt); if (tick++ % 2 === 0) city.renderer.shadowMap.needsUpdate = true;
     city.snd.frame(dt, { rpm: 900, shift: false, kind: null, red: 7000, gas: 0, on: false, v: 0, skid: 0, city: this.hum ?? .12, near: 0, pan: 0, water: 0, night: false, green: 0, cross: 0 });
@@ -94,10 +96,10 @@ export class Room {
   look(dt) {
     const { city, p, cam, seat } = this, { me, avatar } = city; cam.aspect = innerWidth / innerHeight; const tall = cam.aspect < 1;
     if (seat) { const e = 1 - exp(-dt * 5), g = this.gaze ??= new V3(p.x, 1.3, p.z); cam.position.lerp(P.set(...seat.eye), e); g.lerp(P.set(...seat.look), e); cam.lookAt(g); cam.fov = tall ? 72 : 52; avatar.visible = false; cam.updateProjectionMatrix(); return; }
-    this.gaze = null; const eyes = me.cam === 'yeux', pitch = clamp(me.pitch, -1.1, eyes ? 1.1 : .35), sy = sin(me.yaw), cy = cos(me.yaw), Y = eyes ? EYES : 1.5; let ox = p.x, oz = p.z;
+    this.gaze = null; const eyes = me.cam === 'yeux', up = p.y ?? 0, pitch = clamp(me.pitch, -1.1, eyes || this.floor ? 1.1 : .35), sy = sin(me.yaw), cy = cos(me.yaw), Y = up + (eyes ? EYES : 1.5); let ox = p.x, oz = p.z;
     if (!eyes) for (let k = 1; k <= 5; k++) { const x = p.x + cy * .07 * k, z = p.z - sy * .07 * k; if (this.hides(x, Y, z)) break; ox = x; oz = z; }
     let want = eyes ? 0 : this.reach * (tall ? 1.05 : 1), d = 0; const cp = cos(pitch), n = 18; for (let i = 1; i <= n; i++) { const q = want * i / n; if (this.hides(ox + sy * cp * q, Y - sin(pitch) * q, oz + cy * cp * q)) break; d = q; }
-    this.d += (d - this.d) * min(1, dt * (d < this.d ? 30 : 4)); if (!dt) this.d = d; const D = this.d; cam.position.set(ox + sy * cp * D, max(.25, Y - sin(pitch) * D), oz + cy * cp * D); cam.rotation.set(pitch, me.yaw, 0, 'YXZ'); cam.fov = tall ? 74 : 60; avatar.visible = D > .62; cam.updateProjectionMatrix();
+    this.d += (d - this.d) * min(1, dt * (d < this.d ? 30 : 4)); if (!dt) this.d = d; const D = this.d; cam.position.set(ox + sy * cp * D, max(up + .25, Y - sin(pitch) * D), oz + cy * cp * D); cam.rotation.set(pitch, me.yaw, 0, 'YXZ'); cam.fov = tall ? 74 : 60; avatar.visible = D > .62; cam.updateProjectionMatrix();
   }
 }
 let tick = 0, now = null;
@@ -121,7 +123,7 @@ export function crowd(list) {
 
 /* ---------- interface ---------- */
 const ui = { act: el('button', { id: 'inact', hidden: true }), out: el('button', { id: 'inout', hidden: true }, 'Sortir'), panel: el('dialog', { id: 'counter' }), what: null, say: '' };
-ui.act.onclick = () => ui.what?.(); ui.out.onclick = () => now?.seat?.up ? now.seat.up() : now?.close(); ui.panel.onclick = e => { if (e.target === ui.panel) ui.panel.close(); };
+ui.act.onclick = () => ui.what?.(); ui.out.onclick = () => now?.seat?.up ? now.seat.up() : now?.back ? town.inside.go({ open: () => now.back() }) : now?.close(); ui.panel.onclick = e => { if (e.target === ui.panel) ui.panel.close(); };
 // rows: { n: name, s: small line, price, pic, act }; act resolves true to close the panel
 export function panel(title, sub, rows, foot) {
   const list = el('ul'); for (const r of rows) { const b = el('button', { type: 'button' }, r.pic ? el('i', { style: `--c:${r.pic}`, textContent: r.ic ?? '' }) : '', el('span', {}, el('b', {}, r.n), el('small', {}, r.s ?? '')), el('em', {}, r.price ? gift() ? 'Offert' : `${r.price} $` : r.tag ?? '')); b.onclick = async () => { if (b.disabled) return; b.disabled = true; try { if (await r.act(b)) ui.panel.close(); } finally { b.disabled = false; } }; list.append(el('li', {}, b)); }
@@ -171,9 +173,9 @@ export async function start(city) {
   let k = 0, shared = false;      // garage.js has one button for everything near you in the street
   city.hooks.push(dt => {
     if (city.room) { act.hidden = true; return; } bag.hands(city.avatar, dt); if (bag.boost > 0) { bag.boost -= dt; if (!me.car && !city.view.sky && !city.route.auto && me.sp > 3 && me.jy <= 0) city.tryMove(me.vx * dt * .3, me.vz * dt * .3); }
-    if (k++ % 6) return; at = null; if (!me.car && !city.view.sky) { let m = 1; for (const d of doors) { const q = hypot(d.x - me.x, d.z - me.z) / d.r; if (q < m) { m = q; at = d; } } } if (city.fleet) { if (!shared) { shared = true; city.fleet.near.push(() => at && !me.ride ? [at.label, () => go(at)] : null); } act.hidden = true; return; } act.hidden = !at; if (at && act.textContent !== at.label) act.textContent = at.label;
+    if (k++ % 6) return; at = null; if (!me.car && !city.view.sky) { let m = 1; for (const d of doors) { if (d.y !== undefined && abs(d.y - me.y) > 2) continue; const q = hypot(d.x - me.x, d.z - me.z) / d.r; if (q < m) { m = q; at = d; } } } if (city.fleet) { if (!shared) { shared = true; city.fleet.near.push(() => at && !me.ride ? [at.label, () => go(at)] : null); } act.hidden = true; return; } act.hidden = !at; if (at && act.textContent !== at.label) act.textContent = at.label;
   });
-  const api = { Room, door, doors, rooms, bag, go };
+  const api = { Room, door, doors, rooms, bag, go, panel };
   city.inside = api; for (const f of ['./ezymart.js', './star.js', './fuel.js']) import(f).then(m => m.start(city)).catch(e => console.error(f, e));
 }
 export const rooms = [];

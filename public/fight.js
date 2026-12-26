@@ -101,7 +101,7 @@ export class Fight {
   spill(n) { const s = pool(), x = n.x - sin(n.h) * 1.15, z = n.z - cos(n.h) * 1.15; s.position.set(x, this.w.floor(x, z, n.y) + .02, z); s.rotation.y = random() * 6; this.w.scene.add(s); return s; }
   people(dt, cam) {
     const { me } = this.w; for (const n of [...this.L]) {
-      n.t += dt; n.hit = max(0, n.hit - dt * 3.4); const dx = me.x - n.x, dz = me.z - n.z, d = hypot(dx, dz) || .01, a = atan2(dx, dz), ox = n.x, oz = n.z; if (d > (n.shot ? 190 : 42)) { this.free(n); continue; } n.y = this.w.floor(n.x, n.z, n.y + .3);
+      n.t += dt; n.hit = max(0, n.hit - dt * 3.4); const dx = me.x - n.x, dz = me.z - n.z, d = (hypot(dx, dz) || .01) + (abs((n.y ?? me.y) - me.y) > 3 && !n.cop ? 25 : 0), a = atan2(dx, dz), ox = n.x, oz = n.z; if (d > (n.shot ? 190 : 42)) { this.free(n); continue; } n.y = this.w.floor(n.x, n.z, n.y + .3);
       if (n.push[0] || n.push[1]) { this.step(n, n.push[0] * dt, n.push[1] * dt); const k = max(0, 1 - dt * 7); n.push = [n.push[0] * k, n.push[1] * k]; if (hypot(...n.push) < .1) n.push = [0, 0]; }
       if (n.st === 'cop') window.city?.police?.walk(n, dt, dx, dz, d, a);
       else if (n.st === 'fight') {

@@ -1,6 +1,7 @@
 // Mary Street, from Edward Street to George Street, after what is on record: heritage descriptions (Queensland Heritage Register, through Wikipedia)
 // for the old warehouses, measured heights, and the Council's street plan for the footpaths and trees.
 // Colours of the old fronts are only known where noted; the others are a guess to correct from photos.
+import { prepareWharf } from './wharf.js';
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { Geo, inPoly, groundY, hash, plain } from './kit.js';
 import { maker, tex, signMat } from './felix.js';
@@ -12,27 +13,16 @@ export const find = (D, [x, z, y]) => D.b.find(o => Math.abs(o.y - y) < 1 && !o.
 
 /* the street itself: 20 m between the fronts, footpaths of 3.75 m, and rows of leopard trees */
 export function prepare(D) {
-  wharf(D);
+  wharf(D); prepareWharf(D);
   for (const o of D.r) if (o.n === 'Mary Street' && o.w > 10 && o.w < 12.5) o.w = 12.5;
   const A = [-95, 16], M = [-262, 161], B = [-425, 304]; let k = 0;
   for (const [p, q] of [[A, M], [M, B]]) { const L = hypot(q[0] - p[0], q[1] - p[1]), dx = (q[0] - p[0]) / L, dz = (q[1] - p[1]) / L; for (const e of [-1, 1]) for (let s = 19 + (e > 0 ? 4 : 0); s < L - 17; s += 10.5) { const t = s + (hash(++k) - .5) * 3, x = p[0] + dx * t - dz * e * 7.35, z = p[1] + dz * t + dx * e * 7.35; if (hash(k + 90) < .10) continue; D.t.push({ t: 't', k: 4, y: 9.5 + 3 * hash(k + 40), p: [x, z] }); } }
 }
 
-/* Queen's Wharf. On record: four towers on a seven-storey podium, two curved hotel towers of 101 m on the river side, joined and ringed at the top by the Sky Deck, 100 m above William Street.
+/* Queen's Wharf. On record: four towers on a seven-storey podium, two curved hotel towers of 101 m on the river side, joined and ringed at the top by the Sky Deck, 100 m above William Street: those two and the podium are drawn by wharf.js.
    Tower 1 and the residences: State LiDAR of May 2025 (167 and 228 m). The map data had the podium and both curved towers at 10.5 m. Which outline is which tower is deduced from shape and place. */
 const QW = [[-430, 372, 30, 'Casino'], [-535, 400, 101, 'The Star Grand'], [-480, 451, 101, 'The Star Grand'], [-490, 315, 167, "Queen's Wharf Tower 1"], [-420, 404, 228, "Queen's Wharf Residences"]];
 function wharf(D) { for (const [x, z, y, n] of QW) { const o = D.b.find(o => !o.m && inPoly(o, x, z)); if (o) { o.y = y; o.n ||= n; } } for (const o of D.b) if (o.y === 179.1) o.y = 222; } // One William Street, measured in May 2025
-const DECK = [[-519, 344], [-531, 354], [-541, 364], [-548, 376], [-552, 389], [-552.5, 401], [-549, 415], [-543, 427], [-534, 440], [-523, 452], [-509, 461], [-495, 466], [-480, 467], [-466, 463], [-453, 455], [-439, 443.5]];
-function skyDeck({ mesh }) {
-  const g = new Geo(), gl = new Geo(), C = new THREE.CatmullRomCurve3(DECK.map(([x, z]) => new THREE.Vector3(x, 0, z))), n = 72, G = groundY(-500, 440), c = k => new THREE.Color(k), Y = 100 + G, P = [];
-  for (let i = 0; i <= n; i++) { const p = C.getPointAt(i / n), t = C.getTangentAt(i / n), s = Math.sign((p.x + 480) * -t.z + (p.z - 390) * t.x) || 1; P.push([p.x, p.z, -t.z * s, t.x * s]); }
-  // section of the ring, from the tower side to the river side: [out, up]
-  const S = [[-9, 0], [3, -.4], [4.6, .5], [4.6, 1.5], [-9, 1.5]], at = (p, [o, y]) => [p[0] + p[2] * o, Y + y, p[1] + p[3] * o], face = (G2, a, b, u, v, k) => { const A = at(a, u), B = at(b, u), E = at(b, v), F = at(a, v), N = new THREE.Vector3(B[0] - A[0], B[1] - A[1], B[2] - A[2]).cross(new THREE.Vector3(F[0] - A[0], F[1] - A[1], F[2] - A[2])).normalize(), o = (u[1] + v[1]) / 2 - .7, q = (u[0] + v[0]) / 2 + 2; if (N.x * a[2] * q + N.z * a[3] * q + N.y * o * 6 < 0) N.negate(); G2.quad(A, B, E, F, N.toArray(), c(k)); };
-  for (let i = 0; i < n; i++) { const a = P[i], b = P[i + 1]; for (let k = 0; k < 5; k++) face(g, a, b, S[k], S[(k + 1) % 5], k === 3 ? '#b9b2a4' : '#e6e6e3'); face(gl, a, b, [4.4, 1.5], [4.4, 3.0], '#9cc0cc'); face(g, a, b, [4.32, 3.0], [4.5, 3.06], '#dcdcd8'); face(g, a, b, [-9, 4.9], [1.6, 5.3], '#e6e6e3'); face(g, a, b, [-9, 5.6], [1.6, 5.7], '#d8d8d4'); face(g, a, b, [1.6, 5.3], [1.6, 5.7], '#f0f0ec'); }
-  mesh(g.build(), plain, true, true); mesh(gl.build(), glassy(), false, false);
-}
-const glassy = () => new THREE.MeshLambertMaterial({ vertexColors: true, transparent: true, opacity: .35, side: THREE.DoubleSide, depthWrite: false });
-
 // a front seen as a sheet of masonry with real openings: s along the wall, y above the footpath
 export function front(w, G) {
     const mir = Math.sign(w.n[1] * (w.at(1, 0)[0] - w.at(0, 0)[0]) - w.n[0] * (w.at(1, 0)[1] - w.at(0, 0)[1])) || 1, F = {
@@ -124,5 +114,5 @@ export function buildMary({ scene, D, mesh }) {
     house('spencer1', 18.3, B, '#8b9094', { 1: f }, 1.3); house('spencer2', 18.3, B, '#8b9094', { 0: f }, 1.3); }
   // corrugated iron roofs behind the parapets
   { const g = new Geo(), c = new THREE.Color('#9aa0a2'), V = (a, b) => new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]); for (const [a, b, d, e] of roofs) { const n = V(a, b).cross(V(a, d)).normalize(); if (n.y < -.01) n.negate(); g.quad(a, b, d, e, n.toArray(), c); g.quad(a, b, d, e, n.clone().negate().toArray(), c); } if (g.p.length) mesh(g.build(), plain, true, true); }
-  flush(); skyDeck({ mesh });
+  flush();
 }

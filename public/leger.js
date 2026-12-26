@@ -14,7 +14,7 @@ export function slim(scene, skip, touched) {
     const A = g.attributes, n = A.position?.count ?? 0; if (!u.fixed || n < 600 || !plainFloats(A.position) || !plainFloats(A.normal) || !plainFloats(A.color) || g.morphAttributes.position) continue;
     if (!g.boundingSphere) g.computeBoundingSphere();
     if (within(A.normal.array, -1.001, 1.001)) g.setAttribute('normal', pack(A.normal.array, Int8Array, 126.9, true)); if (within(A.color.array, 0, 1)) g.setAttribute('color', pack(A.color.array, Uint16Array, 65535, true)); if (plainFloats(A.aC) && within(A.aC.array, -32000, 32000)) g.setAttribute('aC', pack(A.aC.array, Int16Array, 1, false));
-    if (u.keep) continue; for (const k in g.attributes) { const a = g.attributes[k]; (a.isInterleavedBufferAttribute ? a.data : a).onUpload(gone); } g.index?.onUpload(gone);
+    if (u.keep || window.__garde) continue; for (const k in g.attributes) { const a = g.attributes[k]; (a.isInterleavedBufferAttribute ? a.data : a).onUpload(gone); } g.index?.onUpload(gone);
   }
 }
 // a picture drawn once: the canvas is given back when the graphics card has it

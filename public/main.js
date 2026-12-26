@@ -9,6 +9,7 @@ import { buildMary, prepare, MARY, find as findMary } from './mary.js';
 import { buildLina } from './lina.js';
 import { buildValley, extendRelief } from './valley.js';
 import { buildMet } from './met.js';
+import { buildWharf, patchMap } from './wharf.js';
 import { buildLandmarks, FACADE, STORY, night, dot } from './landmarks.js';
 import { makeCars, Drive } from './cars.js';
 import { trafficSedan } from './berlines.js';
@@ -45,6 +46,7 @@ async function load() {
   for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; $('msg').textContent = `Quartier de Felix Street, ${(n / 1e6).toFixed(1).replace('.', ',')} Mo reçus`; }
   const rl = await (await fetch('relief.json')).json(), north = await (await fetch('valley.json')).json(); setRelief(extendRelief(rl)); setStreets(await (await fetch('streets.json')).json()); PL = await (await fetch('places.json')).json(); doors = (await (await fetch('world.json')).json()).places.filter(p => p.door).map(p => [p.door[0] + sin(p.door[2]) * 3, p.door[1] + cos(p.door[2]) * 3, /parking|hertz/.test(p.k)]);
   const by = {}; for (const x of JSON.parse(await new Blob(parts).text()).concat(north)) (by[x.t] ??= []).push(x);
+  patchMap(by, await (await fetch('wharf.json')).json());
   by.f = (by.f ?? []).filter(f => !doors.some(d => hypot(d[0] - f.p[0], d[1] - f.p[1]) < (d[2] ? 6.5 : 3.6)));      // nothing stands in front of a door
   return by;
 }
@@ -88,8 +90,8 @@ function moveSun() {
 }
 const mesh = (g, m, cast = true, get = true) => { const o = new THREE.Mesh(g, m); o.castShadow = cast; o.receiveShadow = get; o.matrixAutoUpdate = false; scene.add(o); return o; };
 
-const afar = [], thin = () => { const k = view.k > .1 ? 1 + view.dist / 160 : 1; if (window.city?.many) window.city.many.reach = k; for (const [o, x, z, d, n] of afar) { const q = hypot(x - me.x, z - me.z); o.visible = q < d * k && (n === undefined || q >= n * k); } };      // [thing, x, z, how far it is worth drawing]
-const walls = new Grid(12), decks = new Grid(16), wayGrid = new Grid(24), nodes = new Map(), ways = [], places = [], streets = [];
+const afar = [], thin = () => { const k = view.k > .1 ? 1 + view.dist / 160 : 1; if (window.city?.many) window.city.many.reach = k; for (const [o, x, z, d, n] of afar) { const q = hypot(x - me.x, z - me.z); o.visible = !o.userData.off && q < d * k && (n === undefined || q >= n * k); } };      // [thing, x, z, how far it is worth drawing]
+const walls = new Grid(12), decks = new Grid(16), floors = new Grid(24), wayGrid = new Grid(24), nodes = new Map(), ways = [], places = [], streets = [];
 let D; const lawns = [];
 
 // what lies flat on the land, twice: as it is, and with the slopes a little simpler, seen from where that is less than a pixel (loin.js picks).
@@ -127,7 +129,7 @@ function buildRoads() {
   const seg = o => { const p = [], y = []; if (o.c === 'motorway' && !o.n) o.w = 7.4; if (o.t === 'd' && o.c === 'service') o.w = 6; if (carDeck(o)) { for (let i = 0; i < o.p.length; i += 3) { if (i) { const [a, b, c, d, e, f] = o.p.slice(i - 3, i + 3), n = Math.ceil(hypot(d - a, e - b) / 5); for (let k = 1; k < n; k++) { p.push(a + (d - a) * k / n, b + (e - b) * k / n); y.push(c + (f - c) * k / n); } } p.push(o.p[i], o.p[i + 1]); y.push(o.p[i + 2]); } } else if (o.t === 'd') for (let i = 0; i < o.p.length; i += 3) { p.push(o.p[i], o.p[i + 1]); y.push(o.p[i + 2]); } else { p.push(...o.p); for (let i = 0; i < p.length; i += 2) y.push(groundY(p[i], p[i + 1]) + PAVE); } return [p, y]; };
   for (const o of [...D.r, ...D.d]) {
     const [p, y] = seg(o); let len = 0; for (let i = 0; i + 3 < p.length; i += 2) len += hypot(p[i + 2] - p[i], p[i + 3] - p[i + 1]);
-    const w = { ...o, p, y, len, id: ways.length }; ways.push(w);
+    const w = { ...o, p, y, len, id: ways.length, ...(o.abs ? { src: o.p } : {}) }; ways.push(w);
     for (const [n, i] of [[o.a, 0], [o.b, p.length - 2]]) { if (!nodes.has(n)) nodes.set(n, { x: p[i], z: p[i + 1], y: y[i / 2], e: [] }); nodes.get(n).e.push(w); }
     for (let i = 0; i + 3 < p.length; i += 2) wayGrid.add(p[i], p[i + 1], p[i + 2], p[i + 3], { w, i, s: p.slice(i, i + 4) });
     if (o.t === 'd') continue;
@@ -167,10 +169,10 @@ function liftDecks() {
   for (const n of N) n.y = lift(n.y, n.off);
 }
 function buildDecks() {
-  liftDecks();
+  liftDecks(); for (const w of ways) if (w.abs) { w.y = w.y.map((_, i) => w.src[i * 3 + 2]); for (const [n, i] of [[w.a, 0], [w.b, w.y.length - 1]]) nodes.get(n).y = w.y[i]; }
   const g = new Geo(), con = col('#bdb8ae'), top = col('#6b6d70'), wood = col('#b3aa9a'), steel = col('#8b959c');
   rails = buildCarDecks({ ways, nodes, decks, nearest, scene, g });
-  for (const w of ways) if (w.t === 'd' && !carDeck(w)) {
+  for (const w of ways) if (w.t === 'd' && !carDeck(w) && !w.mute) {
     const big = w.w > 4, W2 = w.w / 2 + .3, p = w.p, y = w.y; let run = 12;
     for (let i = 0; i + 3 < p.length; i += 2) {
       const [a, b, d, e] = p.slice(i, i + 4), l = hypot(d - a, e - b); if (l < .05) continue; const nx = (e - b) / l, nz = -(d - a) / l, y0 = y[i / 2] + .02, y1 = y[i / 2 + 1] + .02, th = big ? 1.3 : .4, h0 = y0 - groundY(a, b), h1 = y1 - groundY(d, e);
@@ -311,7 +313,8 @@ function traffic(dt, T) {
 /* ---------- walking ---------- */
 const me = { x: -2, z: -7, y: PAVE, yaw: 0, pitch: -.08, vx: 0, vz: 0, jy: 0, vy: 0, sp: 0, run: false, cam: 'dos' }, view = { sky: false, dist: 130, tilt: .95, k: 0 }, keys = {}, stick = { x: 0, y: 0 };
 let ville, avatar, tyres, beacon, cine, play, signs, street, PL, wet = () => false;
-function deckAt(x, z, y) { let best = null; for (const d of decks.at(x, z)) { const p = project(x, z, d.s); if (p.d > d.w) continue; const h = d.y0 + (d.y1 - d.y0) * p.t; if (h <= y + (d.car ? 1.1 : .9) && h > y - (d.car ? 2.6 : 1.6) && (best === null || h > best)) best = h; } return best; }
+function deckAt(x, z, y) { let best = null; for (const d of decks.at(x, z)) { const p = project(x, z, d.s); if (p.d > d.w) continue; const h = d.y0 + (d.y1 - d.y0) * p.t; if (h <= y + (d.car ? 1.1 : .9) && h > y - (d.car ? 2.6 : 1.6) && (best === null || h > best)) best = h; } for (const f of floors.at(x, z)) if (f.y <= y + .9 && f.y > y - 1.6 && (best === null || f.y > best) && onFloor(f, x, z)) best = f.y; return best; }
+const onFloor = (f, x, z) => inPoly(f.p, x, z) && !f.no?.some(q => inPoly(q, x, z));      // the floors of The Star, in the open (wharf.js)
 function tryMove(dx, dz) {
   let x = me.x + dx, z = me.z + dz;
   const low = above() < 2; if (low) for (let k = 0; k < 3; k++) for (const w of walls.at(x, z, .5)) { const p = project(x, z, w.s); if (p.d < .45) { const l = p.d || 1e-3, side = p.d > 1e-3 ? 1 : -1; x = p.x + (x - p.x) / l * .45 * side; z = p.z + (z - p.z) / l * .45 * side; } }
@@ -355,7 +358,7 @@ function unstick(I, dt) {
   const fine = q => q && drive.api.ok(q.x, q.z, q.y) && !solidAt(q.x, q.z) && !drive.hit(q.x, q.z) ? q : null; L = (!again && fine(helper.lane(4))) || L || fine(helper.lane(14)) || fine(helper.lane(60));
   if (!L) for (const R of [60, 200, 600]) { const n = nearest(clamp(drive.x, -740, 740), clamp(drive.z, -1500, 740), R, w => CAR.has(w.c) && w.t !== 'd'); if (n && (L = fine({ x: n.x, z: n.z, h: PI / 2 - n.ang, y: groundY(n.x, n.z) }))) break; } if (!L) return; glide(); drive.enter(drive.car, L.x, L.z, L.h, L.y + .02); chase.yaw = L.h + PI; tip('Remis sur la route', 1500);
 }
-const roadY = (x, z, y) => { let b = null; for (const d of decks.at(x, z)) { const p = project(x, z, d.s); if (p.d > d.w) continue; const h = d.y0 + (d.y1 - d.y0) * p.t; if (h <= y + 1.1 && (b === null || h > b)) b = h; } const g = groundAt(x, z); return b !== null && b > g - .3 ? b : g; };
+const roadY = (x, z, y) => { let b = null; for (const d of decks.at(x, z)) { const p = project(x, z, d.s); if (p.d > d.w) continue; const h = d.y0 + (d.y1 - d.y0) * p.t; if (h <= y + 1.1 && (b === null || h > b)) b = h; } for (const f of floors.at(x, z)) if (f.y <= y + 1.1 && (b === null || f.y > b) && onFloor(f, x, z)) b = f.y; const g = groundAt(x, z); return b !== null && b > g - .3 ? b : g; };
 const groundAt = (x, z) => groundY(x, z) + (nearestRoad(x, z) ? .02 : PAVE + .01);
 function enterCar(k) {
   const C = window.city, on = C?.online; if (on?.may && !on.may(k)) return on.refuse(k); if (!garage[k]) { if (!C?.fleet) return; tip('La voiture arrive', 1500); C.fleet.load(k).then(() => enterCar(k)).catch(() => tip('La voiture n’a pas pu charger. Réessaie.')); return; }
@@ -630,7 +633,7 @@ function portrait(look, w = 300, h = 380) {      // head and shoulders of a char
 async function main(saved) {
   try {
     [D] = await Promise.all([load(), loadPeople(), document.fonts?.load('700 52px Figtree').catch(() => 0)]); $('msg').textContent = 'Construction des rues'; await new Promise(r => setTimeout(r, 30));
-    prepare(D); prepareTown(D); prepareVille(D); buildGround(); buildRoads(); buildDecks(); $('msg').textContent = 'Construction des immeubles'; await new Promise(r => setTimeout(r, 30)); buildBuildings(); await new Promise(r => setTimeout(r, 30)); front = buildFelix({ scene, D, mesh, walls }).front; buildMary({ scene, D, mesh }); buildLandmarks({ scene, D, mesh, ways }); buildLina({ scene, D, mesh }); buildValley({ scene, D, mesh, walls }); const queue = buildMet({ scene, D, mesh, groundY }); ville = buildVille({ scene, D, mesh, walls, small, nearest, solidAt: (x, z) => !!solidAt(x, z), afar: (o, x, z, d) => afar.push([o, x, z, d]) }); beach = buildStreets({ scene, D, mesh, walls, small, people: ville.people, pools: ville.pools, lights: ville.lights, afar: (o, x, z, d) => afar.push([o, x, z, d]) }); for (const p of [...ville.people, ...queue]) peds.still.push(p); $('msg').textContent = 'Préparation des voitures'; await new Promise(r => setTimeout(r, 30)); buildThings(); buildPlaces(); mainNet();
+    prepare(D); prepareTown(D); prepareVille(D); buildGround(); buildRoads(); buildDecks(); $('msg').textContent = 'Construction des immeubles'; await new Promise(r => setTimeout(r, 30)); buildBuildings(); await new Promise(r => setTimeout(r, 30)); front = buildFelix({ scene, D, mesh, walls }).front; buildMary({ scene, D, mesh }); buildLandmarks({ scene, D, mesh, ways }); buildLina({ scene, D, mesh }); buildValley({ scene, D, mesh, walls }); const queue = buildMet({ scene, D, mesh, groundY }); ville = buildVille({ scene, D, mesh, walls, small, nearest, solidAt: (x, z) => !!solidAt(x, z), afar: (o, x, z, d) => afar.push([o, x, z, d]) }); beach = buildStreets({ scene, D, mesh, walls, small, people: ville.people, pools: ville.pools, lights: ville.lights, afar: (o, x, z, d) => afar.push([o, x, z, d]) }); const star = buildWharf({ scene, D, mesh, walls, rails, decks, floors, small, people: ville.people, lights: ville.lights, afar: (o, x, z, d) => afar.push([o, x, z, d]) }); window.star_ = star; for (const p of [...ville.people, ...queue]) peds.still.push(p); $('msg').textContent = 'Préparation des voitures'; await new Promise(r => setTimeout(r, 30)); buildThings(); buildPlaces(); mainNet();
     for (const S of SHOPS) { const [x, z] = front.at((S.a + S.b) / 2, .7), t = { mart: ['EzyMart', 'convenience_store'], bws: ['BWS', 'bottle_shop'], sushi: ['LR Sushi', 'restaurant'], barber: ['Bogarts on Felix', 'barber'] }[S.k]; if (t) places.push({ n: t[0], c: t[1], x, z, shop: 1 }); }
     const wg = new Grid(40); for (const o of D.w) { for (const r of [o.p]) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let i = 0; i < r.length; i += 2) { a = min(a, r[i]); c = max(c, r[i]); b = min(b, r[i + 1]); d = max(d, r[i + 1]); } wg.add(a, b, c, d, o); } } wet = (x, z) => [...wg.at(x, z)].some(o => inPoly(o, x, z)) && !D.p.some(o => inPoly(o, x, z));
     street = liveIn({ scene, ways, along, nearest, solidAt, wet, deckAt, signs, stops: PL.stops, furniture: D.f, front, lampMat: lamps, plain, carMat: cars.m.material, carGeo: flow.shapes, doors, peds, walls, small });
@@ -653,6 +656,7 @@ async function main(saved) {
     window.city = { sharp, walls, homes, portrait, setFast, look: () => look, rest: () => { release(scene, avatar); shadowAt.x = 1e9; }, shown: () => { shadowAt.x = 1e9; cut.t = 0; foot.d = 1; }, flow, tyres, peds, street, glare, set, helper, snd, rails, unstick, play, signs, drag, groundY, setCam, toggleAuto, wander, jump, cam, avatar, cine, studio, enterCar, leaveCar, nearCar, journal, drive, garage, pedal, keys, stick, front, cars, chase, me, view, route, places, ways, update, go, setSky, setLook, setAuto, tryMove, plan, solidAt: (x, z) => !!solidAt(x, z), wet: (x, z) => wet(x, z), render: paint, info: renderer.info, pass, sky: () => sky, ville, docks, tryPush: tryMove };
     { const town = startTown({ scene, small, D, me, view, snd, nearest, docks, sky: () => sky, look: () => look, wet: (x, z) => wet(x, z), solidAt: (x, z) => !!solidAt(x, z), afar: (o, x, z, d) => afar.push([o, x, z, d]) }); hooks.push(dt => { if (!window.city.room) town(dt, T); }); window.city.town = town; window.city.beach = beach; if (beach) hooks.push(startSwim(window.city, me)); } window.city.small = small;
     { const many = window.city.many = new Many(scene, sun, lands); for (const o of [...scene.children]) if (o.isInstancedMesh && (!o.frustumCulled || o.userData.many) && (o.userData.many || o.geometry.attributes.position.count / 3 * o.instanceMatrix.count > 6000)) many.add(o); }      // drawn where they can be seen, simpler from far away
+    window.city.wharf = window.star_; delete window.star_;
     Object.assign(window.city, { finish, scene, renderer, tip, nearest, height: roadY, hooks, room: null });      // for online.js
     blackBox(window.city, canvas);
     window.city.search = t => found(t).map(({ p, d }) => ({ p, d, s: about(p) })); import('./raccourci.js').then(m => m.start(window.city)).catch(e => console.error('raccourci.js', e));      // vehicles and GPS, one touch away
