@@ -156,7 +156,7 @@ export class World extends DurableObject {
       const name = text(m.name, 16); if (!name) return this.send(ws, { t: 'no', why: 'name' });
       if (this.env.INVITE && m.code !== this.env.INVITE) return this.send(ws, { t: 'no', why: 'code' });
       if (this.sql.exec('SELECT COUNT(*) n FROM players').one().n >= MAX_PLAYERS) return this.send(ws, { t: 'no', why: 'full' });
-      const who = CAST.includes(m.who) ? m.who : null; if (who && !this.claim(who)) { this.send(ws, { t: 'cast', c: this.cast(m.code) }); return this.send(ws, { t: 'no', why: 'taken' }); }
+      const who = CAST.includes(m.who) ? m.who : null; if (who && this.kept(who)) return this.send(ws, { t: 'no', why: 'reserve' }); if (who && !this.claim(who)) { this.send(ws, { t: 'cast', c: this.cast(m.code) }); return this.send(ws, { t: 'no', why: 'taken' }); }
       token = secret(20); const th = await digest(token); row = { id: secret(5) };
       this.sql.exec('INSERT INTO players VALUES (?, ?, ?, ?, ?)', row.id, th, name, JSON.stringify({ role: roleOf(who), who, born: Date.now(), look: wear(m.look), hide: [], keys: [], inv: { jetons: START }, ibis: [], pos: null }), Date.now());
     }
@@ -186,11 +186,13 @@ export class World extends DurableObject {
     return no('none');
   }
   // who is playing a character right now
-  holder(who) { for (const o of this.live.values()) if (o.data.who === who) return o.id; return null; }
+  // a character of one's own: once somebody has it, nobody new can take it (their other phones come in with the private link)
+  kept(who) { return !PERSOS[who].libre && this.sql.exec("SELECT id FROM players WHERE json_extract(data, '$.who') = ? LIMIT 1", who).toArray().length > 0; }
+  holder(who) { if (PERSOS[who]?.libre) return null; for (const o of this.live.values()) if (o.data.who === who) return o.id; return null; }
   claim(who, me) { const h = this.holder(who); return !h || h === me; }
-  cast(code) { this.sweep(); let names = {}; if (this.env.INVITE && code === this.env.INVITE) try { names = JSON.parse(this.env.CAST ?? '{}'); } catch { /* badly written secret */ } return Object.fromEntries(CAST.map(k => { const h = this.holder(k); return [k, { by: h, on: this.live.has(h), n: text(names[k], 16) || undefined }]; })); }
+  cast(code) { this.sweep(); let names = {}; if (this.env.INVITE && code === this.env.INVITE) try { names = JSON.parse(this.env.CAST ?? '{}'); } catch { /* badly written secret */ } return Object.fromEntries(CAST.map(k => { const h = this.holder(k); return [k, { by: h, on: this.live.has(h), pris: this.kept(k) || undefined, n: text(names[k], 16) || undefined }]; })); }
   become(o, who) {
-    if (!CAST.includes(who) || o.data.who === who) return; if (!this.claim(who, o.id)) { this.send(o.ws, { t: 'cast', c: this.cast(this.env.INVITE) }); return this.send(o.ws, { t: 'cant', why: 'taken' }); }
+    if (!CAST.includes(who) || o.data.who === who || o.data.who && !this.env.ESSAI) return; if (this.kept(who)) return this.send(o.ws, { t: 'cant', why: 'taken' }); if (!this.claim(who, o.id)) { this.send(o.ws, { t: 'cast', c: this.cast(this.env.INVITE) }); return this.send(o.ws, { t: 'cant', why: 'taken' }); }
     if (o.data.loan) this.back(o, o.data.loan.car); for (const k of Object.keys(o.data.lent ?? {})) this.back(o, k);
     o.data.who = who; o.data.role = roleOf(who); this.save(o); this.tellMine(o); this.send(o.ws, { t: 'became', who }); this.all({ t: 'in', o: this.card(o) }, o.id); this.all({ t: 'cast', c: this.cast(this.env.INVITE) });
   }
