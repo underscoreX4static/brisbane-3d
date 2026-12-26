@@ -1,6 +1,6 @@
 // The same world without a server: speaks the protocol of server/index.js to online.js, and keeps the characters in this browser.
 import { RICH, START, lost, play, pockets } from './rules.js';
-import { around, deal, gain, inPocket, inParcel } from './trade.js';
+import { around, deal, gain, hasMoney, inPocket, inParcel, openAccount, spend } from './trade.js';
 import { race } from './epreuves.js';
 import { PERSOS, till } from './persos.js';
 import { cleanLook } from './look.js';
@@ -16,10 +16,10 @@ export function soloSocket(world, courses = []) {
     close(code = 1000) { if (this.readyState > 1) return; this.readyState = 3; if (this.d) { this.table?.leave(this.k); this.save(); } setTimeout(() => this.onclose?.({ code }), 0); }
     send(raw) {
       if (raw === 'ping') return this.tell('pong'); const m = JSON.parse(raw), now = Date.now();
-      if (m.t === 'join') { let k = m.token; if (k ? !this.all.players[k] : !text(m.name, 16)) return this.tell({ t: 'no', why: k ? 'token' : 'name' }); const made = !k; if (made) { k = 'solo-' + rnd(1e9).toString(36) + rnd(1e9).toString(36); this.all.players[k] = { name: text(m.name, 16), who: PERSOS[m.who] ? m.who : 'chauffeur', look: cleanLook(m.look), hide: [], keys: [], inv: { jetons: START }, ibis: [], pos: null }; } this.k = k; this.d = this.all.players[k]; if (this.d.stake) { this.d.inv.jetons += this.d.stake; this.d.stake = 0; } for (const i in this.all.taken) if (this.all.taken[i] < now) delete this.all.taken[i]; this.save(); this.tell({ t: 'welcome', id: k, token: made ? k : undefined, pos: this.d.pos, players: [], taken: Object.entries(this.all.taken).map(([i, t]) => [i, t - now]) }); return this.mine(); }
+      if (m.t === 'join') { let k = m.token; if (k ? !this.all.players[k] : !text(m.name, 16)) return this.tell({ t: 'no', why: k ? 'token' : 'name' }); const made = !k; if (made) { k = 'solo-' + rnd(1e9).toString(36) + rnd(1e9).toString(36); this.all.players[k] = { name: text(m.name, 16), who: PERSOS[m.who] ? m.who : 'chauffeur', look: cleanLook(m.look), hide: [], keys: [], inv: { jetons: START }, ibis: [], pos: null }; } this.k = k; this.d = this.all.players[k]; if (this.d.stake) { this.d.inv.jetons += this.d.stake; this.d.stake = 0; } const saved = openAccount(this.d.inv); for (const i in this.all.taken) if (this.all.taken[i] < now) delete this.all.taken[i]; this.save(); this.tell({ t: 'welcome', id: k, token: made ? k : undefined, pos: this.d.pos, players: [], saved: saved || undefined, taken: Object.entries(this.all.taken).map(([i, t]) => [i, t - now]) }); return this.mine(); }
       const d = this.d; if (!d) return; const at = d.pos && [d.pos[0], d.pos[2]];
       // money and tables, answered like the server does
-      if (m.t === 'pay' || m.t === 'add') { const n = m.n, ok = Number.isInteger(n) && n > 0 && n <= 1e6 && (m.t === 'add' || n <= d.inv.jetons); if (ok) { d.inv.jetons = Math.min(RICH, d.inv.jetons + (m.t === 'add' ? n : -n)); this.save(); } return this.tell({ t: 'cash', r: m.r, ok, m: d.inv.jetons }); }
+      if (m.t === 'pay' || m.t === 'add') { const n = m.n, ok = Number.isInteger(n) && n > 0 && n <= 1e6 && (m.t === 'add' || n <= hasMoney(d.inv)); if (ok) { if (m.t === 'add') d.inv.jetons = Math.min(RICH, d.inv.jetons + n); else spend(d.inv, n); this.save(); } return this.tell({ t: 'cash', r: m.r, ok, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'rob' || m.t === 'ko') { const rob = m.t === 'rob', n = rob ? pockets() : lost(d.inv.jetons); d.inv.jetons = Math.max(0, Math.min(RICH, d.inv.jetons + (rob ? n : -n))); const g = rob ? inPocket() : null; gain(d.inv, g); this.save(); return this.tell({ t: 'cash', r: m.r, ok: true, n, g, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'deal') { const r = deal(d.inv, m, around(world.places, at)); if (r.ok) this.save(); return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'course') { const r = race(d, m, now, courses.find(c => c.id === m.id)?.len); if (r.ok) this.save(); return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }

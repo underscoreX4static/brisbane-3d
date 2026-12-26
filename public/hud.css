@@ -102,3 +102,5 @@ body.aiming:has(#scope:not([hidden])) #aim{width:4px;height:4px;margin:-2px;back
 #quit{position:fixed;left:calc(16px + env(safe-area-inset-left,0px));top:calc(72px + var(--safe-t));min-height:44px;padding:0 16px;border-radius:22px;background:#14191ed9;color:#fff;font-weight:600;box-shadow:none}#quit[hidden]{display:none}.racing :is(#find,#where,#heure,#roam,#tel,#route,#ctx:empty){display:none!important}.inroom :is(#race,#quit){display:none}
 @media(max-width:759px) and (min-height:521px){#race{top:calc(12px + var(--safe-t));left:12px;right:12px;transform:none;justify-content:space-between;gap:8px}#quit{top:auto;bottom:calc(250px + var(--safe-b))}}@media(max-height:520px){#race{top:calc(64px + var(--safe-t));padding:6px 14px}#quit{top:calc(14px + var(--safe-t))}}
 .racing #tip{top:calc(120px + var(--safe-t))}@media(max-width:759px) and (min-height:521px){.racing #tip{top:auto}}
+#arms .buy{background:var(--hot);color:#fff;margin-top:4px}
+@media(max-width:759px) and (min-height:521px){#heure{top:calc(240px + var(--safe-t))}}

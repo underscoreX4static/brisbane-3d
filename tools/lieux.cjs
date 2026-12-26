@@ -10,6 +10,8 @@ const WISH = [
   { id: 'sky', n: 'Planque Skytower', k: 'planque', style: 'tour', haut: 190, for: 'serveur', at: [-157, 148], r: 40 }, { id: 'mary', n: 'Planque Mary Street', k: 'planque', style: 'brique', haut: 24, for: 'serveur', at: [-205, 110], r: 40 },
   { id: 'mickey', n: 'Chez Mickey', k: 'mickey', for: '*', at: [-985, -300], r: 45, big: 1 },
   { id: 'arm1', n: 'Armurerie du Centre', k: 'armurerie', for: '*', at: [-300, -60], r: 70, big: 1 }, { id: 'arm2', n: 'Armurerie de Roma Street', k: 'armurerie', for: '*', at: [-1010, -420], r: 90, big: 1 }, { id: 'arm3', n: 'Armurerie de South Bank', k: 'armurerie', for: '*', at: [-660, 1080], r: 110, big: 1 },
+  { id: 'arm4', n: 'Armurerie de Mary Street', k: 'armurerie', for: '*', at: [-75, 45], r: 70, big: 1 },
+  ...[['west1', 'Westpac', -110, -70], ['west2', 'Westpac', -271, -297], ['west3', 'Westpac', -506, -55], ['cba1', 'CommBank', -150, 60], ['cba2', 'CommBank', -300, -262], ['cba3', 'CommBank', -577, -144], ['anz1', 'ANZ', -202, -88], ['nab1', 'NAB', -398, -181], ['west4', 'Westpac', -620, 1060], ['cba4', 'CommBank', -960, -260]].map(([id, n, x, z]) => ({ id, n, k: 'banque', for: '*', at: [x, z], r: 80, big: 1 })),
 ];
 (async () => {
   const { url, close } = await serve(), b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage(); p.on('pageerror', e => console.log(e.message));

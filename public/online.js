@@ -41,6 +41,7 @@ export async function start(city) {
     welcome(m) {
       if (VERSION && m.v && m.v !== VERSION) fresh.hidden = false; const back = !first && performance.now() - lostAt < 15000;
       id = m.id; wait = 1000; if (m.token) token = m.token; draft = null; for (const p of m.players) join(p); taken.clear(); for (const [k, ms] of m.taken) taken.set(k, performance.now() + ms); sent = null; gone = null;
+      (online.later ??= []).push(...(m.drops ?? [])); if (online.trade) for (const q of online.later.splice(0)) online.trade.drop(q); if (m.saved) setTimeout(() => tip(`Nouveau : tu as un compte en banque. ${m.saved.toLocaleString('fr')} $ y sont déjà à l’abri, le reste est sur toi en cash.`, 9000), 5000);
       fresh_ = first && !m.pos; if (first && m.pos && !me.car) { if (!city.solidAt(m.pos[0], m.pos[2])) teleport(m.pos[0], m.pos[1], m.pos[2], m.pos[3]); } first = false; badge(); pickBox.close(); if (crew.open && crew.querySelector('.perso')) crew.close(); if (!back) tip(players.size ? `Tu es en ligne avec ${[...players.values()].map(p => p.name).join(', ')}` : solo ? 'Bienvenue en ville' : 'Tu es en ligne. Invite un pote depuis le téléphone.');
     },
     no(m) { stopped = true; ws.close(); if (m.why === 'token') { for (const k in bag.keys) if (bag.keys[k] === token) delete bag.keys[k]; delete bag.old; keep.save(bag); token = null; } draft = null; choose(); pickErr.textContent = { token: 'Ce perso n’existe plus. Crée-en un nouveau.', name: 'Choisis un pseudo.', taken: 'Ce perso est déjà en ville avec un autre joueur. Prends-en un autre.', code: 'Il faut le lien d’invitation pour entrer.', full: 'La ville est pleine pour l’instant.' }[m.why] ?? 'Impossible d’entrer.'; },
@@ -51,7 +52,7 @@ export async function start(city) {
     s(m) { const p = players.get(m.i); if (p) heardAt(p, m.p); }, x(m) { const p = players.get(m.i); if (p) for (const f of heard.get(m.k) ?? []) try { f(m.d, p); } catch (e) { console.info('message ignoré', m.k, e); } },
     open(m) { tip(`${m.by} t’a ouvert ${m.name}. Tu peux y revenir quand tu veux.`, 8000); }, opened(m) { tip(`Tu as fait entrer ${m.to} : ${m.name}`, 6000); },
     caisse(m) { m.n ? (tip(`Caisse relevée, +${m.n} $`, 3000), city.snd.play('good', 1)) : tip(`La caisse est vide. Repasse dans ${Math.ceil(m.ms / 60e3)} min.`, 3000); },
-    taken(m) { taken.set(m.id, performance.now() + m.ms); }, got(m) { if (online.trade?.got(m)) return; tip(m.k === 'ibis' ? `Ibis doré, ${m.n} sur ${m.of}` : `+${m.n} $`, 3000); },
+    taken(m) { taken.set(m.id, performance.now() + m.ms); }, drop(m) { online.trade?.drop(m); }, undrop(m) { online.trade?.undrop(m.id); }, down(m) { city.snd.play('good', 1); tip(m.n ? `${m.name} est à terre et lâche ${m.n.toLocaleString('fr')} $ en cash. Va le ramasser !` : `${m.name} est à terre, sans un sou sur lui`, 6000); }, got(m) { if (online.trade?.got(m)) return; tip(m.k === 'ibis' ? `Ibis doré, ${m.n} sur ${m.of}` : `+${m.n} $`, 3000); },
   };
   const changed = () => { for (const f of heard.get('change') ?? []) f(); }, hear = m => { HEAR[m.t]?.(m); if (['welcome', 'me', 'in', 'out'].includes(m.t)) changed(); };
 
@@ -138,15 +139,15 @@ export async function start(city) {
   const hint = {}; let what = null; const F = city.fleet; F.near.unshift(() => me.ride ? null : what);
   function nearby(T, now) {
     what = null; for (const s of places) {
-      const hid = !id || secret(s); s.m.material = open(s) ? ringM.yes : ringM.no; s.m.visible = !hid; if (hid) { s.tag.hidden = true; continue; } s.m.scale.setScalar(1 + sin(T * 2) * .05); const d = hypot(s.x - me.x, s.z - me.z); label(s.tag, s.x, s.y + 2.6, s.z, s.n, 90); if (d < 3 || s.k === 'ezymart') s.tag.hidden = true;
+      const hid = !id || secret(s); s.m.material = open(s) ? ringM.yes : ringM.no; s.m.visible = !hid; if (hid) { s.tag.hidden = true; continue; } s.m.scale.setScalar(1 + sin(T * 2) * .05); const d = hypot(s.x - me.x, s.z - me.z); label(s.tag, s.x, s.y + (s.k === 'armurerie' || s.k === 'banque' ? 4.6 : 2.6), s.z, s.n, s.k === 'armurerie' ? 220 : 110); if (d < 3 || s.k === 'ezymart') s.tag.hidden = true;
       if (d > (me.car ? s.k === 'parking' || s.k === 'hertz' ? 9 : 7 : 3.2) || abs(me.y - s.y) > 3 || me.car && abs(city.drive.v) > 7) continue; if (VERB[s.k]) what = [VERB[s.k], () => go(s)];
     }
     if (!what && !me.car && mine && !mine.loan) for (const p of players.values()) for (const k in p.cars) { const c = p.cars[k]; if (c.visible && k !== p.car && !own(k) && hypot(c.position.x - me.x, c.position.z - me.z) < 3.6) what = [`Demander la ${F.short(k)} à ${p.name}`, () => ask(p, k)]; }
   }
-  const VERB = { mickey: 'Voir Mickey', armurerie: 'Entrer à l’armurerie', parking: 'Entrer au parking', hertz: 'Entrer au garage Hertz', cercle: 'Entrer au cercle', planque: 'Entrer dans la planque' }, rooms = {}; let going = false;
+  const VERB = { mickey: 'Voir Mickey', banque: 'Entrer à la banque', armurerie: 'Entrer à l’armurerie', parking: 'Entrer au parking', hertz: 'Entrer au garage Hertz', cercle: 'Entrer au cercle', planque: 'Entrer dans la planque' }, rooms = {}; let going = false;
   // through a door: the room is made the first time, then kept
   async function go(s) {
-    if (s.k === 'mickey' || s.k === 'armurerie') { if (me.car) city.leaveCar(true); tellNow(); return online.trade.open(s); }
+    if (WALK.has(s.k)) { if (me.car) city.leaveCar(true); tellNow(); return online.trade.open(s); }
     if (going || city.room) return; going = true; inside = s.k; insideId = s.id; try {
       if (city.route.path) document.getElementById('stop').click();
       if (s.k === 'parking' || s.k === 'hertz') { tellNow(); return await F.enter(s.id); } if (me.car) city.leaveCar(true); if (!rooms[s.id]) { tip('Une seconde', 900); const { makeCercle } = s.k === 'cercle' ? await import('./cercle.js') : {}, { makePlanque } = s.k === 'planque' ? await import('./planque.js') : {}; await new Promise(r => setTimeout(r, 30)); rooms[s.id] = (makeCercle ?? makePlanque)(city, s, online); }
@@ -157,7 +158,7 @@ export async function start(city) {
   const visit = s => { if (city.room) return; teleport(s.p[0], s.y, s.p[1], s.door?.[2]); go(s); };
   city.arrived = (to, auto) => { const s = to.lieu && places.find(p => p.id === to.lieu); if (!s) return false; if (auto || me.car && (s.k === 'parking' || s.k === 'hertz')) setTimeout(() => go(s), 250); return true; };
   online.home = () => { const s = places.find(p => PERSOS[mine?.who]?.planques.includes(p.id)); if (s) teleport(s.p[0] + sin(s.door[2]) * 1.2, s.y, s.p[1] + cos(s.door[2]) * 1.2, s.door[2]); };
-  online.taken = taken; online.take = i => { tellNow(); say({ t: 'pick', id: i }); }; online.trade = city.trade = business(city, online, world, places); setTimeout(() => { city.race = racing(city, online, courses); });
+  online.taken = taken; online.take = i => { tellNow(); say({ t: 'pick', id: i }); }; online.trade = city.trade = business(city, online, world, places); for (const q of (online.later ?? []).splice(0)) online.trade.drop(q); setTimeout(() => { city.race = racing(city, online, courses); });
   const enter = () => visit(places.find(p => p.k === 'parking'));
 
   /* ---------- whose car is it ---------- */
@@ -225,7 +226,7 @@ export async function start(city) {
     crew.append(el('h3', {}, 'Lieux'), list(...places.filter(s => !secret(s)).map(s => row(s.n, SUB(s), button('Itinéraire', () => { crew.close(); city.go(aim(s)); }), ...(WALK.has(s.k) ? [] : [button('Entrer', () => { crew.close(); visit(s); })])))),
       el('div', { className: 'row' }, button('Mon perso', () => form(), 'quiet'), ...(solo ? [] : [button('Continuer sur un autre appareil', () => copy(`${location.origin}${location.pathname}#perso=${token}`, 'Lien copié. Garde-le pour toi, il ouvre ton perso.'), 'quiet')]), button('Fermer', () => crew.close(), 'quiet')));
   }
-  const aim = s => ({ x: s.p[0], z: s.p[1], n: s.n, lieu: s.id }), WALK = new Set(['ezymart', 'mickey', 'armurerie']), SUB = s => s.k === 'mickey' ? 'Vend des clopes, rachète tes trouvailles' : s.k === 'armurerie' ? 'Armes et munitions' : s.k === 'cercle' ? open(s) ? 'Membre, la grande table t’est ouverte' : 'Blackjack et roulette, ouvert à tous' : s.k === 'hertz' ? 'Tes voitures de location, et de la place pour les autres' : s.k === 'parking' ? 'Tes voitures au même endroit' : s.k === 'planque' ? 'Lit, miroir, penderie' : 'Ta boutique. La caisse se relève auprès du caissier';
+  const aim = s => ({ x: s.p[0], z: s.p[1], n: s.n, lieu: s.id }), WALK = new Set(['ezymart', 'mickey', 'armurerie', 'banque']), SUB = s => s.k === 'mickey' ? 'Vend des clopes, rachète tes trouvailles' : s.k === 'banque' ? 'Déposer et retirer ton argent' : s.k === 'armurerie' ? 'Armes et munitions' : s.k === 'cercle' ? open(s) ? 'Membre, la grande table t’est ouverte' : 'Blackjack et roulette, ouvert à tous' : s.k === 'hertz' ? 'Tes voitures de location, et de la place pour les autres' : s.k === 'parking' ? 'Tes voitures au même endroit' : s.k === 'planque' ? 'Lit, miroir, penderie' : 'Ta boutique. La caisse se relève auprès du caissier';
 
   /* What a phone or a menu needs, ready to display; every action is a function to call on tap.
      online.on('change', f) calls f whenever something here moved on. */

@@ -117,3 +117,5 @@ Même origine et mêmes axes que `city.json`. La hauteur du sol n'y est pas : ut
 Pour refaire le fichier : `sh pipeline/places_fetch.sh && python3 pipeline/places.py && python3 pipeline/ezymart.py`. Les bureaux, les artisans et les activités à domicile sont écartés.
 
 Armes, prix, objets trouvés et règles de vente : `public/trade.js` (partagé avec le serveur). Courses : `public/epreuves.js` pour les prix, `node tools/courses.cjs` pour les tracés. Colis : `node tools/colis.cjs` après un changement de carte.
+
+Argent : le cash (`inv.jetons`) se vole et tombe par terre quand un joueur en met un autre K.O. ; le compte (`inv.banque`) est à l’abri. Banques, armureries et leurs portes : `tools/lieux.cjs`.

@@ -124,7 +124,7 @@ export const shut = () => ui.panel.close();
 // the shopkeeper does not pay in a shop of the chain
 const gift = () => now?.trade && town.online?.who?.() === now.trade;
 export async function pay(n, what) { if (!town.money || gift()) return true; return town.money.pay(n, what); }
-export const cash = name => () => panel('Distributeur', 'De l’argent du jeu, rien à rembourser.', [100, 500, 2000].map(n => ({ n: `Retirer ${n} $`, pic: '#2f7d4f', ic: '$', act: async () => { if (!town.money) { town.tip('Le distributeur est vide, reviens bientôt', 2500); return true; } await town.money.add(n, name); town.snd.play('good', .6); return true; } })));
+export const cash = name => () => town.trade ? town.trade.atm() : town.tip('Le distributeur est en panne, reviens bientôt', 2500);
 export const talk = (who, lines, rows) => panel(who, lines, rows);
 
 /* ---------- the bag: what you bought and have not eaten yet ---------- */

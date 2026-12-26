@@ -46,10 +46,14 @@ export const ARMS = {
 export const RATE = { mo: { elec: 1, luxe: 1, divers: 1 }, mickey: { elec: .9, luxe: 1.2, divers: 1.05 } }, bonus = rep => Math.min(.25, .05 * Math.floor((rep ?? 0) / 2000));
 export const worth = (inv, who, g) => Math.round(GOODS[g].p * RATE[who][GOODS[g].k] * (1 + bonus(inv.rep)));
 export const rounds = (inv, c) => inv.balles?.[c] ?? AMMO[c].start, armed = inv => [...BASE, ...(inv.armes ?? [])], CLOPES = { n: 20, price: 45 };
+// money is in two places: jetons is the cash in your pocket, which can be stolen, banque is on your account, which cannot. A shop takes the cash first and the card for the rest.
+export const START_CASH = 1000, hasMoney = inv => (inv.jetons ?? 0) + (inv.banque ?? 0);
+export function spend(inv, n) { if (!(n >= 0) || hasMoney(inv) < n) return false; const c = Math.min(inv.jetons ?? 0, n); inv.jetons = (inv.jetons ?? 0) - c; if (n > c) inv.banque -= n - c; return true; }
+export const openAccount = inv => { if (inv.banque !== undefined) return false; const n = Math.max(0, (inv.jetons ?? 0) - START_CASH); inv.banque = n; inv.jetons = (inv.jetons ?? 0) - n; return n; };      // savings from before the banks go straight on the account
 export const gain = (inv, g) => { if (g) (inv.sac ??= {})[g] = Math.min(999, (inv.sac[g] ?? 0) + 1); };
 // m: what is asked; kinds: what sort of shops are within reach. Changes inv and says what happened, or why not.
 export function deal(inv, m, kinds) {
-  const pay = n => { if ((inv.jetons ?? 0) < n) return false; inv.jetons -= n; return true; }, n = m.n;
+  const pay = n => spend(inv, n), n = m.n;
   if (m.do === 'sell') {
     if (!RATE[m.to] || !kinds.includes(m.to === 'mo' ? 'ezymart' : 'mickey')) return { why: 'far' }; const L = m.g === '*' ? Object.keys(inv.sac ?? {}) : [String(m.g)]; let sum = 0, k = 0;
     for (const g of L) { const have = Object.hasOwn(GOODS, g) ? inv.sac?.[g] ?? 0 : 0; if (!have) continue; const q = m.g === '*' ? have : 1; sum += worth(inv, m.to, g) * q; k += q; if (have === q) delete inv.sac[g]; else inv.sac[g] = have - q; }
@@ -58,6 +62,9 @@ export function deal(inv, m, kinds) {
   if (m.do === 'gun') { const a = Object.hasOwn(ARMS, String(m.g)) && ARMS[m.g]; if (!a?.price) return { why: 'none' }; if (!kinds.includes('armurerie')) return { why: 'far' }; if (inv.armes?.includes(m.g)) return { why: 'have' }; if (!pay(a.price)) return { why: 'money' }; (inv.armes ??= []).push(m.g); (inv.balles ??= {})[a.c] = Math.min(9999, rounds(inv, a.c) + a.mag * 2); return { ok: true, n: a.price }; }
   if (m.do === 'ammo') { const a = Object.hasOwn(AMMO, String(m.g)) && AMMO[m.g]; if (!a || !Number.isInteger(n) || n < 1 || n > 20) return { why: 'none' }; if (!kinds.includes('armurerie')) return { why: 'far' }; if (!pay(a.price * n)) return { why: 'money' }; (inv.balles ??= {})[m.g] = Math.min(9999, rounds(inv, m.g) + a.box * n); return { ok: true, n: a.price * n }; }
   if (m.do === 'load') { if (!Object.hasOwn(AMMO, String(m.g)) || !Number.isInteger(n) || n < 1 || n > 200) return { why: 'none' }; (inv.balles ??= {})[m.g] = Math.max(0, rounds(inv, m.g) - n); return { ok: true }; }
+  if (m.do === 'put' || m.do === 'get') {      // paying in at a branch, taking out at a branch or at the machine in an EzyMart
+    const put = m.do === 'put', from = put ? 'jetons' : 'banque', to = put ? 'banque' : 'jetons'; if (!kinds.includes('banque') && (put || !m.atm)) return { why: 'far' }; const q = n === '*' ? inv[from] ?? 0 : n; if (!Number.isInteger(q) || q < 1) return { why: 'none' }; if ((inv[from] ?? 0) < q) return { why: put ? 'money' : 'account' }; inv[from] -= q; inv[to] = Math.min(1e9, (inv[to] ?? 0) + q); return { ok: true, n: q };
+  }
   if (m.do === 'smokes') { if (!kinds.includes('mickey')) return { why: 'far' }; if (!pay(CLOPES.price)) return { why: 'money' }; inv.clopes = Math.min(400, (inv.clopes ?? 5) + CLOPES.n); return { ok: true, n: CLOPES.price }; }
   if (m.do === 'smoke') { if ((inv.clopes ?? 5) < 1) return { why: 'none' }; inv.clopes = (inv.clopes ?? 5) - 1; return { ok: true }; }
   return { why: 'none' };
