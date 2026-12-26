@@ -1,0 +1,56 @@
+// One button, always there: on foot it gives your vehicles (cars, rented ones, the scooter), at the wheel it is the GPS. Two tabs, so that either is one touch away.
+// GPS: home first, then the last places, the closest of everything useful, and a search that understands places, streets and numbers. The look is at the end of ath.css.
+import { homes, shut, bed } from './vie.js';
+import { KIND } from './minimap.js';
+import { RENT, parse } from './roues.js';
+const { hypot, round } = Math, el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k.filter(Boolean)); return e; };
+const LAST = 'brisbane.trajets', load = () => { try { return JSON.parse(localStorage.getItem(LAST)) || []; } catch { return []; } }, keep = L => { try { localStorage.setItem(LAST, JSON.stringify(L)); } catch { /* private browsing */ } };
+const P = { voiture: 'M3 16v-3l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v3zM5 16v2.500M19 16v2.500M4 12h16', gps: 'M4 11 20 4l-7 16-2-7z', lune: 'M19 14.500A8 8 0 0 1 9.500 5 8 8 0 1 0 19 14.500z', lime: 'M6.500 18.500a2 2 0 1 0 .01 0M17.500 18.500a2 2 0 1 0 .01 0M8.500 18.500h7L13.500 5H10', velo: 'M6 17.500a3.500 3.500 0 1 0 .01 0M18 17.500a3.500 3.500 0 1 0 .01 0M6 14l4-6h5l3 6M10 8l3 6H6M14 5h2', essence: 'M5 20V5h8v15M5 11h8M13 9l4 2v6a1.500 1.500 0 0 0 3 0V9l-3-3M4 20h10', manger: 'M7 3v7a2 2 0 0 0 4 0V3M9 12v9M16 21v-8c-2 0-2-8 1-10v18', plage: 'M12 21V8M4 11c1-5 5-7 8-7s7 2 8 7zM5 21h14', recent: 'M12 7v5l3.500 2M12 4a8 8 0 1 0 .01 0', repere: 'M6 21V4M6 5h12l-3 4 3 4H6' };
+const pic = (d, bg, ink = '#fff', full) => { const i = el('i'); i.style.background = bg; i.innerHTML = `<svg viewBox="0 0 24 24"><path d="${d}" ${full ? `fill="${ink}"` : `fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"`}/></svg>`; return i; }, kind = k => { const q = KIND[k]; return q ? pic(q[3], q[0], q[1], q[4]) : pic(P.gps, '#5b6470'); };
+
+export function start(city) {
+  const { me, snd, tip, garage } = city, far = (x, z) => { const d = hypot(x - me.x, z - me.z); return d < 950 ? `${round(d / 10) * 10} m` : `${(d / 1000).toFixed(1).replace('.', ',')} km`; }, rolling = () => !!me.car || !!me.ride, on = () => city.online?.phone?.();
+  const b = el('button', { id: 'vite' }), box = el('section', { id: 'volet', hidden: true, ariaLabel: 'Véhicules et GPS' }), tabs = el('header'), q = el('input', { type: 'search', placeholder: 'Une adresse, un lieu, une rue', autocomplete: 'off', enterKeyHint: 'go', ariaLabel: 'Où veux-tu aller ?' }), form = el('form', {}, q), body = el('div', { className: 'corps' }), T = {}; let tab = null, mode = null;
+  for (const [k, n, d] of [['roues', 'Véhicules', P.voiture], ['gps', 'GPS', P.gps]]) { T[k] = el('button', { type: 'button' }, pic(d, 'none'), n); T[k].onclick = () => { snd.play('tap'); show(k); }; tabs.append(T[k]); } const x = el('button', { type: 'button', className: 'fermer', ariaLabel: 'Fermer', textContent: '×' }); x.onclick = () => open(false); tabs.append(x); box.append(tabs, form, body); document.body.append(b, box);
+
+  const open = (v, k) => { if (v === !box.hidden && !k) return; if (v && (city.room || document.body.classList.contains('racing'))) return; if (v && city.tel?.open) city.tel.toggle(city.tel.screen); box.hidden = !v; document.body.classList.toggle('volet', v); if (v) show(k ?? (rolling() ? 'gps' : 'roues')); else q.blur(); snd.play('tap'); };
+  const go = p => { open(false); const L = load().filter(o => hypot(o.x - p.x, o.z - p.z) > 12); if (p.n && !p.mobile) keep([{ n: p.n, x: p.x, z: p.z, ...(p.lieu ? { lieu: p.lieu } : {}) }, ...L].slice(0, 6)); city.go(p); };
+  const tile = (icon, n, s, f, big) => { const t = el('button', { type: 'button', className: big ? 'gros' : '' }, icon, el('span', {}, el('b', { textContent: n }), el('small', { textContent: s || '' }))); t.onclick = () => { snd.play('tap'); f(); }; return t; }, group = (n, L) => L.length ? [el('h3', { textContent: n }), el('div', { className: 'tuiles' }, ...L)] : [];
+  const near = (L, f = () => true) => { let r = null, m = 1e9; for (const p of L ?? []) { if (!f(p)) continue; const d = hypot(p.x - me.x, p.z - me.z); if (d < m) { m = d; r = p; } } return r; };
+
+  /* ---------- the vehicles: one touch and you are in it ---------- */
+  function wheels() {
+    const F = city.fleet, o = city.online, O = on(), out = [], shot = k => { const s = document.querySelector(`[data-car="${k}"] img`)?.src; return s ? el('img', { src: s, alt: '' }) : pic(P.voiture, '#3a4650'); }, take = k => () => { open(false); if (me.ride) F.ride(false); city.enterCar(k); }, R = city.roues?.mine, V = city.trade?.inv?.()?.vol;
+    if (O?.loan) out.push(tile(shot(O.loan.car), F.name(O.loan.car), me.car === O.loan.car ? 'Tu es dedans' : `Prêtée par ${O.loan.n}`, take(O.loan.car)));
+    if (R) out.push(tile(pic(/^(velo|scooter|moto)$/.test(parse(R.k)?.model) ? P.velo : P.voiture, '#1d4f91'), R.n, me.car === R.k ? 'Tu es dessus' : `Loué, encore ${R.left}`, () => { open(false); if (me.ride) F.ride(false); city.roues.deliver(R.k); }));
+    if (V && garage[V.k]?.visible && me.car !== V.k) { const c = garage[V.k].position; out.push(tile(pic(P.voiture, '#8a2f2a'), city.roues.name(V.k), `Volée, à ${far(c.x, c.z)}`, () => hypot(c.x - me.x, c.z - me.z) < 30 ? take(V.k)() : go({ x: c.x, z: c.z, n: city.roues.name(V.k), mobile: 1 }))); }
+    const mine = (F?.keys() ?? []).filter(k => k !== O?.loan?.car), seen = k => me.car === k ? 0 : garage[k]?.visible ? 1 : 2; mine.sort((a, b) => seen(a) - seen(b)); for (const k of mine) { const c = garage[k], to = F.busy(k); out.push(tile(shot(k), F.name(k), to ? `Prêtée à ${to}` : me.car === k ? 'Tu es dedans' : c?.visible ? `Garée à ${far(c.position.x, c.position.z)}` : 'Au parking', to ? () => { o.back(k); setTimeout(() => !box.hidden && show('roues'), 500); } : me.car === k ? () => open(false) : take(k))); }
+    const S = near(F?.stand, s => !s.gone), more = []; if (S) more.push(tile(pic(P.lime, '#5fae1b'), 'Trottinette', me.ride ? 'Tu es dessus' : 'On te l’apporte', () => { open(false); if (me.ride) return; if (me.car) { if (Math.abs(city.drive?.v ?? 0) > 2) return tip('Arrête-toi d’abord', 2000); city.leaveCar(true); } F.ride(true, S); }));
+    if (O) more.push(tile(pic(P.velo, '#2f7d4f'), 'Louer', `Vélo ${RENT.velo.p} $, scooter ${RENT.scooter.p} $, moto…`, () => { const p = near(O.places, p => p.kind === 'loc'); p ? go({ x: p.x, z: p.z, n: p.name, lieu: p.id }) : tip('Aucune location par ici', 2500); }), tile(kind('parking'), 'Mon parking', 'Toutes tes voitures', () => { open(false); o.enterParking ? o.enterParking() : F.enter(); }));
+    return [...group('À toi', out), ...(out.length ? [] : [el('p', { textContent: 'Pas encore de voiture à toi. La trottinette, elle, est toujours là.' })]), ...group('Sinon', more)];
+  }
+
+  /* ---------- where to? ---------- */
+  function where() {
+    const O = on(), v = city.vie?.state, who = city.online?.who?.() ?? O?.me?.who, L = O?.places ?? [], by = id => L.find(p => p.id === id), to = p => () => go({ x: p.x, z: p.z, n: p.name, lieu: p.id }), own = v ? homes(v, who).filter(k => !shut(v, k)).map(by).filter(Boolean) : [], lit = v && bed(v) ? by(bed(v).id) : null, out = [];
+    const home = near(own) ?? lit ?? near(L, p => p.kind === 'hostel'), first = []; if (home) first.push(tile(pic(P.lune, '#4b3fae'), 'Aller dormir', `${home.name}, ${far(home.x, home.z)}`, to(home), 1));
+    const nest = [...own.filter(p => p !== home).map(p => tile(kind('planque'), p.name, far(p.x, p.z), to(p))), ...(lit && lit !== home ? [tile(kind('hostel'), lit.name, `Ton lit, ${far(lit.x, lit.z)}`, to(lit))] : []), ...(O?.hideouts ?? []).map(h => tile(pic(P.repere, '#b7791f'), h.name, h.owner ? `Chez ${h.owner}` : far(h.x, h.z), () => go({ x: h.x, z: h.z, n: h.name })))];
+    out.push(...group('Chez toi', [...first, ...nest]));
+    const last = load().filter(p => !own.some(h => hypot(h.x - p.x, h.z - p.z) < 12)).slice(0, 4); out.push(...group('Derniers trajets', last.map(p => tile(pic(P.recent, '#46525c'), p.n, far(p.x, p.z), () => go(p)))));
+    const close = (n, i, p) => p && tile(i, n, `${p.name ?? p.n ?? ''}${p.name || p.n ? ', ' : ''}${far(p.x, p.z)}`, () => go({ x: p.x, z: p.z, n: p.name ?? p.n ?? n, ...(p.id ? { lieu: p.id } : {}) })), k = t => near(L, p => p.kind === t);
+    const pump = near((city.fuel?.pumps ?? []).map(p => ({ x: p.x ?? p[0], z: p.z ?? p[1] })));
+    out.push(...group('Le plus proche', [close('Essence', pic(P.essence, '#c2410c'), pump), close('Manger', pic(P.manger, '#c98a12'), near(city.places, p => p.shop && /restaurant|fast_?food|bakery/.test(p.c))), close('EzyMart', kind('ezymart'), k('ezymart')), close('Banque', kind('banque'), k('banque')), close('Armurerie', kind('armurerie'), k('armurerie')), close('Hôpital', kind('hopital'), k('hopital')), close('Fringues', kind('mode'), k('mode')), close('Chez Mickey', kind('mickey'), k('mickey'))].filter(Boolean)));
+    out.push(...group('Sortir', [...(city.beach ? [tile(pic(P.plage, '#0f9db0'), 'Piscine de South Bank', far(-664, 878), () => go({ x: -664, z: 878, n: 'Streets Beach' }))] : []), ...['rooftop', 'met', 'club', 'cercle'].map(t => { const p = k(t); return p && tile(kind(t), p.name, far(p.x, p.z), to(p)); }).filter(Boolean)]));
+    const pals = O?.friends?.filter(f => f.x !== undefined) ?? []; out.push(...group('Tes potes', pals.map(f => tile(pic(KIND.hostel[3], '#7a4fb0'), f.name, far(f.x, f.z), () => go({ x: f.x, z: f.z, n: f.name, mobile: 1 }))))); return out;
+  }
+  const results = () => { const L = city.search(q.value).slice(0, 14); return L.length ? [el('div', { className: 'liste' }, ...L.map(({ p, s, d }) => tile(pic(P.gps, '#3a4650'), p.n, [s, d < 950 ? `${round(d / 10) * 10} m` : `${(d / 1000).toFixed(1).replace('.', ',')} km`].filter(Boolean).join(', '), () => go(p))))] : [el('p', { textContent: 'Rien trouvé. Essaie un nom, une rue ou une adresse, par exemple 145 Eagle Street.' })]; };
+  function show(k) { tab = k; for (const t in T) T[t].ariaPressed = String(t === k); form.hidden = k !== 'gps'; q.value = ''; fill(); body.scrollTop = 0; }
+  const fill = () => body.replaceChildren(...(tab === 'roues' ? wheels() : q.value.trim() ? results() : where()));
+  q.oninput = () => { fill(); body.scrollTop = 0; }; form.onsubmit = e => { e.preventDefault(); q.value.trim() && body.querySelector('button')?.click(); };
+  b.onclick = () => open(box.hidden);
+  addEventListener('keydown', e => { if (/INPUT|SELECT|TEXTAREA/.test(e.target?.tagName ?? '')) { if (e.code === 'Escape' && !box.hidden) open(false); return; } if (e.code === 'KeyB' && !e.repeat && !document.querySelector('dialog[open]')) open(box.hidden); else if (e.code === 'Escape' && !box.hidden) open(false); });
+  // touching the city outside closes it
+  document.getElementById('view').addEventListener('pointerdown', () => { if (!box.hidden) open(false); });
+  city.hooks.push(() => { const m = rolling() ? 'gps' : 'voiture'; if (m !== mode) { mode = m; b.replaceChildren(pic(P[m], 'none')); b.ariaLabel = m === 'gps' ? 'GPS : où aller ?' : 'Tes véhicules'; b.dataset.m = m; } if (!box.hidden && (city.room || city.tel?.open)) open(false); });
+  return city.vite = { open, go, get tab() { return box.hidden ? null : tab; } };
+}

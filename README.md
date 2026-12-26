@@ -76,6 +76,7 @@ Tests : `node tests/pace.mjs` (qualité automatique), `node tests/loin.cjs` (obj
 | `public/mode.js`, `public/boutique.js` | Boutiques et concessionnaires : prix et règles (partagés avec le serveur), intérieurs, essayage |
 | `public/ombre.js`, `public/combines.js` | Prêteur et fausses fiches de paie : règles (partagées avec le serveur) et écrans |
 | `public/energie.js` | Énergie : ce qui fatigue, la jauge, commander à manger devant les vrais restos et cafés (montants dans `vie.js`) |
+| `public/raccourci.js` | Le bouton sous le sac : véhicules à pied, GPS au volant (dormir, planques, derniers trajets, le plus proche, recherche). Une nouvelle destination utile s'ajoute dans `where()`. Test : `node tests/raccourci.cjs` |
 | `public/minimap.js` | La carte : minicarte et grande carte du téléphone, icônes des lieux |
 | `public/suite.js` | Après un rechargement, on retrouve la livraison, Uber, la voiture, l’arme et la destination (la mission : `reprise.js`). Tablettes et reprise : `node tests/ipad.cjs` |
 | `public/boite.js` | Boîte noire : une erreur ne fige plus le jeu, le dernier plantage se lit dans Téléphone > Réglages, et ce que demandent les premiers tirs est préparé au chargement. Test : `node tests/tir.cjs` |
@@ -102,6 +103,7 @@ Tests : `node tests/pace.mjs` (qualité automatique), `node tests/loin.cjs` (obj
 | `public/world.json` | Emplacements du loot, des ibis et des lieux, fabriqués par `node tools/world.cjs` |
 | `server/index.js` | Monde partagé : WebSocket et sauvegarde (Durable Object) |
 | `public/loin.js` | Objets répétés (circulation, voitures garées, pergola, trottinettes) : seules les copies visibles sont dessinées, avec moins de triangles au loin quand l'écart est d'environ un pixel. Un nouvel objet répété et lourd s'ajoute avec `city.many.add(mesh)`. Choisit aussi, par carreau de 520 m, entre le vrai sol et un sol aux pentes un peu plus simples (`lay()` dans `main.js`) |
+| `public/invite.js` | Première visite : nom et look d'un invité. Drice, Gas et Mo appartiennent chacun à une personne (`kept()` dans `server/index.js`) ; tous les autres jouent un invité |
 | `public/pace.js` | Qualité automatique : netteté et effets selon l'appareil. Reconnaît un téléphone bloqué à 30 images/s (économie d'énergie) et garde alors toute la qualité |
 | `public/kit.js` | Matières, façades, lumière |
 | `public/city.json` | Rues, bâtiments et lieux de la zone |
