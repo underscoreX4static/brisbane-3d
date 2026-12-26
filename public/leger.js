@@ -20,4 +20,9 @@ export function slim(scene, skip, touched) {
 // a picture drawn once: the canvas is given back when the graphics card has it
 export const once = t => { t.onUpdate = () => { const c = t.image; t.onUpdate = null; if (c?.getContext) { c.width = c.height = 0; freed.any = true; } }; return t; };
 // a phone draws the signs a little smaller
-export const FINE = matchMedia('(pointer:coarse)').matches && min(screen.width, screen.height) < 600 ? .6 : 1;
+const side = min(screen.width, screen.height), touch = matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 1 && /Mac|iPad|Android/.test(navigator.userAgent);
+// phones and tablets: a tablet has the screen of a computer, but the memory of a phone
+export const SMALL = side < 600 || touch && side < 1100;
+export const FINE = !touch || !SMALL ? 1 : side < 600 ? .6 : .75;
+// how sharp the picture may be: two million points at most on a phone or a tablet
+export const sharpest = (w, h, max) => SMALL ? min(max, Math.sqrt(2e6 / (w * h))) : max;

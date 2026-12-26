@@ -14,11 +14,13 @@ export function start(city) {
   let heat = 0, seen = 0, away = 0, T = 0, held = 0, busy = false, check = null, calm = 90, gone = 0, told = ''; const units = [], last = { x: me.x, z: me.z };      // last: where they saw you, which is where they go
   const spot = () => { seen = T; last.x = me.x; last.z = me.z; }, stop = new THREE.Vector3(), clear = (a, b, c, d) => W.clear(a, b, c, d);
   /* ---------- the car: white, blue checks, lights on the roof ---------- */
+  // two lights for the whole police, always there: one more or one less light in the city makes the graphics card build every surface again
+  const halos = city.small ? [] : [0, 1].map(() => { const h = new THREE.PointLight('#4f7dff', 0, 26, 1.6); scene.add(h); return h; });
   let model = null; const blue = new THREE.MeshBasicMaterial({ color: '#2b6bff' }), red = new THREE.MeshBasicMaterial({ color: '#ff2b2b' }), paint = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .5 });
   function make(lone) {
     model ??= makeSedan('pol'); const o = model.clone(true); o.shell = o.children[model.children.indexOf(model.body)]; o.rims = model.wheels.map(w => o.children[model.children.indexOf(w)]); const g = new Geo(), B = col('#1c56b8'), F = col('#ffffff');
     for (const s of [-1, 1]) for (let i = 0; i < 12; i++) for (const j of [0, 1]) g.box(s * .925, .66 + j * .11, -1.1 + i * .19, .012, .11, .19, (i + j) % 2 ? B : F); g.box(0, 1.475, -.35, 1.12, .05, .26, col('#17191c')); o.shell.add(new THREE.Mesh(g.build(), paint));
-    const L = [-1, 1].map(s => { const m = new THREE.Mesh(new THREE.BoxGeometry(.46, .10, .22), s < 0 ? red : blue); m.position.set(s * .30, 1.545, -.35); o.shell.add(m); return m; }), halo = new THREE.PointLight('#4f7dff', 0, 26, 1.6); halo.position.set(0, 2.1, -.3); if (!city.small && !lone) o.add(halo); scene.add(o); return { o, L, halo };
+    const L = [-1, 1].map(s => { const m = new THREE.Mesh(new THREE.BoxGeometry(.46, .10, .22), s < 0 ? red : blue); m.position.set(s * .30, 1.545, -.35); o.shell.add(m); return m; }); void lone; scene.add(o); return { o, L };
   }
   function body() {
     const b = makeHero({ jacket: '#14233f', jean: '#111a2b', hair: '#15181d', skin: ['#c98f6c', '#e0b08c', '#8a5a3c'][floor(random() * 3)], short: 1, hat: 1, fem: random() < .35 }); scene.add(b); const vest = new Geo(); vest.box(0, .06, .125, .30, .34, .03, col('#0b1424')); vest.box(0, .14, .143, .20, .05, .01, col('#ffffff')); vest.box(0, .10, -.135, .30, .40, .03, col('#0b1424')); vest.box(0, .16, -.153, .22, .06, .01, col('#ffffff')); const bone = b.chest ?? b.hips; if (bone) { const m = new THREE.Mesh(vest.build(), paint); bone.add(m); } return b;
@@ -63,7 +65,7 @@ export function start(city) {
     for (const c of city.cars.a) if (c.x != null) { const ax = c.x - u.x, az = c.z - u.z, f = ax * sin(u.h) + az * cos(u.h), s = abs(ax * cos(u.h) - az * sin(u.h)); if (f > 0 && f < 16 && s < 3.4) { if (chase) { c.stun = max(c.stun || 0, .6); if (f < 9) city.flow.gone(c); } else if (f < 9 && s < 2) want = min(want, max(0, f - 5.5)); } }
     u.v += clamp(want - u.v, -11 * dt, 6.5 * dt); u.s = min(u.len, u.s + u.v * dt); const r = at(u, u.s); u.i = r.i; const k = min(1, dt * 7), off = u.side0 ?? 1.7, X = r.x - cos(r.h) * off, Z = r.z + sin(r.h) * off; u.x += (X - u.x) * k; u.z += (Z - u.z) * k; const turn = wrap(r.h - u.h) * min(1, dt * 5); u.h += turn; u.y = city.height(u.x, u.z, r.y + 1); const g = e => city.height(u.x + sin(u.h) * e, u.z + cos(u.h) * e, u.y);
     u.o.position.set(u.x, u.y, u.z); u.o.rotation.set(-atan2(g(1.2) - g(-1.2), 2.4), u.h, 0, 'YXZ'); u.o.rims.forEach((w, i) => { w.rotation.y = i < 2 ? clamp(turn / max(.01, dt) * .2, -.45, .45) : 0; w.children[0].rotation.x += u.v * dt / .34; });
-    const on = chase || check?.u === u, f = on && (T * 5 % 1) < .5; u.L[0].material = f ? red : dull; u.L[1].material = on && !f ? blue : dull; u.halo.intensity = on ? 60 : 0; u.halo.color.set(f ? '#ff3b3b' : '#3b6bff');
+    const on = chase || check?.u === u, f = on && (T * 5 % 1) < .5; u.L[0].material = f ? red : dull; u.L[1].material = on && !f ? blue : dull; const h = halos[units.indexOf(u)]; if (h) { h.intensity = on ? 60 : 0; h.color.set(f ? '#ff3b3b' : '#3b6bff'); h.position.set(u.x, u.y + 2.1, u.z); }
     // their bumper against yours
     if (me.car) { const ax = u.x - drive.x, az = u.z - drive.z, fw = ax * sin(drive.h) + az * cos(drive.h), sd = ax * cos(drive.h) - az * sin(drive.h); if (abs(fw) < 4.5 && abs(sd) < 1.95) { const side = abs(sd) / 1.95 > abs(fw) / 4.5 * .8, n = side ? [cos(drive.h) * Math.sign(sd), -sin(drive.h) * Math.sign(sd)] : [sin(drive.h) * Math.sign(fw), cos(drive.h) * Math.sign(fw)], deep = side ? 1.95 - abs(sd) : 4.5 - abs(fw); drive.x -= n[0] * deep * .5; drive.z -= n[1] * deep * .5; drive.vx *= .985; drive.vz *= .985; if (T - (u.bang ?? -9) > .6) { u.bang = T; snd.play(abs(drive.v) > 6 ? 'crash' : 'scrape', .5); } } }
     // out of the car when you are on foot, or stopped
@@ -119,7 +121,7 @@ export function start(city) {
     const u = units.filter(u => u.chase && !u.crew.length).sort((a, b) => hypot(a.x - me.x, a.z - me.z) - hypot(b.x - me.x, b.z - me.z))[0]; if (u && (siren -= dt) < 0) { siren = .62; const d = hypot(u.x - me.x, u.z - me.z), v = .16 / (1 + d / 28); if (snd.c?.state === 'running' && v > .008) { snd.tone(660, .30, v, 'triangle', 980); snd.tone(980, .30, v, 'triangle', 660, 0, .31); } }
     if (!bub.hidden) { const n = units.flatMap(u => u.crew).find(n => fight.L.includes(n) && n.st === 'cop'); if (T > bub.till || !n) bub.hidden = true; else { stop.set(n.x, n.y + 2.35, n.z).project(city.cam); bub.style.visibility = stop.z < 1 ? '' : 'hidden'; bub.style.transform = `translate(-50%,-100%) translate(${((stop.x + 1) / 2 * innerWidth).toFixed(1)}px,${((1 - stop.y) / 2 * innerHeight).toFixed(1)}px)`; } } paintHud();
   }
-  city.hooks.push(dt => { dt = min(dt, .06); update(dt); others(dt); share(); });
+  city.hooks.push(dt => { dt = min(dt, .06); for (const h of halos) h.intensity = 0; update(dt); others(dt); share(); });
   city.fleet?.near.push(() => heat > 0 && !busy && units.some(u => u.crew.some(n => n.st === 'cop' && fight.L.includes(n) && hypot(n.x - me.x, n.z - me.z) < 9)) ? ['Se rendre (amende à moitié prix)', () => bust(true)] : null);
   // one car and one officer, for boite.js to draw before they are needed
   const models = () => { const { o } = make(true); o.removeFromParent(); const b = body(); b.removeFromParent(); return [o, b]; };

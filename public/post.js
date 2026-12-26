@@ -48,8 +48,8 @@ void main(){vec3 c=texture2D(tS,v).rgb;
  c=mix(c*12.92,1.055*pow(max(c,vec3(1e-5)),vec3(.41667))-.055,step(.0031308,c));c+=(h(gl_FragCoord.xy+fract(uTime)*91.)-.5)*mix(.012,.022,uNight);gl_FragColor=vec4(c,1.);}`;
 
 export class Finish {
-  constructor(r, small) {
-    this.r = r; this.small = small; this.level = 2; this.size = new THREE.Vector2(); this.cam = new THREE.Camera(); this.sc = new THREE.Scene(); this.q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); this.q.frustumCulled = false; this.sc.add(this.q); this.fast = 0; this.back = new THREE.Matrix4(); this.last = null; this.k = 1;
+  constructor(r, small, careful = 0) {
+    this.r = r; this.small = small; this.careful = careful; this.level = 2; this.size = new THREE.Vector2(); this.cam = new THREE.Camera(); this.sc = new THREE.Scene(); this.q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); this.q.frustumCulled = false; this.sc.add(this.q); this.fast = 0; this.back = new THREE.Matrix4(); this.last = null; this.k = 1;
     const u = this.u = { ...U, tS: { value: null }, tC: { value: null }, tD: { value: null }, tA: { value: null }, tV: { value: null }, tE: { value: null }, tOld: { value: null }, uNF: { value: new THREE.Vector2() }, uT: { value: new THREE.Vector2() }, uAsp: { value: 1 }, uR: { value: 1.9 }, uKeep: { value: 1 }, uIV: { value: new THREE.Matrix4() }, uBack: { value: this.back }, uCam: { value: new THREE.Vector3() }, uX: { value: 1 }, uK: { value: 1 }, uAO: { value: 0 }, uAir: { value: 0 }, uBloom: { value: 1 }, uMB: { value: 0 }, uRoom: { value: 0 } };
     const M = (f, d = {}) => new THREE.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: f, defines: d, depthTest: false, depthWrite: false, blending: THREE.NoBlending, toneMapped: false });
     this.m = { near: M(NEAR, { TAPS: small ? 10 : 16, BOUNCE: 1 }), soft: M(SOFT), air: M(AIR), eye: M(EYE), last: M(LAST), copy: M('varying vec2 v;uniform sampler2D tS;void main(){gl_FragColor=vec4(min(texture2D(tS,v).rgb,vec3(24.)),1.);}') }; this.reset();
@@ -57,7 +57,7 @@ export class Finish {
   // the graphics card was changed or taken away: everything is made again
   reset() { for (const k in this.t) this.t[k].dispose(); this.t = null; this.k = 1; U.uScrOn.value = 0; this.last = null; }
   make(w, h) {
-    this.reset(); const o = { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }, T = (d, x = {}) => new THREE.WebGLRenderTarget(Math.max(1, Math.ceil(w / d)), Math.max(1, Math.ceil(h / d)), { ...o, ...x }), full = T(1, { depthBuffer: true, samples: this.small ? 2 : 4 }); full.depthTexture = new THREE.DepthTexture(w, h, THREE.UnsignedIntType);
+    this.reset(); const o = { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }, T = (d, x = {}) => new THREE.WebGLRenderTarget(Math.max(1, Math.ceil(w / d)), Math.max(1, Math.ceil(h / d)), { ...o, ...x }), full = T(1, { depthBuffer: true, samples: this.careful > 1 ? 0 : this.small || this.careful ? 2 : 4 }); full.depthTexture = new THREE.DepthTexture(w, h, THREE.UnsignedIntType);
     this.t = { full, half: T(2, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }), a: T(2), a2: T(2), v: T(4), v2: T(4), e: new THREE.WebGLRenderTarget(1, 1, o), e2: new THREE.WebGLRenderTarget(1, 1, o) }; this.w = w; this.h = h;
   }
   pass(mat, to) { this.q.material = mat; this.r.setRenderTarget(to); this.r.render(this.sc, this.cam); }

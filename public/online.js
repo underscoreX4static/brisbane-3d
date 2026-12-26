@@ -16,6 +16,7 @@ import { start as racing } from './race.js';
 import { start as business } from './affaires.js';
 import { start as living } from './quotidien.js';
 import { start as lines } from './lignes.js';
+import { start as resume } from './reprise.js';
 import { usable } from './vie.js';
 import { build as wheelsOf, start as wheeling } from './volant.js';
 import { allowed, parse } from './roues.js';
@@ -256,5 +257,5 @@ export async function start(city) {
 
   city.hooks.push((dt, T) => { const now = performance.now(); tell(now); tellRoom(now); together(dt, T); if (city.room) return; for (const p of players.values()) show(p, dt, T); items(T, now); nearby(T, now); });
   import('./friends.js').then(m => m.start(city, online)).catch(e => console.error('friends.js', e));
-  badge(); if (token) connect(); else choose();
+  badge(); if (token) connect(); else choose(); resume(city, online);
 }

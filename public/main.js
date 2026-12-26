@@ -1,6 +1,6 @@
 // Brisbane à pied : a walkable 3D quarter built from open map data (city.json).
 // Units are metres, x = east, z = south, origin = Felix Street.
-import { oops, start as blackBox, warm } from './boite.js';
+import { oops, prudent, start as blackBox, warm } from './boite.js';
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { squares, MAP, NORD, onMap, V3, col, clamp, PAVE, WATER, EYE, CAR, NOWALK, hash, Geo, pts, area, inside, inPoly, Grid, project, U, LOOK, GLSL, patch, lam, facade, facadeShadow, ground, river, plain, lamps, leaves, wear, reflective, pbr, TRAFFIC, setRelief, groundY } from './kit.js';
 import { buildFelix, HAND, SHOPS } from './felix.js';
@@ -33,7 +33,7 @@ import { Play } from './play.js';
 import { buildSigns } from './signs.js';
 import { bakeMaterials, bakeHeights, bakeLight, skyMaterial, Probe } from './surface.js';
 import { buildCarDecks, carDeck, HIGH } from './decks.js';
-import { slim, freed } from './leger.js';
+import { slim, freed, SMALL, sharpest } from './leger.js';
 import { Many } from './loin.js';
 
 const $ = id => document.getElementById(id), { hypot, sin, cos, atan2, min, max, abs, PI, floor, round, random, exp } = Math;
@@ -52,7 +52,7 @@ let doors = [];
 /* ---------- scene ---------- */
 const canvas = $('view'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 const phone = matchMedia('(pointer:coarse)').matches;
-const small = min(screen.width, screen.height) < 600, SHADOW = small ? 1536 : 2048; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
+const small = SMALL, SHADOW = prudent ? 1024 : small ? 1536 : 2048; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
 renderer.toneMapping = THREE.CustomToneMapping;
 // iOS may drop the picture in the background: it is drawn again when the context comes back, and the page reloads if it never does
 { let lost = false; const wait = () => setTimeout(() => { if (lost && !document.hidden) location.reload(); }, 5000); canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; wait(); }); canvas.addEventListener('webglcontextrestored', () => lost = false); document.addEventListener('visibilitychange', () => { if (lost) wait(); }); }
@@ -583,7 +583,7 @@ function wire() {
   for (const ev of ['gesturestart', 'contextmenu']) addEventListener(ev, e => e.preventDefault()); addEventListener('resize', size); size();
 }
 // sharpness follows the device: start crisp, ease off if frames get long
-const sharp = new Pace(min(devicePixelRatio || 1, phone ? 1.7 : 1.75));
+const sharp = new Pace(sharpest(innerWidth, innerHeight, min(devicePixelRatio || 1, phone ? 1.7 : 1.75)) * [1, .85, .7][prudent]);
 function size() { renderer.setPixelRatio(sharp.ratio); renderer.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }
 function pace(ms) { if (ms > 200) return; if (set.fps && tick % 30 === 0) $('fps').textContent = `${round(1000 / max(1, ms))} images/s`; if (sharp.tick(ms, set.graph === 2)) size(); }
 
@@ -619,7 +619,7 @@ async function main(saved) {
     street = liveIn({ scene, ways, along, nearest, solidAt, wet, deckAt, signs, stops: PL.stops, furniture: D.f, front, lampMat: lamps, plain, carMat: cars.m.material, carGeo: flow.shapes, doors, peds, walls, small });
     docks = []; for (const p of PL.places) { if (p.k !== 'ferry' || !onMap(p.x, p.z) || docks.some(q => hypot(q.x - p.x, q.z - p.z) < 60)) continue; let b = null, N = null; for (let i = 1; i < RIVER.length; i++) { const [ax, az] = RIVER[i - 1], [bx, bz] = RIVER[i], l = hypot(bx - ax, bz - az), t = clamp(((p.x - ax) * (bx - ax) + (p.z - az) * (bz - az)) / l / l, 0, 1), dx = ax + (bx - ax) * t - p.x, dz = az + (bz - az) * t - p.z, d = hypot(dx, dz); if (!N || d < N.d) { const e = Math.sign(-(bz - az) * dx + (bx - ax) * dz) || 1; N = { d, a: atan2(-(bz - az) * e, (bx - ax) * e) }; } }
       for (const da of [0, .12, -.12]) { const a = N.a + da, s = sin(a), c = cos(a); for (let r = 4; r < 70; r += 3) if ([0, 8, 16].every(q => wet(p.x + s * (r + q), p.z + c * (r + q)))) { b ??= { r, a: N.a, s, c }; break; } } if (!b) continue; const X = p.x + b.s * (b.r + 9), Z = p.z + b.c * (b.r + 9); let q = 0; while (q < 70 && wet(p.x - b.s * q, p.z - b.c * q)) q += 1; if (q < 70 && q) q += 1; else q = 0; ville.dock(p.n, p.x - b.s * q, p.z - b.c * q, X, Z, b.a + PI / 2); docks.push({ n: p.n, x: X, z: Z, a: b.a }); } for (let i = peds.still.length - 1, L = ville.people; i >= 0 && L.length; i--) if (L.includes(peds.still[i])) peds.still.splice(i, 1); peds.still.push(...ville.people); ville.finish(); street.pools.push(...ville.pools); street.lights.push(...ville.lights); street.walls = () => { const o = new Set(); for (const L of walls.m.values()) for (const w of L) if (!w.car && w.s) o.add(w.s); return [...o]; };
-    glare = new Glare(scene); glare.fixed = street.lights; makeGrass(scene, small); rain = makeRain(scene, small ? 900 : 1600); finish = new Finish(renderer, small);
+    glare = new Glare(scene); glare.fixed = street.lights; makeGrass(scene, small); rain = makeRain(scene, small ? 900 : 1600); finish = new Finish(renderer, small, prudent);
     avatar = makeHero(PERSOS.chauffeur.look); scene.add(avatar); tyres = new Tyres(scene, U); play = new Play({ near: (x, z) => { const n = nearest(x, z, 120, w => w.cnet && w.t !== 'd' && w.c !== 'service'); return n && { x: n.x, z: n.z, y: groundY(n.x, n.z) }; },
       // somebody who was standing or sitting (at a stop, on a bench, at a café) starts to walk: they take the place of a walker who is out of sight
       rouse: s => { let o = null, m = 60; for (const q of peds.a) { if (q.busy) continue; const d = q.x == null ? 999 : hypot(q.x - me.x, q.z - me.z); if (d > m) { m = d; o = q; } } if (!o) return null; const h = nearest(s.x, s.z, 14, w => w.len > 8 && /footway|pedestrian|path/.test(w.c)); if (!h) { Object.assign(o, { x: s.x, z: s.z, a: PI / 2 - s.a, look: s.look, off: 1 }); } else { let t = hypot(h.x - h.w.p[h.i], h.z - h.w.p[h.i + 1]); for (let i = 0; i < h.i; i += 2) t += hypot(h.w.p[i + 2] - h.w.p[i], h.w.p[i + 3] - h.w.p[i + 1]); const p = along(h.w, t), f = (p.x + cos(p.a) - me.x) ** 2 + (p.z + sin(p.a) - me.z) ** 2 > (p.x - cos(p.a) - me.x) ** 2 + (p.z - sin(p.a) - me.z) ** 2 ? 1 : -1; Object.assign(o, { w: h.w, f, s: f > 0 ? t : h.w.len - t, x: s.x, z: s.z, a: PI / 2 - s.a, look: s.look, stun: 0, off: 0 }); } if (o.calm) { o.v = o.calm; o.calm = 0; } o.fear = 0; s.hidden = true; s.back = performance.now() + 240e3; return o; },
