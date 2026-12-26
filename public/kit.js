@@ -49,10 +49,12 @@ export class Geo {
     for (let i = 0; i < src.p.length / 3; i += 3) { const st = [[at(i), at(i + 1), at(i + 2)]]; while (st.length) { const [a, b, c] = st.pop(), u = len(a, b), v = len(b, c), w = len(c, a), m = Math.max(u, v, w); if (m < fine || !(bend(a, b) || bend(b, c) || bend(c, a))) { put(a); put(b); put(c); continue; } if (m === u) { const q = mid(a, b); st.push([a, q, c], [q, b, c]); } else if (m === v) { const q = mid(b, c); st.push([a, b, q], [a, q, c]); } else { const q = mid(c, a); st.push([a, b, q], [q, b, c]); } } }
     return out;
   }
+  // the lists are let go once built (half of the memory of the page otherwise): build a shape once, then share the geometry
   build() {
     const g = new THREE.BufferGeometry(), f = (a, s) => new THREE.Float32BufferAttribute(a, s);
     g.setAttribute('position', f(this.p, 3)); g.setAttribute('normal', f(this.n, 3)); g.setAttribute('color', f(this.c, 3));
     for (const k in this.x) g.setAttribute(k, f(this.x[k], this.size[k]));
+    this.p = []; this.n = []; this.c = []; for (const k in this.x) this.x[k] = [];
     return g;
   }
 }
