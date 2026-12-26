@@ -4,7 +4,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 import { col, PAVE, hash, Geo, inPoly, U, lam, patch, pbr, STONE } from './kit.js';
 const { hypot, sin, cos, atan2, min, max, PI, floor, round } = Math;
 
-export const HAND = { riparian: [25, -253, 188], tower: [-25, 0, 133], podium: [-33, -22, 15], ten: [10, 40, 45], naldham: [0, -48, 15], canopy: [6, -20, 4.5] };
+export const HAND = { riparian: [25, -253, 188], tower: [-25, 0, 133], podium: [-33, -22, 15], ten: [10, 40, 45], naldham: [0, -48, 15], canopy: [6, -20, 4.5], mobo: [-910, 1247, 41.9] };
 const C = {
   white: '#dcdad4', pale: '#c9c6be', slab: '#e6e4de', grey: '#8e9092', dark: '#24282b', black: '#141617', bronze: '#4a3326', precast: '#bdb09c', precast2: '#a99c89',
   heritage: '#ece6d8', heritage2: '#dcd4c3', steel: '#9ba3a8', timber: '#8d6748', tile: '#cfcac0', floor: '#77736c',
