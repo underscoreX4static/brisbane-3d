@@ -12,7 +12,7 @@ import { dope } from '../public/drogue.js';
 import courses from '../public/courses.json';
 import { work } from '../public/travail.js';
 import { race } from '../public/epreuves.js';
-import { PERSOS, has, owns, till } from '../public/persos.js';
+import { PERSOS, has, owns, restyle, till } from '../public/persos.js';
 import { Table21, tableAt } from '../public/table21.js';
 import { shop, wear } from '../public/mode.js';
 import { v as VERSION } from '../dist/version.json';
@@ -102,7 +102,7 @@ export class World extends DurableObject {
     if (m.t === 'pay' || m.t === 'add') { const n = m.n, ok = Number.isInteger(n) && n > 0 && n <= 1e6 && (m.t === 'add' ? this.env.ESSAI === '1' : n <= hasMoney(o.data.inv)); if (ok) { if (m.t === 'add') this.gain(o, n); else spend(o.data.inv, n); this.save(o); } return this.send(ws, { t: 'cash', r: m.r, ok, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'rob') { const ok = now - (o.robbed ?? 0) > 2500 && !!o.p && !o.p[5]; if (!ok) return this.send(ws, { t: 'cash', r: m.r, ok, m: this.money(o) }); o.robbed = now; const n = pockets(), g = inPocket(); this.gain(o, n); gain(o.data.inv, g); this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok, n, g, m: this.money(o), inv: o.data.inv }); }
     // selling what you found, buying guns, rounds and cigarettes: trade.js knows the rules
-    if (m.t === 'deal') { const r = deal(o.data.inv, m, around(world.places, o.p && [o.p[0], o.p[2]])); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
+    if (m.t === 'deal') { const r = deal(o.data.inv, m, around(world.places, o.p && [o.p[0], o.p[2]]), o.data.who); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     // knocked out: by a player, everything you carry falls to the ground, for whoever picks it up first; then the hospital sends its bill
     if (m.t === 'ko') {
       rest(o.data.inv, 50);
@@ -162,7 +162,7 @@ export class World extends DurableObject {
     if (old) { this.rise(old); this.live.delete(row.id); this.save(old); old.ws.close(4001, 'ouvert ailleurs'); }
     { const d = this.load(row.id); if (d.data.stake && !this.tableOf(row.id)) { d.data.inv.jetons = Math.min(RICH, (d.data.inv.jetons ?? 0) + d.data.stake); d.data.stake = 0; this.sql.exec('UPDATE players SET data = ? WHERE id = ?', JSON.stringify(d.data), row.id); } }      // the world stopped in the middle of a hand: the bets come back
     const o = { ws, id: row.id, p: null, st: null, at: 0, seen: Date.now(), ...this.load(row.id) }; o.p = o.data.pos ? [...o.data.pos, 0, '', 0, 0] : null; this.note(o); this.live.set(o.id, o); if (await this.ctx.storage.getAlarm() === null) await this.ctx.storage.setAlarm(Date.now() + Math.min(60e3, +(this.env.SILENT ?? SILENT) / 2));
-    const now = Date.now(); this.sql.exec('DELETE FROM taken WHERE until < ?', now); this.sql.exec('DELETE FROM loot WHERE until < ?', now); const saved = openAccount(o.data.inv), born = begin(o.data.inv), kept = settle(o.data.inv), given = this.lines(o); if (saved !== false || born || kept || given) this.save(o);
+    const now = Date.now(); this.sql.exec('DELETE FROM taken WHERE until < ?', now); this.sql.exec('DELETE FROM loot WHERE until < ?', now); const saved = openAccount(o.data.inv), born = begin(o.data.inv), styled = restyle(o.data), kept = settle(o.data.inv), given = this.lines(o); if (saved !== false || born || styled || kept || given) this.save(o);
     this.send(ws, { t: 'welcome', v: VERSION, id: o.id, token, pos: o.data.pos, players: [...this.live.values()].filter(q => q !== o).map(q => this.card(q)), taken: this.sql.exec('SELECT id, until FROM taken').toArray().map(r => [r.id, r.until - now]), drops: this.sql.exec('SELECT * FROM loot').toArray().map(r => ({ id: r.id, p: [r.x, r.y, r.z], n: r.n, k: pieces(JSON.parse(r.sac)) })), saved: saved || undefined });
     this.send(ws, this.mine(o)); this.send(ws, { t: 'cast', c: this.cast(this.env.INVITE) }); this.all({ t: 'in', o: this.card(o) }, o.id);
   }

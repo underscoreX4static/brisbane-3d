@@ -1,8 +1,8 @@
 // What a character can look like. Shared by the game and the server: no imports here.
 // Colours are free hex values, the rest are positions in these lists or sliders from 0 to 1.
 export const LISTS = {
-  coupe: ['Rasé', 'Court', 'Dégradé', 'Mèche', 'Bouclé', 'Long', 'Chauve'],
-  barbe: ['Aucune', 'De trois jours', 'Courte', 'Pleine', 'Bouc', 'Moustache'],
+  coupe: ['Rasé', 'Court', 'Dégradé', 'Mèche', 'Bouclé', 'Long', 'Chauve', 'Chignon'],
+  barbe: ['Aucune', 'De trois jours', 'Courte', 'Pleine', 'Bouc', 'Moustache', 'Bouc et moustache'],
   haut: ['Veste', 'T-shirt', 'Sweat à capuche', 'Chemise', 'Costume', 'Veste de survêt', 'Doudoune', 'Blouson de fac', 'Maillot', 'Sweat bicolore'],
   bas: ['Jean', 'Jogging', 'Short', 'Pantalon habillé', 'Bas de survêt', 'Cargo'],
   pieds: ['Baskets', 'Montantes', 'Chaussures de ville', 'Runners', 'Hautes bicolores'],

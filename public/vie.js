@@ -13,7 +13,7 @@ export const BED = { dortoir: { n: 'Lit en dortoir', p: 40 }, chambre: { n: 'Cha
 export const JOBS = { plonge: { n: 'Plonge et service', at: 'cafe', p: 120, tire: 1, min: 15e3 }, chantier: { n: 'Manœuvre sur le chantier', at: 'chantier', p: 180, tire: 2, min: 15e3 }, livraison: { n: 'Livrer un repas', at: 'cafe', tire: 0, min: 0 } };
 // a boss with papers signs every day; the other one pays more, and one time in three he does not sign
 export const FARMS = { bundaberg: { n: 'Tomates à Bundaberg', p: 160, sign: 1 }, stanthorpe: { n: 'Pommes à Stanthorpe', p: 160, sign: 1 }, louche: { n: 'Patron louche, à Childers', p: 220, sign: .67 } };
-const FLEET = ['mx5', 'gr', 'm4', 'amg', 'sls', 'r8', 'r8evo', 'f458', 'huracan', 'moto', 'a45', 's4', 'x3', 'or1'];      // the Hertz cars live in the Hertz garage
+const FLEET = ['mx5', 'gr', 'm4', 'amg', 'sls', 'r8', 'r8evo', 'f458', 'huracan', 'moto', 'a45', 's4', 'x3', 'or1', 'gasp'];      // the Hertz cars live in the Hertz garage
 // papers asked for on the phone. ask: the questions of the short test, r: the right answer; three right out of four is enough
 export const PAPERS = {
   abn: { n: 'ABN', s: 'Numéro d’indépendant : Uber et livraisons', p: 0, wait: DAY / 8 },

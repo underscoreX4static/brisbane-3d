@@ -20,8 +20,9 @@ body:not(.ouvert) :is(#route,#job){display:none!important}
 .ouvert #route[hidden]{display:none!important}.ouvert #route>div{flex:1 1 100%!important}.ouvert #route>button:not(#stop){flex:1;justify-content:center;color:#fff}.ouvert #route #uber{color:#1d2733!important}.ouvert #route #auto[aria-pressed=true]{color:#1d2733!important}
 .ouvert #job{left:calc(12px + var(--sl))!important;right:auto!important;top:calc(var(--mt) + 178px)!important;bottom:auto!important;transform:none!important;width:min(340px,calc(100vw - 24px));max-width:none!important;z-index:4;background:#12181ef2}.ouvert:has(#route[hidden]) #job{top:calc(var(--mt) + 56px)!important}#job span{flex:1}
 #ville{left:calc(12px + var(--sl))!important;top:calc(var(--mt) + 58px)!important}#ville:not(:has(b)),.danger #ville,.ouvert #ville{display:none!important}
-/* the street, for a moment, when it changes */
-#where{position:fixed;left:calc(26px + var(--sl));bottom:calc(196px + var(--safe-b));margin:0;font-size:19px;opacity:0;transition:opacity .4s}#where.vu{opacity:.95}.danger #where{opacity:0}
+/* the street and the suburb, always, in the film view too */
+#where{position:fixed;left:calc(26px + var(--sl));bottom:calc(196px + var(--safe-b));margin:0;max-width:min(300px,60vw);font-size:18px;opacity:.95;z-index:1;pointer-events:none}#where::after{content:attr(data-q);display:block;margin-top:3px;font-size:13.5px;font-weight:600;opacity:.85}.ouvert #where{opacity:0}
+body.cine :is(#labels,#tags){display:block!important}.cine #labels button{pointer-events:none}.cine #where,.gaucher.cine #where{left:auto!important;right:calc(26px + var(--sr))!important;bottom:auto!important;top:calc(9vh + 16px)!important;font-size:23px;text-align:right}
 
 /* top right */
 #mini,.tel #mini{top:var(--mt)!important;right:calc(12px + var(--sr))!important;width:var(--mw)!important;height:var(--mh)!important}
@@ -78,7 +79,7 @@ body:not(.boutoncourir) #run,.gun #run,body:not(.gun) #balles,body:not(.gun) #si
 #inout,#roomui .out{background:#12181ee0!important;color:#fff!important;box-shadow:inset 0 0 0 1px var(--line)!important}
 #lecon{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);z-index:3;display:flex;align-items:center;gap:12px;width:max-content;max-width:min(440px,calc(100vw - 40px));padding:12px 12px 12px 20px;border-radius:24px;background:#fffdf9f5;color:var(--ink);box-shadow:0 8px 30px #0006;font-weight:700;font-size:17px;line-height:1.25}#lecon p{margin:0;flex:1}#lecon button{flex:none;background:#0000000d;box-shadow:none;font-weight:600;font-size:15px}#lecon[hidden]{display:none}body:has(#lecon:not([hidden])) :is(#tip,#tip2){opacity:0!important}
 /* what disappears when something else takes the screen */
-.inroom :is(#tel,#but,#jauges,#sortie,#coup,#where),.tel :is(#tel,#but,#jauges,#where,#tip2,#route,#job),.cine :is(#tel,#but,#jauges,#where,#coup,#tools,#acts,#tip2),.ciel :is(#jauges,#acts,#tools),.racing :is(#but,#where,#tel),.car :is(#poing,#balles){display:none!important}
+.inroom :is(#tel,#but,#jauges,#sortie,#coup,#where),.tel :is(#tel,#but,#jauges,#where,#tip2,#route,#job),.cine :is(#tel,#but,#jauges,#coup,#tools,#acts,#tip2),.ciel :is(#jauges,#acts,#tools),.racing :is(#but,#where,#tel),.car :is(#poing,#balles){display:none!important}
 .tel :is(#acts,#tools)>*{opacity:0!important;pointer-events:none!important}
 /* a computer: keys on the buttons, no thumbs */
 .souris{display:none!important}@media(pointer:fine){.souris{display:flex!important}#acts,#sight,#guard{display:none!important}#poing{--x:22px;--y:22px}#balles{--x:96px;--y:22px}#arms,.gun #arms{right:24px!important;bottom:100px!important}#ctx::before,#ctx2::before,#tel::before{display:grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:7px;background:#fff;color:#14191e;font-size:14px;font-weight:800}#ctx::before{content:"E"}#ctx2::before{content:"T"}#tel::before{content:"P";position:absolute;right:-9px;bottom:-7px;min-width:20px;height:20px;font-size:12px;padding:0 4px}#where{bottom:28px}.car #agir,#agir{bottom:84px}}
@@ -91,8 +92,12 @@ dialog:not(#persos) :is(li button,form button){background:none;color:inherit}dia
 #phone .dernier{display:grid;gap:2px;width:100%;min-height:0;margin:2px 0 14px;padding:10px 14px;border-radius:16px;background:#ffffff14;box-shadow:none;color:inherit;text-align:left;justify-content:stretch}#phone .dernier b{font-size:13px;opacity:.65}#phone .dernier small{font-size:14.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#phone.journal .row b{font-weight:500;white-space:normal}
 #phone .raccourcis{position:absolute;left:10px;right:10px;top:42px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}#phone .raccourcis button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;background:#171c21e6;color:#fff;font-size:14px;font-weight:600;box-shadow:none}
 .app[data-k=boulots] i{background:#a34a78}.app[data-k=vie] i{background:#2f6f93}.app[data-k=reseau] i{background:#5b3f7a}.app[data-k=banque] i{background:#3f8a4b}.app[data-k=sac] i{background:#8d5a1f}.app[data-k=carte] i{background:#1f7a8c}
-@media(max-height:520px){.apps{grid-template-columns:repeat(3,1fr);gap:10px 6px}.app i{width:50px;height:50px;margin-bottom:3px}.app i svg{width:26px;height:26px}#where{bottom:176px}}
+@media(max-height:520px){.apps{grid-template-columns:repeat(3,1fr);gap:10px 6px}.app i{width:50px;height:50px;margin-bottom:3px}.app i svg{width:26px;height:26px}#where{bottom:168px}}
 @media(max-height:520px){body #agir #ctx{max-width:calc(100vw - 384px*max(1,var(--t)));padding:0 20px}.car #agir{bottom:calc(98px + var(--safe-b))}}
+/* the name of the street never touches the action button */
+@media(max-height:520px){body:not(.cine) #where{max-width:158px}}
+@media(max-width:759px) and (min-height:521px){body:not(.car) #agir{bottom:calc(248px + var(--safe-b))}.car #agir{bottom:calc(292px + var(--safe-b))}#where{white-space:nowrap}}
+@media(pointer:coarse) and (min-width:760px) and (min-height:521px){#where{bottom:calc(212px + var(--safe-b))}}
 
 /* text messages */
 .bulles{display:flex;flex-direction:column;gap:6px;padding:10px 0}.bulles p{align-self:flex-start;max-width:78%;margin:0;padding:8px 13px;border-radius:17px;background:#ffffff1c;font-size:15.5px;line-height:1.3;overflow-wrap:anywhere}.bulles .moi{align-self:flex-end;background:#2f6f93}.bulles .say{align-self:center;background:none}#phone .ajout input{min-width:0}
