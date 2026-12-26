@@ -8,7 +8,7 @@ nav button[aria-pressed=true],#acts #run[aria-pressed=true],#tools [aria-pressed
 button{transition:transform .12s,background-color .15s}button:active{transform:scale(.96)}
 /* one row of round buttons; the rest waits behind the dots */
 #more{display:inline-flex}nav button,nav #drive{width:52px;height:52px;padding:0;justify-content:center;border-radius:50%}nav button span{display:none}nav #drive{width:auto;padding:0 20px;border-radius:26px;font-weight:700}nav #drive span{display:inline}
-body:not(.menu) :is(#mode,#sky,#snd,#opts,#friends){display:none!important}.menu nav :is(#mode,#sky,#snd,#opts,#friends){width:auto;padding:0 18px;border-radius:26px}.menu nav :is(#mode,#sky,#snd,#opts,#friends) span{display:inline}
+body:not(.menu) :is(#mode,#sky,#snd,#opts,#plein,#friends){display:none!important}.menu nav :is(#mode,#sky,#snd,#opts,#plein,#friends){width:auto;padding:0 18px;border-radius:26px}.menu nav :is(#mode,#sky,#snd,#opts,#plein,#friends) span{display:inline}
 body>header #find{width:auto;max-width:min(300px,100%);padding:0 20px 0 16px;border-radius:26px;height:52px}#where{font-size:19px;opacity:.95}
 #tip{background:var(--glass);font-weight:500}
 #stick{background:#12181e4d;border-color:#ffffff59}#stick i{background:#fffdf9e6}

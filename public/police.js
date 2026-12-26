@@ -11,8 +11,8 @@ export const CRIMES = { shot: 9, hurt: 16, kill: 30, cop: 40, punch: 8, rob: 14,
 
 export function start(city) {
   const { me, drive, scene, tip, snd, garage } = city, fight = city.play.fight, W = city.play.w, online = () => city.online, wild = () => !!city.race?.now;
-  let heat = 0, seen = 0, away = 0, T = 0, held = 0, busy = false, check = null, calm = 90, gone = 0, told = ''; const units = [];
-  const stop = new THREE.Vector3(), clear = (a, b, c, d) => W.clear(a, b, c, d);
+  let heat = 0, seen = 0, away = 0, T = 0, held = 0, busy = false, check = null, calm = 90, gone = 0, told = ''; const units = [], last = { x: me.x, z: me.z };      // last: where they saw you, which is where they go
+  const spot = () => { seen = T; last.x = me.x; last.z = me.z; }, stop = new THREE.Vector3(), clear = (a, b, c, d) => W.clear(a, b, c, d);
   /* ---------- the car: white, blue checks, lights on the roof ---------- */
   let model = null; const blue = new THREE.MeshBasicMaterial({ color: '#2b6bff' }), red = new THREE.MeshBasicMaterial({ color: '#ff2b2b' }), paint = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .5 });
   function make() {
@@ -25,14 +25,14 @@ export function start(city) {
     const n = { cop: 1, o: { look: { size: 1 }, busy: true, x, z }, i: -1, b, x, z, y, h, sp: 0, hp: 110, max: 110, brave: true, st: 'cop', cool: 1 + random(), act: null, hit: 0, t: 0, push: [0, 0], shot: true, tag: el('span', { hidden: true }, el('i', {}, el('b'))) }; fight.tags.append(n.tag); fight.L.push(n); return n;
   }
   /* ---------- driving along real streets ---------- */
-  function route(u, x, z) { const p = city.plan(u.x, u.z, x, z, true); if (!p || p.length < 2) return false; let s = 0; u.path = p.map((q, i) => { if (i) s += hypot(q.x - p[i - 1].x, q.z - p[i - 1].z); return [q.x, q.z, q.y, s]; }); u.len = s; u.s = 0; u.i = 0; return true; }
+  function route(u, x, z) { const p = city.plan(u.x, u.z, x, z, true, u.chase); if (!p || p.length < 2) return false; let s = 0; u.path = p.map((q, i) => { if (i) s += hypot(q.x - p[i - 1].x, q.z - p[i - 1].z); return [q.x, q.z, q.y, s]; }); u.len = s; u.s = 0; u.i = 0; return true; }
   const at = (u, d) => { const P = u.path; d = clamp(d, 0, u.len); let i = u.i; while (i < P.length - 2 && P[i + 1][3] < d) i++; const A = P[i], B = P[i + 1], t = clamp((d - A[3]) / (B[3] - A[3] || 1), 0, 1); return { i, x: A[0] + (B[0] - A[0]) * t, z: A[1] + (B[1] - A[1]) * t, y: A[2] + (B[2] - A[2]) * t, h: atan2(B[0] - A[0], B[1] - A[1]) }; };
   function spawn(near, far, chase) {
-    for (let k = 0; k < 30; k++) { const a = random() * 6.28, r = near + random() * (far - near), q = city.play.w.near?.(me.x + sin(a) * r, me.z + cos(a) * r); if (!q || hypot(q.x - me.x, q.z - me.z) < near * .8) continue; const u = { ...make(), x: q.x, z: q.z, y: q.y, h: 0, v: 0, s: 0, crew: [], out: 0, chase, plan: 0, side: random() < .5 ? -1 : 1 }; if (!route(u, chase ? me.x : me.x + (random() - .5) * 260, chase ? me.z : me.z + (random() - .5) * 260) || u.len < 25) { u.o.removeFromParent(); continue; } u.h = at(u, 1).h; units.push(u); return u; } return null;
+    for (let k = 0; k < 30; k++) { const a = random() * 6.28, r = near + random() * (far - near), q = city.play.w.near?.(me.x + sin(a) * r, me.z + cos(a) * r); if (!q || hypot(q.x - me.x, q.z - me.z) < near * .8) continue; const u = { ...make(), x: q.x, z: q.z, y: q.y, h: 0, v: 0, s: 0, crew: [], out: 0, chase, plan: 0, side: random() < .5 ? -1 : 1 }; if (!route(u, chase ? me.x : me.x + (random() - .5) * 260, chase ? me.z : me.z + (random() - .5) * 260) || u.len < 25 || chase && k < 20 && u.len > 330) { u.o.removeFromParent(); continue; } u.h = at(u, 1).h; units.push(u); return u; } return null;
   }
   const drop = u => { u.o.removeFromParent(); for (const n of u.crew) if (fight.L.includes(n)) fight.free(n); units.splice(units.indexOf(u), 1); };
   function roll(u, dt) {
-    const d = hypot(u.x - me.x, u.z - me.z), chase = u.chase = heat > 0; u.plan -= dt; if (chase && u.plan < 0 && !u.crew.length && d > 9) { u.plan = 2.2; route(u, me.x, me.z); } else if (!chase && u.s > u.len - 6 && u.plan < 0) { u.plan = 3; route(u, me.x + (random() - .5) * 320, me.z + (random() - .5) * 320); }
+    const d = hypot(u.x - me.x, u.z - me.z), chase = u.chase = heat > 0; u.plan -= dt; if (chase && u.plan < 0 && !u.crew.length && d > 9) { const lost = T - seen > 3, there = hypot(u.x - last.x, u.z - last.z) < 25; if (!lost || !there || u.s > u.len - 6) { u.plan = 2.2; route(u, last.x + (lost && there ? (random() - .5) * 160 : 0), last.z + (lost && there ? (random() - .5) * 160 : 0)); } } else if (!chase && u.s > u.len - 6 && u.plan < 0) { u.plan = 3; route(u, me.x + (random() - .5) * 320, me.z + (random() - .5) * 320); }
     const p = at(u, u.s), q = at(u, u.s + 7 + u.v * .5), bend = abs(wrap(q.h - p.h)), left = u.len - u.s; let want = u.crew.length ? 0 : chase ? me.car ? min(34, max(15, abs(drive.v) + 5)) : 19 : 8.5; want = min(want, bend > .5 ? 7.5 : bend > .2 ? 12 : 99, chase && (!me.car || abs(drive.v) < 3) ? max(0, (d - (me.car ? 6.5 : 7)) * 1.4) : 99, left < 8 ? left : 99); if (check?.u === u) want = 0;
     for (const c of city.cars.a) if (c.x != null) { const ax = c.x - u.x, az = c.z - u.z, f = ax * sin(u.h) + az * cos(u.h), s = abs(ax * cos(u.h) - az * sin(u.h)); if (f > 0 && f < 16 && s < 3.4) { if (chase) { c.stun = max(c.stun || 0, .6); if (f < 9) city.flow.gone(c); } else if (f < 9 && s < 2) want = min(want, max(0, f - 5.5)); } }
     u.v += clamp(want - u.v, -11 * dt, 6.5 * dt); u.s = min(u.len, u.s + u.v * dt); const r = at(u, u.s); u.i = r.i; const k = min(1, dt * 7), off = u.side0 ?? 1.7, X = r.x - cos(r.h) * off, Z = r.z + sin(r.h) * off; u.x += (X - u.x) * k; u.z += (Z - u.z) * k; const turn = wrap(r.h - u.h) * min(1, dt * 5); u.h += turn; u.y = city.height(u.x, u.z, r.y + 1); const g = e => city.height(u.x + sin(u.h) * e, u.z + cos(u.h) * e, u.y);
@@ -41,24 +41,24 @@ export function start(city) {
     // their bumper against yours
     if (me.car) { const ax = u.x - drive.x, az = u.z - drive.z, fw = ax * sin(drive.h) + az * cos(drive.h), sd = ax * cos(drive.h) - az * sin(drive.h); if (abs(fw) < 4.5 && abs(sd) < 1.95) { const side = abs(sd) / 1.95 > abs(fw) / 4.5 * .8, n = side ? [cos(drive.h) * Math.sign(sd), -sin(drive.h) * Math.sign(sd)] : [sin(drive.h) * Math.sign(fw), cos(drive.h) * Math.sign(fw)], deep = side ? 1.95 - abs(sd) : 4.5 - abs(fw); drive.x -= n[0] * deep * .5; drive.z -= n[1] * deep * .5; drive.vx *= .985; drive.vz *= .985; if (T - (u.bang ?? -9) > .6) { u.bang = T; snd.play(abs(drive.v) > 6 ? 'crash' : 'scrape', .5); } } }
     // out of the car when you are on foot, or stopped
-    const still = me.car ? abs(drive.v) < 2.2 : true; if (chase && !u.crew.length && d < (me.car ? 9 : 17) && u.v < 5 && still && clear(u.x, u.z, me.x, me.z)) { const s = [1, -1].map(e => [u.x + cos(u.h) * 1.6 * e, u.z - sin(u.h) * 1.6 * e]); u.crew = s.filter(([x, z]) => !W.solidAt(x, z)).map(([x, z]) => officer(x, z, u.y, u.h)); if (u.crew.length) { u.side0 = 1.7; snd.play('door', .7); shout('Police ! On ne bouge plus !'); } }
+    const still = me.car ? abs(drive.v) < 2.2 : true; if (chase && !u.crew.length && d < (me.car ? 13 : 20) && u.v < 5 && still && clear(u.x, u.z, me.x, me.z)) { const s = [1, -1].map(e => [u.x + cos(u.h) * 1.6 * e, u.z - sin(u.h) * 1.6 * e]); u.crew = s.filter(([x, z]) => !W.solidAt(x, z)).map(([x, z]) => officer(x, z, u.y, u.h)); if (u.crew.length) { u.side0 = 1.7; snd.play('door', .7); shout('Police ! On ne bouge plus !'); } }
     if (u.crew.length && u.crew.every(n => !fight.L.includes(n) || n.dead || n.st !== 'down' && hypot(n.x - me.x, n.z - me.z) > 38)) { for (const n of u.crew) if (!n.dead && fight.L.includes(n)) fight.free(n); if (u.crew.some(n => n.dead)) { u.dead = true; u.crew = u.crew.filter(n => n.dead); } else u.crew = []; u.plan = 0; }
     if (d > 330 || u.dead && d > 90) drop(u);
   }
   const dull = new THREE.MeshBasicMaterial({ color: '#3a3f46' });
   /* ---------- officers on foot: called by fight.js for each of them ---------- */
   function walk(n, dt, dx, dz, d, a) {
-    n.h += wrap(a - n.h) * min(1, dt * 8); if (heat <= 0 || busy || fight.ko) return; const sees = d < 45 && clear(n.x, n.z, me.x, me.z); if (sees) seen = T;
+    n.h += wrap(a - n.h) * min(1, dt * 8); if (heat <= 0 || busy || fight.ko) return; const sees = d < 45 && clear(n.x, n.z, me.x, me.z); if (sees) spot();
     const lv = stars(heat), v = (n.limp ? 1.5 : 5.3) * (n.hit > .3 ? .3 : 1), gun = lv >= 3 && sees && d > 4 && d < 34; if (gun) { n.aim = min(1, (n.aim ?? 0) + dt * 2); if ((n.cool -= dt) < 0 && n.aim > .9) { n.cool = .9 + random() * .9; n.recoil = 1; const hit = random() < clamp(.62 - d * .014 - me.sp * .045 - (me.car ? .25 : 0), .06, .6), A = new THREE.Vector3(n.x + sin(n.h) * .6, n.y + 1.42, n.z + cos(n.h) * .6), B = new THREE.Vector3(me.x + (hit ? 0 : (random() - .5) * 2.2), me.y + 1.1 + (hit ? 0 : random() * .8), me.z + (hit ? 0 : (random() - .5) * 2.2)); city.play.tracer(A, B); snd.play('shot', .5 / (1 + d / 18)); if (hit && !me.car) fight.take(9 + random() * 7, [dx / d, dz / d], true); } } else n.aim = max(0, (n.aim ?? 0) - dt * 2);
     n.recoil = max(0, (n.recoil ?? 0) - dt * 6); if (d > (gun ? 9 : .95)) { const k = v * dt; if (!fight.step(n, dx / d * k, dz / d * k)) { n.way ??= random() < .5 ? 1 : -1; if (!fight.step(n, dz / d * k * n.way, -dx / d * k * n.way)) n.way *= -1; } }
-    if (d < (me.car ? 2.8 : 1.5) && (me.car ? abs(drive.v) < 2 : me.sp < 3.2) && n.st === 'cop') { held += dt * 1.4; }
+    if (d < (me.car ? 3 : 2) && (me.car ? abs(drive.v) < 2 : me.sp < 3.2) && n.st === 'cop') { held += dt * 1.4; }
   }
   const pose = n => { const k = n.aim ?? 0; if (k <= 0) return; const J = n.b.J; J[-1].sh.rotation.set((-PI / 2 - n.recoil * .15) * k, .10, 0); J[-1].el.rotation.set(-.05, 0, 0); J[1].sh.rotation.set(-1.32 * k, -.62 * k, 0); J[1].el.rotation.set(-.42 * k, 0, 0); };
 
   /* ---------- suspicion ---------- */
   const shout = t => { bub.textContent = t; bub.hidden = false; bub.till = T + 2.6; };
   function crime(k, x = me.x, z = me.z) {
-    if (wild() || busy || city.room) return; let eyes = 0; for (const o of city.peds.a) if (o.x != null && hypot(o.x - x, o.z - z) < 24) eyes++; for (const o of city.peds.still) if (o.x != null && !o.hidden && hypot(o.x - x, o.z - z) < 20) eyes++; const cop = units.some(u => hypot(u.x - x, u.z - z) < 65); const was = heat; heat = min(100, heat + CRIMES[k] * (cop ? 1.3 : eyes ? min(1, .55 + eyes * .12) : .25)); away = 0; if (cop || eyes) seen = T; if (!was && heat > 0 && stars(heat) < 2) tip(eyes || cop ? 'On t’a vu. Ne traîne pas ici.' : 'Personne n’a rien vu… ou presque.', 2500);
+    if (wild() || busy || city.room) return; let eyes = 0; for (const o of city.peds.a) if (o.x != null && hypot(o.x - x, o.z - z) < 24) eyes++; for (const o of city.peds.still) if (o.x != null && !o.hidden && hypot(o.x - x, o.z - z) < 20) eyes++; const cop = units.some(u => hypot(u.x - x, u.z - z) < 65); const was = heat; heat = min(100, heat + CRIMES[k] * (cop ? 1.3 : eyes ? min(1, .55 + eyes * .12) : .25)); away = 0; if (cop || eyes || !was) { seen = T; last.x = x; last.z = z; } if (!was && heat > 0 && stars(heat) < 2) tip(eyes || cop ? 'On t’a vu. Ne traîne pas ici.' : 'Personne n’a rien vu… ou presque.', 2500);
   }
   const forget = () => { heat = held = 0; check = null; for (const u of [...units]) drop(u); paintHud(); };
   async function bust(quiet) {
@@ -70,9 +70,9 @@ export function start(city) {
   function control(u) {
     check = { u }; const armed = city.play.mode === 'gun', n = bagOf(); if (me.car) { drive.vx = drive.vz = drive.v = 0; } snd.siren?.(.3); panel('Contrôle de police', armed ? '« Pose ton arme et montre ton sac. »' : '« Bonjour. Simple contrôle. Tu as quoi dans ton sac ? »', [
       { n: 'Ouvrir ton sac', s: n ? `Il y a ${n} objet${n > 1 ? 's' : ''} volé${n > 1 ? 's' : ''} dedans` : 'Tu n’as rien à te reprocher', tag: '', pic: '#2f7d4f', ic: 'O', act: async () => { check = null; calm = 420; if (!n) { tip('« C’est bon, bonne journée. »', 3500); return true; } const r = await online()?.call?.({ t: 'flics', do: 'search' }); tip(r?.ok ? `Ils gardent tes ${r.k} objets et te laissent partir` : '« Circule. »', 4500); return true; } },
-      { n: 'Baratiner', s: 'Une chance sur deux que ça passe', tag: '', pic: '#a87b1e', ic: 'B', act: () => { check = null; calm = 420; if (random() < .5) tip('« Mouais… allez, file. »', 3500); else { tip('« Il se moque de nous ! »', 3000); heat = 24; seen = T; } return true; } },
-      { n: 'Prendre la fuite', s: 'Ils vont te courir après', tag: '', pic: '#c8242b', ic: 'F', act: () => { check = null; calm = 420; heat = 30; seen = T; u.plan = 0; return true; } }]);
-    const D = document.getElementById('counter'); D.addEventListener('close', () => { if (check) { check = null; calm = 420; heat = max(heat, 22); seen = T; tip('Tu pars sans répondre : ils te suivent', 3000); } }, { once: true });
+      { n: 'Baratiner', s: 'Une chance sur deux que ça passe', tag: '', pic: '#a87b1e', ic: 'B', act: () => { check = null; calm = 420; if (random() < .5) tip('« Mouais… allez, file. »', 3500); else { tip('« Il se moque de nous ! »', 3000); heat = 24; spot(); } return true; } },
+      { n: 'Prendre la fuite', s: 'Ils vont te courir après', tag: '', pic: '#c8242b', ic: 'F', act: () => { check = null; calm = 420; heat = 30; spot(); u.plan = 0; return true; } }]);
+    const D = document.getElementById('counter'); D.addEventListener('close', () => { if (check) { check = null; calm = 420; heat = max(heat, 22); spot(); tip('Tu pars sans répondre : ils te suivent', 3000); } }, { once: true });
   }
   /* ---------- on screen ---------- */
   const hud = el('div', { id: 'flics', hidden: true }, el('span'), el('i', {}, el('b'))), bub = el('p', { id: 'ordre', hidden: true }), cuffs = el('div', { id: 'menottes', hidden: true }, el('span', {}, 'On t’attrape ! Cours !'), el('i', {}, el('b'))); document.body.append(hud, bub, cuffs);
@@ -81,9 +81,9 @@ export function start(city) {
   function update(dt) {
     T += dt; if (city.room || busy) { if (heat > 0 && city.room) heat = max(0, heat - dt * 1.5); if (city.room) held = 0; hud.hidden = true; cuffs.hidden = true; if (!heat) told = ''; return; } if (wild()) { if (units.length || heat) forget(); return; }
     // how many come, and the lonely patrol of quiet times
-    const lv = stars(heat), want = lv ? [0, 1, 1, 2, 3, 3][lv] : 1; if (units.length > want && !lv) { const u = units.find(u => hypot(u.x - me.x, u.z - me.z) > 110); if (u) drop(u); } if (units.filter(u => !u.dead && (!lv || hypot(u.x - me.x, u.z - me.z) < 190)).length < want && (gone -= dt) < 0) { if (!spawn(lv ? 75 : 90, lv ? 170 : 230, !!lv)) gone = 3; else gone = lv ? 2.5 : 6; } if (lv && gone > 2.5) gone = 0;
-    { for (const u of [...units]) { const d = hypot(u.x - me.x, u.z - me.z); if (heat > 0 && d < 60 && clear(u.x, u.z, me.x, me.z)) seen = T; roll(u, dt); } }
-    if (heat > 0) { away = T - seen; if (away > 14) heat -= dt * (away > 26 ? 5 : 2); if (heat <= 0) { heat = 0; tip('Tu les as semés.', 3500); snd.play('good', .6); for (const u of units) { u.plan = 0; for (const n of u.crew) if (fight.L.includes(n) && !n.dead) fight.free(n); u.crew = u.crew.filter(n => n.dead); } } }
+    const lv = stars(heat), want = lv ? [0, 1, 1, 2, 3, 3][lv] : 1; if (units.length > want && !lv) { const u = units.find(u => hypot(u.x - me.x, u.z - me.z) > 110); if (u) drop(u); } if (units.filter(u => !u.dead && (!lv || hypot(u.x - me.x, u.z - me.z) < 190)).length < want && (gone -= dt) < 0 && (!lv || T - seen < 18)) { if (!spawn(lv ? 75 : 90, lv ? 170 : 230, !!lv)) gone = 3; else gone = lv ? 2.5 : 6; } if (lv && gone > 2.5) gone = 0;
+    { for (const u of [...units]) { const d = hypot(u.x - me.x, u.z - me.z); if (heat > 0 && d < 60 && clear(u.x, u.z, me.x, me.z)) spot(); roll(u, dt); } }
+    if (heat > 0) { away = T - seen; if (away > 20) heat -= dt * (away > 30 ? 5 : 2); if (heat <= 0) { heat = 0; tip('Tu les as semés.', 3500); snd.play('good', .6); for (const u of units) { u.plan = 0; for (const n of u.crew) if (fight.L.includes(n) && !n.dead) fight.free(n); u.crew = u.crew.filter(n => n.dead); } } }
     held = max(0, held - dt * .75); cuffs.hidden = held < .12; if (!cuffs.hidden) cuffs.querySelector('b').style.width = `${round(min(1, held / 1.6) * 100)}%`; if (held > 1.6 && !fight.ko) bust();
     // seldom, a patrol that passes close stops you
     calm -= dt; if (!heat && !check && calm < 0 && !me.ride && !document.querySelector('dialog[open]')) { const u = units.find(u => hypot(u.x - me.x, u.z - me.z) < 20 && clear(u.x, u.z, me.x, me.z)); if (u) { const p = (city.play.mode === 'gun' ? .30 : bagOf() > 3 ? .05 : .012) * dt; if (random() < p) control(u); } }
@@ -93,5 +93,5 @@ export function start(city) {
   }
   city.hooks.push(dt => update(min(dt, .06)));
   city.fleet?.near.push(() => heat > 0 && !busy && units.some(u => u.crew.some(n => n.st === 'cop' && fight.L.includes(n) && hypot(n.x - me.x, n.z - me.z) < 9)) ? ['Se rendre (amende à moitié prix)', () => bust(true)] : null);
-  city.police = { crime, walk, pose, forget, bust, desk, control, spawn, units, get heat() { return heat; }, set heat(v) { heat = v; }, get level() { return stars(heat); }, get held() { return held; } };
+  city.police = { crime, walk, pose, forget, bust, desk, control, spawn, units, get heat() { return heat; }, set heat(v) { heat = v; }, get level() { return stars(heat); }, get held() { return held; }, get busy() { return busy; } };
 }
