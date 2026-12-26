@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Filmer la rue</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#14191e">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:#14191e;color:#fff;font:500 17px/1.4 Figtree,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
+video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#14191e}
+button,a.b{font:inherit;font-weight:700;color:#14191e;background:#fffdf9;border:0;border-radius:26px;min-height:52px;padding:0 24px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.hot{background:#e8432e;color:#fff}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.page{position:fixed;inset:0;display:grid;place-content:center;justify-items:start;gap:14px;padding:calc(20px + var(--t)) calc(24px + var(--r)) calc(20px + var(--b)) calc(24px + var(--l));background:#14191e;overflow:auto}
+.page>*{max-width:460px}.page h1{margin:0;font-size:30px;line-height:1.1}.page p{margin:0;color:#c9d1d8}.page .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}button.quiet,a.b.quiet{background:#2b353f;color:#fff}
+#haut{position:fixed;top:calc(14px + var(--t));left:calc(66px + var(--l));right:calc(66px + var(--r));display:grid;justify-items:center;gap:8px;pointer-events:none}
+#dire{margin:0;padding:11px 22px;border-radius:24px;background:#14191ee6;font-size:19px;font-weight:700;line-height:1.25;text-align:center}
+#dire.oui{background:#1f8a47}#dire.non{background:#b8321f}
+#note{margin:0;padding:5px 14px;border-radius:14px;background:#14191eb8;font-size:15px;text-align:center}
+#bas{position:fixed;left:calc(12px + var(--l));bottom:calc(12px + var(--b));width:min(46vw,440px);height:min(48vh,300px);border-radius:20px;overflow:hidden;background:#14191ed9}
+#bas canvas{width:100%;height:100%;display:block}#bas p{position:absolute;left:14px;top:9px;margin:0;font-size:15px;font-weight:700;text-shadow:0 1px 3px #000}
+#rec{position:fixed;right:calc(26px + var(--r));top:50%;margin-top:-40px;width:80px;height:80px;padding:0;border-radius:50%;background:none;border:5px solid #fff}#rec i{width:58px;height:58px;border-radius:50%;background:#e8432e;transition:.2s}#rec.on i{width:32px;height:32px;border-radius:7px}
+#temps{position:fixed;right:calc(20px + var(--r));top:calc(18px + var(--t));margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000}
+#sortir{position:fixed;left:calc(12px + var(--l));top:calc(12px + var(--t));min-height:44px;width:44px;padding:0;background:#14191eb8;color:#fff;font-size:24px}
+@media(orientation:portrait){#dire{font-size:17px;padding:10px 16px}#note{font-size:14px}#bas{width:auto;right:12px;height:32vh}#rec{top:auto;right:50%;margin:0 -40px 0 0;bottom:calc(32vh + 30px + var(--b))}}
+</style></head><body>
+<video id="v" playsinline muted autoplay></video>
+<main id="vue" hidden>
+  <a class="b" id="sortir" href="/" aria-label="Retour au jeu">×</a><div id="haut"><p id="dire" role="status"></p><p id="note" hidden></p></div><p id="temps"></p>
+  <div id="bas"><canvas id="mini" aria-label="La rue du jeu en miniature"></canvas><p id="part"></p></div>
+  <button id="rec" aria-label="Filmer"><i></i></button>
+</main>
+<section class="page" id="debut"><h1>Filmer la rue</h1><p>Marche normalement en visant les façades. Le guide te dit quoi faire, et la rue passe au vert quand il y a assez d’images.</p><p>La vidéo est sans son et reste sur ton téléphone tant que tu ne l’envoies pas.</p><div class="go"><button class="hot" id="oui">Ouvrir la caméra</button><a class="b quiet" href="/">Retour au jeu</a></div><p id="souci" role="alert"></p></section>
+<section class="page" id="fin" hidden><h1 id="bravo"></h1><p id="bilan"></p><div class="go"><button class="hot" id="garder">Enregistrer la vidéo</button><button class="quiet" id="encore">Continuer à filmer</button><a class="b quiet" href="/">Retour au jeu</a></div><p id="suite" role="status"></p></section>
+<script type="module" src="filmer.js"></script>
+</body></html>
