@@ -6,6 +6,7 @@ import { HOSPITAL, dopeFine, around, bill, collect, deal, fine, gain, hasMoney, 
 import { begin, close, live, pass, rest, usable } from '../public/vie.js';
 import { allowed, parse, wheels } from '../public/roues.js';
 import { shade } from '../public/ombre.js';
+import { caught, net, run } from '../public/four.js';
 import { dope } from '../public/drogue.js';
 import courses from '../public/courses.json';
 import { work } from '../public/travail.js';
@@ -108,9 +109,10 @@ export class World extends DurableObject {
       return this.send(ws, { t: 'cash', r: m.r, ok: true, n: q?.n ?? 0, k, bill: bill_, by: by?.name, m: this.money(o), inv: o.data.inv });
     }
     // arrested: a fine and the stolen goods; searched: only the goods
-    if (m.t === 'flics') { if (now - (o.held ?? 0) < 3000 || !['bust', 'search'].includes(m.do)) return this.send(ws, { t: 'cash', r: m.r, ok: false, m: this.money(o) }); o.held = now; const k = pieces(o.data.inv.sac), n = m.do === 'bust' ? bill(o.data.inv, fine(m.level, m.calm === true) + dopeFine(o.data.inv.sac)) : bill(o.data.inv, dopeFine(o.data.inv.sac)); o.data.inv.sac = {}; if (m.do === 'bust') o.data.inv.vol = null; this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: true, n, k, m: this.money(o), inv: o.data.inv }); }
+    if (m.t === 'flics') { if (now - (o.held ?? 0) < 3000 || !['bust', 'search'].includes(m.do)) return this.send(ws, { t: 'cash', r: m.r, ok: false, m: this.money(o) }); o.held = now; const k = pieces(o.data.inv.sac), n = m.do === 'bust' ? bill(o.data.inv, fine(m.level, m.calm === true) + dopeFine(o.data.inv.sac)) : bill(o.data.inv, dopeFine(o.data.inv.sac)); o.data.inv.sac = {}; if (m.do === 'bust') { o.data.inv.vol = null; caught(o.data.inv); } this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: true, n, k, m: this.money(o), inv: o.data.inv }); }
     // rent, bills, bed, jobs, farm, visa: vie.js knows the rules
     if (m.t === 'vie') { const at = o.p && [o.p[0], o.p[2]], r = live(o.data.inv, o.data.who, m, close(world.places, at), world.places, at, now); if (r.ok && (m.do !== 'tick' || r.keep)) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
+    if (m.t === 'rezo') { const at = o.p && !o.p[5] ? [o.p[0], o.p[2]] : null, L = close(world.places, at), r = net(o.data.inv, m, at, L.map(p => p.id), L.map(p => p.k), now); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'dope') { const r = dope(o.data.inv, m, o.p && !o.p[5] ? [o.p[0], o.p[2]] : null, now); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'roues') { const r = wheels(o.data.inv, m, around(world.places, o.p && [o.p[0], o.p[2]]), now); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'gang') return this.gang(o, m, now);
@@ -139,7 +141,7 @@ export class World extends DurableObject {
     if (m.t === 'forget') { this.rise(o); if (o.data.gang) this.quit(o); if (o.data.loan) this.back(o, o.data.loan.car); for (const k of Object.keys(o.data.lent ?? {})) this.back(o, k); this.sql.exec('DELETE FROM players WHERE id = ?', id); this.live.delete(id); this.all({ t: 'out', i: id }); return ws.close(4003, 'effacé'); }
   }
   // time spent in town: the bills come every seventh day of it
-  age(o, now) { const r = pass(o.data.inv, o.data.who, world.places, now - (o.aged ?? now)); o.aged = now; if (r) { this.save(o); this.send(o.ws, { t: 'facture', ...r }); this.tellMine(o); } }
+  age(o, now) { const r = pass(o.data.inv, o.data.who, world.places, now - (o.aged ?? now)), at = o.p && [o.p[0], o.p[2]], ev = run(o.data.inv, at, world.places, now - (o.aged ?? now), now); o.aged = now; if (ev) { this.save(o); this.tellMine(o); this.send(o.ws, { t: 'rezo', ev }); } if (r) { this.save(o); this.send(o.ws, { t: 'facture', ...r }); this.tellMine(o); } }
   async join(ws, m) {
     this.sweep();
     let row, token; const tok = typeof m.token === 'string' && m.token.length < 100 ? await digest(m.token) : null;
