@@ -457,9 +457,9 @@ async function uber() {
     const h = hypot(to.x - at.x, to.z - at.z) > 1 ? atan2(to.x - at.x, to.z - at.z) : null; if (h !== null) { me.yaw = me.face = h + PI; } me.pitch = -.08; await new Promise(r => setTimeout(r, 1300)); snd.play('door', .7); tip(`Te voilà : ${to.n || 'arrivé'}`, 3000);
   } finally { box.classList.add('off'); setTimeout(() => box.remove(), 450); riding = false; }
 }
-function stopRoute() { if (route.mesh) { scene.remove(route.mesh); route.mesh.geometry.dispose(); } route.mesh = route.path = null; beacon.visible = false; $('route').hidden = true; setAuto(false); }
+function stopRoute() { if (route.mesh) { scene.remove(route.mesh); route.mesh.geometry.dispose(); } route.mesh = route.path = null; beacon.visible = false; $('route').hidden = true; setAuto(false); route.cut = null; }
 let camBefore = null;
-function setAuto(v) { if (v && !route.auto && me.car && me.cam !== 'cine') { camBefore = me.cam; setCam('cine', true); } if (!v && route.auto && camBefore) { if (me.cam === 'cine') setCam(camBefore, true); camBefore = null; } route.auto = v; if (!v) route.roam = false; document.body.classList.toggle('auto', v); for (const b of ['auto', 'roam']) $(b).setAttribute('aria-pressed', v); }
+function setAuto(v) { if (v && !route.auto && me.car && me.cam !== 'cine') { camBefore = me.cam; setCam('cine', true); } if (!v && route.auto && camBefore) { if (me.cam === 'cine') setCam(camBefore, true); camBefore = null; } if (v) { route.cut = null; } else if (route.auto) route.cut = { roam: route.roam }; route.auto = v; if (!v) route.roam = false; document.body.classList.toggle('auto', v); for (const b of ['auto', 'roam']) $(b).setAttribute('aria-pressed', v); }
 // no destination: pick somewhere pleasant to go, ahead if possible, and carry on from there
 function wander() {
   const h = me.car ? drive.h : (me.face ?? me.yaw) + PI, far = me.car ? [220, 800] : [70, 320], L = places.filter(p => p.shop && p.n !== route.lastTo).map(p => ({ p, d: hypot(p.x - me.x, p.z - me.z), a: cos(atan2(p.x - me.x, p.z - me.z) - h) })).filter(q => q.d > far[0] && q.d < far[1]).map(q => ({ ...q, k: q.a + Math.random() * .8 })).sort((a, b) => b.k - a.k).slice(0, 14); let best = null, score = -9;
@@ -467,7 +467,7 @@ function wander() {
   if (!best) { tip('Pas de balade possible depuis ici, avance un peu'); return; } go(best); if (!route.path) return; route.lastTo = best.n; route.at = progress()[0]; setAuto(true); route.roam = true;
 }
 const rush = () => route.auto && route.fast ? 3 : 1; function setFast(v) { route.fast = v; $('fast').setAttribute('aria-pressed', v); $('fast').textContent = v ? '×3' : '×1'; if (v) tip('Trajet en vitesse ×3', 1400); }
-function toggleAuto() { if (route.auto) { const roam = route.roam; setAuto(false); if (roam) stopRoute(); } else if (route.path) { route.at = progress()[0]; setAuto(true); if (me.car) tip(`Pilote auto vers ${route.to.n}. Touche une pédale ou le volant pour reprendre la main.`, 4000); } else { wander(); if (route.auto) tip(me.car ? 'Pilote auto. Touche une pédale ou le volant pour reprendre la main.' : 'Marche auto. Pousse le rond pour reprendre la main.', 3500); } }
+function toggleAuto() { if (route.auto) { const roam = route.roam; setAuto(false); if (roam) stopRoute(); } else if (route.path) { const roam = !!route.cut?.roam; route.at = progress()[0]; setAuto(true); route.roam = roam; if (me.car) tip(`Pilote auto vers ${route.to.n}. Touche une pédale ou le volant pour reprendre la main.`, 4000); } else { wander(); if (route.auto) tip(me.car ? 'Pilote auto. Touche une pédale ou le volant pour reprendre la main.' : 'Marche auto. Pousse le rond pour reprendre la main.', 3500); } }
 function progress() { const p = route.path; let b = 1e9, s = 0; for (let i = 0; i + 1 < p.length; i++) { const h = project(me.x, me.z, [p[i].x, p[i].z, p[i + 1].x, p[i + 1].z]); if (h.d < b - .01) { b = h.d; s = p[i].s + h.t * (p[i + 1].s - p[i].s); } } return [s, b]; }
 const onPath = s => { const p = route.path, i = clamp(p.findIndex(q => q.s >= s), 1, p.length - 1), a = p[i], b = p[i - 1], t = clamp((s - b.s) / (a.s - b.s || 1), 0, 1); return { x: b.x + (a.x - b.x) * t, y: b.y + (a.y - b.y) * t, z: b.z + (a.z - b.z) * t }; };
 // walk on the footpath beside a street, not in the middle of it; keep to the line where there is no room
@@ -480,7 +480,7 @@ function hud() {
   const n = nearest(me.x, me.z, me.car ? 14 : 30, w => w.n && (CAR.has(w.c) || w.c === 'pedestrian' || w.t === 'd')) || nearest(me.x, me.z, 60, w => w.n), t = me.car && helper.name ? `Tu prends ${helper.name}` : n?.w.n || 'Brisbane'; if ($('where').textContent !== t) $('where').textContent = t; const q = suburb(me.x, me.z); if ($('where').dataset.q !== q) $('where').dataset.q = q;
   if (!route.path) return; const [s, d] = progress(); if (!route.auto) route.at = s; const left = route.len - s;
   if (left < (me.car ? 16 : 6) && d < 14) { const to = route.to, g = to.n, auto = route.auto; if (route.roam) return wander(); stopRoute(); if (window.city?.arrived?.(to, auto)) return; tip(me.car ? `Tu es arrivé : ${g}. Tu peux descendre.` : `Tu es arrivé : ${g}`); return; }
-  if (d > (me.car ? 24 : 30) && !route.auto && T - (route.re || 0) > 2) { route.re = T; go(route.to); return; }
+  if (d > (me.car ? 24 : 30) && !route.auto && T - (route.re || 0) > 2) { const cut = route.cut; route.re = T; go(route.to); if (route.path) route.cut = cut; return; }
   const N = route.turns.find(t => t.s > s + 1), m = v => v < 20 ? `${round(v)} m` : `${round(v / 10) * 10} m`; $('turn').textContent = N ? `${abs(N.a) > 2.6 ? 'Demi-tour' : N.a > 0 ? 'À droite' : 'À gauche'} dans ${m(N.s - s)}${N.n ? `, ${N.n}` : ''}` : `Tout droit, encore ${m(left)}`; $('eta').textContent = `${m(left)}, ${max(1, round(left / (me.car ? 420 : 80)))} min, ${route.to.n}`;
 }
 
