@@ -103,7 +103,8 @@ Tests : `node tests/pace.mjs` (qualité automatique), `node tests/loin.cjs` (obj
 | `public/star.js` | The Star : portes, liaisons entre les étages et salle de casino (inventée) |
 | `public/wharf.json`, `pipeline/wharf.py` | William Street prolongée sous le podium et les trottoirs recoupés |
 | `tools/star.cjs` | Exporte The Star en GLB, un nom par zone (`node tools/star.cjs dossier`) |
-| `public/pompette.js` | Le restaurant Pompette, dans The Star (plan, carte et prix inventés) |
+| `public/pompette.js` | L'intérieur de Pompette, refait d'après les photos et le plan de Gas : entrée, bar, trois premières tables, fenêtres, séparation à barreaux, piano et jazz, espace bleu, tables rondes, salon privé |
+| `public/pompette-dehors.js` | Pompette côté terrasse : façade, bar ouvert, parasols, pelouses, ascenseur, entrée du pont |
 | `public/filons.js`, `public/filonier.js` | Les filons : six contacts dans les trois clubs (Jack, Maya, Ghost, Vince, Marcus, Dylan), 18 missions, réputation, SMS, soirées spéciales. Règles (partagées avec le serveur) et écrans. Adresses possibles : `public/filons-lieux.js`, fabriqué par `node tools/filons.cjs`, à relancer après un changement de carte ou de `tools/lieux.cjs`. Tests : `node tests/filons.mjs`, `node tests/filons.cjs`, `node tools/build.mjs && node tests/filons-serveur.mjs` |
 | `public/fuel.js` | Essence : réservoir par voiture, jauge, huit stations inventées (aucune vraie sur la carte) |
 | `public/jerry.js` | Jerry, le pote au jerrycan : on l’appelle depuis « Potes », il vient faire le plein sur place (prix de la pompe + déplacement) |
@@ -167,3 +168,7 @@ Boulots et missions : `public/travail.js` pour les prix (partagé avec le serveu
 - Estimé d'après photos : largeur de l'anneau (17,6 m) et sa longueur (environ 250 m), toiture, trame des façades, position des trois bassins, pelouse en trois terrasses, avancée de la terrasse (6,5 m), arrivée du pont.
 - Inventé : plan et dimensions de l'atrium, du hall et du casino, noms des commerces autres que Pompette, bars, prix. Les logos et les photos ne sont pas repris. L'Event Centre (niveau 6) n'a pas d'intérieur.
 - Les pièces portent un nom (`star_podium`, `star_hotel_tower_a`, `star_skydeck_l23`...). Dans la console : `city.wharf.show('hotel_tower', false)` cache les tours, `city.wharf.show('skydeck', false)` le Sky Deck.
+
+### Pompette
+
+Vu sur photos ou indiqué par Gas : la disposition des salles, les matières, les couleurs, le mobilier. Estimé : toutes les dimensions. Inventé : le salon privé (aucune photo), les tableaux, la musique, les prix, les personnes. La cuisine et l'office se voient mais ne se visitent pas. Les photos ne sont pas dans le dépôt.

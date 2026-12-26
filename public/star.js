@@ -5,7 +5,7 @@ import { col, hash, Geo, pbr, reflective } from './kit.js';
 import { makeHero } from './hero.js';
 import { Room, Atlas, Build, materials, picture, write, crowd, contact, sitDown, cash, door, rooms, outside } from './inside.js';
 import { buy, play, ready, tableOval } from './ezymart.js';
-import { pompette } from './pompette.js';
+import { pompette, MENU as CARTE } from './pompette.js';
 import { atrium, hotel, liftPanel, FLOORS } from './atrium.js';
 const { PI, sin, cos, floor, abs } = Math, GOLD = '#d8a94c', BRASS = '#c8963e', white = '#fff';
 const BAR = [['Limonade maison', 'Citron et menthe', 9, '#e8d44c', 45], ['Mocktail Story Bridge', 'Fruit de la passion, gingembre', 14, '#f08a24', 70], ['Café glacé', 'Double dose', 8, '#5b3420', 70], ['Eau pétillante', 'Avec une rondelle de citron vert', 6, '#a9d4e8', 25], ['Olives et amandes', 'À grignoter', 11, '#7d8f3a', 60]].map(([n, s, price, a, e], i) => ({ n, s, price, a, e, t: i > 3 ? 'food' : 'drink' }));
@@ -122,7 +122,7 @@ export async function start(city) {
   // the open floors: lifts, bars, restaurant fronts
   const lift = here => () => liftPanel(here, go.to), up = 'Prendre l’ascenseur'; for (const q of w.lifts) out('Sky Deck', q, w.Y.sky, up, lift('sky'), 3); for (const q of [w.spots.l7, ...w.cores]) out('Niveau 7', q, w.Y.l7, up, lift('l7'), 3); out('The Terrace', w.spots.l4, w.Y.l4, up, lift('l4'), 3); out('Atrium', w.spots.steps, w.Y.l4, 'Entrer dans l’atrium', () => into('atrium', [-11, -7], -PI / 2), 3);
   for (const [i, q] of w.bars.entries()) out('Sky Deck', q, w.Y.sky, 'Commander au bar', go.bar(i ? 'Bar du Fleuve' : 'Bar Horizon', 'Un verre, et toute la ville en dessous.'), 3); out('Piscine', w.poolBar, w.Y.l7, 'Commander au bar', go.bar('Bar de la piscine', 'Servi au bord de l’eau.'), 3.4);
-  out('Pompette', w.shops.POMPETTE, w.Y.l4, 'Entrer chez Pompette', () => TO.pompette(() => land(w.shops.POMPETTE, w.Y.l4)), 3); const kitchen = { 'LE QUAI': 'Fruits de mer et vue sur le fleuve.', GELATO: 'Glaces et sorbets.', BRAISE: 'Tout passe par le feu.', 'SOUS LE PONT': 'Petites assiettes à partager.', 'THÉ VERT': 'Thés glacés et douceurs.' }; for (const n in kitchen) out(n, w.shops[n], w.Y.l4, `Commander, ${n[0]}${n.slice(1).toLowerCase()}`, buy(n[0] + n.slice(1).toLowerCase(), kitchen[n], MENU[n]), 2.6);
+  out('Pompette', w.shops.POMPETTE, w.Y.l4, 'Entrer chez Pompette', () => TO.pompette(() => land(w.shops.POMPETTE, w.Y.l4)), 2.6); const carte = buy('Pompette', 'Au bar, face à la terrasse.', CARTE.map(m => ({ n: m.n, s: m.s, price: m.price, a: m.c, e: m.e, t: m.t }))); out('Bar de Pompette', w.pomp.bar, w.Y.l4, 'Commander au bar de Pompette', carte, 4); out('Terrasse de Pompette', w.pomp.desk, w.Y.l4, 'Commander en terrasse', carte, 2.4); out('The Terrace', w.pomp.lift, w.Y.l4, up, lift('l4'), 2.2); const kitchen = { 'LE QUAI': 'Fruits de mer et vue sur le fleuve.', GELATO: 'Glaces et sorbets.', BRAISE: 'Tout passe par le feu.', 'SOUS LE PONT': 'Petites assiettes à partager.', 'THÉ VERT': 'Thés glacés et douceurs.' }; for (const n in kitchen) out(n, w.shops[n], w.Y.l4, `Commander, ${n[0]}${n.slice(1).toLowerCase()}`, buy(n[0] + n.slice(1).toLowerCase(), kitchen[n], MENU[n]), 2.6);
   go.home = () => into('atrium', [0, -24.6], PI);
   city.places.push({ n: 'The Star, entrée George Street', c: 'attraction', x: -408, z: 333, shop: 1 }, { n: 'Hôtel The Star Grand, William Street', c: 'attraction', x: w.at(71, 9)[0], z: w.at(71, 9)[1], shop: 1 });
 }
