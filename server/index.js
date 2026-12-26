@@ -1,7 +1,7 @@
 // The shared world: one Durable Object holds everyone who is connected, and remembers characters, hideouts, unlocks and loot.
 import { DurableObject } from 'cloudflare:workers';
 import world from '../public/world.json';
-import { RICH, START, play } from '../public/rules.js';
+import { RICH, START, lost, play, pockets } from '../public/rules.js';
 import { PERSOS, has, owns, till } from '../public/persos.js';
 import { Table21, tableAt } from '../public/table21.js';
 import { cleanLook } from '../public/look.js';
@@ -11,7 +11,7 @@ const MAX_ONLINE = 24, MAX_PLAYERS = 500, MAX_HIDEOUTS = 3, NEAR = 6, PICK = 6, 
 /* The three characters (persos.js). Everybody keeps a life of their own with each of them, but in the city there is only one of each at a time.
    The Worker's CAST secret may hold the names to show, {"chauffeur":"…"}; they are only sent when an INVITE code protects the city. */
 const CAST = Object.keys(PERSOS), roleOf = who => who === 'chauffeur' ? 'pilote' : 'joueur';
-const TOPICS = new Set(['ball', 'shot', 'hit', 'stow', 'cars']), CAR = /^[a-z0-9]{1,12}$/, SCOOTER = 'lime', TAXI = 'uber';
+const TOPICS = new Set(['ball', 'shot', 'hit', 'act', 'stow', 'cars']), CAR = /^[a-z0-9]{1,12}$/, SCOOTER = 'lime', TAXI = 'uber';
 /* A phone that falls asleep can leave a dead connection behind: every client pings every 25 s, and one that has been silent this long is gone. */
 const SILENT = 150e3;
 const num = v => typeof v === 'number' && Number.isFinite(v), dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -72,6 +72,8 @@ export class World extends DurableObject {
     if (m.t === 's') return this.moved(o, m.p, now);
     if (m.t === 'x') { if (TOPICS.has(m.k)) this.all({ t: 'x', i: id, k: m.k, d: m.d }, id); return; }
     if (m.t === 'pay' || m.t === 'add') { const n = m.n, ok = Number.isInteger(n) && n > 0 && n <= 1e6 && (m.t === 'add' || n <= this.money(o)); if (ok) { this.gain(o, m.t === 'add' ? n : -n); this.save(o); } return this.send(ws, { t: 'cash', r: m.r, ok, m: this.money(o) }); }
+    if (m.t === 'rob') { const ok = now - (o.robbed ?? 0) > 2500 && !!o.p && !o.p[5]; if (!ok) return this.send(ws, { t: 'cash', r: m.r, ok, m: this.money(o) }); o.robbed = now; const n = pockets(); this.gain(o, n); this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok, n, m: this.money(o) }); }
+    if (m.t === 'ko') { const n = now - (o.koed ?? 0) > 5000 ? lost(this.money(o)) : 0; o.koed = now; this.gain(o, -n); this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: true, n, m: this.money(o) }); }
     if (m.t === 'play') { const g = String(m.g), r = play(g, o.data.play?.[g] ?? null, m.a, this.money(o)); if (!r.why && (r.delta || m.a.do !== 'look')) { this.gain(o, r.delta); (o.data.play ??= {})[g] = r.state; this.save(o); } return this.send(ws, { t: 'cash', r: m.r, ok: !r.why, why: r.why, v: r.view, m: this.money(o) }); }
     if (m.t === 'caisse') { const at = o.p && [o.p[0], o.p[2]], r = till(o.data, at && world.places.find(p => p.k === 'ezymart' && dist(p.p, at) < 14), now); if (!r) return; if (r.n) this.gain(o, r.n); this.save(o); this.send(ws, r); return this.send(ws, this.mine(o)); }
     if (m.t === 'pick') return this.pick(o, String(m.id), now);

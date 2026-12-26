@@ -71,7 +71,7 @@ export async function start(city) {
     if (c) {
       const f = 1.2, up = atan2(city.height(p.x + sin(p.h) * f, p.z + cos(p.h) * f, p.y) - city.height(p.x - sin(p.h) * f, p.z - cos(p.h) * f, p.y), 2 * f); c.position.set(p.x, p.y, p.z); p.lean = (p.lean || 0) + ((c.S.moto && Math.abs(p.v) > .6 ? leanOf(c.S, Math.abs(p.v), st) : 0) - (p.lean || 0)) * min(1, dt * 7); c.rotation.set(-up, p.h, p.lean, 'YXZ'); c.rims.forEach((w, i) => { w.rotation.y = i < 2 ? -st : 0; w.children[0].rotation.x += p.v * dt / c.S.R; });
       const seat = !!c.S.cock; p.body.visible = seat || !!c.S.moto; if (c.S.moto) { if (p.body.parent !== c.shell) c.shell.add(p.body); p.body.scale.setScalar(1); p.body.position.set(...c.S.seat); p.body.rotation.y = 0; p.body.ride(st, Math.abs(p.v) < 1.2 ? 1 : 0); } else if (seat) { if (p.body.parent !== c.shell) c.shell.add(p.body); p.body.scale.setScalar(.92); p.body.position.set(...c.S.seat || [-.36, -.45, -.52]); p.body.rotation.y = 0; p.body.pose(dt, 0, null, -st); }
-    } else { if (p.body.parent !== scene) scene.add(p.body); p.body.visible = true; p.body.scale.setScalar(1); p.body.position.set(p.x, p.y + jy, p.z); p.body.rotation.y = p.h; p.body.pose(dt, lime ? 0 : p.sp, jy, 0, T); if (p.r || p.st?.at) p.body.visible = false; if (lime) F.pose(p.body, p.lime ??= F.makeScooter(), p.x, p.y, p.z, p.h); } if (!lime && p.lime) p.lime.visible = false;
+    } else { if (p.body.parent !== scene) scene.add(p.body); p.body.visible = true; p.body.scale.setScalar(1); p.body.position.set(p.x, p.y + jy, p.z); p.body.rotation.y = p.h; p.body.pose(dt, lime ? 0 : p.sp, jy, 0, T); city.play?.fight?.other(p, dt); if (p.r || p.st?.at) p.body.visible = false; if (lime) F.pose(p.body, p.lime ??= F.makeScooter(), p.x, p.y, p.z, p.h); } if (!lime && p.lime) p.lime.visible = false;
     label(p.tag, p.x, p.y + jy + (c ? 1.9 : 2.05), p.z, p.st?.at || p.st?.away || p.st?.busy ? `${p.name} (${state(p).t.toLowerCase()})` : p.name, 4000);
   }
   function label(e, x, y, z, name, reach) {
@@ -153,6 +153,7 @@ export async function start(city) {
   // from anywhere: straight to the door and in
   const visit = s => { if (city.room) return; teleport(s.p[0], s.y, s.p[1], s.door?.[2]); go(s); };
   city.arrived = (to, auto) => { const s = to.lieu && places.find(p => p.id === to.lieu); if (!s) return false; if (auto || me.car && (s.k === 'parking' || s.k === 'hertz')) setTimeout(() => go(s), 250); return true; };
+  online.home = () => { const s = places.find(p => PERSOS[mine?.who]?.planques.includes(p.id)); if (s) teleport(s.p[0] + sin(s.door[2]) * 1.2, s.y, s.p[1] + cos(s.door[2]) * 1.2, s.door[2]); };
   const enter = () => visit(places.find(p => p.k === 'parking'));
 
   /* ---------- whose car is it ---------- */

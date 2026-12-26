@@ -2,6 +2,7 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { col, clamp, Geo, project, pbr } from './kit.js';
 import { makeHero } from './hero.js';
+import { Fight } from './fight.js';
 import { Impacts, facadeAt, matKind } from './impacts.js';
 const { sin, cos, max, min, abs, PI, hypot, exp, sqrt, floor, random, atan2 } = Math, V3 = THREE.Vector3, $ = id => document.getElementById(id);
 const KINDS = new Set(['metal', 'glass', 'brick', 'stone', 'tar', 'open']), BR = .125, G = 9.8, MAG = 12;
@@ -21,7 +22,7 @@ export class Play {
     this.w = w; this.mode = null; this.t = 0; this.ammo = MAG; this.b = { p: new V3(), v: new V3(), on: false, spin: new V3() }; this.best = 0; try { this.best = +localStorage.getItem('jonglage') || 0; } catch { }
     this.ball = ballMesh(); this.gun = pistol(); w.scene.add(this.ball); this.act = { kick: 0, leg: -1, recoil: 0 }; this.fx = new Impacts(w.scene); this.rc = new THREE.Raycaster();
     this.flash = new THREE.Mesh(new THREE.ConeGeometry(.05, .22, 8, 1, true).rotateX(PI / 2).translate(0, .028, .26), new THREE.MeshBasicMaterial({ color: '#ffd68a', transparent: true, opacity: .9, side: THREE.DoubleSide })); this.flash.visible = false; this.gun.add(this.flash);
-    this.trace = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new V3(), new V3()]), new THREE.LineBasicMaterial({ color: '#ffe9b8', transparent: true, opacity: .8 })); this.trace.visible = false; this.trace.frustumCulled = false; w.scene.add(this.trace); this.wire();
+    this.trace = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new V3(), new V3()]), new THREE.LineBasicMaterial({ color: '#ffe9b8', transparent: true, opacity: .8 })); this.trace.visible = false; this.trace.frustumCulled = false; w.scene.add(this.trace); this.wire(); this.fight = new Fight(this);
   }
   get net() { return this.w.online?.(); }
   wire() {
@@ -29,11 +30,11 @@ export class Play {
     const b = $('jump'); b.onpointerdown = e => { e.preventDefault(); b.setPointerCapture(e.pointerId); b.last = [e.clientX, e.clientY]; this.down(); }; b.onpointermove = e => { if (!b.last || this.mode !== 'gun') return; this.w.look((e.clientX - b.last[0]) * .8, (e.clientY - b.last[1]) * .8); b.last = [e.clientX, e.clientY]; }; b.onpointerup = b.onpointercancel = () => { b.last = null; this.up(); };
   }
   set(m) {
-    if (this.ring) this.endRing(true); this.mode = m; this.hold = false; const c = document.body.classList; c.toggle('gun', m === 'gun'); c.toggle('ball', m === 'ball'); $('ball').setAttribute('aria-pressed', m === 'ball'); $('gun').setAttribute('aria-pressed', m === 'gun'); $('jump').textContent = m === 'ball' ? 'Frapper' : m === 'gun' ? 'Tirer' : 'Sauter';
+    if (this.ring) this.endRing(true); this.mode = m; this.hold = false; const c = document.body.classList; c.toggle('gun', m === 'gun'); c.toggle('ball', m === 'ball'); c.toggle('fist', m === 'fist'); $('fist')?.setAttribute('aria-pressed', m === 'fist'); if (m !== 'fist' && this.fight) this.fight.up = false; $('ball').setAttribute('aria-pressed', m === 'ball'); $('gun').setAttribute('aria-pressed', m === 'gun'); $('jump').textContent = m === 'ball' ? 'Frapper' : m === 'gun' ? 'Tirer' : m === 'fist' ? 'Frapper' : 'Sauter';
     const { me, avatar } = this.w; if (m === 'gun') { avatar.J[-1].el.add(this.gun); this.gun.position.set(0, -.30, .03); this.gun.rotation.set(PI / 2, 0, 0); this.hud(); } else this.gun.removeFromParent();
     if (m === 'ball') { const f = me.yaw + PI; this.drop(me.x + sin(f) * .8, me.z + cos(f) * .8); this.w.tip(this.w.phone ? 'Cours dans le ballon pour dribbler. Reste appuyé sur « Frapper » pour tirer plus fort.' : 'Cours dans le ballon pour dribbler. R pour frapper, garde appuyé pour tirer plus fort.', 4500); } else $('score').textContent = m === 'gun' ? this.ammo : '';
   }
-  down() { if (this.w.me.car) return; if (!this.mode) return this.w.jump(); this.hold = this.t; if (this.mode === 'gun') this.shoot(); else if (this.ring) this.tap(); }
+  down() { if (this.w.me.car || this.fight.ko) return; if (!this.mode) return this.w.jump(); if (this.mode === 'fist') return this.fight.hit(); this.hold = this.t; if (this.mode === 'gun') this.shoot(); else if (this.ring) this.tap(); }
   up() { if (this.mode === 'ball' && this.hold !== false && !this.ring) this.kick(clamp((this.t - this.hold) / .7, 0, 1)); this.hold = false; }
 
   /* ---------- football ---------- */
@@ -117,6 +118,6 @@ export class Play {
     if (!me.car) { swing(J[-1], a.kick); if (this.mode === 'gun') { const p = clamp(me.pitch, -1, .7); J[-1].sh.rotation.set(-PI / 2 - p - .05 - a.recoil * .16, .10, 0); J[-1].el.rotation.set(-.04 - a.recoil * .1, 0, 0); J[1].sh.rotation.set(-1.32 - p, -.62, 0); J[1].el.rotation.set(-.42, 0, 0); if (this.reload) { J[-1].el.rotation.x = -.7; J[1].el.rotation.x = -1.1; } } }
     if (this.w.phoneOut?.()) { J[1].sh.rotation.set(-.72, -.28, 0); J[1].el.rotation.set(-1.55, 0, 0); if (!this.cell) { this.cell = new THREE.Mesh(new THREE.BoxGeometry(.075, .15, .01), pbr({ vertexColors: false, color: '#0d0f12', roughness: .2, emissive: '#7fb7ff', emissiveIntensity: .25 })); J[1].el.add(this.cell); this.cell.position.set(0, -.30, .03); this.cell.rotation.x = 1.1; } this.cell.visible = true; } else if (this.cell) this.cell.visible = false;
     if (this.ring) this.mates.forEach((m, i) => { m.k = max(0, m.k - dt * 3.2); m.pose(dt, 0, 0, 0, this.t + i * 2); swing(m.J[i ? 1 : -1], m.k); });
-    this.fx.update(dt);
+    this.fight.update(dt); this.fx.update(dt);
   }
 }

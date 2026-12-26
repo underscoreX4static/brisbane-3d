@@ -1,5 +1,5 @@
 // The same world without a server: speaks the protocol of server/index.js to online.js, and keeps the characters in this browser.
-import { RICH, START, play } from './rules.js';
+import { RICH, START, lost, play, pockets } from './rules.js';
 import { PERSOS, till } from './persos.js';
 import { cleanLook } from './look.js';
 import { Table21, tableAt } from './table21.js';
@@ -18,6 +18,7 @@ export function soloSocket(world) {
       const d = this.d; if (!d) return; const at = d.pos && [d.pos[0], d.pos[2]];
       // money and tables, answered like the server does
       if (m.t === 'pay' || m.t === 'add') { const n = m.n, ok = Number.isInteger(n) && n > 0 && n <= 1e6 && (m.t === 'add' || n <= d.inv.jetons); if (ok) { d.inv.jetons = Math.min(RICH, d.inv.jetons + (m.t === 'add' ? n : -n)); this.save(); } return this.tell({ t: 'cash', r: m.r, ok, m: d.inv.jetons }); }
+      if (m.t === 'rob' || m.t === 'ko') { const rob = m.t === 'rob', n = rob ? pockets() : lost(d.inv.jetons); d.inv.jetons = Math.max(0, Math.min(RICH, d.inv.jetons + (rob ? n : -n))); this.save(); return this.tell({ t: 'cash', r: m.r, ok: true, n, m: d.inv.jetons }); }
       if (m.t === 'play') { const g = String(m.g), r = play(g, d.play?.[g] ?? null, m.a, d.inv.jetons); if (!r.why) { d.inv.jetons = Math.max(0, Math.min(RICH, d.inv.jetons + r.delta)); (d.play ??= {})[g] = r.state; this.save(); } return this.tell({ t: 'cash', r: m.r, ok: !r.why, why: r.why, v: r.view, m: d.inv.jetons }); }
       if (m.t === 'tab') {
         if (m.do === 'sit') { const rule = tableAt(m.id, world.places, p => [].concat(p.for).includes(d.who) || d.keys.includes(p.id)); if (!rule) return this.tell({ t: 'tab', no: 'closed' }); this.table?.leave(this.k); const cash = () => { this.save(); this.tell({ t: 'cash', m: d.inv.jetons }); };
