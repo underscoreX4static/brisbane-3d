@@ -116,9 +116,9 @@ class Body:
     def beard(g,q,k):
         m=mx(q); x,y,z=m[...,0],q[...,1],q[...,2]; base=U(.05,g.skull(q),ell(q,(0,-.245,.345),(.09,.055,.055))); rr=x/(.33*g.hw); my=-.243
         line=-.300+.075*ss(.20,.45,rr)+.29*ss(.62,1.02,rr); full=k=='pleine'; t=(.050 if full else .022)*ss(.02,-.30,y)+.006 if k!='trois' else .015
-        jaw=I(.016,base-t,y-line) if k!='bouc' else I(.012,I(.016,base-t-.004,y-line),rr-.42); mo=seg(x,y,(.0,my+.066),(.105,my+.018),.020,.021); sid=seg(x,y,(.105,my+.018),(.120,my-.075),.021,.030); lip=I(.012 if k!='trois' else .004,base-(.015 if k=='trois' else .020+.012*full),mo if k=='moustache' else np.minimum(mo,sid))
+        jaw=I(.016,base-t,y-line) if k not in('bouc','boucmou') else I(.012,I(.016,base-t-.004,y-line),rr-.42); mo=seg(x,y,(.0,my+.066),(.105,my+.018),.020,.021); sid=seg(x,y,(.105,my+.018),(.120,my-.075),.021,.030); lip=I(.012 if k!='trois' else .004,base-(.015 if k=='trois' else .020+.012*full),mo if k=='moustache' else np.minimum(mo,sid))
         if k=='moustache': return I(.012,base-.030,np.minimum(mo,seg(x,y,(.09,my+.022),(.135,my-.004),.020,.010))-.004)
-        o=np.minimum(jaw,lip)
+        o=np.minimum(jaw,lip) if k!='bouc' else jaw
         if full: o=U(.07,o,ell(q,(0,-.44,.19),(.15*g.J,.11,.13)))
         return I(.02 if k!='trois' else .006,o,-(z+.02))
     # ---- trunk and limbs, arms held away
@@ -234,11 +234,12 @@ def make(fem=0,low=0):
     g.add('oeil',lambda p:np.minimum(*[ell(hu(p),(k*g.ex-g.er*.24,g.ey+g.er*.26,g.ez+g.er*.94),(g.er*.17,g.er*.17,g.er*.08)) for k in(-1,1)])*hh,FX,hb,hh/330,48,'head',(1.4,1.4,1.4),ink=0)
     g.add('cils',lambda p:g.lash(hu(p))*hh,FX,hb,hh/210,260,'head',(.05,.04,.045),ink=0); g.add('bouche',lambda p:g.lips(hu(p))*hh,LP,hb,hh/170,150,'head',ink=0); g.add('sourcil',lambda p:g.brow(hu(p))*hh,HR,hb,hh/150,180,'head',(.85,.85,.85),ink=0)
     HB=(hb[0]-V(.02,.13*fem,.05),hb[1]+V(.02,.02,.02)); shade=lambda p:(lambda q:np.tile((.80+.35*ss(.0,.55,q[:,1]))[:,None],(1,3)))(hu(p))
-    for k in(('court','rase','sous','meche','boucle','long','degrade') if not fem else('long','chignon','carre','boucle')):
+    for k in(('court','rase','sous','meche','boucle','long','degrade','chignon') if not fem else('long','chignon','carre','boucle')):
         g.add('c.'+k,(lambda k:lambda p:g.hair(hu(p),k)*hh)(k),SV if k=='rase' else HR,HB if k!='long' else (HB[0]-V(.03,.10,.03),HB[1]),vh*1.05,{'rase':700,'sous':380,'boucle':1500,'long':950}.get(k,820),'hair' if k in('long',) else 'head',shade)
     if not fem: g.add('c.degrade',lambda p:g.hair(hu(p),'cotes')*hh,SV,hb,vh,420,'head')
+    if not fem: g.add('c.chignon',lambda p:tor(hu(p),(0,.335,-.325),.115,.026,-.80)*hh,FX,HB,vh*.8,160,'head',(.55,.12,.15),ink=0)
     if not fem:
-        for k in('trois','courte','pleine','bouc','moustache'): g.add('b.'+k,(lambda k:lambda p:g.beard(hu(p),k)*hh)(k),SV if k=='trois' else HR,(hb[0]-V(0,.03,0),hb[1]),vh*.95,(750 if k=='trois' else 480) if k!='moustache' else 200,'head',ink=k!='trois')
+        for k in('trois','courte','pleine','bouc','moustache','boucmou'): g.add('b.'+k,(lambda k:lambda p:g.beard(hu(p),k)*hh)(k),SV if k=='trois' else HR,(hb[0]-V(0,.03,0),hb[1]),vh*.95,(750 if k=='trois' else 480) if k!='moustache' else 200,'head',ink=k!='trois')
     # ==== things worn on the head
     def capd(p):
         q=hu(p); d=I(.02,g.skull(q)-.062,.185-.28*np.clip(-q[...,2],0,.5)*.6-q[...,1]); a=ell(q,(0,.175,.42),(.30*g.hw,.040,.30),.10); v=I(.01,a-.004,np.abs(q[...,1]-.185+.55*q[...,0]**2+.16*np.clip(q[...,2]-.3,0,1))-.014); return U(.02,d,np.maximum(v,-(q[...,2]-.20)),ell(q,(0,.555,-.04),(.03,.016,.03)))*hh

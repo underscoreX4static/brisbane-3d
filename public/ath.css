@@ -98,3 +98,6 @@ dialog:not(#persos) :is(li button,form button){background:none;color:inherit}dia
 @media(max-height:520px){body:not(.cine) #where{max-width:158px}}
 @media(max-width:759px) and (min-height:521px){body:not(.car) #agir{bottom:calc(248px + var(--safe-b))}.car #agir{bottom:calc(292px + var(--safe-b))}#where{white-space:nowrap}}
 @media(pointer:coarse) and (min-width:760px) and (min-height:521px){#where{bottom:calc(212px + var(--safe-b))}}
+
+/* text messages */
+.bulles{display:flex;flex-direction:column;gap:6px;padding:10px 0}.bulles p{align-self:flex-start;max-width:78%;margin:0;padding:8px 13px;border-radius:17px;background:#ffffff1c;font-size:15.5px;line-height:1.3;overflow-wrap:anywhere}.bulles .moi{align-self:flex-end;background:#2f6f93}.bulles .say{align-self:center;background:none}#phone .ajout input{min-width:0}

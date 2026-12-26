@@ -17,6 +17,7 @@ import { Crowd } from './people.js';
 import { loadPeople } from './bd.js';
 import { bakePools, Glare, makeRain } from './mood.js';
 import { Finish } from './post.js';
+import { Pace } from './pace.js';
 import { bakeLawn, makeGrass } from './grass.js';
 import { prepareTown, species, figRoots, startTown, RIVER } from './brisbane.js';
 import { prepareVille, buildVille } from './ville.js';
@@ -73,7 +74,7 @@ function apply(L, k, all) {
 function pass(dt, now) { if (!set.heure) return; if ((soft -= dt) > 0 && now === undefined) return; soft = .5; const c = clock(set.heure, now), L = skyAt(c); heavy += .5; const moved = litAt.angleTo(P1.set(...L.dir).normalize()), all = now !== undefined || heavy > 6 && (moved > .07 || heavy > 90); if (all) heavy = 0; apply(L, L.name, all); const b = $('heure'); if (b) b.textContent = hhmm(c.h); }
 const shadowAt = new V3(1e9, 0, 0); let probe = null;
 function moveSun() {
-  const r = view.sky ? clamp(view.dist * 1.3, 120, 480) : me.car ? 75 : 70, live = !view.sky && tick % (slow ? 5 : me.car ? 2 : 3) === 0;
+  const r = view.sky ? clamp(view.dist * 1.3, 120, 480) : me.car ? 75 : 70, live = !view.sky && tick % (sharp.slow ? 5 : me.car ? 2 : 3) === 0;
   if (hypot(me.x - shadowAt.x, me.z - shadowAt.z) < r * .12 && abs(shadowAt.y - r) < r * .1) { if (live) renderer.shadowMap.needsUpdate = true; return; }
   const k = view.sky ? 0 : r * .3, px = me.x - sin(me.yaw) * k, pz = me.z - cos(me.yaw) * k;      // look a little ahead
   shadowAt.set(me.x, r, me.z); const c = sun.shadow.camera; c.left = c.bottom = -r; c.right = c.top = r; c.near = 10; c.far = 1500; c.updateProjectionMatrix();
@@ -306,7 +307,7 @@ function tryMove(dx, dz) {
   me.x = x; me.z = z; me.ty = h ?? groundY(x, z) + (nearestRoad(x, z) ? 0 : PAVE); return true;
 }
 const nearestRoad = (x, z) => { const n = nearest(x, z, 7, w => CAR.has(w.c)); return n && n.d < n.w.w / 2; };
-let drive, helper, tel, garage, front, slow = false; const snd = new Sound(), chase = { yaw: 0, look: 0, idle: 0, d: 6.4 };
+let drive, helper, tel, garage, front; const snd = new Sound(), chase = { yaw: 0, look: 0, idle: 0, d: 6.4 };
 const pedal = { gas: 0, brake: 0, hand: 0 };
 function driving(dt) {
   const k = (...a) => a.some(c => keys[c]) ? 1 : 0, I = drive.input, x = clamp(stick.x + steerBtn.v, -1, 1); I.gas = max(pedal.gas, k('KeyW', 'ArrowUp')); I.brake = max(pedal.brake, k('KeyS', 'ArrowDown')); I.hand = max(pedal.hand, k('Space')); I.steer = clamp(k('KeyD', 'ArrowRight') - k('KeyA', 'ArrowLeft') + Math.sign(x) * abs(x) ** 1.25, -1, 1);
@@ -447,7 +448,7 @@ function go(to) {
 /* A paid ride for when the way is long: 6 $ and up, never more than 30, and you are there. A car left behind stays where it was. */
 const fare = () => clamp(round(6 + route.len / 90), 6, 30); let riding = false;
 async function uber() {
-  if (riding || !route.path || route.roam || view.sky || me.fare) return; if (window.city.vie && !window.city.vie.phone()) return tip('Pas de ligne : prends une carte SIM ou paie ton abonnement', 4000); const { to } = route, end = route.path.at(-1), price = fare(), money = window.city.money, foot = !me.car; riding = true; setAuto(false); const box = document.createElement('div'); box.id = 'ride';
+  if (riding || !route.path || route.roam || view.sky || me.fare) return; if (window.city.vie && !window.city.vie.phone()) return tip(window.city.lignes?.why() ?? 'Pas de ligne', 6000); const { to } = route, end = route.path.at(-1), price = fare(), money = window.city.money, foot = !me.car; riding = true; setAuto(false); const box = document.createElement('div'); box.id = 'ride';
   try {
     if (!await money.pay(price, 'Uber')) return; box.innerHTML = '<p>Uber</p><strong></strong><i><b></b></i>'; box.querySelector('strong').textContent = to.n || 'Destination'; document.body.append(box); snd.play('door', .7); await new Promise(r => setTimeout(r, 900)); if (me.car) leaveCar(true); window.city.fleet?.ride(false); stopRoute();
     let at = to.lieu ? { x: to.x, z: to.z } : foot ? end : nearest(to.x, to.z, 160, w => w.net && !CAR.has(w.c)) ?? end; if (solidAt(at.x, at.z)) at = end; me.x = at.x; me.z = at.z; me.vx = me.vz = me.vy = me.jy = me.sp = 0; me.y = me.ty = at === end && end.y > groundY(end.x, end.z) + 1 ? end.y : groundY(at.x, at.z) + (nearestRoad(at.x, at.z) ? .02 : PAVE); glide(); window.city.shown?.();
@@ -577,9 +578,9 @@ function wire() {
   for (const ev of ['gesturestart', 'contextmenu']) addEventListener(ev, e => e.preventDefault()); addEventListener('resize', size); size();
 }
 // sharpness follows the device: start crisp, ease off if frames get long
-let lite = false, ratio = min(devicePixelRatio || 1, phone ? 1.7 : 1.75), acc = 0, cnt = 0, raised = 0; const RMAX = ratio;
-function size() { renderer.setPixelRatio(ratio); renderer.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }
-function pace(ms) { if (ms > 200) return; if (set.fps && tick % 30 === 0) $('fps').textContent = `${round(1000 / max(1, ms))} images/s`; acc += ms; if (++cnt < 50) return; const a = acc / cnt; acc = cnt = 0; slow = a > 20; if (a > 21 && !lite && set.graph !== 2) { lite = true; return; } if (a > 21 && ratio > .85) { ratio = max(.85, ratio * .88); size(); } else if (a < 13.5 && ratio < RMAX && raised < 3) { raised++; ratio = min(RMAX, ratio * 1.1); size(); } }
+const sharp = new Pace(min(devicePixelRatio || 1, phone ? 1.7 : 1.75));
+function size() { renderer.setPixelRatio(sharp.ratio); renderer.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }
+function pace(ms) { if (ms > 200) return; if (set.fps && tick % 30 === 0) $('fps').textContent = `${round(1000 / max(1, ms))} images/s`; if (sharp.tick(ms, set.graph === 2)) size(); }
 
 /* ---------- loop ---------- */
 let T = 0, last = 0, tick = 0, even = .016; const hooks = [];      // hooks: online.js runs after each frame's update; city.room replaces the street with an indoor scene
@@ -591,7 +592,7 @@ function mirrorCity() { if (probe.face < 0 && hypot(me.x - probe.at.x, me.z - pr
 function update(dt) { const n = rush(); DT = dt; pass(dt); for (let i = 0; i < n; i++) { T += dt; walk(dt); traffic(dt, T); if (i && tick % 4 === 0) hud(); } U.uTime.value = T; if (tick % 2 === 0) touch(); camera(T); play.update(dt); tyres.update(dt, me.car && !route.auto ? drive : null, me.car && drive.input.hand && drive.input.gas > .3 && abs(drive.v) < 1.5); hear(dt); tel?.update(tick); moveSun(); mirrorCity(); if (tick % 8 === 0) { thin(); street.update(cam, view.k > .1); glare.choose(cam.position); } glare.begin(); if (glare.on) { for (const o of cars.a) if (o.x != null) glare.car(o.x, o.y, o.z, PI / 2 - o.a, cam.position, o.brk > 0); if (me.car && !garage[me.car].S.moto) glare.car(drive.x, drive.y, drive.z, drive.h, cam.position, drive.input.brake > 0); } glare.end(); if (tick % 20 === 0) $('drive').lastElementChild.textContent = me.car ? 'Descendre' : nearCar() ? 'Monter' : 'Conduire'; if (U.uNight.value > .2 && me.car) { beamL.intensity = 160 * U.uNight.value; beamL.position.set(drive.x + sin(drive.h) * 2.4, drive.y + .8, drive.z + cos(drive.h) * 2.4); beamL.target.position.set(drive.x + sin(drive.h) * 14, drive.y - .3, drive.z + cos(drive.h) * 14); beamL.target.updateMatrixWorld(); } else beamL.intensity = 0; if (beacon.visible) beacon.children[0].position.y = 7 + sin(T * 2.4) * .5, beacon.scale.setScalar(max(1, view.dist * view.k / 70)); if (tick++ % 12 === 0) { chooseLabels(); hud(); } moveLabels(); for (const f of hooks) f(dt, T); }
 function frame(t) { const raw = min(.06, (t - last) / 1000 || 0), dt = even = abs(raw - even) < .006 ? even + (raw - even) * .15 : raw; pace(t - last); last = t; const room = window.city.room; if (room) { room.update(dt); for (const f of hooks) f(dt, T); } else update(dt); paint(); requestAnimationFrame(frame); }
 function paint() { const room = window.city.room; U.uLitOn.value = room ? 0 : 1; finish.level = quality(); finish.fast = me.car && me.cam !== 'cine' && !view.sky ? min(1, abs(drive.v) / 22) * .6 : 0; finish.draw(room ? room.scene : scene, room ? room.cam : cam, plainly(), !!room); }
-const plainly = () => set.graph === 0 || set.graph !== 2 && slow && ratio <= .86, quality = () => set.graph === 2 ? 2 : lite ? 1 : 2;      // a device that cannot keep up first loses the light in the air, then sharpness, then the rest
+const plainly = () => set.graph === 0 || set.graph !== 2 && sharp.slow && sharp.ratio <= .86, quality = () => set.graph === 2 ? 2 : sharp.lite ? 1 : 2;      // a device that cannot keep up first loses the light in the air, then sharpness, then the rest
 let studioScene;
 function studio(k, ang = .57, h = 1.9) {        // one car on a plain ground, for the picker and for checking the models
   const sc = studioScene ??= new THREE.Scene(), c = new THREE.PerspectiveCamera(garage[k].S.moto ? 15 : 26, 1.75, .1, 50), g = garage[k], p = g.position.clone(), y = g.rotation.y, sh = renderer.shadowMap.enabled, lit = U.uLitOn.value; U.uLitOn.value = 0;
@@ -602,7 +603,7 @@ function portraits() { for (const k of ['mx5', 'gr', 'moto']) { studio(k); docum
 let docks = []; const homes = {}, shots = new Map();
 function portrait(look, w = 300, h = 380) {      // head and shoulders of a character, as a picture
   const key = JSON.stringify(look); if (shots.has(key)) return shots.get(key); const sc = new THREE.Scene(), c = new THREE.PerspectiveCamera(23, w / h, .1, 20), b = makeHero(look), l = new THREE.DirectionalLight('#fff1dd', 3.2), e = new THREE.DirectionalLight('#9fc0ff', 2), sh = renderer.shadowMap.enabled, lit = U.uLitOn.value, x = renderer.toneMappingExposure;
-  l.position.set(2, 3, 4); e.position.set(-3, 2, -2); sc.background = col('#39424b'); sc.add(b, l, e, new THREE.HemisphereLight('#dfe8f2', '#5b5148', 1.3)); b.rotation.y = -.38; b.pose(0, 0, 0, 0, 1); c.position.set(0, 1.60, 1.72); c.lookAt(0, 1.50, 0); U.uLitOn.value = 0; renderer.shadowMap.enabled = false; renderer.toneMappingExposure = .82; renderer.setPixelRatio(1); renderer.setSize(w, h, false); renderer.render(sc, c); const url = canvas.toDataURL('image/jpeg', .88); shots.set(key, url); b.free(); renderer.shadowMap.enabled = sh; U.uLitOn.value = lit; renderer.toneMappingExposure = x; size(); return url;
+  l.position.set(2, 3, 4); e.position.set(-3, 2, -2); sc.background = col('#39424b'); sc.add(b, l, e, new THREE.HemisphereLight('#dfe8f2', '#5b5148', 1.3)); b.rotation.y = -.38; b.pose(0, 0, 0, 0, 1); c.position.set(0, 1.66, 1.98); c.lookAt(0, 1.555, 0); U.uLitOn.value = 0; renderer.shadowMap.enabled = false; renderer.toneMappingExposure = .82; renderer.setPixelRatio(1); renderer.setSize(w, h, false); renderer.render(sc, c); const url = canvas.toDataURL('image/jpeg', .88); shots.set(key, url); b.free(); renderer.shadowMap.enabled = sh; U.uLitOn.value = lit; renderer.toneMappingExposure = x; size(); return url;
 }
 async function main(saved) {
   try {
@@ -627,7 +628,7 @@ async function main(saved) {
     bake(); for (const l of [sun, amb]) l.layers.enable(1); probe = new Probe(renderer, scene, small);
     if (set.heure) pass(0, Date.now()); else setLook(LOOK[saved?.look] ? saved.look : 'jour'); portraits(); garage.moto.rotation.z = garage.moto.S.stand; wire(); window.claude?.hot?.snapshot?.(() => ({ me: { x: me.x, y: me.y, z: me.z, yaw: me.yaw }, look, sky: view.sky, dist: view.dist }));
     tip(phone ? innerWidth < innerHeight ? 'Tourne ton téléphone, c’est plus confortable en paysage' : 'Pouce gauche pour marcher, pouce droit pour regarder' : 'ZQSD pour marcher, majuscule pour courir, E pour agir, P pour le téléphone. F1 : toutes les touches', 8000);
-    window.city = { walls, homes, portrait, setFast, look: () => look, shown: () => { shadowAt.x = 1e9; cut.t = 0; foot.d = 1; }, flow, tyres, peds, street, glare, set, helper, snd, rails, unstick, play, signs, drag, groundY, setCam, toggleAuto, wander, jump, cam, avatar, cine, studio, enterCar, leaveCar, nearCar, journal, drive, garage, pedal, keys, stick, front, cars, chase, me, view, route, places, ways, update, go, setSky, setLook, setAuto, tryMove, plan, solidAt: (x, z) => !!solidAt(x, z), wet: (x, z) => wet(x, z), render: paint, info: renderer.info, pass, sky: () => sky, ville, docks, tryPush: tryMove };
+    window.city = { sharp, walls, homes, portrait, setFast, look: () => look, shown: () => { shadowAt.x = 1e9; cut.t = 0; foot.d = 1; }, flow, tyres, peds, street, glare, set, helper, snd, rails, unstick, play, signs, drag, groundY, setCam, toggleAuto, wander, jump, cam, avatar, cine, studio, enterCar, leaveCar, nearCar, journal, drive, garage, pedal, keys, stick, front, cars, chase, me, view, route, places, ways, update, go, setSky, setLook, setAuto, tryMove, plan, solidAt: (x, z) => !!solidAt(x, z), wet: (x, z) => wet(x, z), render: paint, info: renderer.info, pass, sky: () => sky, ville, docks, tryPush: tryMove };
     { const town = startTown({ scene, small, D, me, view, snd, nearest, docks, sky: () => sky, look: () => look, wet: (x, z) => wet(x, z), solidAt: (x, z) => !!solidAt(x, z), afar: (o, x, z, d) => afar.push([o, x, z, d]) }); hooks.push(dt => { if (!window.city.room) town(dt, T); }); window.city.town = town; } window.city.small = small;
     Object.assign(window.city, { finish, scene, renderer, tip, nearest, height: roadY, hooks, room: null });      // for online.js
     import('./ath.js').then(m => m.start(window.city)).catch(e => console.error('ath.js', e));      // what the screen shows, and when

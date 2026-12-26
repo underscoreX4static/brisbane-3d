@@ -1,6 +1,7 @@
 // Energy: one bar for the whole day. Working, running and fighting use it, food and drinks give a little back, only a bed gives it all. The amounts are kept by the server (vie.js).
 import { bag, panel, pay } from './inside.js';
 import { FULL, energy, meal } from './vie.js';
+import { isShop } from './telephone.js';
 const { max, min, hypot, round } = Math, usd = n => `${n.toLocaleString('fr')} $`;
 // what one can order at the door of a real place, by what kind of place it is: name, price, energy, drink, colour
 const F = (n, p, en, c = '#b9803a') => ({ n, p, en, c, t: 'eat' }), D = (n, p, en, c = '#6b4630') => ({ n, p, en, c, t: 'drink' }), SODA = D('Soda bien frais', 4, 8, '#b3202a'), WATER = D('Eau fraîche', 3, 6, '#8fc4e8'), COFFEE = D('Flat white', 6, 14);
@@ -19,8 +20,8 @@ export function start(city, online) {
   setInterval(() => { if (!document.hidden) sync(); }, 20e3);
   // something eaten or drunk: the server says how much of it counts
   async function eat(q) { if (!V()) return false; const r = await online.call({ t: 'vie', do: 'manger', e: q.en ?? round((q.e ?? 30) * .4) }); if (!r?.ok) return tip('Pas de connexion, réessaie', 2500); told = 100; tip(`${q.n} : ${r.n ? `+${round(r.n)} d’énergie` : 'plus de place'}.${r.reste < 1 ? ' Tu es calé pour aujourd’hui, seul un lit te remettra d’aplomb.' : ''}`, 3500); paint(); return true; }
-  function order(p) { const k = menuOf(p); panel(p.n, `Énergie : ${round(now())} sur ${FULL}. Manger en rend un peu, dormir remet tout.`, MENU[k].map(q => ({ n: q.n, s: `+${q.en} d’énergie`, price: q.p, pic: q.c, act: async () => { const no = full(); if (no && bag.a.length >= 12) { tip('Ton sac est plein', 2500); return false; } if (!await pay(q.p, q.n)) return false; const o = { n: q.n, t: q.t, c: q.c, e: round(q.en * 1.2), en: q.en }; if (no) { bag.put(o); tip(`${q.n} : dans ton sac, pour plus tard`, 3000); } else bag.take(o); return true; } }))); }
-  let shop = null, k = 0; city.fleet.near.push(() => shop && !me.car && !me.ride ? [`Commander : ${shop.n}`.slice(0, 34), () => order(shop), 'achat'] : null);
+  function order(p) { const k = menuOf(p); panel(p.n, `Énergie : ${round(now())} sur ${FULL}. Manger en rend un peu, dormir remet tout.`, [...(isShop(p.n) ? city.lignes?.rows() ?? [] : []), ...MENU[k].map(q => ({ n: q.n, s: `+${q.en} d’énergie`, price: q.p, pic: q.c, act: async () => { const no = full(); if (no && bag.a.length >= 12) { tip('Ton sac est plein', 2500); return false; } if (!await pay(q.p, q.n)) return false; const o = { n: q.n, t: q.t, c: q.c, e: round(q.en * 1.2), en: q.en }; if (no) { bag.put(o); tip(`${q.n} : dans ton sac, pour plus tard`, 3000); } else bag.take(o); return true; } }))]); }
+  let shop = null, k = 0; city.fleet.near.push(() => shop && !me.car && !me.ride ? [`${isShop(shop.n) ? 'Acheter' : 'Commander'} : ${shop.n}`.slice(0, 34), () => order(shop), 'achat'] : null);
   function paint() { const e = round(now()); if (e === shown) return; shown = e; pill.style.setProperty('--en', `${e}%`); pill.style.setProperty('--enc', e < 9 ? '#ff5a43' : e < 26 ? '#ff9f2e' : '#ffd23f'); pill.setAttribute('aria-label', `Ton argent. Énergie : ${e} sur ${FULL}`); }
   city.hooks.push(dt => {
     dt = min(dt, .1); if (!V()) return; const f = city.play.fight; let u = dt * .028; if (!me.car && !me.ride && !city.room && me.sp > 5.2) u += dt * .3; if (me.jy > 0 && !jumped && !me.car) u += .3; jumped = me.jy > 0; if (f.act && f.act !== act) u += .5; act = f.act; spent += u; const e = now(); if (spent > energy(V())) spent = energy(V());

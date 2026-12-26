@@ -43,12 +43,12 @@ Déplacer une porte ou en ajouter une : la liste `WISH` de `tools/lieux.cjs`, pu
 - **Une information, une place, et seulement si elle sert maintenant.** Haut gauche : téléphone et objectif. Haut droite : carte, vie, énergie, argent quand il bouge. Bas milieu : ce qu'on peut faire ici (`#ctx`, et `#ctx2` s'il y a deux choix). Coins du bas : les pouces. Tout le reste est dans le téléphone. Logique dans `public/ath.js`, style dans `public/ath.css`, chargé en dernier.
 - **Ajouter une action proche** : `city.fleet.near.push(() => [texte, action, genre])`. Genre `'achat'` pour manger ou boire (jamais en danger, toujours après une porte), `'bavard'` pour parler (jamais en danger), rien sinon.
 - **On entre vraiment.** Un nouvel intérieur est une `Room` (`public/interieur.js`) : mêmes pouces, même corps, mêmes murs qu'ailleurs.
-- **Un seul corps.** Les persos viennent de `public/corps.js`, réglés par `public/look.js`. La foule et les clients des salles gardent la version légère de `public/people.js`, sur le même squelette.
+- **Un seul corps, en bande dessinée.** Aplats, trois tons, trait noir. Toutes les pièces (têtes, coupes, barbes, 10 hauts, 6 bas, 5 chaussures, passants) sont sculptées par `tools/persos.py` dans `public/persos-bd.bin`, puis assemblées par `public/bd.js` selon `public/look.js`. Une nouvelle coupe ou un nouveau vêtement s'ajoute dans `tools/persos.py`, jamais à la main dans le jeu. La foule (`public/people.js`) et les salles utilisent la version légère, sur le même squelette.
 - **Le poids ne monte pas.** Ce qui est loin n'est pas dessiné, et la vie suit le joueur.
 - **Rien de décisif côté page.** Les règles sont dans `public/rules.js`, exécutées par le serveur. Une seule bourse, en dollars du jeu (`public/money.js`).
 - **Une table se joue assis.** Un nouveau jeu est une fonction de `public/rules.js` et une vue ouverte par `city.tables.open`, la même partout en ville.
 
-Tests : `node tests/ath.cjs` (écran : rien ne se chevauche sur cinq tailles, clavier, manette), `node tests/lieux.cjs` (solo, de la porte au tapis vert), `node tests/inside.cjs` et `node tests/fuel.cjs` (intérieurs, essence), `node tests/drive.cjs` (adhérence), `node tests/race.cjs` (courses), `node tests/four.cjs` (deuxième téléphone et four), `node tests/police.cjs` (police), `node tests/flics.cjs http://localhost:8790` (police commune, tir au volant), `node tests/talal.cjs` (Talal), `node tests/boulots.cjs` (Uber, missions, halls), `node tests/boutique.cjs` (boutiques, voitures), `node tests/ombre.cjs` (prêteur, atelier), `node tests/energie.cjs` (énergie), `node tests/vie.cjs` et `node tests/loyer.mjs` (loyers, boulots, visa), `node tests/roues.cjs` (location et vol), `node tests/drogue.cjs` (marché noir), `node tests/clope.cjs` (la clope qu’on te réclame), `node tests/shots.cjs` (balles), `node tests/trade.cjs` (armurerie, revente, colis), `node tests/table21.mjs` (blackjack partagé), `node tests/fight.cjs` (bagarre), `node tests/silence.mjs` (connexions mortes), `npm test` (à plusieurs), `node tests/build.mjs`.
+Tests : `node tests/pace.mjs` (qualité automatique), `node tests/ath.cjs` (écran : rien ne se chevauche sur cinq tailles, clavier, manette), `node tests/lieux.cjs` (solo, de la porte au tapis vert), `node tests/inside.cjs` et `node tests/fuel.cjs` (intérieurs, essence), `node tests/drive.cjs` (adhérence), `node tests/race.cjs` (courses), `node tests/four.cjs` (deuxième téléphone et four), `node tests/police.cjs` (police), `node tests/flics.cjs http://localhost:8790` (police commune, tir au volant), `node tests/talal.cjs` (Talal), `node tests/boulots.cjs` (Uber, missions, halls), `node tests/boutique.cjs` (boutiques, voitures), `node tests/ombre.cjs` (prêteur, atelier), `node tests/energie.cjs` (énergie), `node tests/vie.cjs` et `node tests/loyer.mjs` (loyers, boulots, visa), `node tests/roues.cjs` (location et vol), `node tests/drogue.cjs` (marché noir), `node tests/clope.cjs` (la clope qu’on te réclame), `node tests/shots.cjs` (balles), `node tests/trade.cjs` (armurerie, revente, colis), `node tests/table21.mjs` (blackjack partagé), `node tests/fight.cjs` (bagarre), `node tests/silence.mjs` (connexions mortes), `npm test` (à plusieurs), `node tests/build.mjs`.
 
 ## Fichiers
 
@@ -59,7 +59,8 @@ Tests : `node tests/ath.cjs` (écran : rien ne se chevauche sur cinq tailles, cl
 | `public/car-*.bin` | Modèles allégés par `tools/cars.mjs`, auteurs dans `public/credits.html` |
 | `public/felix.js` | Felix Street refaite à la main |
 | `public/landmarks.js` | Riparian Plaza, ponts, chantier du Waterfront |
-| `public/corps.js`, `public/look.js`, `public/hero.js` | Corps, visage et vêtements, apparence, animation et caméras cinéma |
+| `public/bd.js`, `public/look.js`, `public/hero.js` | Corps en BD et ses matières, apparence, animation et caméras cinéma |
+| `tools/persos.py` | Sculpte tous les persos (`pip install numpy scikit-image fast-simplification`) |
 | `public/berlines.js` | A 45, Série 4, X3 et les voitures de la circulation |
 | `public/interieur.js`, `public/cercle.js`, `public/planque.js` | Marcher à l'intérieur, cercles de jeu, planques et miroir |
 | `public/lieux.js`, `tools/lieux.cjs` | Les portes en ville |
@@ -68,6 +69,7 @@ Tests : `node tests/ath.cjs` (écran : rien ne se chevauche sur cinq tailles, cl
 | `public/ombre.js`, `public/combines.js` | Prêteur et fausses fiches de paie : règles (partagées avec le serveur) et écrans |
 | `public/energie.js` | Énergie : ce qui fatigue, la jauge, commander à manger devant les vrais restos et cafés (montants dans `vie.js`) |
 | `public/minimap.js` | La carte : minicarte et grande carte du téléphone, icônes des lieux |
+| `public/telephone.js`, `public/lignes.js` | Téléphones et numéros : jusqu’à quatre par joueur, cartes SIM dans les EzyMart, 7-Eleven, hostels et chez Mickey, contacts, messages entre joueurs. Règles (partagées avec le serveur) et écrans. Tests : `node tests/telephone.mjs [adresse]`, `node tests/telephone.cjs` |
 | `public/four.js`, `public/reseau.js` | Deuxième téléphone, clients réguliers, four avec vendeurs et guetteurs. Règles et écrans |
 | `public/drogue.js`, `public/marche.js` | Marché noir : grossiste qui change de coin, revente aux passants, amendes. Règles et écrans |
 | `public/roues.js`, `public/volant.js` | Location de véhicules, vol de voitures, casse. Une clé comme `lveloc3` ou `vx3c1` dit : loué ou volé, modèle, couleur |
@@ -88,6 +90,7 @@ Tests : `node tests/ath.cjs` (écran : rien ne se chevauche sur cinq tailles, cl
 | `public/fuel.js` | Essence : réservoir par voiture, jauge, deux stations inventées |
 | `public/world.json` | Emplacements du loot, des ibis et des lieux, fabriqués par `node tools/world.cjs` |
 | `server/index.js` | Monde partagé : WebSocket et sauvegarde (Durable Object) |
+| `public/pace.js` | Qualité automatique : netteté et effets selon l'appareil. Reconnaît un téléphone bloqué à 30 images/s (économie d'énergie) et garde alors toute la qualité |
 | `public/kit.js` | Matières, façades, lumière |
 | `public/city.json` | Rues, bâtiments et lieux de la zone |
 | `public/relief.json` | Relief du sol, grille de 5 m |

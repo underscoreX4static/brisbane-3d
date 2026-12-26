@@ -4,6 +4,7 @@ import world from '../public/world.json';
 import { RICH, START, play, pockets } from '../public/rules.js';
 import { HOSPITAL, dopeFine, around, bill, collect, deal, fine, gain, hasMoney, inHall, inPocket, inParcel, openAccount, pieces, spend, strip } from '../public/trade.js';
 import { begin, close, live, pass, rest, usable } from '../public/vie.js';
+import { KEYS, clean, file, number, settle, tels, works } from '../public/telephone.js';
 import { allowed, parse, wheels } from '../public/roues.js';
 import { shade } from '../public/ombre.js';
 import { caught, net, run } from '../public/four.js';
@@ -11,7 +12,7 @@ import { dope } from '../public/drogue.js';
 import courses from '../public/courses.json';
 import { work } from '../public/travail.js';
 import { race } from '../public/epreuves.js';
-import { PERSOS, has, owns, till } from '../public/persos.js';
+import { PERSOS, has, owns, restyle, till } from '../public/persos.js';
 import { Table21, tableAt } from '../public/table21.js';
 import { shop, wear } from '../public/mode.js';
 import { v as VERSION } from '../dist/version.json';
@@ -52,6 +53,7 @@ export class World extends DurableObject {
     this.sql.exec('CREATE TABLE IF NOT EXISTS loot (id TEXT PRIMARY KEY, x REAL, y REAL, z REAL, n INTEGER, sac TEXT, until INTEGER)');      // cash and goods lying in the street
     this.sql.exec('CREATE TABLE IF NOT EXISTS gangs (id TEXT PRIMARY KEY, name TEXT UNIQUE, data TEXT)');      // data: { c: colour, boss, m: [player ids] }
     this.sql.exec('CREATE TABLE IF NOT EXISTS taken (id TEXT PRIMARY KEY, until INTEGER)');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS lignes (num TEXT PRIMARY KEY, id TEXT)');      // which player a phone number belongs to
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
     for (const ws of ctx.getWebSockets()) { const a = ws.deserializeAttachment(), kept = a && this.load(a.id); if (kept) this.live.set(a.id, { ws, id: a.id, p: a.p, st: a.st, r: a.r, tab: null, at: 0, seen: Date.now(), ...kept }); }
     // only an idle table goes to sleep with the world: whoever sat there finds the same seat again
@@ -83,7 +85,7 @@ export class World extends DurableObject {
   mine(o) {
     const d = o.data, guest = [];
     for (const k of d.keys) if (k.startsWith('h:')) { const [, owner, hid] = k.split(':'), q = this.live.get(owner) ?? this.load(owner), h = q?.data.hide.find(h => h.id === hid); if (h) guest.push({ ...h, of: q.name }); }
-    return { t: 'me', name: o.name, role: d.role, who: d.who ?? null, look: d.look, hide: d.hide, guest, keys: d.keys.filter(k => !k.startsWith('h:')), inv: d.inv, ibis: d.ibis, lent: d.lent ?? {}, loan: d.loan ?? null, gang: (g => g && { id: g.id, n: g.n, c: g.c, boss: g.boss, m: g.m.map(i => ({ id: i, n: (this.live.get(i) ?? this.load(i))?.name ?? '?', on: this.live.has(i) })) })(this.band(d.gang)) };
+    return { t: 'me', name: o.name, role: d.role, who: d.who ?? null, look: d.look, hide: d.hide, guest, keys: d.keys.filter(k => !k.startsWith('h:')), inv: d.inv, sms: d.sms ?? [], ibis: d.ibis, lent: d.lent ?? {}, loan: d.loan ?? null, gang: (g => g && { id: g.id, n: g.n, c: g.c, boss: g.boss, m: g.m.map(i => ({ id: i, n: (this.live.get(i) ?? this.load(i))?.name ?? '?', on: this.live.has(i) })) })(this.band(d.gang)) };
   }
   async fetch() {
     const [client, server] = Object.values(new WebSocketPair()); this.ctx.acceptWebSocket(server); return new Response(null, { status: 101, webSocket: client });
@@ -111,10 +113,11 @@ export class World extends DurableObject {
     // arrested: a fine and the stolen goods; searched: only the goods
     if (m.t === 'flics') { if (now - (o.held ?? 0) < 3000 || !['bust', 'search'].includes(m.do)) return this.send(ws, { t: 'cash', r: m.r, ok: false, m: this.money(o) }); o.held = now; const k = pieces(o.data.inv.sac), n = m.do === 'bust' ? bill(o.data.inv, fine(m.level, m.calm === true) + dopeFine(o.data.inv.sac)) : bill(o.data.inv, dopeFine(o.data.inv.sac)); o.data.inv.sac = {}; if (m.do === 'bust') { o.data.inv.vol = null; caught(o.data.inv); } this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: true, n, k, m: this.money(o), inv: o.data.inv }); }
     // rent, bills, bed, jobs, farm, visa: vie.js knows the rules
-    if (m.t === 'vie') { const at = o.p && [o.p[0], o.p[2]], r = live(o.data.inv, o.data.who, m, close(world.places, at), world.places, at, now); if (r.ok && (m.do !== 'tick' || r.keep)) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
+    if (m.t === 'vie') { const at = o.p && [o.p[0], o.p[2]], r = live(o.data.inv, o.data.who, m, close(world.places, at), world.places, at, now); if (r.ok && KEYS.has(m.do)) this.lines(o); if (r.ok && (m.do !== 'tick' || r.keep)) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'rezo') { const at = o.p && !o.p[5] ? [o.p[0], o.p[2]] : null, L = close(world.places, at), r = net(o.data.inv, m, at, L.map(p => p.id), L.map(p => p.k), now); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'dope') { const r = dope(o.data.inv, m, o.p && !o.p[5] ? [o.p[0], o.p[2]] : null, now); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'roues') { const r = wheels(o.data.inv, m, around(world.places, o.p && [o.p[0], o.p[2]]), now); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
+    if (m.t === 'tel') { const r = this.phone(o, m, now); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'gang') return this.gang(o, m, now);
     if (m.t === 'course') { const r = race(o.data, m, now, courses.find(c => c.id === m.id)?.len); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'shop') { const at = o.p && [o.p[0], o.p[2]], r = shop(o.data.inv, o.data.who, m, close(world.places, at)); if (r.ok) { this.save(o); if (m.do === 'auto' || m.do === 'reprise') this.tellMine(o); } return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
@@ -138,7 +141,7 @@ export class World extends DurableObject {
     if (m.t === 'lend') return this.lend(o, m);
     if (m.t === 'deny') { const q = this.live.get(m.to); if (q?.data.asked?.of === id) { q.data.asked = null; this.save(q); this.send(q.ws, { t: 'deny', by: o.name }); } return; }
     if (m.t === 'back') return this.back(o, m.car);
-    if (m.t === 'forget') { this.rise(o); if (o.data.gang) this.quit(o); if (o.data.loan) this.back(o, o.data.loan.car); for (const k of Object.keys(o.data.lent ?? {})) this.back(o, k); this.sql.exec('DELETE FROM players WHERE id = ?', id); this.live.delete(id); this.all({ t: 'out', i: id }); return ws.close(4003, 'effacé'); }
+    if (m.t === 'forget') { this.rise(o); if (o.data.gang) this.quit(o); if (o.data.loan) this.back(o, o.data.loan.car); for (const k of Object.keys(o.data.lent ?? {})) this.back(o, k); this.sql.exec('DELETE FROM players WHERE id = ?', id); this.sql.exec('DELETE FROM lignes WHERE id = ?', id); this.live.delete(id); this.all({ t: 'out', i: id }); return ws.close(4003, 'effacé'); }
   }
   // time spent in town: the bills come every seventh day of it
   age(o, now) { const r = pass(o.data.inv, o.data.who, world.places, now - (o.aged ?? now)), at = o.p && [o.p[0], o.p[2]], ev = run(o.data.inv, at, world.places, now - (o.aged ?? now), now); o.aged = now; if (ev) { this.save(o); this.tellMine(o); this.send(o.ws, { t: 'rezo', ev }); } if (r) { this.save(o); this.send(o.ws, { t: 'facture', ...r }); this.tellMine(o); } }
@@ -159,9 +162,25 @@ export class World extends DurableObject {
     if (old) { this.rise(old); this.live.delete(row.id); this.save(old); old.ws.close(4001, 'ouvert ailleurs'); }
     { const d = this.load(row.id); if (d.data.stake && !this.tableOf(row.id)) { d.data.inv.jetons = Math.min(RICH, (d.data.inv.jetons ?? 0) + d.data.stake); d.data.stake = 0; this.sql.exec('UPDATE players SET data = ? WHERE id = ?', JSON.stringify(d.data), row.id); } }      // the world stopped in the middle of a hand: the bets come back
     const o = { ws, id: row.id, p: null, st: null, at: 0, seen: Date.now(), ...this.load(row.id) }; o.p = o.data.pos ? [...o.data.pos, 0, '', 0, 0] : null; this.note(o); this.live.set(o.id, o); if (await this.ctx.storage.getAlarm() === null) await this.ctx.storage.setAlarm(Date.now() + Math.min(60e3, +(this.env.SILENT ?? SILENT) / 2));
-    const now = Date.now(); this.sql.exec('DELETE FROM taken WHERE until < ?', now); this.sql.exec('DELETE FROM loot WHERE until < ?', now); const saved = openAccount(o.data.inv), born = begin(o.data.inv); if (saved !== false || born) this.save(o);
+    const now = Date.now(); this.sql.exec('DELETE FROM taken WHERE until < ?', now); this.sql.exec('DELETE FROM loot WHERE until < ?', now); const saved = openAccount(o.data.inv), born = begin(o.data.inv), styled = restyle(o.data), kept = settle(o.data.inv), given = this.lines(o); if (saved !== false || born || styled || kept || given) this.save(o);
     this.send(ws, { t: 'welcome', v: VERSION, id: o.id, token, pos: o.data.pos, players: [...this.live.values()].filter(q => q !== o).map(q => this.card(q)), taken: this.sql.exec('SELECT id, until FROM taken').toArray().map(r => [r.id, r.until - now]), drops: this.sql.exec('SELECT * FROM loot').toArray().map(r => ({ id: r.id, p: [r.x, r.y, r.z], n: r.n, k: pieces(JSON.parse(r.sac)) })), saved: saved || undefined });
     this.send(ws, this.mine(o)); this.send(ws, { t: 'cast', c: this.cast(this.env.INVITE) }); this.all({ t: 'in', o: this.card(o) }, o.id);
+  }
+  /* Phone numbers: each SIM card has its own, known to the whole city, and it is free again once the card is thrown away. */
+  lines(o) {
+    const v = o.data.inv.vie, given = number(v, n => this.sql.exec('SELECT id FROM lignes WHERE num = ?', n).toArray().length > 0), L = tels(v).filter(t => t.sim).map(t => t.num), was = this.sql.exec('SELECT num FROM lignes WHERE id = ?', o.id).toArray().map(r => r.num);
+    for (const n of was) if (!L.includes(n)) this.sql.exec('DELETE FROM lignes WHERE num = ?', n); for (const n of L) if (!was.includes(n)) this.sql.exec('INSERT OR REPLACE INTO lignes VALUES (?, ?)', n, o.id); return given;
+  }
+  // texting, ringing, giving one's number. Whoever receives something sees the number, and the name only if it is in their contacts
+  phone(o, m, now) {
+    const no = why => ({ why }), v = o.data.inv.vie, i = m.i ?? 1, t = v && tels(v).find(t => t.i === i);
+    if (m.do === 'lu') { for (const e of o.data.sms ?? []) if (e.o === m.to && e.i === i) delete e.neuf; this.save(o); return { ok: true }; }
+    if (!t || !works(v, i)) return no('ligne'); if (now - (o.dialed ?? 0) < 800) return no('slow'); o.dialed = now;
+    if (m.do === 'donner') { const q = this.live.get(m.to), w = q?.data.inv.vie; if (!w || q === o) return no('away'); w.rep ??= {}; if (!w.rep[t.num]) { if (Object.keys(w.rep).length >= 40) return no('plein2'); w.rep[t.num] = o.name; this.save(q); this.tellMine(q); } this.send(q.ws, { t: 'num', by: o.name, num: t.num }); return { ok: true }; }
+    const to = clean(m.to); if (!to || tels(v).some(q => q.num === to)) return no('num'); const row = this.sql.exec('SELECT id FROM lignes WHERE num = ?', to).toArray()[0], q = row && this.person(row.id), w = q?.data.inv.vie, l = w && tels(w).find(q => q.num === to); if (!l || !works(w, l.i)) return no('perdu');
+    if (m.do === 'sms') { const x = text(m.x, 160); if (!x) return no('vide'); const sms = file(o.data, { o: to, i, x, at: now, out: 1 }), e = file(q.data, { o: t.num, i: l.i, x, at: now, neuf: 1 }); this.save(o); this.save(q); if (q.ws) this.send(q.ws, { t: 'sms', e }); return { ok: true, sms, on: !!q.ws }; }
+    if (m.do === 'appel') { if (!q.ws) return no('away'); if (q.st?.busy) return no('busy'); if (now - (o.called ?? 0) < 4000) return no('slow'); o.called = now; this.send(q.ws, { t: 'call', i: o.id, name: w.rep?.[t.num] ?? t.num.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3') }); return { ok: true }; }
+    return no('none');
   }
   // who is playing a character right now
   holder(who) { for (const o of this.live.values()) if (o.data.who === who) return o.id; return null; }

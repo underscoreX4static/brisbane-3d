@@ -15,14 +15,14 @@ export async function loadPeople(url = 'persos-bd.bin') {
 }
 
 /* ---------- which parts, which colours ---------- */
-const HAIR = ['c.rase', 'c.court', 'c.degrade', 'c.meche', 'c.boucle', 'c.long', null], BEARD = [null, 'b.trois', 'b.courte', 'b.pleine', 'b.bouc', 'b.moustache'];
+const HAIR = ['c.rase', 'c.court', 'c.degrade', 'c.meche', 'c.boucle', 'c.long', null, 'c.chignon'], BEARD = [null, 'b.trois', 'b.courte', 'b.pleine', 'b.bouc', 'b.moustache', 'b.boucmou'];
 const tint = (a, b, k) => a.clone().lerp(b, k), WHITE = col('#fff');
 // a look of look.js, or the short description used for those who fill the town ({ jacket, jean, hair, skin, fem, long, bag, skirt, short, shorts, hat })
 function choose(o) {
   const full = !!o.peau, L = fullLook(full ? o : { jacket: o.jacket ?? '#2b3440', jean: o.jean ?? '#414956', hair: o.hair ?? '#2a1f18', peau: o.skin || SKINS[1], shoe: o.shoe ?? '#d8d4ca' }), f = o.fem ? 'f:' : 'h:', l = [];
   if (o.fem) { l.push('tete', 'oeil', 'cils', 'bouche', 'sourcil', 'mains', o.short ? 'h.tee' : 'h.pull', o.skirt ? 'p.jupe' : o.shorts ? 'p.short' : 'p.pant', 's.f', o.curls ? 'c.boucle' : o.long ? 'c.long' : o.bun || o.hat ? 'c.chignon' : 'c.carre'); if (o.short) l.push('bras'); if (o.skirt || o.shorts) l.push('jambes'); }
   else {
-    const top = full ? L.haut : o.short ? 1 : 3, bas = full ? L.bas : o.shorts ? 2 : 3, cap = full && (L.acc === 3 || L.acc === 4), hair = cap ? L.coupe === 5 ? 'c.long' : L.coupe === 6 ? null : 'c.sous' : full ? HAIR[L.coupe] : o.curls ? 'c.boucle' : o.long ? 'c.long' : o.hat ? 'c.sous' : 'c.court';
+    const top = full ? L.haut : o.short ? 1 : 3, bas = full ? L.bas : o.shorts ? 2 : 3, cap = full && (L.acc === 3 || L.acc === 4), hair = cap ? L.coupe === 5 ? 'c.long' : L.coupe === 7 ? 'c.chignon' : L.coupe === 6 ? null : 'c.sous' : full ? HAIR[L.coupe] : o.curls ? 'c.boucle' : o.long ? 'c.long' : o.hat ? 'c.sous' : 'c.court';
     l.push('tete', 'oeil', 'cils', 'bouche', 'sourcil', 'mains', 'h.' + top, 'p.' + bas, 's.' + (full ? L.pieds : 0)); if (hair) l.push(hair); const b = full ? BEARD[L.barbe] : o.beard ? 'b.courte' : null; if (b) l.push(b); if (top === 1 || top === 8) l.push('bras'); if (bas === 2) l.push('jambes'); if (bas === 0 || bas === 3) l.push('ceinture');
     if (cap) l.push('casquette'); if (full) { if (L.acc === 1) l.push('lunettes'); if (L.acc === 2 || L.acc === 4) l.push('soleil'); if (L.acc === 5) l.push('chaine'); }
   }
