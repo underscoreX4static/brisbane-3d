@@ -43,6 +43,9 @@ export function facadeAt(f, u, y) {
 }
 export const matKind = m => m.transparent || (m.roughness ?? 1) < .12 && !m.clearcoat ? 'glass' : (m.metalness ?? 0) > .3 || m.clearcoat ? 'metal' : 'stone';
 
+// the stain that spreads under somebody shot dead
+let stain; export function pool() { stain ??= patch(lam({ map: draw(128, x => { x.fillStyle = 'rgba(78,8,10,.92)'; blob(x, .78, .10, 22); x.fill(); x.fillStyle = 'rgba(48,4,6,.75)'; blob(x, .56, .12, 18); x.fill(); }), vertexColors: false, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -20 }), { key: 'hole' }); const o = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-PI / 2), stain); o.renderOrder = 5; return o; }
+
 export class Impacts {
   constructor(scene) {
     this.scene = scene; this.sets = {}; this.bits = []; this.dust = []; const M = this.M = new THREE.Matrix4(); this.q = new THREE.Quaternion(); this.v = new V3(); this.s = new V3();
@@ -64,7 +67,8 @@ export class Impacts {
   bit(b) { if (this.bits.length > 148) this.bits.shift(); this.bits.push(b); }
   burst(k, p, n, d) {                                                         // d: way of the bullet
     const out = d.clone().addScaledVector(n, -2 * d.dot(n)), at = (s, w) => n.clone().multiplyScalar(R(.4, 1) * s).addScaledVector(out, R(.1, .7) * s).add(new V3(R(-w, w), R(-w, w), R(-w, w))), puff = (c, size, life, v, a) => { const o = this.puffs.find(o => !o.visible); if (!o) return; o.visible = true; o.position.copy(p).addScaledVector(n, .06); o.material.color.set(c).multiplyScalar(1 - .75 * U.uNight.value); o.material.rotation = R(0, 6); this.dust.push({ o, t: 0, life, size, a, v: n.clone().multiplyScalar(v).add(new V3(R(-.2, .2), R(.05, .35), R(-.2, .2))) }); };
-    if (k === 'metal') { for (let i = 0; i < 18; i++) this.bit({ p: p.clone(), v: at(6, 2.6), t: R(.12, .45), g: 9, w: .007, l: .022, hot: 1 }); puff('#b8b8b8', .22, .35, .5, .35); }
+    if (k === 'flesh') { for (let i = 0; i < 9; i++) this.bit({ p: p.clone(), v: d.clone().multiplyScalar(R(.5, 2.4)).add(new V3(R(-.7, .7), R(-.1, 1), R(-.7, .7))), t: R(.25, .55), g: 9.8, w: R(.006, .016), l: 0, c: col('#6d0f12'), spin: 5 }); puff('#7a2224', .22, .3, .3, .35); }
+    else if (k === 'metal') { for (let i = 0; i < 18; i++) this.bit({ p: p.clone(), v: at(6, 2.6), t: R(.12, .45), g: 9, w: .007, l: .022, hot: 1 }); puff('#b8b8b8', .22, .35, .5, .35); }
     else if (k === 'glass') { for (let i = 0; i < 20; i++) this.bit({ p: p.clone(), v: at(2.2, 1.3), t: R(.5, 1), g: 9.8, w: R(.006, .02), l: 0, c: col(i % 3 ? '#dcecef' : '#8fb0b8'), spin: R(4, 20) }); puff('#e8f2f4', .3, .5, .6, .4); }
     else { const c = { brick: ['#a3573c', '#7d3f2c', '#cf9b82'], stone: ['#cfc8ba', '#a39c8f', '#e8e3d8'], tar: ['#3a3a3a', '#5b5a57', '#8a8883'] }[k] || ['#aaa']; for (let i = 0; i < 14; i++) this.bit({ p: p.clone(), v: at(3, 1.5), t: R(.4, .9), g: 9.8, w: R(.008, .028), l: 0, c: col(c[i % 3]), spin: R(3, 14) }); for (let i = 0; i < 3; i++) puff(k === 'brick' ? '#c39a86' : k === 'tar' ? '#8d8b86' : '#d8d1c4', R(.35, .7), R(.7, 1.2), R(.5, 1.4), .6); if (k !== 'brick') for (let i = 0; i < 4; i++) this.bit({ p: p.clone(), v: at(5, 2), t: R(.08, .2), g: 9, w: .006, l: .02, hot: 1 }); }
   }

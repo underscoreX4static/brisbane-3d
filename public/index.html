@@ -30,7 +30,7 @@ addEventListener('error', e => { if (/^(SCRIPT|LINK)$/.test(e.target?.tagName) &
 <div id="arrows" class="oncar"><button id="left" aria-label="Tourner à gauche"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="right" aria-label="Tourner à droite"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <div id="pedals" class="oncar"><button id="hand">Frein<br>à main</button><button id="brake">Frein</button><button id="gas">Gaz</button></div>
 <p id="score" class="onfoot" aria-live="polite"></p><i id="aim" class="onfoot" aria-hidden="true"></i>
-<div id="tools" class="onfoot"><button id="round">Brésilienne</button><button id="ball" aria-pressed="false">Ballon</button><button id="gun" aria-pressed="false">Pistolet</button></div>
+<div id="tools" class="onfoot"><button id="round">Brésilienne</button><button id="ball" aria-pressed="false">Ballon</button><button id="gun" aria-pressed="false">Armes</button></div>
 <div id="acts" class="onfoot"><button id="jump">Sauter</button><button id="run" aria-pressed="false">Courir</button></div>
 <dialog id="garage" aria-label="Choisir une voiture"><h2>Tu prends laquelle ?</h2><div><button data-car="mx5"><img alt=""><b>Mazda MX-5</b><small>Cabriolet, légère et joueuse</small></button><button data-car="gr"><img alt=""><b>Toyota GR Corolla</b><small>Plus rapide, accroche mieux</small></button><button data-car="moto"><img alt=""><b>Moto</b><small>Penche dans les virages, très rapide</small></button></div><button id="nocar">Rester à pied</button></dialog>
 <dialog id="settings" aria-label="Réglages"><h2>Réglages</h2>

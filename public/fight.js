@@ -3,6 +3,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 import { clamp, project } from './kit.js';
 import { makeHero } from './hero.js';
 import { OPT } from './people.js';
+import { pool } from './impacts.js';
 const { sin, cos, atan2, hypot, min, max, abs, PI, random, ceil, round } = Math, $ = id => document.getElementById(id), el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; }, near = (a, b) => atan2(sin(a - b), cos(a - b));
 // left straight, right straight, hook, kick: how long, when it lands, how much it hurts, how far it pushes
 const BLOWS = [[.34, .13, 11, .25], [.38, .15, 14, .35], [.46, .19, 18, .5], [.62, .27, 26, 1.1]], LIFE = 100, CROWD = 6, LIE = 32, hex = c => '#' + c.getHexString();
@@ -16,6 +17,9 @@ export function strike(b, k, u, guard = 0) {
 const lie = (b, k) => { b.rotation.order = 'YXZ'; b.rotation.x = -PI / 2 * k; for (const s of [-1, 1]) { const j = b.J[s]; j.sh.rotation.set(-.15, 0, s * 1.0 * k); j.el.rotation.set(-.35, 0, 0); j.hp.rotation.set(-.10 * k * (s > 0 ? 3 : 1), 0, s * .16 * k); j.kn.rotation.x = .25 * k * (s > 0 ? 2.4 : 1); } };
 const reel = (b, k) => { b.hips && (b.hips.rotation.x -= .20 * k); for (const s of [-1, 1]) b.J[s].hp.rotation.x += .20 * k; b.J[1].sh.rotation.x -= .5 * k; b.J[-1].sh.rotation.x -= .4 * k; };
 
+// what one bullet takes from a whole life: three in the chest, six in the legs, one in the head
+export const WOUND = { head: 1, body: .36, leg: .18 };
+
 export class Fight {
   constructor(play) {
     this.play = play; this.w = play.w; this.life = LIFE; this.t = 0; this.calm = 9; this.L = []; this.act = null; this.combo = 0; this.guard = 0; this.hurt = 0; this.ko = 0; this.ghosts = new Map(); this.v = new THREE.Vector3();
@@ -26,12 +30,12 @@ export class Fight {
   get net() { return this.play.net; }
   /* ---------- people ---------- */
   // a passer-by steps out of the crowd; brave ones hit back
-  engage(o, brave = random() < .5) {
-    const had = this.L.find(n => n.o === o); if (had) return had; if (this.L.length >= CROWD) { const i = this.L.findIndex(n => n.st === 'flee' || n.st === 'down' && n.robbed); if (i < 0) return null; this.free(this.L[i]); }
+  engage(o, brave = random() < .5, must) {
+    const had = this.L.find(n => n.o === o); if (had) return had; if (this.L.length >= CROWD) { const i = this.L.findIndex(n => n.st === 'flee' || n.st === 'down' && n.robbed); if (i < 0 && !must) return null; this.free(this.L[i < 0 ? max(0, this.L.findIndex(n => n.st === 'down')) : i]); }
     const q = o.look, body = makeHero({ jacket: hex(q.top), jean: hex(q.bot), hair: hex(q.hair), skin: hex(q.skin), fem: q.fem, long: q.f & OPT.long, bag: q.f & OPT.bag, skirt: q.f & OPT.skirt, short: q.f & OPT.short, shorts: q.f & 16 }); body.scale.setScalar(q.size);
     const n = { o, i: this.w.peds.a.indexOf(o), b: body, x: o.x, z: o.z, y: this.w.floor(o.x, o.z, this.w.me.y), h: PI / 2 - o.a, sp: 0, hp: brave ? 70 + random() * 45 : 45 + random() * 25, brave, st: 'fight', cool: .5 + random() * .5, act: null, hit: 0, t: 0, push: [0, 0], tag: el('span', { hidden: true }, el('i', {}, el('b'))) }; n.max = n.hp; o.busy = true; if (o.calm) { o.v = o.calm; o.fear = 0; } this.w.scene.add(body); this.tags.append(n.tag); this.L.push(n); return n;
   }
-  free(n) { const i = this.L.indexOf(n); if (i >= 0) this.L.splice(i, 1); n.b.removeFromParent(); n.b.free?.(); n.b.traverse(o => { if (o.isSkinnedMesh) { o.geometry.dispose(); o.skeleton.dispose(); } }); n.tag.remove(); n.o.busy = false; n.o.x = n.x; n.o.z = n.z; }
+  free(n) { const i = this.L.indexOf(n); if (i >= 0) this.L.splice(i, 1); n.b.removeFromParent(); n.b.free?.(); n.b.traverse(o => { if (o.isSkinnedMesh) { o.geometry.dispose(); o.skeleton.dispose(); } }); n.tag.remove(); n.stain?.removeFromParent(); n.stain?.geometry.dispose(); n.o.busy = false; n.o.x = n.x; n.o.z = n.z; if (n.dead) this.w.away(n.o); }
   open(x, z) { const w = this.w; if (w.solidAt(x, z) || w.wet(x, z)) return false; for (const s of w.walls.at(x, z, .5)) if (project(x, z, s.s).d < .34) return false; return true; }
   step(n, dx, dz) { if (this.open(n.x + dx, n.z + dz)) { n.x += dx; n.z += dz; return true; } if (this.open(n.x + dx, n.z)) { n.x += dx; return true; } if (this.open(n.x, n.z + dz)) { n.z += dz; return true; } return false; }
   // the street reacts: most run, now and then somebody steps in
@@ -49,9 +53,14 @@ export class Fight {
     if (best.p) return this.net.send('hit', { to: best.p.id, d: dmg, x: +dir[0].toFixed(2), z: +dir[1].toFixed(2) }); const n = best.ped ? this.engage(best.ped) : best; if (!n) return; if (best.ped || n.hp === n.max) this.alarm(n.x, n.z);
     n.hp -= dmg * (.85 + random() * .3) * (n.st === 'flee' ? 1.2 : 1); n.hit = 1; n.act = null; n.cool = max(n.cool, .35 + random() * .4); n.push = [dir[0] * push * 5, dir[1] * push * 5]; if (n.st === 'flee' && random() < .3) n.st = 'fight'; if (!n.brave && n.hp > 0) { n.st = 'flee'; n.t = 0; } if (n.brave && n.hp < n.max * .22 && random() < .5) { n.st = 'flee'; n.t = 0; } if (n.hp <= 0) { n.hp = 0; n.st = 'down'; n.t = 0; n.h = f + PI; this.play.sound('kick', .8); }
   }
+  // a bullet: who is a passer-by or somebody already out of the crowd
+  shot(who, zone, d, p, hurt = 1) {
+    const n = who.b ? who : this.engage(who, false, true); if (!n || n.dead) return; const l = hypot(d.x, d.z) || 1, x = d.x / l, z = d.z / l; n.shot = true; n.hp -= n.max * WOUND[zone] * (zone === 'head' ? max(.5, min(1, hurt * 2)) : hurt * (.95 + random() * .12)); n.hit = 1; n.act = null; n.push = [x * 1.6, z * 1.6]; if (this.thud !== this.t) { this.thud = this.t; this.play.sound('kick', .35 / (1 + hypot(n.x - this.w.me.x, n.z - this.w.me.z) / 15)); }
+    if (zone === 'leg') n.limp = 1; else n.held = 1; if (n.hp <= n.max * .001) { n.hp = 0; n.dead = true; if (n.st !== 'down') { n.st = 'down'; n.t = 0; n.h = atan2(-x, -z); } } else if (n.st !== 'down') { n.st = 'flee'; n.brave = false; n.t = 0; } this.play.mark(n.dead);
+  }
   /* ---------- taking ---------- */
-  take(dmg, dir) {
-    if (this.ko || this.w.me.car || window.city?.room) return; const k = this.guard > .6 ? .15 : 1; this.life = max(0, this.life - dmg * k); this.calm = 0; this.hurt = k; this.shove = [dir[0] * 2.2 * k, dir[1] * 2.2 * k]; this.play.sound('kick', .55 * k + .15); if (k === 1) { this.act = null; this.flash.classList.remove('on'); void this.flash.offsetWidth; this.flash.classList.add('on'); this.w.look((random() - .5) * 14, (random() - .5) * 9); if (this.play.mode !== 'fist') this.play.set('fist'); }
+  take(dmg, dir, bullet) {
+    if (this.ko || this.w.me.car || window.city?.room) return; const k = !bullet && this.guard > .6 ? .15 : 1; this.life = max(0, this.life - dmg * k); this.calm = 0; this.hurt = k; this.shove = [dir[0] * 2.2 * k, dir[1] * 2.2 * k]; this.play.sound('kick', .55 * k + .15); if (k === 1) { this.act = null; this.flash.classList.remove('on'); void this.flash.offsetWidth; this.flash.classList.add('on'); this.w.look((random() - .5) * 14, (random() - .5) * 9); if (!bullet && this.play.mode !== 'fist') this.play.set('fist'); }
     if (!this.life) { this.ko = .001; this.fallen = atan2(-dir[0], -dir[1]); this.act = null; this.net?.send('act', { a: 'ko' }); this.play.sound('kick', .9); }
   }
   async wake() { const c = window.city, r = await c?.online?.call?.({ t: 'ko' }); c?.online?.home?.(); for (const n of [...this.L]) this.free(n); this.life = LIFE; this.ko = 0; this.calm = 9; this.black.hidden = true; this.play.set(null); this.net?.send('act', { a: 'up' }); this.w.tip(r?.n ? `Tu te réveilles devant chez toi. On t’a fait les poches : −${r.n} $` : 'Tu te réveilles devant chez toi, un peu sonné.', 6000); }
@@ -62,7 +71,7 @@ export class Fight {
 
   /* ---------- friends ---------- */
   listen() {
-    const n = this.net; if (!n?.on || this.hears === n) return; this.hears = n; n.on('hit', d => { if (d?.to === n.id && d.d > 0 && !n.phone()?.me.busy) this.take(min(30, d.d), [clamp(+d.x || 0, -1, 1), clamp(+d.z || 0, -1, 1)]); });
+    const n = this.net; if (!n?.on || this.hears === n) return; this.hears = n; n.on('hit', d => { if (d?.to === n.id && d.d > 0 && !n.phone()?.me.busy) this.take(min(d.g ? 100 : 30, d.d), [clamp(+d.x || 0, -1, 1), clamp(+d.z || 0, -1, 1)], !!d.g); });
     n.on('act', (d, p) => { if (!d) return; if (d.a === 'ko') { p.down = .001; } else if (d.a === 'up') { p.down = 0; p.body.rotation.x = 0; } else if (BLOWS[d.a]) p.blow = { k: d.a, u: 0 }; if (Array.isArray(d.n)) this.mirror(p, d.n); });
     window.city.fleet?.near.unshift(() => { const q = this.prey(); return q && ['Lui faire les poches', () => this.rob(q)]; });
   }
@@ -84,19 +93,20 @@ export class Fight {
     if (this.L.length && this.net?.players?.size && this.t - (this.sent ?? 0) > .2) { this.sent = this.t; const r = v => +v.toFixed(2); this.net.send('act', { n: this.L.map(n => [n.i, r(n.x), r(n.z), r(n.h), n.st === 'down' ? 1 : 0, n.act ? n.act.k : -1]) }); }
     const show = !me.car && !window.city?.room && (fist || this.life < LIFE - .5); this.bar.hidden = !show; if (show) { const b = this.bar.querySelector('b'); b.style.width = `${round(this.life)}%`; this.bar.classList.toggle('low', this.life < 35); }
   }
+  spill(n) { const s = pool(), x = n.x - sin(n.h) * 1.15, z = n.z - cos(n.h) * 1.15; s.position.set(x, this.w.floor(x, z, n.y) + .02, z); s.rotation.y = random() * 6; this.w.scene.add(s); return s; }
   people(dt, cam) {
     const { me } = this.w; for (const n of [...this.L]) {
-      n.t += dt; n.hit = max(0, n.hit - dt * 3.4); const dx = me.x - n.x, dz = me.z - n.z, d = hypot(dx, dz) || .01, a = atan2(dx, dz), ox = n.x, oz = n.z; if (d > 42) { this.free(n); continue; } n.y = this.w.floor(n.x, n.z, n.y + .3);
+      n.t += dt; n.hit = max(0, n.hit - dt * 3.4); const dx = me.x - n.x, dz = me.z - n.z, d = hypot(dx, dz) || .01, a = atan2(dx, dz), ox = n.x, oz = n.z; if (d > (n.shot ? 190 : 42)) { this.free(n); continue; } n.y = this.w.floor(n.x, n.z, n.y + .3);
       if (n.push[0] || n.push[1]) { this.step(n, n.push[0] * dt, n.push[1] * dt); const k = max(0, 1 - dt * 7); n.push = [n.push[0] * k, n.push[1] * k]; if (hypot(...n.push) < .1) n.push = [0, 0]; }
       if (n.st === 'fight') {
         n.h += near(a, n.h) * min(1, dt * 9); if (this.ko || me.car && d > 4 || d > 22) { n.st = 'flee'; n.t = 0; }
         else if (!n.act && n.hit < .3) { if (d > 1.35) { const v = d > 4 ? 3.6 : 2.0, k = min(v * dt, d - 1.2); if (!this.step(n, dx / d * k, dz / d * k)) this.step(n, dz / d * k * n.side_ || 0, -dx / d * k * (n.side_ ??= random() < .5 ? 1 : -1)); } else { if (d < .85) this.step(n, -dx / d * dt, -dz / d * dt); if ((n.cool -= dt) < 0) { n.act = { k: random() < .75 ? floor2() : 3, u: 0, wait: .30 + random() * .18, done: false }; } } }
         if (n.act) { if (n.act.wait > 0) n.act.wait -= dt; else { const B = BLOWS[n.act.k]; n.act.u += dt / B[0]; if (!n.act.done && n.act.u * B[0] >= B[1]) { n.act.done = true; if (d < 1.75) this.take(B[2] * .62, [dx / d, dz / d]); } if (n.act.u >= 1) { n.act = null; n.cool = .55 + random() * 1.0; } } }
-      } else if (n.st === 'flee') { const s = n.turn ??= 0, h = a + PI + s; n.h += near(h, n.h) * min(1, dt * 8); if (!this.step(n, sin(n.h) * 3.7 * dt, cos(n.h) * 3.7 * dt)) n.turn += (n.turn < 0 ? -1 : 1) * dt * 5; else n.turn *= 1 - dt * .5; }
-      else if (n.st === 'down') { if (n.t > LIE) { n.st = 'up'; n.t = 0; } } else if (n.st === 'up' && n.t > 1) { n.st = 'flee'; n.hp = 20; n.brave = false; n.t = 0; }
+      } else if (n.st === 'flee') { const s = n.turn ??= 0, h = a + PI + s; n.h += near(h, n.h) * min(1, dt * 8); const v = 3.7 * (n.limp ? .34 : n.held ? .55 + .45 * n.hp / n.max : 1); if (!this.step(n, sin(n.h) * v * dt, cos(n.h) * v * dt)) n.turn += (n.turn < 0 ? -1 : 1) * dt * 5; else n.turn *= 1 - dt * .5; }
+      else if (n.dead) { if (n.t > 1.2) { const s = n.stain ??= this.spill(n); s.scale.setScalar(.15 + .95 * (1 - Math.exp(-(n.t - 1.2) / 5))); } if (n.t > 90 && d > 14) { this.free(n); continue; } } else if (n.st === 'down') { if (n.t > LIE) { n.st = 'up'; n.t = 0; } } else if (n.st === 'up' && n.t > 1) { n.st = 'flee'; n.hp = 20; n.brave = false; n.t = 0; }
       // two people never stand in the same place
       if (n.st !== 'down') { if (d < .55) this.step(n, -dx / d * (.55 - d), -dz / d * (.55 - d)); for (const q of this.L) if (q !== n && q.st !== 'down') { const x = n.x - q.x, z = n.z - q.z, l = hypot(x, z) || .01; if (l < .7) this.step(n, x / l * (.7 - l) * .5, z / l * (.7 - l) * .5); } }
-      n.sp += (hypot(n.x - ox, n.z - oz) / (dt || 1) - n.sp) * min(1, dt * 10); const b = n.b, fall = n.st === 'down' ? min(1, n.t * 2.4) : n.st === 'up' ? 1 - min(1, n.t) : 0; b.rotation.set(0, n.h, 0, 'YXZ'); b.position.set(n.x, n.y, n.z); b.pose(dt, n.st === 'down' || n.st === 'up' ? 0 : n.sp, 0, 0, this.t + n.i); if (fall) { lie(b, fall * fall); b.position.y += .11 * fall; } else { if (n.act) strike(b, n.act.k, n.act.wait > 0 ? 0 : n.act.u, .8); else if (n.st === 'fight') strike(b, null, 0, .75); if (n.hit) reel(b, n.hit); } n.o.x = n.x; n.o.z = n.z;
+      n.sp += (hypot(n.x - ox, n.z - oz) / (dt || 1) - n.sp) * min(1, dt * 10); const b = n.b, fall = n.st === 'down' ? min(1, n.t * 2.4) : n.st === 'up' ? 1 - min(1, n.t) : 0; b.rotation.set(0, n.h, 0, 'YXZ'); b.position.set(n.x, n.y, n.z); b.pose(dt, n.st === 'down' || n.st === 'up' ? 0 : n.sp, 0, 0, this.t + n.i); if (fall) { lie(b, fall * fall); b.position.y += .11 * fall; } else { if (n.act) strike(b, n.act.k, n.act.wait > 0 ? 0 : n.act.u, .8); else if (n.st === 'fight') strike(b, null, 0, .75); if (n.hit) reel(b, n.hit); if (n.st === 'flee' && n.limp) { const j = b.J[1]; j.kn.rotation.x *= .25; j.hp.rotation.x *= .45; b.hips && (b.hips.rotation.z += .12, b.hips.rotation.x += .16); } if (n.st === 'flee' && n.held) { const j = b.J[-1]; j.sh.rotation.set(-.55, 0, .35); j.el.rotation.set(-1.75, 0, 0); b.hips && (b.hips.rotation.x += .14); } } n.o.x = n.x; n.o.z = n.z;
       const T = n.tag; this.v.set(n.x, n.y + 2.02, n.z).project(cam); const on = n.st !== 'down' && n.st !== 'up' && this.v.z < 1 && abs(this.v.x) < 1 && abs(this.v.y) < 1 && d < 14; T.hidden = !on; if (on) { T.style.transform = `translate(${((this.v.x + 1) / 2 * innerWidth).toFixed(1)}px,${((1 - this.v.y) / 2 * innerHeight).toFixed(1)}px) translate(-50%,-100%)`; T.querySelector('b').style.width = `${ceil(n.hp / n.max * 100)}%`; }
     }
   }

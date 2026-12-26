@@ -1,0 +1,32 @@
+// The guns: what each one does, what it looks like in the hand, and the menu to pick one. Every barrel lies along +z, the grip is at the origin.
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+import { col, Geo, pbr } from './kit.js';
+const { PI } = Math, el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
+// mag: rounds, gap: seconds between two shots, load: seconds to reload, hurt: times the wound of a pistol, wide: spread, kick: recoil, n: pellets, near: metres before it weakens, zoom: when aiming, long: held with both hands, tip: end of the barrel
+export const ARMS = {
+  pistolet: { n: 'Pistolet', mag: 12, gap: .2, load: 1.1, hurt: 1, wide: .004, kick: 5, near: 45, zoom: 1.4, tip: .16, loud: 'shot' },
+  mitraillette: { n: 'Mitraillette', mag: 30, gap: .075, load: 1.7, hurt: .62, wide: .017, kick: 2.6, near: 35, zoom: 1.5, tip: .34, long: 1, loud: 'smg' },
+  pompe: { n: 'Fusil à pompe', mag: 6, gap: .85, load: 2.4, hurt: .55, wide: .042, kick: 15, near: 11, pellets: 8, zoom: 1.35, tip: .62, long: 1, loud: 'pump' },
+  assaut: { n: 'Fusil d’assaut', mag: 30, gap: .105, load: 1.9, hurt: 1.05, wide: .008, kick: 4, near: 90, zoom: 2, tip: .60, long: 1, loud: 'rifle' },
+  sniper: { n: 'Sniper', mag: 5, gap: 1.35, load: 2.6, hurt: 3.4, wide: .03, kick: 22, near: 400, zoom: 6, scope: 1, tip: .86, long: 1, loud: 'sniper' },
+};
+const D = col('#1c1e21'), K = col('#2b2e33'), W = col('#6b4426'), G = col('#4a4f3c'), tube = (g, r, l, y, z, c, s = 14) => g.add(new THREE.CylinderGeometry(r, r, l, s).rotateX(PI / 2).translate(0, y, z), c), grip = (g, c) => g.add(new THREE.BoxGeometry(.026, .11, .042).rotateX(.26).translate(0, -.05, -.015), c), ring = g => g.add(new THREE.TorusGeometry(.019, .003, 6, 12).rotateY(PI / 2).translate(0, -.014, .04), D);
+const SHAPE = {
+  pistolet(g) { g.box(0, .028, .055, .026, .034, .185, D); g.box(0, .004, .045, .022, .02, .15, K); g.add(new THREE.BoxGeometry(.024, .10, .042).rotateX(.22).translate(0, -.045, -.018), K); g.box(0, .05, -.03, .006, .01, .008, D); g.box(0, .05, .14, .005, .01, .006, D); ring(g); },
+  mitraillette(g) { g.box(0, .035, .06, .044, .062, .28, D); grip(g, K); ring(g); g.add(new THREE.BoxGeometry(.022, .19, .034).rotateX(-.07).translate(0, -.09, .12), K); tube(g, .017, .16, .035, .26, K); tube(g, .009, .06, .035, .34, D); g.box(0, .072, .05, .014, .014, .16, K); g.box(0, .088, -.02, .008, .02, .01, D); for (const x of [-.018, .018]) g.box(x, .045, -.17, .006, .012, .20, K); g.box(0, .015, -.27, .044, .10, .014, D); },
+  pompe(g) { g.box(0, .035, .05, .042, .062, .24, D); tube(g, .013, .50, .055, .40, D); tube(g, .012, .40, .026, .35, K); tube(g, .025, .17, .026, .34, W, 10); for (let i = 0; i < 6; i++) tube(g, .0262, .008, .026, .275 + i * .026, col('#4c2f19'), 10); g.add(new THREE.BoxGeometry(.036, .062, .16).rotateX(.30).translate(0, -.012, -.09), W); g.add(new THREE.BoxGeometry(.038, .105, .20).rotateX(.10).translate(0, -.05, -.25), W); g.box(0, -.058, -.355, .040, .125, .016, D); ring(g); g.box(0, .072, .64, .006, .010, .006, col('#d8b45a')); },
+  assaut(g) { g.box(0, .035, .05, .044, .070, .27, D); grip(g, K); ring(g); g.box(0, .036, .30, .042, .052, .25, K); for (let i = 0; i < 5; i++) g.box(0, .036, .21 + i * .045, .046, .012, .018, D); tube(g, .009, .18, .036, .50, D); tube(g, .014, .05, .036, .585, K); g.add(new THREE.BoxGeometry(.024, .15, .055).rotateX(-.20).translate(0, -.075, .125), K); tube(g, .014, .13, .035, -.14, K); g.add(new THREE.BoxGeometry(.036, .10, .15).rotateX(.06).translate(0, .012, -.24), D); g.box(0, .078, .10, .018, .016, .30, K); g.box(0, .108, .05, .030, .044, .06, D); g.box(0, .092, .39, .006, .03, .008, D); },
+  sniper(g) { g.box(0, .036, .06, .042, .058, .34, G); g.box(0, .024, .32, .040, .042, .26, G); tube(g, .012, .46, .046, .60, D); tube(g, .018, .07, .046, .83, K); grip(g, G); ring(g); g.add(new THREE.BoxGeometry(.040, .10, .27).rotateX(.05).translate(0, .000, -.22), G); g.box(0, .066, -.20, .034, .03, .13, G); g.box(0, -.002, -.358, .040, .13, .016, D); g.box(0, -.035, .115, .028, .06, .075, D); tube(g, .017, .26, .112, .06, D); tube(g, .027, .07, .112, .20, D); tube(g, .022, .06, .112, -.08, D); for (const z of [0, .12]) g.box(0, .085, z, .018, .034, .020, K); g.add(new THREE.CylinderGeometry(.006, .006, .06, 8).rotateZ(PI / 2 - .3).translate(-.045, .035, -.03), K); for (const x of [-1, 1]) g.add(new THREE.CylinderGeometry(.006, .006, .20, 8).rotateX(-1.25).translate(x * .014, -.004, .34), K); },
+};
+const made = {}, metal = pbr({ roughness: .4, metalness: .55 });
+export function arm(k) { if (made[k]) return made[k]; const g = new Geo(); SHAPE[k](g); const o = new THREE.Mesh(g.build(), metal); o.castShadow = true; return made[k] = o; }
+// the buttons: which gun, aim, reload; and the list
+export function menu(play) {
+  const list = el('div', { id: 'arms', hidden: true }), pick = el('button', { id: 'arm' }), aim = el('button', { id: 'sight' }, 'Viser'), load = el('button', { id: 'mag' }, 'Recharger'); pick.setAttribute('aria-haspopup', 'true'); aim.setAttribute('aria-pressed', 'false');
+  Object.entries(ARMS).forEach(([k, a]) => { const b = el('button', {}, a.n); b.dataset.arm = k; b.onclick = () => { play.take(k); list.hidden = true; }; list.append(b); });
+  pick.onclick = () => { list.hidden = !list.hidden; }; aim.onclick = () => play.sight(!play.aiming); load.onclick = () => play.refill(); document.getElementById('tools').append(load, aim, pick); document.body.append(list); document.querySelector('canvas').after(el('div', { id: 'scope', hidden: true }));
+  addEventListener('pointerdown', e => { if (!list.hidden && !list.contains(e.target) && e.target !== pick) list.hidden = true; }, true);
+  addEventListener('keydown', e => { if (e.repeat || play.mode !== 'gun' || document.querySelector('dialog[open]') || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; const k = Object.keys(ARMS)[+e.key - 1]; if (k) play.take(k); if (e.code === 'KeyV') aim.click(); });
+  addEventListener('contextmenu', e => { if (play.mode === 'gun' && e.target.tagName === 'CANVAS') { e.preventDefault(); aim.click(); } });
+  return { show() { pick.textContent = ARMS[play.kind].n; for (const b of list.children) b.setAttribute('aria-pressed', b.dataset.arm === play.kind); aim.setAttribute('aria-pressed', !!play.aiming); }, close() { list.hidden = true; } };
+}
