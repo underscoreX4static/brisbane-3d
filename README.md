@@ -50,7 +50,7 @@ Déplacer une porte ou en ajouter une : la liste `WISH` de `tools/lieux.cjs`, pu
 - **Rien de décisif côté page.** Les règles sont dans `public/rules.js`, exécutées par le serveur. Une seule bourse, en dollars du jeu (`public/money.js`).
 - **Une table se joue assis.** Un nouveau jeu est une fonction de `public/rules.js` et une vue ouverte par `city.tables.open`, la même partout en ville.
 
-Tests : `node tests/pace.mjs` (qualité automatique), `node tests/loin.cjs` (objets répétés : même image avant et après), `node tests/ath.cjs` (écran : rien ne se chevauche sur cinq tailles, clavier, manette), `node tests/lieux.cjs` (solo, de la porte au tapis vert), `node tests/inside.cjs` et `node tests/fuel.cjs` (intérieurs, essence), `node tests/drive.cjs` (adhérence), `node tests/race.cjs` (courses), `node tests/four.cjs` (deuxième téléphone et four), `node tests/police.cjs` (police), `node tests/flics.cjs http://localhost:8790` (police commune, tir au volant), `node tests/talal.cjs` (Talal), `node tests/boulots.cjs` (Uber, missions, halls), `node tests/boutique.cjs` (boutiques, voitures), `node tests/ombre.cjs` (prêteur, atelier), `node tests/energie.cjs` (énergie), `node tests/vie.cjs` et `node tests/loyer.mjs` (loyers, boulots, visa), `node tests/roues.cjs` (location et vol), `node tests/drogue.cjs` (marché noir), `node tests/clope.cjs` (la clope qu’on te réclame), `node tests/prohibition.cjs` (le Prohibition : machines, panier, piste), `node tests/lina.cjs` (le rooftop), `node tests/shots.cjs` (balles), `node tests/trade.cjs` (armurerie, revente, colis), `node tests/table21.mjs` (blackjack partagé), `node tests/fight.cjs` (bagarre), `node tests/silence.mjs` (connexions mortes), `npm test` (à plusieurs), `node tests/build.mjs`.
+Tests : `node tests/pace.mjs` (qualité automatique), `node tests/loin.cjs` (objets répétés : même image avant et après), `node tests/ath.cjs` (écran : rien ne se chevauche sur cinq tailles, clavier, manette), `node tests/lieux.cjs` (solo, de la porte au tapis vert), `node tests/inside.cjs` et `node tests/fuel.cjs` (intérieurs, essence), `node tests/drive.cjs` (adhérence), `node tests/race.cjs` (courses), `node tests/four.cjs` (deuxième téléphone et four), `node tests/police.cjs` (police), `node tests/flics.cjs http://localhost:8790` (police commune, tir au volant), `node tests/talal.cjs` (Talal), `node tests/boulots.cjs` (Uber, missions, halls), `node tests/boutique.cjs` (boutiques, voitures), `node tests/ombre.cjs` (prêteur, atelier), `node tests/energie.cjs` (énergie), `node tests/vie.cjs` et `node tests/loyer.mjs` (loyers, boulots, visa), `node tests/roues.cjs` (location et vol), `node tests/drogue.cjs` (marché noir), `node tests/clope.cjs` (la clope qu’on te réclame), `node tests/prohibition.cjs` (le Prohibition : machines, panier, piste), `node tests/lina.cjs` (le rooftop), `node tests/streets.cjs` (Streets Beach, la nage, la longue-vue du Lina), `node tests/shots.cjs` (balles), `node tests/trade.cjs` (armurerie, revente, colis), `node tests/table21.mjs` (blackjack partagé), `node tests/fight.cjs` (bagarre), `node tests/silence.mjs` (connexions mortes), `npm test` (à plusieurs), `node tests/build.mjs`.
 
 ## Fichiers
 
@@ -63,6 +63,7 @@ Tests : `node tests/pace.mjs` (qualité automatique), `node tests/loin.cjs` (obj
 | `public/felix.js` | Felix Street refaite à la main |
 | `public/met.js`, `public/danse.js` | The MET, 256 Wickham Street : façade, salle française, grande salle techno, salle latino, dernier bar, toilettes et balcon fumeur, une musique par salle (plan inventé d’après une description et une photo). `danse.js` : les pas de danse. Test : `node tests/met.cjs` |
 | `public/lina.js` | Lina Rooftop : l’immeuble, l’ascenseur, le restaurant, la piscine, la musique |
+| `public/streets.js`, `public/streets.json` | Streets Beach, Boat Pool et Aquativity à South Bank : terrain creusé, eau, plage, baigneurs, nage. `waterAt(x, z)` donne la hauteur de l’eau. Le fichier de données est fabriqué par `python3 pipeline/streets.py`, qui fait aussi la place dans `city.json` : à relancer après `build.py` et `relief.py` |
 | `public/landmarks.js` | Riparian Plaza, ponts, chantier du Waterfront |
 | `public/bd.js`, `public/look.js`, `public/hero.js` | Corps en BD et ses matières, apparence, animation et caméras cinéma |
 | `tools/persos.py` | Sculpte tous les persos (`pip install numpy scikit-image fast-simplification`) |
@@ -117,6 +118,8 @@ Rues, contours des bâtiments et noms des lieux viennent des données ouvertes. 
 ## Données
 
 © les contributeurs [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL) et [Overture Maps Foundation](https://overturemaps.org).
+
+Streets Beach : contours OpenStreetMap (ODbL), redessinés à l’œil sur la photo aérienne du State of Queensland (CC BY 4.0) ; profondeurs du manuel des sauveteurs de Surf Life Saving Queensland. Couleurs et mobilier observés sur des photos, aucune photo n’est dans le jeu.
 
 Relief et hauteurs : © State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development), CC BY 4.0, mesures de mai 2025, données adaptées.
 

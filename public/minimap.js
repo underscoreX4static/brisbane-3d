@@ -29,7 +29,7 @@ const shapes = new Map(), shapeOf = d => shapes.get(d) ?? shapes.set(d, new Path
 export class Town {
   constructor(D, ways) {
     const box = (p, s) => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let i = 0; i < p.length; i += s) { a = min(a, p[i]); c = max(c, p[i]); b = min(b, p[i + 1]); d = max(d, p[i + 1]); } return [a, b, c, d]; }, L = (list, s) => (list ?? []).map(o => ({ o, b: box(o.p, s) }));
-    this.v = L(D.v, 2); this.w = L(D.w, 2); this.b = L(D.b, 2); this.r = ways.map(o => ({ o, b: box(o.p, 2) })); this.tiles = new Map();
+    this.v = L(D.v, 2); this.w = L([...D.w, ...(D.y || [])], 2); this.b = L(D.b, 2); this.r = ways.map(o => ({ o, b: box(o.p, 2) })); this.tiles = new Map();
     // one name every 170 m along each street, laid on its straightest piece
     this.names = []; for (const w of ways) { if (!w.n || !CAR.has(w.c) && w.c !== 'pedestrian' || w.t === 'd') continue; let k = 0, l = 0; for (let i = 0; i < w.p.length - 2; i += 2) { const q = hypot(w.p[i + 2] - w.p[i], w.p[i + 3] - w.p[i + 1]); if (q > l) { l = q; k = i; } } if (l < 38) continue; const x = (w.p[k] + w.p[k + 2]) / 2, z = (w.p[k + 1] + w.p[k + 3]) / 2; if (this.names.some(q => q.n === w.n && hypot(q.x - x, q.z - z) < 170)) continue; let a = atan2(w.p[k + 3] - w.p[k + 1], w.p[k + 2] - w.p[k]); if (cos(a) < 0) a += PI; this.names.push({ n: w.n, x, z, a, l }); }
     this.far = this.paint(X0, Z0, SX, SZ, FAR);

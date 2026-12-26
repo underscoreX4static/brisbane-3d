@@ -126,7 +126,7 @@ export async function start(city) {
   }
   const callFriend = p => { say({ t: 'call', to: p.id }); tip(`Tu appelles ${p.name}`, 3000); };
   let dressed = '';
-  city.wear = look => { const k = JSON.stringify(look); if (k === dressed) return; dressed = k; const n = makeHero(look), old = city.avatar; old.free?.(); for (const c of [...old.children]) old.remove(c); old.add(...n.children); for (const f of Object.keys(n)) if (typeof n[f] === 'function' || f === 'J' || f === 'hips') old[f] = n[f]; if (city.play?.mode === 'gun') old.J[-1].el.add(city.play.gun); if (city.play?.cell) old.J[1].el.add(city.play.cell); };
+  city.wear = look => { const k = JSON.stringify(look); if (k === dressed) return; dressed = k; const n = makeHero(look), old = city.avatar; old.free?.(); for (const c of [...old.children]) old.remove(c); old.add(...n.children); for (const f of Object.keys(n)) if (typeof n[f] === 'function' || f === 'J' || f === 'hips' || f === 'bones') old[f] = n[f]; if (city.play?.mode === 'gun') old.J[-1].el.add(city.play.gun); if (city.play?.cell) old.J[1].el.add(city.play.cell); };
   const dress = () => city.wear({ ...mine.look, who: mine.who });
   // a new character starts in front of their own door
   function arrive() { const s = places.find(p => PERSOS[mine.who].planques.includes(p.id)); if (s) { const a = s.door[2]; teleport(s.p[0] + sin(a) * 1.2, city.groundY(...s.p) + .2, s.p[1] + cos(a) * 1.2, a); } tip(`${PERSOS[mine.who].titre}. Ta planque est juste derrière toi, le téléphone liste tous tes lieux.`, 7000); }

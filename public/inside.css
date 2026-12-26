@@ -13,3 +13,4 @@
 .cine #door{display:none}
 @media(pointer:coarse){.inroom.walkin #stick{display:block!important}}
 #counter ul:focus{outline:0}#counter li button:focus-visible{outline-offset:-3px}
+#lunette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 62vw 50vh at 50% 50%,#0000 0 88%,#07090bf2 99%)}
