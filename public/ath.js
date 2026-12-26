@@ -59,7 +59,7 @@ export function start(city) {
     if (city.race?.now || view.sky || C.contains('cine') || me.fare) q = null;
     else if (job && !job.hidden) { const g = J?.goal, s = job.children[1].textContent || job.children[0].textContent; q = { t: s, far: job.children[2].textContent || (g ? metres(hypot(g.x - me.x, g.z - me.z)) : '') , hot: job.classList.contains('late') }; }
     else if (trip) { const s = max(0, Math.ceil((trip.end - performance.now()) / 1e3)); q = { t: `Repas pour ${trip.p.n}`, far: s ? `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}` : 'En retard', hot: s < 15 }; }
-    else if (going) q = turn(); else if (wanted()) { q = { t: 'Sème la police', far: '' }; act = () => tip('Sors de leur vue et attends que les étoiles tombent. Ou laisse-toi approcher pour te rendre.', 6000); }
+    else if (city.filons?.hud() && !wanted()) { q = city.filons.hud(); if (!going) act = () => city.tel?.toggle('filons'); } else if (going) q = turn(); else if (wanted()) { q = { t: 'Sème la police', far: '' }; act = () => tip('Sors de leur vue et attends que les étoiles tombent. Ou laisse-toi approcher pour te rendre.', 6000); }
     else { if (performance.now() - stepAt > 1500) { stepAt = performance.now(); now_ = step(); } if (now_) { q = { t: now_.t, far: '›', soft: 1 }; act = now_.go; } }
     goal.hidden = !q; if (!q) { if (C.contains('ouvert')) unfold(false); return; } text(goal.children[1], q.t); text(goal.children[2], q.far); goal.classList.toggle('late', !!q.hot); goal.classList.toggle('conseil', !!q.soft);
     if (going && route.to !== offered) { offered = route.to; if (!C.contains('working') && !wanted() && !route.auto && !$('uber').hidden) unfold(true, 5000); } if (!going) offered = null; if (act && C.contains('ouvert')) unfold(false);

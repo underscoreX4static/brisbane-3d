@@ -4,6 +4,8 @@ import { dice } from './rules.js';
 export const GOODS = {
   dh: { n: 'Double Happiness', p: 15, k: 'drogue', am: 10 }, gnole: { n: 'Alcool frelaté', p: 16, k: 'drogue' }, weed: { n: 'Weed', p: 22, k: 'drogue' }, meth: { n: 'Meth', p: 85, k: 'drogue' }, coke: { n: 'Cocaïne', p: 210, k: 'drogue' },
   vape: { n: 'Vape', p: 20, k: 'divers' }, livre: { n: 'Livre', p: 12, k: 'divers' }, tshirt: { n: 'T-shirt neuf', p: 35, k: 'divers' }, parfum: { n: 'Parfum', p: 90, k: 'luxe' }, baskets: { n: 'Baskets neuves', p: 170, k: 'divers' }, ecout: { n: 'Écouteurs', p: 70, k: 'elec' }, tel: { n: 'Téléphone', p: 120, k: 'elec' }, telpro: { n: 'Téléphone dernier cri', p: 450, k: 'elec' }, tablette: { n: 'Tablette', p: 300, k: 'elec' },
+  // furniture left on the pavement, and rare pieces: only the leads of filons.js bring them
+  chaise: { n: 'Chaise design', p: 45, k: 'divers' }, lampe: { n: 'Lampe vintage', p: 60, k: 'divers' }, vinyle: { n: 'Caisse de vinyles', p: 80, k: 'divers' }, guitare: { n: 'Guitare', p: 210, k: 'divers' }, carte: { n: 'Carte de collection', p: 1300, k: 'luxe' }, statue: { n: 'Statuette ancienne', p: 1700, k: 'luxe' }, bague: { n: 'Bague ancienne', p: 2300, k: 'luxe' },
   console: { n: 'Console de jeux', p: 420, k: 'elec' }, mac: { n: 'MacBook', p: 950, k: 'elec' }, drone: { n: 'Drone', p: 700, k: 'elec' }, montre: { n: 'Montre', p: 200, k: 'luxe' }, chaine: { n: 'Chaîne en or', p: 600, k: 'luxe' }, sac: { n: 'Sac de créateur', p: 850, k: 'luxe' }, montreor: { n: 'Montre de luxe', p: 3500, k: 'luxe' }, lingot: { n: 'Lingot d’or', p: 9000, k: 'luxe' },
 };
 const pick = (table, of) => { let n = dice(of); for (const [k, w] of Object.entries(table)) if ((n -= w) < 0) return k; return null; };

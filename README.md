@@ -99,6 +99,7 @@ Tests : `node tests/pace.mjs` (qualité automatique), `node tests/loin.cjs` (obj
 | `public/mary.js` | Mary Street : façades classées, arbres, tours de Queen's Wharf et Sky Deck |
 | `public/star.js` | The Star : entrée sur George Street et salle de casino (inventées) |
 | `public/pompette.js` | Le restaurant Pompette, dans The Star (plan, carte et prix inventés) |
+| `public/filons.js`, `public/filonier.js` | Les filons : six contacts dans les trois clubs (Jack, Maya, Ghost, Vince, Marcus, Dylan), 18 missions, réputation, SMS, soirées spéciales. Règles (partagées avec le serveur) et écrans. Adresses possibles : `public/filons-lieux.js`, fabriqué par `node tools/filons.cjs`, à relancer après un changement de carte ou de `tools/lieux.cjs`. Tests : `node tests/filons.mjs`, `node tests/filons.cjs`, `node tools/build.mjs && node tests/filons-serveur.mjs` |
 | `public/fuel.js` | Essence : réservoir par voiture, jauge, huit stations inventées (aucune vraie sur la carte) |
 | `public/jerry.js` | Jerry, le pote au jerrycan : on l’appelle depuis « Potes », il vient faire le plein sur place (prix de la pompe + déplacement) |
 | `public/world.json` | Emplacements du loot, des ibis et des lieux, fabriqués par `node tools/world.cjs` |

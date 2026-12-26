@@ -15,6 +15,7 @@ import { race } from '../public/epreuves.js';
 import { PERSOS, has, owns, restyle, till } from '../public/persos.js';
 import { Table21, tableAt } from '../public/table21.js';
 import { shop, wear } from '../public/mode.js';
+import { filon, pulse, raced } from '../public/filons.js';
 import { give } from './dons.js';
 import { v as VERSION } from '../dist/version.json';
 
@@ -121,8 +122,10 @@ export class World extends DurableObject {
     if (m.t === 'dope') { const r = dope(o.data.inv, m, o.p && !o.p[5] ? [o.p[0], o.p[2]] : null, now); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'roues') { const r = wheels(o.data.inv, m, around(world.places, o.p && [o.p[0], o.p[2]]), now); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'tel') { const r = this.phone(o, m, now); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
+    // the people of the clubs and their leads: filons.js knows the rules
+    if (m.t === 'filon') { const at = o.p && [o.p[0], o.p[2]], r = filon(o.data.inv, o.data.who, m, close(world.places, at).map(p => p.id), world.places, at, now); if (r.ok || r.rep) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'gang') return this.gang(o, m, now);
-    if (m.t === 'course') { const r = race(o.data, m, now, courses.find(c => c.id === m.id)?.len); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
+    if (m.t === 'course') { const r = race(o.data, m, now, courses.find(c => c.id === m.id)?.len); if (r.ok && m.do === 'end') r.filon = raced(o.data.inv, m.id, m.rank, now) ?? undefined; if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'shop') { const at = o.p && [o.p[0], o.p[2]], r = shop(o.data.inv, o.data.who, m, close(world.places, at)); if (r.ok) { this.save(o); if (m.do === 'auto' || m.do === 'reprise') this.tellMine(o); } return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'ombre') { const at = o.p && [o.p[0], o.p[2]], r = shade(o.data.inv, m, close(world.places, at)); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'job') { const at = o.p && [o.p[0], o.p[2]], r = work(o.data, m, now, at, around(world.places, at)); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
@@ -147,7 +150,9 @@ export class World extends DurableObject {
     if (m.t === 'forget') { this.rise(o); if (o.data.gang) this.quit(o); if (o.data.loan) this.back(o, o.data.loan.car); for (const k of Object.keys(o.data.lent ?? {})) this.back(o, k); this.sql.exec('DELETE FROM players WHERE id = ?', id); this.sql.exec('DELETE FROM lignes WHERE id = ?', id); this.live.delete(id); this.all({ t: 'out', i: id }); return ws.close(4003, 'effacé'); }
   }
   // time spent in town: the bills come every seventh day of it
-  age(o, now) { const r = pass(o.data.inv, o.data.who, world.places, now - (o.aged ?? now)), at = o.p && [o.p[0], o.p[2]], ev = run(o.data.inv, at, world.places, now - (o.aged ?? now), now); o.aged = now; if (ev) { this.save(o); this.tellMine(o); this.send(o.ws, { t: 'rezo', ev }); } if (r) { this.save(o); this.send(o.ws, { t: 'facture', ...r }); this.tellMine(o); } }
+  age(o, now) { const r = pass(o.data.inv, o.data.who, world.places, now - (o.aged ?? now)), at = o.p && [o.p[0], o.p[2]], ev = run(o.data.inv, at, world.places, now - (o.aged ?? now), now); o.aged = now; this.news(o, now); if (ev) { this.save(o); this.tellMine(o); this.send(o.ws, { t: 'rezo', ev }); } if (r) { this.save(o); this.send(o.ws, { t: 'facture', ...r }); this.tellMine(o); } }
+  // leads that ran out, and what the people of the clubs write
+  news(o, now) { const r = pulse(o.data.inv, now), i = r && tels(o.data.inv.vie).find(t => works(o.data.inv.vie, t.i))?.i; if (!r) return; const L = i ? r.sms.map(([num, x]) => file(o.data, { o: num, i, x, at: now, neuf: 1 })) : []; this.save(o); for (const e of L) this.send(o.ws, { t: 'sms', e }); this.tellMine(o); if (r.ev.length) this.send(o.ws, { t: 'filon', ev: r.ev }); }
   async join(ws, m) {
     this.sweep();
     let row, token; const tok = typeof m.token === 'string' && m.token.length < 100 ? await digest(m.token) : null;
