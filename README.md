@@ -47,7 +47,7 @@ Déplacer une porte ou en ajouter une : la liste `WISH` de `tools/lieux.cjs`, pu
 - **Rien de décisif côté page.** Les règles sont dans `public/rules.js`, exécutées par le serveur. Une seule bourse, en dollars du jeu (`public/money.js`).
 - **Une table se joue assis.** Un nouveau jeu est une fonction de `public/rules.js` et une vue ouverte par `city.tables.open`, la même partout en ville.
 
-Tests : `node tests/lieux.cjs` (solo, de la porte au tapis vert), `node tests/inside.cjs` et `node tests/fuel.cjs` (intérieurs, essence), `node tests/drive.cjs` (adhérence), `node tests/race.cjs` (courses), `node tests/police.cjs` (police), `node tests/flics.cjs http://localhost:8790` (police commune, tir au volant), `node tests/talal.cjs` (Talal), `node tests/boulots.cjs` (Uber, missions, halls), `node tests/boutique.cjs` (boutiques, voitures), `node tests/vie.cjs` et `node tests/loyer.mjs` (loyers, boulots, visa), `node tests/drogue.cjs` (marché noir), `node tests/shots.cjs` (balles), `node tests/trade.cjs` (armurerie, revente, colis), `node tests/table21.mjs` (blackjack partagé), `node tests/fight.cjs` (bagarre), `node tests/silence.mjs` (connexions mortes), `npm test` (à plusieurs), `node tests/build.mjs`.
+Tests : `node tests/lieux.cjs` (solo, de la porte au tapis vert), `node tests/inside.cjs` et `node tests/fuel.cjs` (intérieurs, essence), `node tests/drive.cjs` (adhérence), `node tests/race.cjs` (courses), `node tests/police.cjs` (police), `node tests/flics.cjs http://localhost:8790` (police commune, tir au volant), `node tests/talal.cjs` (Talal), `node tests/boulots.cjs` (Uber, missions, halls), `node tests/boutique.cjs` (boutiques, voitures), `node tests/vie.cjs` et `node tests/loyer.mjs` (loyers, boulots, visa), `node tests/roues.cjs` (location et vol), `node tests/drogue.cjs` (marché noir), `node tests/shots.cjs` (balles), `node tests/trade.cjs` (armurerie, revente, colis), `node tests/table21.mjs` (blackjack partagé), `node tests/fight.cjs` (bagarre), `node tests/silence.mjs` (connexions mortes), `npm test` (à plusieurs), `node tests/build.mjs`.
 
 ## Fichiers
 
@@ -66,6 +66,7 @@ Tests : `node tests/lieux.cjs` (solo, de la porte au tapis vert), `node tests/in
 | `public/mode.js`, `public/boutique.js` | Boutiques et concessionnaires : prix et règles (partagés avec le serveur), intérieurs, essayage |
 | `public/minimap.js` | La carte : minicarte et grande carte du téléphone, icônes des lieux |
 | `public/drogue.js`, `public/marche.js` | Marché noir : grossiste qui change de coin, revente aux passants, amendes. Règles et écrans |
+| `public/roues.js`, `public/volant.js` | Location de véhicules, vol de voitures, casse. Une clé comme `lveloc3` ou `vx3c1` dit : loué ou volé, modèle, couleur |
 | `public/hostel.js`, `public/boulot.js` | L’intérieur des hostels, les trois mini-jeux de travail |
 | `public/persos.js`, `public/solo.js` | À qui est quoi, monde sans serveur |
 | `public/fight.js` | Bagarre : coups, vie, passants qui fuient ou répondent, poches |
