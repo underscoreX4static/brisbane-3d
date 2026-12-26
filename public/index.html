@@ -56,6 +56,7 @@ addEventListener('error', e => { if (/^(SCRIPT|LINK)$/.test(e.target?.tagName) &
   <label>Graphismes<select data-set="graph"><option value="1">Automatique</option><option value="2">Réalistes</option><option value="0">Légers</option></select></label>
   <label>Images par seconde<select data-set="cadence"><option value="60">60, plus fluide</option><option value="30">30, chauffe moins</option></select></label>
   <label>Afficher la fluidité<input type="checkbox" data-set="fps"></label>
+  <button id="tester">Tester mon appareil</button>
   <button id="shut">Fermer</button></dialog>
 <p id="fps" hidden></p>
 <div id="stick" aria-hidden="true"><i></i></div>

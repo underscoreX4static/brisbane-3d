@@ -130,3 +130,5 @@ dialog:not(#persos) :is(li button,form button){background:none;color:inherit}dia
 @media(max-height:365px){#vite{top:calc(var(--mt) + 50px);right:calc(74px + var(--mw) + var(--sr))}}
 /* an update waits for a quiet moment */
 :is(.working,.mains,.cherche,.danger,.racing,.car,.auto,.inroom,.tel) #fresh{display:none!important}
+
+#essai{height:max-content;max-height:100%;padding-bottom:14px;gap:12px;overflow-y:auto}#essai h2,#essai p{margin:0}.essai{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:0}.essai dd{margin:0;font-weight:700;text-align:right}.essai:empty{display:none}#essai textarea{width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:10px;background:#ffffff1c;color:#fff;font:13px/1.4 ui-monospace,monospace}#essai .row{display:flex;gap:8px;flex-wrap:wrap}#essai button{min-height:46px;padding:0 18px;border-radius:23px;background:#ffffff1c;color:#fff}#essai .go{background:var(--hot)}#essai button:disabled{opacity:.5}#tester{min-height:46px;border-radius:23px;background:#ffffff1c;color:#fff}
