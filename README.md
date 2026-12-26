@@ -91,7 +91,7 @@ Tests : `node tests/pace.mjs` (qualité automatique), `node tests/loin.cjs` (obj
 | `public/mary.js` | Mary Street : façades classées, arbres, tours de Queen's Wharf et Sky Deck |
 | `public/star.js` | The Star : entrée sur George Street et salle de casino (inventées) |
 | `public/pompette.js` | Le restaurant Pompette, dans The Star (plan, carte et prix inventés) |
-| `public/fuel.js` | Essence : réservoir par voiture, jauge, deux stations inventées |
+| `public/fuel.js` | Essence : réservoir par voiture, jauge, huit stations inventées (aucune vraie sur la carte) |
 | `public/world.json` | Emplacements du loot, des ibis et des lieux, fabriqués par `node tools/world.cjs` |
 | `server/index.js` | Monde partagé : WebSocket et sauvegarde (Durable Object) |
 | `public/loin.js` | Objets répétés (circulation, voitures garées, pergola, trottinettes) : seules les copies visibles sont dessinées, avec moins de triangles au loin quand l'écart est d'environ un pixel. Un nouvel objet répété et lourd s'ajoute avec `city.many.add(mesh)` |
