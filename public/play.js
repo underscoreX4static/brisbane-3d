@@ -96,7 +96,7 @@ export class Play {
       if (i < 3) this.net?.send('shot', { a: a.toArray().map(r), b: h.p.toArray().map(r), m: h.m, n: h.n.toArray().map(r), h: h.host ? 1 : 0, w: i ? '' : this.kind }); if (h.k === 'player') { const e = hits.get(h.id) ?? { d: 0, v: d }; e.d += (h.zone === 'head' && !A.pellets ? 1 : WOUND[h.zone] * hurt * (h.zone === 'head' ? .8 : 1)) * 100; hits.set(h.id, e); }
     }
     for (const [to, e] of hits) { this.net?.send('hit', { to, d: r(min(100, e.d)), x: r(e.v.x), z: r(e.v.z), g: 1 }); const q = this.net?.players?.get?.(to); if (q?.gang && q.gang.id === this.net?.me?.gang?.id) this.w.tip(`${q.name} est de ton gang : tes balles ne lui font rien`, 2500); else if (q?.st?.busy) this.w.tip(`${q.name} est en mode « Occupé » : il ne risque rien`, 2500); else this.mark(e.d >= 100); }
-    const calm = this.aiming ? .55 / (A.scope ? 3 : 1) : 1; w.look((random() - .5) * A.kick * .5 * calm, -A.kick * calm); if (!A.quiet || hits.size) this.scare(); if (A.gap > .5 && this.ammo) this.rack = this.t + .32; if (!this.ammo) this.refill();
+    const calm = this.aiming ? .55 / (A.scope ? 3 : 1) : 1; w.look((random() - .5) * A.kick * .5 * calm, -A.kick * calm); if (!A.quiet || hits.size) this.scare(); if (!A.quiet || A.boom) window.city?.police?.crime(A.boom ? 'boom' : 'shot'); if (A.gap > .5 && this.ammo) this.rack = this.t + .32; if (!this.ammo) this.refill();
   }
   // a rocket: everybody and everything around it
   blast(p, R, hits, away) {

@@ -17,6 +17,8 @@ export const SEDANS = {
 for (const [k, of, name, sub, plate, color, tame] of [['hz1', 'a45', 'Mercedes Classe A Hertz', 'Location, petite et vive', 'HERTZ-1', '#f2f3f2', .72], ['hz2', 's4', 'BMW Série 4 Hertz', 'Location, pour les longs trajets', 'HERTZ-2', '#8f979d', .86], ['hz3', 'x3', 'BMW X3 Hertz', 'Location, haute et confortable', 'HERTZ-3', '#1f2a38', .92]]) SEDANS[k] = { ...SEDANS[of], name, sub, plate, color, lot: 'hertz', acc: SEDANS[of].acc * tame, vmax: SEDANS[of].vmax * (.8 + tame * .15), ...(of === 'a45' ? { pull: 1, rims: '#a9aeb3' } : {}) };
 // the trophy of the five races (epreuves.js): nobody has it to begin with
 SEDANS.or1 = { ...SEDANS.s4, name: 'BMW Série 4 en or', sub: 'Le trophée des cinq courses, préparée pour gagner', plate: 'CHAMPION', color: '#d9a21b', rims: '#d9b45a', acc: 9.6, vmax: 78, grip: 24, red: 8000, pull: .3 };
+// the police car: not in the list of cars one can own
+Object.defineProperty(SEDANS, 'pol', { value: { ...SEDANS.s4, name: 'Police', plate: 'POLICE', color: '#f4f6f7', rims: '#3a3e42' }, enumerable: false });
 let M; const mats = () => M ??= { paint: null, dark: pbr({ roughness: .62, side: THREE.DoubleSide }), glass: pbr({ roughness: .05, metalness: .25, envMapIntensity: 1.35 }), chrome: pbr({ roughness: .2, metalness: .92, envMapIntensity: 1.2 }), head: patch(lam(), { key: 'head', color: 'glow=diffuseColor.rgb*mix(.55,3.,uNight);' }), tail: patch(lam(), { key: 'tail', color: 'glow=diffuseColor.rgb*mix(.35,1.5,uNight);' }) };
 const KEYS = ['paint', 'dark', 'glass', 'chrome', 'head', 'tail'], range = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
 function skin(o, zs, ring, pick) {
