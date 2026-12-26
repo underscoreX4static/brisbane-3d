@@ -53,6 +53,7 @@ export class Geo {
     const g = new THREE.BufferGeometry(), f = (a, s) => new THREE.Float32BufferAttribute(a, s);
     g.setAttribute('position', f(this.p, 3)); g.setAttribute('normal', f(this.n, 3)); g.setAttribute('color', f(this.c, 3));
     for (const k in this.x) g.setAttribute(k, f(this.x[k], this.size[k]));
+    this.p = []; this.n = []; this.c = []; for (const k in this.x) this.x[k] = [];     // built once: the lists are far heavier than the result
     return g;
   }
 }

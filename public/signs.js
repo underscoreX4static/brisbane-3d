@@ -1,6 +1,7 @@
 // Real shops and landmarks (places.json) on the buildings: fascias, hanging signs, props, bus stops and street name signs.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { onMap, col, clamp, hash, Geo, Grid, CAR, PAVE, U, groundY, project, lam, plain } from './kit.js';
+import { once } from './leger.js';
 import { trafficSedan } from './berlines.js';
 const { sin, cos, max, min, abs, PI, hypot, atan2, round, floor } = Math;
 const W = 2048, H = 4096, CH = 33;                                           // text atlas and height of one line of it
@@ -80,6 +81,6 @@ export function buildSigns(w, data) {
     N.slice(0, 3).forEach((nm, i) => { const r = A.text(nm, '#ffffff', '#14263f', FONTS[3]); if (!r) return; const d = dir(e.find(o => o.n === nm)), h = .27, L = r.k * h, y = g + 3.05 - i * .33, s = (x - n.x) * d[0] + (z - n.z) * d[1] > 0 ? 1 : -1, cx = x + d[0] * s * L / 2, cz = z + d[1] * s * L / 2, a = atan2(-d[1], d[0]); slab(cx, y, cz, a, L + .03, h + .03, .03, dark); for (const q of [a, a + PI]) board(cx + sin(q) * .02, y, cz + cos(q) * .02, q, L, h, r); });
   }
 
-  const t = new THREE.CanvasTexture(A.c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const mat = lam({ map: t, emissive: '#ffffff', emissiveMap: t }), add = (g, m, c) => { const o = new THREE.Mesh(g.build(), m); o.receiveShadow = true; o.castShadow = c; o.matrixAutoUpdate = false; scene.add(o); return o; };
+  const t = once(new THREE.CanvasTexture(A.c)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const mat = lam({ map: t, emissive: '#ffffff', emissiveMap: t }), add = (g, m, c) => { const o = new THREE.Mesh(g.build(), m); o.receiveShadow = true; o.castShadow = c; o.matrixAutoUpdate = false; scene.add(o); return o; };
   const sm = add(S, mat, false); sm.onBeforeRender = () => { mat.emissiveIntensity = .14 + .85 * U.uNight.value; }; add(P, plain, true); return { list, count: { signs: put.length, stops: seen.length, posts: posts.length, fill: (A.y / H).toFixed(2) }, posts, atlas: A.c };
 }

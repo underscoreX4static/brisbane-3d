@@ -1,0 +1,23 @@
+// Memory. Safari on a phone closes a page that takes too much of it, so what the city is made of is packed once it is built,
+// and the copies kept beside the graphics card are given back as soon as it has its own.
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+export const freed = { any: false };          // something can no longer be sent again: if the graphics card is taken away, the page has to reload
+const { round, max, min, hypot } = Math, gone = function () { this.array = null; freed.any = true; };
+// three numbers per point, in 4 or 8 bytes instead of 12
+const pack = (src, T, k, norm) => { const n = src.length / 3, d = new T(n * 4); for (let i = 0, a = 0, b = 0; i < n; i++, a += 3, b += 4) { d[b] = round(src[a] * k); d[b + 1] = round(src[a + 1] * k); d[b + 2] = round(src[a + 2] * k); } return new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(d, 4), 3, 0, norm); };
+const within = (a, lo, hi) => { for (let i = 0; i < a.length; i++) if (!(a[i] >= lo && a[i] <= hi)) return false; return true; };
+const plainFloats = a => a && !a.isInterleavedBufferAttribute && a.array instanceof Float32Array && a.itemSize === 3 && a.usage === THREE.StaticDrawUsage;
+// touched(o): bullets look for the surface of this one, its points stay readable. skip(o): leave it, and all it holds, alone
+export function slim(scene, skip, touched) {
+  const uses = new Map(), see = o => { if (skip(o)) return; if (o.isMesh && o.geometry) { const u = uses.get(o.geometry) ?? { fixed: true, keep: false }; if (o.isInstancedMesh || o.isSkinnedMesh || o.geometry.isInstancedBufferGeometry) u.fixed = false; if (touched(o)) u.keep = true; uses.set(o.geometry, u); } for (const c of o.children) see(c); }; see(scene);
+  for (const [g, u] of uses) {
+    const A = g.attributes, n = A.position?.count ?? 0; if (!u.fixed || n < 600 || !plainFloats(A.position) || !plainFloats(A.normal) || !plainFloats(A.color) || g.morphAttributes.position) continue;
+    if (!g.boundingSphere) g.computeBoundingSphere();
+    if (within(A.normal.array, -1.001, 1.001)) g.setAttribute('normal', pack(A.normal.array, Int8Array, 126.9, true)); if (within(A.color.array, 0, 1)) g.setAttribute('color', pack(A.color.array, Uint16Array, 65535, true)); if (plainFloats(A.aC) && within(A.aC.array, -32000, 32000)) g.setAttribute('aC', pack(A.aC.array, Int16Array, 1, false));
+    if (u.keep) continue; for (const k in g.attributes) { const a = g.attributes[k]; (a.isInterleavedBufferAttribute ? a.data : a).onUpload(gone); } g.index?.onUpload(gone);
+  }
+}
+// a picture drawn once: the canvas is given back when the graphics card has it
+export const once = t => { t.onUpdate = () => { const c = t.image; t.onUpdate = null; if (c?.getContext) { c.width = c.height = 0; freed.any = true; } }; return t; };
+// a phone draws the signs a little smaller
+export const FINE = matchMedia('(pointer:coarse)').matches && min(screen.width, screen.height) < 600 ? .6 : 1;
