@@ -36,11 +36,13 @@ Au premier lancement, on choisit qui on joue. Chaque perso garde sa propre progr
 
 En ligne, un perso est joué par une seule personne à la fois ; quand personne ne le joue, il vit sa vie en ville. Le parking et les cercles sont ouverts à tout le monde, la grande table du cercle est pour les membres. L'argent est fictif et ne s'achète pas. Aucune adresse n'est écrite dans le jeu : garde-la ainsi si les persos ressemblent à de vraies personnes.
 
+Fortitude Valley est au nord de la première carte : `pipeline/valley.py` trace rues et immeubles dans `public/valley.json` à partir des façades de `places.json`, `public/valley.js` dessine le Prohibition, Chinatown Mall et les voies ferrées. Les noms sont écrits en lettres simples, aucun logo n’est copié. La pente du sol et la hauteur des immeubles y sont approximatives.
+
 Déplacer une porte ou en ajouter une : la liste `WISH` de `tools/lieux.cjs`, puis `node tools/lieux.cjs`.
 
 ## Le standard, à suivre pour la suite
 
-- **Une information, une place, et seulement si elle sert maintenant.** Haut gauche : téléphone et objectif. Haut droite : carte, vie, énergie, argent sur soi et en banque, toujours visibles (demande de l'utilisateur). Bas milieu : ce qu'on peut faire ici (`#ctx`, et `#ctx2` s'il y a deux choix). Coins du bas : les pouces. Tout le reste est dans le téléphone. Logique dans `public/ath.js`, style dans `public/ath.css`, chargé en dernier.
+- **Une information, une place, et seulement si elle sert maintenant.** Haut gauche : téléphone et objectif. Haut droite : carte, vie, énergie, argent sur soi et en banque, toujours visibles (demande de l'utilisateur), et le sac (`#sacoche`), ouvert d'un seul toucher et jamais dans le téléphone. Bas milieu : ce qu'on peut faire ici (`#ctx`, et `#ctx2` s'il y a deux choix). Coins du bas : les pouces. Tout le reste est dans le téléphone. Logique dans `public/ath.js`, style dans `public/ath.css`, chargé en dernier.
 - **Ajouter une action proche** : `city.fleet.near.push(() => [texte, action, genre])`. Genre `'achat'` pour manger ou boire (jamais en danger, toujours après une porte), `'bavard'` pour parler (jamais en danger), rien sinon.
 - **On entre vraiment.** Un nouvel intérieur est une `Room` (`public/interieur.js`) : mêmes pouces, même corps, mêmes murs qu'ailleurs.
 - **Un seul corps, en bande dessinée.** Aplats, trois tons, trait noir. Toutes les pièces (têtes, coupes, barbes, 10 hauts, 6 bas, 5 chaussures, passants) sont sculptées par `tools/persos.py` dans `public/persos-bd.bin`, puis assemblées par `public/bd.js` selon `public/look.js`. Une nouvelle coupe ou un nouveau vêtement s'ajoute dans `tools/persos.py`, jamais à la main dans le jeu. La foule (`public/people.js`) et les salles utilisent la version légère, sur le même squelette.
@@ -48,7 +50,7 @@ Déplacer une porte ou en ajouter une : la liste `WISH` de `tools/lieux.cjs`, pu
 - **Rien de décisif côté page.** Les règles sont dans `public/rules.js`, exécutées par le serveur. Une seule bourse, en dollars du jeu (`public/money.js`).
 - **Une table se joue assis.** Un nouveau jeu est une fonction de `public/rules.js` et une vue ouverte par `city.tables.open`, la même partout en ville.
 
-Tests : `node tests/pace.mjs` (qualité automatique), `node tests/loin.cjs` (objets répétés : même image avant et après), `node tests/ath.cjs` (écran : rien ne se chevauche sur cinq tailles, clavier, manette), `node tests/lieux.cjs` (solo, de la porte au tapis vert), `node tests/inside.cjs` et `node tests/fuel.cjs` (intérieurs, essence), `node tests/drive.cjs` (adhérence), `node tests/race.cjs` (courses), `node tests/four.cjs` (deuxième téléphone et four), `node tests/police.cjs` (police), `node tests/flics.cjs http://localhost:8790` (police commune, tir au volant), `node tests/talal.cjs` (Talal), `node tests/boulots.cjs` (Uber, missions, halls), `node tests/boutique.cjs` (boutiques, voitures), `node tests/ombre.cjs` (prêteur, atelier), `node tests/energie.cjs` (énergie), `node tests/vie.cjs` et `node tests/loyer.mjs` (loyers, boulots, visa), `node tests/roues.cjs` (location et vol), `node tests/drogue.cjs` (marché noir), `node tests/clope.cjs` (la clope qu’on te réclame), `node tests/lina.cjs` (le rooftop), `node tests/streets.cjs` (Streets Beach, la nage, la longue-vue du Lina), `node tests/shots.cjs` (balles), `node tests/trade.cjs` (armurerie, revente, colis), `node tests/table21.mjs` (blackjack partagé), `node tests/fight.cjs` (bagarre), `node tests/silence.mjs` (connexions mortes), `npm test` (à plusieurs), `node tests/build.mjs`.
+Tests : `node tests/pace.mjs` (qualité automatique), `node tests/loin.cjs` (objets répétés : même image avant et après), `node tests/ath.cjs` (écran : rien ne se chevauche sur cinq tailles, clavier, manette), `node tests/lieux.cjs` (solo, de la porte au tapis vert), `node tests/inside.cjs` et `node tests/fuel.cjs` (intérieurs, essence), `node tests/drive.cjs` (adhérence), `node tests/race.cjs` (courses), `node tests/four.cjs` (deuxième téléphone et four), `node tests/police.cjs` (police), `node tests/flics.cjs http://localhost:8790` (police commune, tir au volant), `node tests/talal.cjs` (Talal), `node tests/boulots.cjs` (Uber, missions, halls), `node tests/boutique.cjs` (boutiques, voitures), `node tests/ombre.cjs` (prêteur, atelier), `node tests/energie.cjs` (énergie), `node tests/vie.cjs` et `node tests/loyer.mjs` (loyers, boulots, visa), `node tests/roues.cjs` (location et vol), `node tests/drogue.cjs` (marché noir), `node tests/clope.cjs` (la clope qu’on te réclame), `node tests/prohibition.cjs` (le Prohibition : machines, panier, piste), `node tests/lina.cjs` (le rooftop), `node tests/streets.cjs` (Streets Beach, la nage, la longue-vue du Lina), `node tests/shots.cjs` (balles), `node tests/trade.cjs` (armurerie, revente, colis), `node tests/table21.mjs` (blackjack partagé), `node tests/fight.cjs` (bagarre), `node tests/silence.mjs` (connexions mortes), `npm test` (à plusieurs), `node tests/build.mjs`.
 
 ## Fichiers
 
@@ -56,8 +58,10 @@ Tests : `node tests/pace.mjs` (qualité automatique), `node tests/loin.cjs` (obj
 | --- | --- |
 | `public/main.js` | Monde, avatar, caméra, trafic, itinéraires, interface |
 | `public/garage.js`, `public/parking.js`, `public/collection.js` | Voitures, parking souterrain, trottinettes |
+| `public/car-griffe.bin` | La Gaspish GT3, dessinée par `tools/griffe.mjs` (`THREE_DIR=<dossier de three> node tools/griffe.mjs`) |
 | `public/car-*.bin` | Modèles allégés par `tools/cars.mjs`, auteurs dans `public/credits.html` |
 | `public/felix.js` | Felix Street refaite à la main |
+| `public/met.js`, `public/danse.js` | The MET, 256 Wickham Street : façade, salle française, grande salle techno, salle latino, dernier bar, toilettes et balcon fumeur, une musique par salle (plan inventé d’après une description et une photo). `danse.js` : les pas de danse. Test : `node tests/met.cjs` |
 | `public/lina.js` | Lina Rooftop : l’immeuble, l’ascenseur, le restaurant, la piscine, la musique |
 | `public/streets.js`, `public/streets.json` | Streets Beach, Boat Pool et Aquativity à South Bank : terrain creusé, eau, plage, baigneurs, nage. `waterAt(x, z)` donne la hauteur de l’eau. Le fichier de données est fabriqué par `python3 pipeline/streets.py`, qui fait aussi la place dans `city.json` : à relancer après `build.py` et `relief.py` |
 | `public/landmarks.js` | Riparian Plaza, ponts, chantier du Waterfront |
@@ -71,6 +75,7 @@ Tests : `node tests/pace.mjs` (qualité automatique), `node tests/loin.cjs` (obj
 | `public/ombre.js`, `public/combines.js` | Prêteur et fausses fiches de paie : règles (partagées avec le serveur) et écrans |
 | `public/energie.js` | Énergie : ce qui fatigue, la jauge, commander à manger devant les vrais restos et cafés (montants dans `vie.js`) |
 | `public/minimap.js` | La carte : minicarte et grande carte du téléphone, icônes des lieux |
+| `public/boite.js` | Boîte noire : une erreur ne fige plus le jeu, le dernier plantage se lit dans Téléphone > Réglages, et ce que demandent les premiers tirs est préparé au chargement. Test : `node tests/tir.cjs` |
 | `public/telephone.js`, `public/lignes.js` | Téléphones et numéros : jusqu’à quatre par joueur, cartes SIM dans les EzyMart, 7-Eleven, hostels et chez Mickey, contacts, messages entre joueurs. Règles (partagées avec le serveur) et écrans. Tests : `node tests/telephone.mjs [adresse]`, `node tests/telephone.cjs` |
 | `public/four.js`, `public/reseau.js` | Deuxième téléphone, clients réguliers, four avec vendeurs et guetteurs. Règles et écrans |
 | `public/drogue.js`, `public/marche.js` | Marché noir : grossiste qui change de coin, revente aux passants, amendes. Règles et écrans |
@@ -89,7 +94,8 @@ Tests : `node tests/pace.mjs` (qualité automatique), `node tests/loin.cjs` (obj
 | `public/mary.js` | Mary Street : façades classées, arbres, tours de Queen's Wharf et Sky Deck |
 | `public/star.js` | The Star : entrée sur George Street et salle de casino (inventées) |
 | `public/pompette.js` | Le restaurant Pompette, dans The Star (plan, carte et prix inventés) |
-| `public/fuel.js` | Essence : réservoir par voiture, jauge, deux stations inventées |
+| `public/fuel.js` | Essence : réservoir par voiture, jauge, huit stations inventées (aucune vraie sur la carte) |
+| `public/jerry.js` | Jerry, le pote au jerrycan : on l’appelle depuis « Potes », il vient faire le plein sur place (prix de la pompe + déplacement) |
 | `public/world.json` | Emplacements du loot, des ibis et des lieux, fabriqués par `node tools/world.cjs` |
 | `server/index.js` | Monde partagé : WebSocket et sauvegarde (Durable Object) |
 | `public/loin.js` | Objets répétés (circulation, voitures garées, pergola, trottinettes) : seules les copies visibles sont dessinées, avec moins de triangles au loin quand l'écart est d'environ un pixel. Un nouvel objet répété et lourd s'ajoute avec `city.many.add(mesh)` |

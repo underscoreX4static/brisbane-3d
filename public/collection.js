@@ -3,7 +3,7 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { pbr, lam, patch, col } from './kit.js';
 import { SEDANS, makeSedan } from './berlines.js';
-const { min, PI } = Math;
+const { min, abs, PI } = Math;
 
 // eye: the view over the bonnet, in front of the windscreen; acc, vmax (m/s), grip and red (rev limit) are how it drives; price in game money, 0 for the ones Pilote starts with
 export const CARS = {
@@ -14,10 +14,14 @@ export const CARS = {
   r8evo: { name: 'Audi R8 LMS Evo', sub: 'V10, la plus collée à la route', color: '#23272c', plate: 'R8-EVO', eye: [0, 1.14, .85], acc: 9.6, vmax: 75, grip: 25, red: 8500 },
   f458: { name: 'Ferrari 458 Spider', sub: 'V8 qui hurle à 9 000 tours', color: '#a50f12', plate: 'F458-IT', seat: [-.36, -.52, -.22], eye: [0, 1.12, .85], acc: 9.8, vmax: 82, grip: 21, red: 9000 },
   huracan: { name: 'Lamborghini Huracán GT3', sub: 'V10, large et basse', color: '#3f9b2e', plate: 'LAMBO', eye: [0, 1.1, .78], acc: 10, vmax: 78, grip: 25, red: 8500 },
+  griffe: { name: 'Gaspish GT3', sub: 'Voiture de course, V8 atmosphérique, 565 ch', color: '#0b0c0e', plate: 'GASP-46', eye: [0, 1.12, .95], acc: 10.4, vmax: 80, grip: 26, red: 9000 },      // drawn by tools/griffe.mjs
 };
 for (const k in SEDANS) CARS[k] = SEDANS[k];                                // Mo's three and the hire cars, drawn by berlines.js instead of read from a file
 const lamp = (key, k) => patch(lam(), { key, color: `glow=diffuseColor.rgb*mix(${k},uNight);` });
-let M; const mats = () => M ??= { dark: pbr({ roughness: .62, metalness: .1, side: THREE.DoubleSide }), chrome: pbr({ roughness: .22, metalness: .9, envMapIntensity: 1.2, side: THREE.DoubleSide }), inside: pbr({ roughness: .85, side: THREE.DoubleSide }), glass: pbr({ vertexColors: false, color: '#0c1115', roughness: .03, metalness: .1, transparent: true, opacity: .62, envMapIntensity: 1.6, side: THREE.DoubleSide, depthWrite: false }), head: lamp('head2', '.45,3.'), tail: lamp('tail2', '.30,1.5'), wheel: pbr({ roughness: .5, metalness: .35, side: THREE.DoubleSide }) };
+let M; const mats = () => M ??= { dark: pbr({ roughness: .62, metalness: .1, side: THREE.DoubleSide }), chrome: pbr({ roughness: .22, metalness: .9, envMapIntensity: 1.2, side: THREE.DoubleSide }), inside: pbr({ roughness: .85, side: THREE.DoubleSide }), glass: pbr({ vertexColors: false, color: '#0c1115', roughness: .03, metalness: .1, transparent: true, opacity: .62, envMapIntensity: 1.6, side: THREE.DoubleSide, depthWrite: false }), head: lamp('head2', '.45,3.'), tail: lamp('tail2', '.30,1.5'), wheel: pbr({ roughness: .5, metalness: .35, side: THREE.DoubleSide }),
+  rouge: pbr({ vertexColors: false, color: '#b3121a', roughness: .3, metalness: .15, clearcoat: 1, clearcoatRoughness: .04, side: THREE.DoubleSide }), argent: pbr({ vertexColors: false, color: '#9ca2a7', roughness: .3, metalness: .6, clearcoat: 1, clearcoatRoughness: .04, side: THREE.DoubleSide }), gloss: pbr({ roughness: .06, metalness: .1, envMapIntensity: 1.3, side: THREE.DoubleSide }),
+  // woven carbon under varnish: a twill that fades out before it can shimmer
+  carbon: pbr({ vertexColors: false, color: '#17191b', roughness: .34, metalness: .3, clearcoat: 1, clearcoatRoughness: .06, side: THREE.DoubleSide }, { rest: 1, key: 'carbone', head: 'varying vec3 vO;\n', color: 'vec3 cn=abs(normalize(cross(dFdx(vO),dFdy(vO))));vec2 cu=(cn.y>.6?vO.xz:cn.x>.6?vO.zy:vO.xy)*160.;float cq=max(fwidth(cu.x),fwidth(cu.y)),ct=mod(floor(cu.x)+floor(cu.y)*2.,4.)<2.?1.:0.;vec2 cf=fract(cu)-.5;diffuseColor.rgb*=mix(1.15,mix(.55,1.9,ct)*(1.-1.1*(ct>.5?cf.x*cf.x:cf.y*cf.y)),smoothstep(.75,.25,cq));' }) };
 const paintOf = c => pbr({ color: c, vertexColors: false, roughness: .3, metalness: .45, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 1.15, side: THREE.DoubleSide });
 const plate = t => { const c = document.createElement('canvas'); c.width = 256; c.height = 80; const x = c.getContext('2d'); x.fillStyle = '#f4f2ea'; x.fillRect(0, 0, 256, 80); x.strokeStyle = '#7a2030'; x.lineWidth = 5; x.strokeRect(3, 3, 250, 74); x.fillStyle = '#7a2030'; x.font = '700 52px Figtree,Arial'; x.textAlign = 'center'; x.fillText(t, 128, 58, 236); const m = new THREE.CanvasTexture(c); m.colorSpace = THREE.SRGBColorSpace; return m; };
 
@@ -32,6 +36,19 @@ async function read(key) {
   }
   return { head, geo };
 }
+// lettering and numbers, all on one sheet: the file says where each piece lies on the car
+function letters(L) {
+  const c = document.createElement('canvas'), S = 1024, x = c.getContext('2d'), p = [], n = [], uv = [], ix = [], font = s => `italic 800 ${s}px Figtree,Arial`; c.width = c.height = S; x.textAlign = 'center'; x.textBaseline = 'middle'; let X = 0, Y = 0, row = 0;
+  for (const d of L) {
+    const h = d.a < 2 ? 256 : 112, w = min(S, h * d.a); if (X + w > S) { X = 0; Y += row + 6; row = 0; } row = Math.max(row, h); x.save(); x.beginPath(); x.rect(X, Y, w, h); x.clip(); x.translate(X + w / 2, Y + h / 2);
+    if (d.k === 'rond') { x.fillStyle = '#eef0f0'; x.beginPath(); x.arc(0, 0, h * .485, 0, 7); x.fill(); x.lineWidth = h * .022; x.strokeStyle = '#b3121a'; x.beginPath(); x.arc(0, 0, h * .445, 0, 7); x.stroke(); x.fillStyle = '#0b0c0e'; x.font = font(h * .60); x.fillText(d.t, -h * .015, h * .03); }
+    else if (d.k === 'griffe') { x.fillStyle = '#eef0f0'; for (const k of [-1, 0, 1]) { x.beginPath(); const a = k * h * .26; x.moveTo(a + h * .20, -h * .42 + abs(k) * 14); x.quadraticCurveTo(a + h * .02, 0, a - h * .20, h * .42 - abs(k) * 14); x.quadraticCurveTo(a - h * .10, 0, a + h * .20, -h * .42 + abs(k) * 14); x.fill(); } }
+    else { x.fillStyle = '#f1f3f3'; x.font = font(h * .86); x.letterSpacing = d.k === 'bandeau' ? '14px' : '4px'; x.fillText(d.t, 0, h * .05, w * .96); }
+    x.restore(); const o = p.length / 3; p.push(...d.p); n.push(...d.n); for (let j = 0; j <= d.ny; j++) for (let i = 0; i <= d.nx; i++) { uv.push((X + i / d.nx * w) / S, 1 - (Y + (1 - j / d.ny) * h) / S); if (i < d.nx && j < d.ny) { const q = o + j * (d.nx + 1) + i; ix.push(q, q + 1, q + d.nx + 2, q, q + d.nx + 2, q + d.nx + 1); } } X += w + 6;
+  }
+  const g = new THREE.BufferGeometry(), t = new THREE.CanvasTexture(c); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const o = new THREE.Mesh(g, pbr({ map: t, vertexColors: false, transparent: true, depthWrite: false, roughness: .35, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); o.renderOrder = 7; o.receiveShadow = true; return o;
+}
 const loaded = new Map();
 export const loadCar = key => { if (!loaded.has(key)) { const p = SEDANS[key] ? Promise.resolve().then(() => makeSedan(key)) : read(key).then(d => build(key, d)); p.catch(() => loaded.delete(key)); loaded.set(key, p); } return loaded.get(key); };      // the car, the same kind of object as in cars.js
 function build(key, { head, geo }) {
@@ -39,7 +56,8 @@ function build(key, { head, geo }) {
   root.S = { L: head.L, hw: min(1, head.W / 2), front: hub.front.z, rear: hub.rear.z, R: hub.rear.R, track: hub.front.x, eye: D.eye, acc: D.acc, vmax: D.vmax, grip: D.grip, red: D.red, seat: D.seat, cock: D.seat };
   for (const k in geo) if (!k.startsWith('wheel')) { const o = part[k] = new THREE.Mesh(geo[k], m[k]); o.castShadow = k !== 'glass' && k !== 'inside'; o.receiveShadow = k !== 'glass'; if (k === 'glass') o.renderOrder = 6; body.add(o); }
   root.cockpit = () => {};                                                   // the view is over the bonnet: nothing to hide
-  const t = new THREE.MeshLambertMaterial({ map: plate(D.plate) }); for (const [z, a, y] of [[-head.L / 2 - .012, PI, .42]]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(.37, .115), t); p.rotation.y = a; p.position.set(0, y, z); body.add(p); }
+  const t = new THREE.MeshLambertMaterial({ map: plate(D.plate) }); for (const [z, a, y] of [head.plaque ? [head.plaque[1], PI, head.plaque[0]] : [-head.L / 2 - .012, PI, .42]]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(.37, .115), t); p.rotation.y = a; p.position.set(0, y, z); body.add(p); }
+  if (head.decals) body.add(letters(head.decals));
   root.wheels = [['front', 1], ['front', -1], ['rear', 1], ['rear', -1]].map(([k, s]) => { const h = hub[k], g = new THREE.Group(), spin = new THREE.Group(), w = new THREE.Mesh(geo['wheel_' + k], m.wheel); w.scale.x = s; w.castShadow = true; spin.add(w); g.add(spin); g.spin = spin; g.position.set(s * h.x, h.R, h.z); root.add(g); return g; }).sort((a, b) => b.position.z - a.position.z || a.position.x - b.position.x);
   root.body = body; root.paint = m.paint; root.key = key; root.triangles = head.parts.reduce((s, p) => s + p.t * (p.k.startsWith('wheel') ? 2 : 1), 0); return root;
 }

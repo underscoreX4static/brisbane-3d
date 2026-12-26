@@ -19,6 +19,8 @@ const WISH = [
   { id: 'preteur', n: 'Chez Dennis', k: 'preteur', for: '*', at: [-790, -130], r: 110, big: 1 }, { id: 'papiers', n: 'Imprimerie Express', k: 'papiers', for: '*', at: [-660, -230], r: 100, big: 1 },
   { id: 'depot', n: 'Le Dépôt', k: 'depot', for: '*', at: [-640, -300], r: 90, big: 1 }, { id: 'bijou', n: 'Bijoux Valou', k: 'bijou', for: '*', at: [-420, -170], r: 80, big: 1 },
   { id: 'lina', n: 'Lina Rooftop', k: 'rooftop', for: '*', at: [-900.5, 1251], r: 14, hand: 1 },      // the Mobo building, 74-80 Tribune Street, drawn by lina.js
+  { id: 'prohib', n: 'Prohibition', k: 'club', for: '*', at: [306.2, -1405.4], r: 6, hand: 1 },      // 206 Wickham Street, drawn by valley.js, inside in prohibition.js
+  { id: 'met', n: 'The MET', k: 'met', for: '*', at: [396.57, -1506.99], r: 3, hand: 1 },      // 256 Wickham Street, drawn by met.js
   // halls of buildings one can walk into: kept apart, nothing in the game says where they are
   ...[[-70, 95], [-170, -190], [-250, 40], [-345, 60], [-390, -300], [-470, -200], [-640, 40], [-740, -380], [-880, -200], [-160, 210]].map(([x, z], i) => ({ id: 'hall' + i, n: 'Hall', k: 'hall', for: '*', at: [x, z], r: 70 })),
   // hostels: the real ones that stand on this map, their own front door (ville.js). Then hideouts to rent, two places that hire, and the coach to the farms

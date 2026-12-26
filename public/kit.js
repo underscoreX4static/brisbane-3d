@@ -1,7 +1,8 @@
 // Shared helpers: geometry builder, spatial grid, lighting looks and the procedural materials.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 const { hypot, sin, cos, atan2, min, max, abs, PI, floor, round } = Math;
-export const MAP = { x0: -1560, x1: 800, z0: -1030, z1: 1330 }, AROUND = [MAP.x0 - 60, MAP.z0 - 60, MAP.x1 - MAP.x0 + 120, MAP.z1 - MAP.z0 + 120], onMap = (x, z, m = 20) => x > MAP.x0 + m && x < MAP.x1 - m && z > MAP.z0 + m && z < MAP.z1 - m;      // the ground we have data for
+export const MAP = { x0: -1560, x1: 800, z0: -1560, z1: 1330 }, NORD = { x0: -60, x1: 660, z: -1030 }, AROUND = [MAP.x0 - 60, MAP.z0 - 60, MAP.x1 - MAP.x0 + 120, MAP.z1 - MAP.z0 + 120], onMap = (x, z, m = 20) => x > MAP.x0 + m && x < MAP.x1 - m && z > NORD.z + m && z < MAP.z1 - m || x > NORD.x0 + m && x < NORD.x1 - m && z > MAP.z0 + m && z < NORD.z + 90;      // the first map, and Fortitude Valley to its north
+//      // the ground we have data for
 export const V3 = THREE.Vector3, col = c => new THREE.Color(c), clamp = (v, a, b) => max(a, min(b, v));
 export const PAVE = 0.15, WATER = -2.6, EYE = 1.65;
 export const CAR = new Set(['primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'living_street']);

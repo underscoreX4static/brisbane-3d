@@ -21,7 +21,7 @@ const MAX_ONLINE = 24, MAX_PLAYERS = 500, MAX_HIDEOUTS = 3, NEAR = 6, PICK = 6, 
 /* The three characters (persos.js). Everybody keeps a life of their own with each of them, but in the city there is only one of each at a time.
    The Worker's CAST secret may hold the names to show, {"chauffeur":"…"}; they are only sent when an INVITE code protects the city. */
 const CAST = Object.keys(PERSOS), roleOf = who => who === 'chauffeur' ? 'pilote' : 'joueur';
-const TOPICS = new Set(['ball', 'shot', 'hit', 'act', 'stow', 'cars', 'flics']), CAR = /^[a-z0-9]{1,12}$/, SCOOTER = 'lime', TAXI = 'uber';
+const TOPICS = new Set(['ball', 'shot', 'hit', 'act', 'stow', 'cars', 'flics', 'panier']), CAR = /^[a-z0-9]{1,12}$/, SCOOTER = 'lime', TAXI = 'uber';
 /* A phone that falls asleep can leave a dead connection behind: every client pings every 25 s, and one that has been silent this long is gone. */
 const SILENT = 150e3;
 // four parcels in each entrance hall: h…-0 to h…-3
@@ -98,7 +98,8 @@ export class World extends DurableObject {
     if (!id) return m.t === 'join' ? this.join(ws, m) : undefined;
     if (!o || o.ws !== ws) return; this.age(o, now); o.seen = now;
     if (m.t === 's') return this.moved(o, m.p, now);
-    if (m.t === 'x') { if (m.k === 'hit' && o.data.gang && this.live.get(m.d?.to)?.data.gang === o.data.gang) return; if (m.k === 'hit' && this.live.has(m.d?.to) && m.d.d > 0) this.live.get(m.d.to).hitBy = { id, at: now }; if (TOPICS.has(m.k)) this.all({ t: 'x', i: id, k: m.k, d: m.d }, id); return; }
+    if (m.t === 'x') { if (m.k === 'hit' && o.data.gang && this.live.get(m.d?.to)?.data.gang === o.data.gang) return; if (m.k === 'hit' && this.live.has(m.d?.to) && m.d.d > 0) this.live.get(m.d.to).hitBy = { id, at: now }; if (m.k === 'panier') { const R = o.r?.[0]; if (R) for (const q of this.live.values()) if (q !== o && q.r?.[0] === R) this.send(q.ws, { t: 'x', i: id, k: m.k, d: m.d }); return; }      // the ball of a room only matters to those who are in it
+      if (TOPICS.has(m.k)) this.all({ t: 'x', i: id, k: m.k, d: m.d }, id); return; }
     if (m.t === 'pay' || m.t === 'add') { const n = m.n, ok = Number.isInteger(n) && n > 0 && n <= 1e6 && (m.t === 'add' ? this.env.ESSAI === '1' : n <= hasMoney(o.data.inv)); if (ok) { if (m.t === 'add') this.gain(o, n); else spend(o.data.inv, n); this.save(o); } return this.send(ws, { t: 'cash', r: m.r, ok, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'rob') { const ok = now - (o.robbed ?? 0) > 2500 && !!o.p && !o.p[5]; if (!ok) return this.send(ws, { t: 'cash', r: m.r, ok, m: this.money(o) }); o.robbed = now; const n = pockets(), g = inPocket(); this.gain(o, n); gain(o.data.inv, g); this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok, n, g, m: this.money(o), inv: o.data.inv }); }
     // selling what you found, buying guns, rounds and cigarettes: trade.js knows the rules

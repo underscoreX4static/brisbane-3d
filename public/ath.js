@@ -1,4 +1,5 @@
 // What the screen shows, and when. One place for each thing, and only what is useful now: the objective (top left), the map with life and energy (top right),
+import { bag } from './inside.js';
 // the button for what is in reach (bottom middle, garage.js), the thumbs (bottom corners). Also: keys, mouse, gamepad, help with aiming, first lessons.
 // The look is in ath.css, loaded last.
 import { bed, homes } from './vie.js';
@@ -9,8 +10,8 @@ const svg = d => `<svg viewBox="0 0 24 24">${d}</svg>`;
 
 // every command, for the page in the phone
 export const KEYS = [
-  ['Au doigt', [['Marcher', 'Pouce gauche, n’importe où en bas'], ['Courir', 'Pousse le rond plus loin que son bord'], ['Regarder', 'Pouce droit, n’importe où'], ['Sortir ou ranger une arme', 'Touche le bouton à côté de « Sauter »'], ['Choisir une arme', 'Reste appuyé sur ce même bouton'], ['Recharger', 'Touche le nombre de balles'], ['Pilote auto, Uber, abandonner', 'Touche l’objectif, en haut à gauche'], ['Voir ton argent', 'Touche ta vie, sous la carte']]],
-  ['Clavier et souris', [['ZQSD ou flèches', 'Marcher, conduire'], ['Majuscule', 'Courir'], ['Espace', 'Sauter, frein à main'], ['E ou Entrée', 'L’action proposée : entrer, parler, monter, descendre'], ['T', 'La deuxième action, quand il y en a deux'], ['Clic gauche', 'Tirer, frapper'], ['Clic droit ou V', 'Viser'], ['R', 'Recharger'], ['Tab', 'Choisir une arme, puis 1 à 9'], ['G, H, A', 'Arme, poings, parer'], ['P, M', 'Téléphone, carte'], ['C', 'Caméra'], ['F, X', 'Pilote auto, trois fois plus vite'], ['Échap', 'Libérer la souris']]],
+  ['Au doigt', [['Marcher', 'Pouce gauche, n’importe où en bas'], ['Courir', 'Pousse le rond plus loin que son bord'], ['Regarder', 'Pouce droit, n’importe où'], ['Sortir ou ranger une arme', 'Touche le bouton à côté de « Sauter »'], ['Choisir une arme', 'Reste appuyé sur ce même bouton'], ['Recharger', 'Touche le nombre de balles'], ['Pilote auto, Uber, abandonner', 'Touche l’objectif, en haut à gauche'], ['Ouvrir ton sac', 'Touche le sac, à côté de la carte'], ['Relancer le pilote auto', 'Touche « Pilote auto », en bas au milieu']]],
+  ['Clavier et souris', [['ZQSD ou flèches', 'Marcher, conduire'], ['Majuscule', 'Courir'], ['Espace', 'Sauter, frein à main'], ['E ou Entrée', 'L’action proposée : entrer, parler, monter, descendre'], ['T', 'La deuxième action, quand il y en a deux'], ['Clic gauche', 'Tirer, frapper'], ['Clic droit ou V', 'Viser'], ['R', 'Recharger'], ['Tab', 'Choisir une arme, puis 1 à 9'], ['G, H, A', 'Arme, poings, parer'], ['I', 'Ton sac'], ['P, M', 'Téléphone, carte'], ['C', 'Caméra'], ['F, X', 'Pilote auto, trois fois plus vite'], ['Échap', 'Libérer la souris']]],
   ['Manette', [['Stick gauche', 'Marcher, tourner. Appuyer pour courir'], ['Stick droit', 'Regarder'], ['A', 'Sauter, frein à main'], ['X', 'L’action proposée'], ['Y', 'La deuxième action, ou descendre de voiture'], ['B', 'Recharger, retour'], ['Gâchettes', 'Viser et tirer, frein et gaz'], ['LB, RB', 'Choisir une arme, sortir ou ranger'], ['Start, Select', 'Téléphone, carte'], ['Croix', 'Se déplacer dans les menus']]],
 ];
 
@@ -20,9 +21,12 @@ export function start(city) {
   const busy = () => !!document.querySelector('dialog[open]'), typing = e => /INPUT|SELECT|TEXTAREA/.test(e.target?.tagName ?? ''), driving = () => !!me.car && !me.ride;
 
   /* ---------- the pieces ---------- */
-  const goal = el('button', { id: 'but', hidden: true }, el('i'), el('b'), el('span')), bars = el('button', { id: 'jauges' }), exit = el('button', { id: 'sortie', hidden: true }), fists = el('button', { id: 'poing' }), ammo = el('button', { id: 'balles', ariaLabel: 'Recharger' }), arc = el('i', { id: 'coup' });
+  const goal = el('button', { id: 'but', hidden: true }, el('i'), el('b'), el('span')), bars = el('button', { id: 'jauges' }), exit = el('button', { id: 'sortie', hidden: true }), away = el('p', { id: 'reste', hidden: true }, el('b'), el('span')), fists = el('button', { id: 'poing' }), ammo = el('button', { id: 'balles', ariaLabel: 'Recharger' }), arc = el('i', { id: 'coup' });
   bars.innerHTML = `<span>${svg('<path d="M12 20S4 15 4 9.500A4 4 0 0 1 12 8a4 4 0 0 1 8 1.500C20 15 12 20 12 20z"/>')}<u><b></b></u></span><span>${svg('<path d="M13 3 6 13h5l-1 8 7-10h-5z"/>')}<u><b></b></u></span>`;
-  document.body.append(goal, bars, exit, arc); $('tools').append(fists, ammo); document.body.append($('tel'), $('where'));
+  // the bag, beside the map, one touch away wherever you are; the autopilot, offered again when you have taken over
+  const sack = el('button', { id: 'sacoche', ariaLabel: 'Ton sac' }), again = el('button', { id: 'reprendre', hidden: true }); sack.innerHTML = `${svg('<path d="M8.500 8V6.500a3.500 3.500 0 0 1 7 0V8h-1.800V6.500a1.700 1.700 0 0 0-3.400 0V8zM5.500 8h13A1.500 1.500 0 0 1 20 9.500V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9.500A1.500 1.500 0 0 1 5.500 8zM8 13.500v2h3.200V17h1.600v-1.500H16v-2z"/>')}<b></b>`;
+  sack.onclick = () => { snd.play('tap'); city.trade ? city.trade.mine() : city.tip('Une seconde', 1200); }; again.onclick = () => { snd.play('tap'); if (route.path && !route.auto) city.toggleAuto(); };
+  document.body.append(goal, bars, exit, arc, sack, away); $('tools').append(fists, ammo); document.body.append($('tel'), $('where'));
   const [life, energy] = bars.querySelectorAll('b'), text = (e, t) => { if (e.textContent !== t) e.textContent = t; };
   if (city.tel) { city.tel.w.hour = () => set.heure ? $('heure').textContent : ''; }
 
@@ -61,6 +65,12 @@ export function start(city) {
     if (going && route.to !== offered) { offered = route.to; if (!C.contains('working') && !wanted() && !route.auto && !$('uber').hidden) unfold(true, 5000); } if (!going) offered = null; if (act && C.contains('ouvert')) unfold(false);
   }
 
+  // the film view hides the objective: how far it still is, and its name, stay under the street
+  function remains() {
+    const J = city.jobs?.goal, P = city.vie?.trip?.p, to = J && !$('job')?.hidden ? J : P?.x != null ? P : null, going = !!route.path && !route.roam, on = C.contains('cine') && !city.room && !view.sky && !city.race?.now && (going || !!to); away.hidden = !on; if (!on) return;
+    text(away.children[0], metres(going ? max(0, route.len - route.at) : hypot(to.x - me.x, to.z - me.z))); text(away.children[1], (going ? route.to?.n : to.n) ?? ''); away.style.top = `${round($('where').getBoundingClientRect().bottom + 8)}px`;
+  }
+
   /* ---------- the way out of the film view, the view from above and the automatic trip ---------- */
   exit.onclick = () => { snd.play('tap'); if (view.sky) return city.setSky(false); if (route.auto) { city.toggleAuto(); if (me.cam === 'cine') city.setCam('dos'); return; } city.setCam('dos'); };
   /* ---------- money: when it moves, when one asks, in a shop ---------- */
@@ -90,7 +100,7 @@ export function start(city) {
   addEventListener('keydown', e => {
     if (e.repeat || e.defaultPrevented || typing(e) || busy() || city.room) return; const k = e.code;
     if (k === 'KeyE' || k === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); if (city.tel.open) return; if (!press('ctx') && me.car) $('drive').click(); }
-    else if (k === 'KeyT') press('ctx2'); else if (k === 'KeyM') { free(); city.tel.toggle('carte'); } else if (k === 'KeyP') free(); else if (k === 'F1') { e.preventDefault(); free(); if (city.tel.screen !== 'touches' || !city.tel.open) { if (city.tel.open) city.tel.show('touches'); else city.tel.toggle('touches'); } }
+    else if (k === 'KeyT') press('ctx2'); else if (k === 'KeyI') { free(); sack.click(); } else if (k === 'KeyM') { free(); city.tel.toggle('carte'); } else if (k === 'KeyP') free(); else if (k === 'F1') { e.preventDefault(); free(); if (city.tel.screen !== 'touches' || !city.tel.open) { if (city.tel.open) city.tel.show('touches'); else city.tel.toggle('touches'); } }
     else if (k === 'Tab' && !city.tel.open && !me.car) { e.preventDefault(); wheel(); if (play.menu.open) free(); }
   });
 
@@ -118,11 +128,12 @@ export function start(city) {
     gamepad(dt); help(dt); if (locked() && (busy() || city.room || view.sky || city.tel?.open)) free(); if (!joined && city.fleet) { joined = true; city.fleet.near.push(offer); }
     if (play.mode !== mode) { mode = play.mode; if (mode === 'gun' || mode === 'fist') store.set('poing', last = mode); C.toggle('mains', !!mode); fists.dataset.k = mode ?? last; text(fists, mode ? 'Ranger' : last === 'gun' ? 'Arme' : 'Poings'); }
     if (n++ % 6) return; const lv = wanted(), film = C.contains('cine'), out = !city.room && (film || view.sky || route.auto);
+    { const k = (city.trade?.count() ?? 0) + bag.a.length; text(sack.lastChild, k ? String(min(99, k)) : ''); again.hidden = !(route.cut && route.path && !route.auto) || !!city.race?.now || !!me.fare; if (!again.hidden) text(again, me.car ? 'Pilote auto' : 'Marche auto'); if (again.parentNode !== $('agir')) $('agir')?.prepend(again); }
     C.toggle('danger', !!city.danger); C.toggle('cherche', lv > 0); C.toggle('ciel', !!view.sky); exit.hidden = !out; if (out) text(exit, view.sky ? 'Revenir dans la rue' : route.auto ? 'Reprendre la main' : 'Quitter le cinéma');
     const L = max(0, round(F.life)), E = round(city.energy?.now ?? 100), k = `${L}|${E}`; if (bars.dataset.k !== k) { bars.dataset.k = k; life.style.width = `${L}%`; energy.style.width = `${E}%`; life.parentNode.classList.toggle('bas', L < 35); energy.parentNode.classList.toggle('bas', E < 15); bars.setAttribute('aria-label', `Vie : ${L} sur 100. Énergie : ${E} sur 100. Toucher pour voir ton argent`); }
     if (mode === 'gun') text(ammo, $('score').textContent.replace(' / ', '\n')); const m = city.money, b = m ? `${m.balance}|${m.bank}` : null; if (b !== bal) { if (bal !== null && had) money(); bal = b; if (city.online?.me) had = 1; } C.toggle('argent', performance.now() < until || !!$('counter')?.open);
     const v = V(), alert = !!(city.lignes?.unread() || v && Object.keys(v.du).length || city.reseau?.state?.cmd?.length || city.reseau?.state?.four?.raid || city.online?.phone?.()?.asked && !city.online.phone().gang); $('tel').classList.toggle('neuf', alert);
-    objective(); learn(); const e = $('tip'), o = $('tip2'); if (!o.classList.contains('off')) { const r = e.classList.contains('off') ? null : e.getBoundingClientRect(); o.style.top = r ? `${round(r.bottom + 6)}px` : ''; }
+    objective(); remains(); learn(); const e = $('tip'), o = $('tip2'); if (!o.classList.contains('off')) { const r = e.classList.contains('off') ? null : e.getBoundingClientRect(); o.style.top = r ? `${round(r.bottom + 6)}px` : ''; }
   });
   // a first pay, whatever the job: the server answered to the end of a shift, a ride or a delivery
   const watch = () => { const o = city.online; if (!o?.call || o.watched) return; o.watched = true; const call = o.call; o.call = async m => { const r = await call.call(o, m); if (r?.ok && r.n > 0 && (m.t === 'vie' && m.do === 'fini' || m.t === 'job' && m.do === 'end')) store.set('paie', 1); return r; }; }; hooks.push(() => n % 60 === 1 && watch());
