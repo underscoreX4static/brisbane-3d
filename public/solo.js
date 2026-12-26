@@ -34,7 +34,7 @@ export function soloSocket(world, courses = []) {
       if (m.t === 'roues') { const r = wheels(d.inv, m, around(world.places, at), now); if (r.ok) this.save(); return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'gang') return this.tell({ t: 'gang', no: 'solo' });
       if (m.t === 'rob') { const rob = true, n = pockets(); d.inv.jetons = Math.max(0, Math.min(RICH, d.inv.jetons + (rob ? n : -n))); const g = rob ? inPocket() : null; gain(d.inv, g); this.save(); return this.tell({ t: 'cash', r: m.r, ok: true, n, g, m: d.inv.jetons, inv: d.inv }); }
-      if (m.t === 'deal') { const r = deal(d.inv, m, around(world.places, at)); if (r.ok) this.save(); return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }
+      if (m.t === 'deal') { const r = deal(d.inv, m, around(world.places, at), d.who); if (r.ok) this.save(); return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'course') { const r = race(d, m, now, courses.find(c => c.id === m.id)?.len); if (r.ok) this.save(); return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'shop') { const r = shop(d.inv, d.who, m, close(world.places, at)); if (r.ok) { this.save(); if (m.do === 'auto' || m.do === 'reprise') this.mine(); } return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'ombre') { const r = shade(d.inv, m, close(world.places, at)); if (r.ok) this.save(); return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }

@@ -50,7 +50,7 @@ export function start(city) {
   city.hooks.push(() => {
     if (city.room) return; if (me.ride) { if (me.car) ride(false); else fleet.pose(city.avatar, mine, me.x, me.y, me.z, (me.face ?? me.yaw) + PI); }
     // each one says [label, what it does, kind]. 'achat': buying something to eat, never while in danger and always after a door; 'bavard': talking, never while in danger; 'auto': getting in or out of a car, last. An empty label means: nothing now
-    const L = []; if (!city.view.sky) for (const f of fleet.near) { const q = f(); if (!q) continue; if (!q[0]) { L.length = 0; L.push(q); break; } if ((q[2] === 'achat' || q[2] === 'bavard') && city.danger || L.some(o => o[0] === q[0])) continue; L.push(q); } const rank = q => q[2] === 'auto' ? 2 : q[2] === 'achat' ? 1 : 0; L.sort((a, b) => rank(a) - rank(b));
+    const L = []; if (!city.view.sky) for (const f of fleet.near) { const q = f(); if (!q) continue; if (!q[0]) { L.length = 0; L.push(q); break; } if ((q[2] === 'achat' || q[2] === 'bavard') && city.danger || L.some(o => o[0] === q[0])) continue; L.push(q); } const rank = q => q[2] === 'urgent' ? -1 : q[2] === 'auto' ? 2 : q[2] === 'achat' ? 1 : 0; L.sort((a, b) => rank(a) - rank(b));
     const [w, v] = L; act = w?.[1]; other = v?.[1]; ctx.hidden = !w; two.hidden = !v; ctx.classList.toggle('calme', w?.[2] === 'auto'); if (w && ctx.textContent !== w[0]) ctx.textContent = w[0]; if (v && two.textContent !== v[0]) two.textContent = v[0];
   });
 }

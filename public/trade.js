@@ -49,7 +49,7 @@ export const ARMS = {
 export const BUYERS = { mo: 'Mo', mickey: 'Mickey', depot: 'Le Dépôt', bijou: 'Valou' }, NEEDS = { depot: 3000, bijou: 10000 };
 export const RATE = { depot: { elec: 1.3, luxe: .8, divers: 1.2 }, bijou: { elec: .5, luxe: 1.6, divers: .5 }, mo: { elec: 1, luxe: 1, divers: 1 }, mickey: { elec: .9, luxe: 1.2, divers: 1.05 } }, bonus = rep => Math.min(.25, .05 * Math.floor((rep ?? 0) / 2000));
 export const worth = (inv, who, g) => Math.round(GOODS[g].p * RATE[who][GOODS[g].k] * (1 + bonus(inv.rep)));
-export const rounds = (inv, c) => inv.balles?.[c] ?? AMMO[c].start, armed = inv => [...BASE, ...(inv.armes ?? [])], CLOPES = { n: 20, price: 45 };
+export const rounds = (inv, c) => inv.balles?.[c] ?? AMMO[c].start, armed = inv => [...BASE, ...(inv.armes ?? [])], CLOPES = { n: 20, price: 45, mart: 30, max: 60 };      // a packet: at Mickey's, in any EzyMart, and three packets are all you can carry
 // money is in two places: jetons is the cash in your pocket, which can be stolen, banque is on your account, which cannot. A shop takes the cash first and the card for the rest.
 // HOSPITAL: what a night there costs; the bank lets the account go down to -OVER for it, and for a fine
 export const START_CASH = 1000, HOSPITAL = 550, OVER = 600, hasMoney = inv => (inv.jetons ?? 0) + Math.max(0, inv.banque ?? 0);
@@ -67,7 +67,7 @@ export const fine = (level, calm) => Math.round((100 + 200 * Math.max(1, Math.mi
 export const openAccount = inv => { if (inv.banque !== undefined) return false; const n = Math.max(0, (inv.jetons ?? 0) - START_CASH); inv.banque = n; inv.jetons = (inv.jetons ?? 0) - n; return n; };      // savings from before the banks go straight on the account
 export const gain = (inv, g) => { if (g) (inv.sac ??= {})[g] = Math.min(999, (inv.sac[g] ?? 0) + 1); };
 // m: what is asked; kinds: what sort of shops are within reach. Changes inv and says what happened, or why not.
-export function deal(inv, m, kinds) {
+export function deal(inv, m, kinds, who) {
   const pay = n => spend(inv, n), n = m.n;
   if (m.do === 'sell') {
     if (!Object.hasOwn(RATE, String(m.to)) || !kinds.includes(m.to === 'mo' ? 'ezymart' : m.to)) return { why: 'far' }; if ((inv.rep ?? 0) < (NEEDS[m.to] ?? 0)) return { why: 'closed' }; const L = m.g === '*' ? Object.keys(inv.sac ?? {}) : [String(m.g)]; let sum = 0, k = 0;
@@ -80,7 +80,7 @@ export function deal(inv, m, kinds) {
   if (m.do === 'put' || m.do === 'get') {      // paying in at a branch, taking out at a branch or at the machine in an EzyMart
     const put = m.do === 'put', from = put ? 'jetons' : 'banque', to = put ? 'banque' : 'jetons'; if (!kinds.includes('banque') && (put || !m.atm)) return { why: 'far' }; if (put && inv.vie && !inv.vie.compte) return { why: 'compte' }; const q = n === '*' ? inv[from] ?? 0 : n; if (!Number.isInteger(q) || q < 1) return { why: 'none' }; if ((inv[from] ?? 0) < q) return { why: put ? 'money' : 'account' }; inv[from] -= q; inv[to] = Math.min(1e9, (inv[to] ?? 0) + q); let ask = false; if (put && inv.vie) { const d = Math.floor(inv.vie.t / 1440e3), w = inv.vie.depose ??= { d, n: 0 }; if (w.d !== d) Object.assign(w, { d, n: 0 }); ask = w.n <= 10000 && w.n + q > 10000; w.n += q; } return { ok: true, n: q, ask };      // more than 10 000 $ of cash in a day: the bank asks questions
   }
-  if (m.do === 'smokes') { if (!kinds.includes('mickey')) return { why: 'far' }; if (!pay(CLOPES.price)) return { why: 'money' }; inv.clopes = Math.min(400, (inv.clopes ?? 5) + CLOPES.n); return { ok: true, n: CLOPES.price }; }
+  if (m.do === 'smokes') { if (!m.mart && !kinds.includes('mickey')) return { why: 'far' }; if ((inv.clopes ?? 5) + CLOPES.n > CLOPES.max) return { why: 'clopes' }; const p = m.mart ? who === 'epicier' ? 0 : CLOPES.mart : CLOPES.price; if (!pay(p)) return { why: 'money' }; inv.clopes = (inv.clopes ?? 5) + CLOPES.n; return { ok: true, n: p }; }
   if (m.do === 'smoke') { if ((inv.clopes ?? 5) < 1) return { why: 'none' }; inv.clopes = (inv.clopes ?? 5) - 1; return { ok: true }; }
   return { why: 'none' };
 }

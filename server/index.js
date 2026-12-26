@@ -100,7 +100,7 @@ export class World extends DurableObject {
     if (m.t === 'pay' || m.t === 'add') { const n = m.n, ok = Number.isInteger(n) && n > 0 && n <= 1e6 && (m.t === 'add' ? this.env.ESSAI === '1' : n <= hasMoney(o.data.inv)); if (ok) { if (m.t === 'add') this.gain(o, n); else spend(o.data.inv, n); this.save(o); } return this.send(ws, { t: 'cash', r: m.r, ok, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'rob') { const ok = now - (o.robbed ?? 0) > 2500 && !!o.p && !o.p[5]; if (!ok) return this.send(ws, { t: 'cash', r: m.r, ok, m: this.money(o) }); o.robbed = now; const n = pockets(), g = inPocket(); this.gain(o, n); gain(o.data.inv, g); this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok, n, g, m: this.money(o), inv: o.data.inv }); }
     // selling what you found, buying guns, rounds and cigarettes: trade.js knows the rules
-    if (m.t === 'deal') { const r = deal(o.data.inv, m, around(world.places, o.p && [o.p[0], o.p[2]])); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
+    if (m.t === 'deal') { const r = deal(o.data.inv, m, around(world.places, o.p && [o.p[0], o.p[2]]), o.data.who); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     // knocked out: by a player, everything you carry falls to the ground, for whoever picks it up first; then the hospital sends its bill
     if (m.t === 'ko') {
       rest(o.data.inv, 50);
