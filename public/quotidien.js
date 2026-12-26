@@ -4,7 +4,7 @@ import { GOODS } from './trade.js';
 
 import { bag, panel, shut as closePanel } from './inside.js';
 import { work } from './boulot.js';
-const { hypot, ceil, max, floor } = Math, usd = n => `${n.toLocaleString('fr')} $`, WHY = { money: 'Il te manque de l’argent', far: 'Rapproche-toi', have: 'C’est déjà fait', none: 'Rien à faire ici', net: 'Pas de connexion, réessaie', phone: 'Il te faut un téléphone qui marche : carte SIM et abonnement payé', compte: 'Ouvre d’abord un compte à la banque', bed: 'Il te faut un lit ici pour dormir', tired: 'Tu es crevé. Va dormir à l’hostel ou à ta planque.', du: 'Paie d’abord ce que tu dois', full: 'Vide d’abord le coffre', room: 'Le coffre est plein', heavy: 'Tu portes déjà le maximum : 40 doses', shut: 'La serrure a changé. Paie ton loyer.', fast: 'Trop rapide pour être honnête', jours: `Il te faut ${FARM} jours de ferme` };
+const { hypot, ceil, max, floor } = Math, usd = n => `${n.toLocaleString('fr')} $`, WHY = { money: 'Il te manque de l’argent', far: 'Rapproche-toi', have: 'C’est déjà fait', none: 'Rien à faire ici', net: 'Pas de connexion, réessaie', phone: 'Il te faut un téléphone qui marche : carte SIM et abonnement payé', compte: 'Ouvre d’abord un compte à la banque', bed: 'Il te faut un lit ici pour dormir', tired: 'Tu es crevé. Va dormir à l’hostel ou à ta planque.', du: 'Paie d’abord ce que tu dois', full: 'Vide d’abord le coffre', room: 'Le coffre est plein', heavy: 'Tu portes déjà le maximum : 40 articles', shut: 'La serrure a changé. Paie ton loyer.', fast: 'Trop rapide pour être honnête', jours: `Il te faut ${FARM} jours de ferme` };
 const days = ms => { const d = ceil(ms / DAY); return `${d} jour${d > 1 ? 's' : ''}`; };
 
 export function start(city, online, world) {
