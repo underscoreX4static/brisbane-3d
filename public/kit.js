@@ -293,4 +293,17 @@ export function squares(o, S = 520) {
 }
 
 // the other cars: only the bodywork takes the colour of each car; glass is glass, tyres stay matt
-export const TRAFFIC = { key: 'trafic', vs: 'varying float vGl;\n', vb: 'if(min(color.r,min(color.g,color.b))<.93)vColor.rgb=color.rgb;vGl=color.b>color.r*1.33&&color.r<.03?1.:max(color.r,color.b)<.012?2.:0.;\n', head: 'varying float vGl;\n', emit: 'if(vGl>.5&&vGl<1.5){roughnessFactor=.05;metalnessFactor=.55;}else if(vGl>1.5){roughnessFactor=.8;metalnessFactor=0.;}else diffuseColor.rgb*=.93+.10*ns(vW.xz*3.+vW.y*4.);' };
+export const TRAFFIC = { key: 'trafic', vs: 'attribute vec3 aD;varying float vGl;varying vec3 vO,vCam,vDr;\n', vb: `if(min(color.r,min(color.g,color.b))<.93)vColor.rgb=color.rgb;vGl=color.b>color.r*1.33&&color.r<.03?1.:max(color.r,color.b)<.012?2.:0.;vO=position;vDr=vec3(-aD.x,aD.yz);
+#ifdef USE_INSTANCING
+ vCam=(inverse(instanceMatrix)*vec4(cameraPosition,1.)).xyz;
+#else
+ vCam=vec3(0.,50.,0.);vDr.y=-9.;
+#endif
+`, head: `varying float vGl;varying vec3 vO,vCam,vDr;
+float ball(vec3 o,vec3 d,vec3 c,vec3 r){vec3 p=(o-c)/r,q=d/r;float a=dot(q,q),b=dot(p,q),e=b*b-a*(dot(p,p)-1.);return e<0.?0.:clamp(e/(a*.35),0.,1.);}
+`, emit: `if(vGl>.5&&vGl<1.5){roughnessFactor=.05;metalnessFactor=.25;
+  // through the glass: two seats, and whoever drives, on the right as they do here
+  vec3 rd=normalize(vO-vCam),inn=vec3(.012,.014,.016);inn=mix(inn,vec3(.035,.034,.034),max(ball(vO,rd,vec3(vDr.x,vDr.y-.28,vDr.z-.26),vec3(.25,.40,.10)),ball(vO,rd,vec3(-vDr.x,vDr.y-.28,vDr.z-.26),vec3(.25,.40,.10))));
+  if(vDr.y>0.){float id=h1(vec2(vDr.y*40.,floor(vCam.y*.0)+3.));vec3 sh=id<.3?vec3(.45,.46,.47):id<.55?vec3(.06,.12,.24):id<.8?vec3(.38,.10,.08):vec3(.55,.60,.08),sk=mix(vec3(.50,.30,.20),vec3(.16,.08,.05),fract(id*7.));inn=mix(inn,sh*.55,max(ball(vO,rd,vDr-vec3(0.,.33,.04),vec3(.21,.25,.13)),ball(vO,rd,vDr+vec3(.17,-.30,.20),vec3(.05,.05,.22))));inn=mix(inn,vec3(.03,.02,.015),ball(vO,rd,vDr+vec3(0.,.035,-.018),vec3(.088,.10,.098)));inn=mix(inn,sk,ball(vO,rd,vDr+vec3(0.,-.03,.03),vec3(.076,.095,.09)));}
+  vec3 il=uHor*.75+uSunC*.10;totalEmissiveRadiance+=inn*mix(vec3(dot(il,vec3(.3,.55,.15))),il,.35)*mix(.55,.05,uNight);diffuseColor.rgb*=.35;}
+ else if(vGl>1.5){roughnessFactor=.8;metalnessFactor=0.;}else diffuseColor.rgb*=.93+.10*ns(vW.xz*3.+vW.y*4.);` };

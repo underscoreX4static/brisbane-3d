@@ -3,8 +3,8 @@
 const { floor, min, max } = Math;
 export const START = 1000, RICH = 1e9;
 export const dice = n => { const a = new Uint32Array(1), top = floor(2 ** 32 / n) * n; do crypto.getRandomValues(a); while (a[0] >= top); return a[0] % n; };      // 0..n-1, every value as likely
-// what a stranger carries: mostly small notes, now and then nothing or a fat wallet; and what you lose when you are knocked out yourself
-export const pockets = () => { const k = dice(100); return k < 9 ? 0 : k > 93 ? 150 + dice(151) : 8 + dice(83); }, lost = bal => min(200, floor(bal * .1));
+// what a stranger carries: mostly small notes, now and then nothing or a fat wallet, and once in two hundred more than 1 500 $; and what you lose when you are knocked out yourself
+export const pockets = () => { if (!dice(200)) return 1501 + dice(1000); const k = dice(100); return k < 9 ? 0 : k > 93 ? 150 + dice(151) : 8 + dice(83); }, lost = bal => min(200, floor(bal * .1));
 const whole = v => Number.isInteger(v) && v > 0, stake = (v, bal) => !whole(v) ? 'bet' : v > bal ? 'money' : null;
 
 /* ---------- cards: 0..51, value c % 13 (0 is the ace), suit floor(c / 13) ---------- */

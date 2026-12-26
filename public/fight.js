@@ -58,7 +58,7 @@ export class Fight {
 
   /* ---------- pockets ---------- */
   prey() { const { me } = this.w; if (me.car || this.ko) return null; return this.L.find(n => n.st === 'down' && n.t > .7 && !n.robbed && hypot(n.x - me.x, n.z - me.z) < 1.9) ?? null; }
-  async rob(n) { if (n.robbed) return; n.robbed = true; this.bend = 1; this.play.sound('step', .5); const r = await window.city?.online?.call?.({ t: 'rob' }); if (!r?.ok) { n.robbed = false; return this.w.tip(r ? 'Doucement, une poche après l’autre' : 'Pas de connexion, réessaie', 2500); } this.play.sound(r.n ? 'chip' : 'click', .6); this.w.tip(r.n ? r.n >= 150 ? `Le gros lot ! Portefeuille bien garni : +${r.n} $` : `Tu lui fais les poches : +${r.n} $` : 'Ses poches sont vides', 3000); }
+  async rob(n) { if (n.robbed) return; n.robbed = true; this.bend = 1; this.play.sound('step', .5); const r = await window.city?.online?.call?.({ t: 'rob' }); if (!r?.ok) { n.robbed = false; return this.w.tip(r ? 'Doucement, une poche après l’autre' : 'Pas de connexion, réessaie', 2500); } this.play.sound(r.n ? 'chip' : 'click', .6); this.w.tip(r.n ? r.n > 1500 ? `Jackpot ! Une liasse de billets : +${r.n.toLocaleString('fr')} $` : r.n >= 150 ? `Le gros lot ! Portefeuille bien garni : +${r.n} $` : `Tu lui fais les poches : +${r.n} $` : 'Ses poches sont vides', 3000); }
 
   /* ---------- friends ---------- */
   listen() {
