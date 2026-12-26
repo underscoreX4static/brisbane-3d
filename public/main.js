@@ -31,6 +31,7 @@ import { buildSigns } from './signs.js';
 import { bakeMaterials, bakeHeights, bakeLight, skyMaterial, Probe } from './surface.js';
 import { buildCarDecks, carDeck, HIGH } from './decks.js';
 import { slim, freed } from './leger.js';
+import { because, watch } from './reprise.js';
 import { Many } from './loin.js';
 
 const $ = id => document.getElementById(id), { hypot, sin, cos, atan2, min, max, abs, PI, floor, round, random, exp } = Math;
@@ -52,7 +53,7 @@ const phone = matchMedia('(pointer:coarse)').matches;
 const small = min(screen.width, screen.height) < 600, SHADOW = small ? 1536 : 2048; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
 renderer.toneMapping = THREE.CustomToneMapping;
 // iOS may drop the picture in the background: it is drawn again when the context comes back, and the page reloads if it never does
-{ let lost = false; const wait = () => setTimeout(() => { if (lost && !document.hidden) location.reload(); }, 5000); canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; wait(); }); canvas.addEventListener('webglcontextrestored', () => lost = false); document.addEventListener('visibilitychange', () => { if (lost) wait(); }); }
+{ let lost = false; const wait = () => setTimeout(() => { if (lost && !document.hidden) location.reload(); }, 5000); canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; because('image'); dispatchEvent(new Event('coupure')); wait(); }); canvas.addEventListener('webglcontextrestored', () => lost = false); document.addEventListener('visibilitychange', () => { if (lost) wait(); }); }
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(68, 1, .15, 3200);
 scene.fog = new THREE.Fog('#cfe2ea', 350, 1500);
 const sun = new THREE.DirectionalLight('#fff', 3), amb = new THREE.HemisphereLight('#fff', '#998', 1.5);
@@ -638,6 +639,9 @@ async function main(saved) {
     import('./garage.js').then(m => m.start(window.city)).then(() => startRue(window.city)).then(() => import('./talal.js')).then(m => m.start(window.city)).then(() => import('./police.js')).then(m => m.start(window.city)).catch(e => console.error(e)).then(() => import('./money.js')).then(m => m.start(window.city)).catch(e => console.error(e)).then(() => import('./online.js')).then(m => m.start(window.city)).catch(e => console.info('Monde partagé indisponible', e));      // stays solo when there is no server
     import('./inside.js').then(m => m.start(window.city)).catch(e => console.error('inside.js', e));      // shops, casino and petrol: places you can walk into
     tel = window.city.tel = new Phone({ D, ways, me, view, garage, route, onPath, places, nearest, go, enterCar, leaveCar, setCam, play, snd, fleet: () => window.city.fleet, pilot: () => route.path && !route.auto && toggleAuto(), online: () => window.city.online, heading: () => drive.h, speed: () => abs(drive.v) }); play.w.phoneOut = () => tel.open && !me.car;
+    watch(() => window.city?.jobs?.now?.S ? 'mission' : window.city?.police?.heat > 0 ? 'police' : play.mode === 'gun' ? 'arme' : me.car ? 'voiture' : window.city?.room ? 'salle' : 'pied');
+    // what the first shot and the first patrol need is prepared now, a little at a time, and not in the middle of the action
+    window.city.warm = async () => { for (const o of [...play.warm(), ...(window.city.police?.warm() ?? []), scene]) { const t = renderer.getRenderTarget(); let p; renderer.setRenderTarget(finish.t?.full ?? null); try { p = renderer.compileAsync(o, cam, scene); } finally { renderer.setRenderTarget(t); } await p; await new Promise(r => setTimeout(r, 120)); } }; if (!window.__still) setTimeout(() => window.city.warm().catch(e => console.info('warm', e)), 5000);
     if (!window.__still) requestAnimationFrame(frame); $('load').classList.add('off'); setTimeout(() => $('load').remove(), 700);
   } catch (e) { console.error(e); $('msg').textContent = "Le quartier n'a pas pu se charger"; window.again?.(); }
 }

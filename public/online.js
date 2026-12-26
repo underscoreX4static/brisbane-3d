@@ -9,6 +9,7 @@ import { PERSOS, has, owns } from './persos.js';
 import { soloSocket } from './solo.js';
 import { buildDoor } from './lieux.js';
 import { start as working } from './boulots.js';
+import { because } from './reprise.js';
 import { start as hallways } from './halls.js';
 import { start as schemes } from './combines.js';
 import { start as feeling } from './energie.js';
@@ -45,7 +46,7 @@ export async function start(city) {
   }
   setInterval(() => { if (ws?.readyState !== 1) return; const at = performance.now(), s = ws; s.send('ping'); setTimeout(() => { if (s === ws && alive < at && s.readyState === 1 && !document.hidden) { s.onclose({ code: 1006 }); s.close(); } }, 8000); }, 25000);      // a phone that changes network can keep a dead connection open
   addEventListener('visibilitychange', () => { if (!document.hidden && !stopped && (token || draft) && ws?.readyState > 1) { wait = 1000; connect(); } });
-  const VERSION = document.querySelector('base')?.dataset.version, fresh = el('button', { id: 'fresh', hidden: true, onclick: () => location.reload() }, 'Nouvelle version, toucher pour recharger'); document.body.append(fresh);
+  const VERSION = document.querySelector('base')?.dataset.version, NEW = 'Nouvelle version', fresh = el('button', { id: 'fresh', hidden: true, onclick: () => { if (fresh.dataset.sure) { because('version'); return location.reload(); } fresh.dataset.sure = 1; fresh.textContent = 'Toucher encore pour recharger'; setTimeout(() => { delete fresh.dataset.sure; fresh.textContent = NEW; }, 3500); } }, NEW); document.body.append(fresh);      // twice, so that a stray thumb never reloads the game
   let calls = 0; const waiting = new Map(); online.call = m => new Promise(ok => { if (!id || ws?.readyState !== 1) return ok(null); const r = ++calls; waiting.set(r, ok); say({ ...m, r }); setTimeout(() => { if (waiting.delete(r)) ok(null); }, 8000); });      // a question to the server and its answer, null when it does not come
   const HEAR = {
     cash(m) { if (mine && m.inv) mine.inv = m.inv; if (mine) mine.inv.jetons = m.m; waiting.get(m.r)?.(m); waiting.delete(m.r); changed(); },

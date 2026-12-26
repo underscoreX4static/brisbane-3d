@@ -53,6 +53,7 @@ export class Impacts {
     const soft = draw(64, x => { x.fillStyle = radial(x, 0, 1, 'rgba(255,255,255,.8)', 'rgba(255,255,255,.35)', 'rgba(255,255,255,0)'); x.fillRect(-1, -1, 2, 2); });
     this.puffs = [...Array(26)].map(() => { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: soft, transparent: true, depthWrite: false })); o.visible = false; scene.add(o); return o; });
   }
+  ready() { for (const k in PICT) this.set(k); }      // every kind of hole, before the first shot
   set(k) {
     if (this.sets[k]) return this.sets[k]; const m = new THREE.InstancedMesh(new THREE.PlaneGeometry(2, 2), patch(lam({ map: draw(k === 'glass' ? 512 : 256, PICT[k]), vertexColors: false, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -20 }), { key: 'hole' }), MAX);
     m.count = 0; m.frustumCulled = false; m.renderOrder = 6; this.scene.add(m); return this.sets[k] = { m, a: [], i: 0 };

@@ -84,6 +84,7 @@ export class Play {
   get rest() { return this.arm.free ? Infinity : rounds(this.inv, this.arm.c); }
   get arm() { return ARMS[this.kind]; }
   // another gun in the hand; each keeps its own magazine
+  warm() { this.fx.ready(); return [...new Set([this.kind, 'pistolet'])].map(k => arm(k)).concat(this.flash); }
   take(k) { if (!ARMS[k] || !armed(this.inv).includes(k)) return; this.kind = k; try { localStorage.setItem('arme', k); } catch { /* private browsing */ } this.reload = 0; this.ammo = this.mags[k]; this.sight(false); if (this.mode === 'gun') { this.carry(); this.hud(); this.sound('click', .3); } this.menu.show(); }
   carry() { if (!armed(this.inv).includes(this.kind)) { this.kind = 'pistolet'; this.ammo = this.mags.pistolet; } const { avatar } = this.w, g = arm(this.kind); if (this.gun !== g) this.gun?.removeFromParent(); this.gun = g; avatar.J[-1].el.add(g); g.position.set(0, -.30, .03); g.rotation.set(PI / 2, 0, 0); g.add(this.flash); this.flash.position.z = this.arm.tip - .16; this.flash.scale.setScalar(this.arm.long ? 1.5 : 1); }
   sight(on) { on &&= this.mode === 'gun'; this.aiming = on; document.body.classList.toggle('aiming', !!on); $('scope').hidden = !(on && this.arm.scope); this.menu.show(); }

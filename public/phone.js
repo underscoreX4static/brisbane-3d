@@ -1,4 +1,5 @@
 // The map in the corner and the phone in your hand: map, friends, hideouts, cars, places, everything there is to do.
+import { faults, WHY as CAUSE } from './reprise.js';
 import { MAP } from './kit.js';
 import { KIND, Town, draw } from './minimap.js';
 const { sin, cos, PI, hypot, min, max, round, atan2, floor } = Math, $ = id => document.getElementById(id);
@@ -90,7 +91,7 @@ export class Phone {
     const w = this.w, C = window.city, click = id => this.leave(() => $(id).click()), again = f => () => { f(); this.show('reglages', true); };
     return [this.row('Boutons, conduite, son, image', 'Taille, transparence, gaucher, aide à la visée', ['Ouvrir', click('opts'), 1]), this.row('Commandes', 'Doigts, clavier et manette', ['Voir', () => this.show('touches')]), this.row('Revoir les premiers conseils', 'Une commande à la fois', ['Lancer', this.leave(() => C.ath?.lesson(true))]),
       this.head('Caméra'), this.row('Caméra', { dos: 'Derrière toi', yeux: 'Dans tes yeux', cine: 'Cinéma' }[w.me.cam], ['Changer', again(() => w.setCam(w.me.cam === 'dos' ? 'yeux' : 'dos'))], ['Cinéma', this.leave(() => w.setCam('cine'))]), this.row('Vue du ciel', 'Survoler le quartier', ['Voir', click('mode')]), this.row('Pilote auto', 'La voiture ou ton perso avance seul, avec des plans de cinéma', ['Lancer', click('roam')]),
-      this.head('Le reste'), this.row('Heure et temps', 'Jour, soir, nuit ou pluie', ['Changer', () => $('sky').click()]), this.row('Son', w.me.mute ? 'Coupé' : 'Allumé', [w.me.mute ? 'Remettre' : 'Couper', again(() => $('snd').click())]), ...($('plein').hidden ? [] : [this.row('Plein écran', '', ['Changer', click('plein')])]), this.row('Crédits', '© OpenStreetMap, Overture Maps, Foursquare, Brisbane City Council, State of Queensland', ['Lire', () => open('credits.html', '_blank')])];
+      this.head('Le reste'), this.row('Heure et temps', 'Jour, soir, nuit ou pluie', ['Changer', () => $('sky').click()]), this.row('Son', w.me.mute ? 'Coupé' : 'Allumé', [w.me.mute ? 'Remettre' : 'Couper', again(() => $('snd').click())]), ...($('plein').hidden ? [] : [this.row('Plein écran', '', ['Changer', click('plein')])]), ...(L => L.length ? [this.row('Derniers rechargements', L.map(f => `${ago(f.at)} : ${CAUSE[f.why] ?? f.why} (${f.doing})`).join(' · '))] : [])(faults()), this.row('Crédits', '© OpenStreetMap, Overture Maps, Foursquare, Brisbane City Council, State of Queensland', ['Lire', () => open('credits.html', '_blank')])];
   }
   touches() { return (window.city.ath?.keys ?? []).flatMap(([t, L]) => [this.head(t), ...L.map(([a, b]) => this.row(a, b))]); }
   fun(k) {
