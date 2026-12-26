@@ -36,7 +36,9 @@ function skull(d, L, face = 1) {
 }
 const beardAt = (k, x, y, z) => {                // 0..1: how much beard grows here
   if (!k || z < .012) return 0; const X = abs(x), lips = 1 - ss(1.25, .92, hypot(x / .0225, (y - .0502) / .0090)), line = .0655 + .42 * max(0, X - .020), area = ss(line + .004, line - .005, y) * lips * ss(-.028, -.004, y);
-  if (k === 6) return max(ss(.032, .024, X) * ss(.056, .040, y) * ss(-.024, -.004, y), ss(.037, .030, X) * g(y - .0635, .0052), g(X - .0310, .0042) * ss(.030, .042, y) * ss(.070, .060, y)) * lips; if (k === 4) return area * max(ss(.030, .022, X) * ss(.075, .055, y)); if (k === 5) return ss(.032, .026, X) * g(y - .0635, .0045) * lips; return area;
+  if (k === 6) {      // apart from each other: a moustache that drops at the ends and thins in the middle, a tuft under the lip, a band along the chin, a shadow on the jaw
+    const m = ss(.036, .031, X) * g(y - (.0648 - 7 * X * X), .0040) * (.55 + .45 * ss(.001, .006, X)), tuft = .85 * g(X, .0045) * g(y - .0365, .0042), chin = ss(.040, .032, X) * ss(.0270 + 3 * X * X, .0185 + 3 * X * X, y) * ss(-.024, -.004, y); return max(m * lips, tuft, chin, .20 * area * ss(.034, .046, X)); }
+  if (k === 4) return area * max(ss(.030, .022, X) * ss(.075, .055, y)); if (k === 5) return ss(.032, .026, X) * g(y - .0635, .0045) * lips; return area;
 };
 function hairline(az) { const T = [[0, .176], [.45, .175], [.85, .160], [1.12, .132], [1.28, .088], [1.45, .092], [1.62, .128], [1.85, .112], [2.15, .062], [2.6, .034], [PI, .030]]; for (let i = 1; i < T.length; i++) if (az <= T[i][0]) return mix(T[i - 1][1], T[i][1], ss(T[i - 1][0], T[i][0], az)); return .03; }
 function head(sk, cl, L, C, q) {
