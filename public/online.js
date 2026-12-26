@@ -8,6 +8,7 @@ import { PALETTE } from './look.js';
 import { PERSOS, has, owns } from './persos.js';
 import { soloSocket } from './solo.js';
 import { buildDoor } from './lieux.js';
+import { start as business } from './affaires.js';
 const { hypot, sin, cos, atan2, min, max, abs, PI, round } = Math;
 const LATE = 160;
 const el = (t, p = {}, ...kids) => { const e = Object.assign(document.createElement(t), p); e.append(...kids); return e; };
@@ -35,7 +36,7 @@ export async function start(city) {
   const VERSION = document.querySelector('base')?.dataset.version, fresh = el('button', { id: 'fresh', hidden: true, onclick: () => location.reload() }, 'Nouvelle version, toucher pour recharger'); document.body.append(fresh);
   let calls = 0; const waiting = new Map(); online.call = m => new Promise(ok => { if (!id || ws?.readyState !== 1) return ok(null); const r = ++calls; waiting.set(r, ok); say({ ...m, r }); setTimeout(() => { if (waiting.delete(r)) ok(null); }, 8000); });      // a question to the server and its answer, null when it does not come
   const HEAR = {
-    cash(m) { if (mine) mine.inv.jetons = m.m; waiting.get(m.r)?.(m); waiting.delete(m.r); changed(); },
+    cash(m) { if (mine && m.inv) mine.inv = m.inv; if (mine) mine.inv.jetons = m.m; waiting.get(m.r)?.(m); waiting.delete(m.r); changed(); },
     welcome(m) {
       if (VERSION && m.v && m.v !== VERSION) fresh.hidden = false; const back = !first && performance.now() - lostAt < 15000;
       id = m.id; wait = 1000; if (m.token) token = m.token; draft = null; for (const p of m.players) join(p); taken.clear(); for (const [k, ms] of m.taken) taken.set(k, performance.now() + ms); sent = null; gone = null;
@@ -49,7 +50,7 @@ export async function start(city) {
     s(m) { const p = players.get(m.i); if (p) heardAt(p, m.p); }, x(m) { const p = players.get(m.i); if (p) for (const f of heard.get(m.k) ?? []) try { f(m.d, p); } catch (e) { console.info('message ignoré', m.k, e); } },
     open(m) { tip(`${m.by} t’a ouvert ${m.name}. Tu peux y revenir quand tu veux.`, 8000); }, opened(m) { tip(`Tu as fait entrer ${m.to} : ${m.name}`, 6000); },
     caisse(m) { m.n ? (tip(`Caisse relevée, +${m.n} $`, 3000), city.snd.play('good', 1)) : tip(`La caisse est vide. Repasse dans ${Math.ceil(m.ms / 60e3)} min.`, 3000); },
-    taken(m) { taken.set(m.id, performance.now() + m.ms); }, got(m) { tip(m.k === 'ibis' ? `Ibis doré, ${m.n} sur ${m.of}` : `+${m.n} $`, 3000); },
+    taken(m) { taken.set(m.id, performance.now() + m.ms); }, got(m) { if (online.trade?.got(m)) return; tip(m.k === 'ibis' ? `Ibis doré, ${m.n} sur ${m.of}` : `+${m.n} $`, 3000); },
   };
   const changed = () => { for (const f of heard.get('change') ?? []) f(); }, hear = m => { HEAR[m.t]?.(m); if (['welcome', 'me', 'in', 'out'].includes(m.t)) changed(); };
 
@@ -141,9 +142,10 @@ export async function start(city) {
     }
     if (!what && !me.car && mine && !mine.loan) for (const p of players.values()) for (const k in p.cars) { const c = p.cars[k]; if (c.visible && k !== p.car && !own(k) && hypot(c.position.x - me.x, c.position.z - me.z) < 3.6) what = [`Demander la ${F.short(k)} à ${p.name}`, () => ask(p, k)]; }
   }
-  const VERB = { parking: 'Entrer au parking', hertz: 'Entrer au garage Hertz', cercle: 'Entrer au cercle', planque: 'Entrer dans la planque' }, rooms = {}; let going = false;
+  const VERB = { mickey: 'Voir Mickey', armurerie: 'Entrer à l’armurerie', parking: 'Entrer au parking', hertz: 'Entrer au garage Hertz', cercle: 'Entrer au cercle', planque: 'Entrer dans la planque' }, rooms = {}; let going = false;
   // through a door: the room is made the first time, then kept
   async function go(s) {
+    if (s.k === 'mickey' || s.k === 'armurerie') { if (me.car) city.leaveCar(true); tellNow(); return online.trade.open(s); }
     if (going || city.room) return; going = true; inside = s.k; insideId = s.id; try {
       if (city.route.path) document.getElementById('stop').click();
       if (s.k === 'parking' || s.k === 'hertz') { tellNow(); return await F.enter(s.id); } if (me.car) city.leaveCar(true); if (!rooms[s.id]) { tip('Une seconde', 900); const { makeCercle } = s.k === 'cercle' ? await import('./cercle.js') : {}, { makePlanque } = s.k === 'planque' ? await import('./planque.js') : {}; await new Promise(r => setTimeout(r, 30)); rooms[s.id] = (makeCercle ?? makePlanque)(city, s, online); }
@@ -154,6 +156,7 @@ export async function start(city) {
   const visit = s => { if (city.room) return; teleport(s.p[0], s.y, s.p[1], s.door?.[2]); go(s); };
   city.arrived = (to, auto) => { const s = to.lieu && places.find(p => p.id === to.lieu); if (!s) return false; if (auto || me.car && (s.k === 'parking' || s.k === 'hertz')) setTimeout(() => go(s), 250); return true; };
   online.home = () => { const s = places.find(p => PERSOS[mine?.who]?.planques.includes(p.id)); if (s) teleport(s.p[0] + sin(s.door[2]) * 1.2, s.y, s.p[1] + cos(s.door[2]) * 1.2, s.door[2]); };
+  online.taken = taken; online.take = i => { tellNow(); say({ t: 'pick', id: i }); }; online.trade = city.trade = business(city, online, world, places);
   const enter = () => visit(places.find(p => p.k === 'parking'));
 
   /* ---------- whose car is it ---------- */
@@ -218,10 +221,10 @@ export async function start(city) {
       el('h3', {}, 'En ville maintenant'), others.length ? list(...others.map(o => row(o.name, CAST[o.who]?.t ?? 'De passage', button('Rejoindre', () => { joinFriend(o); crew.close(); })))) : p(solo ? 'Tu joues seul ici. Le jeu à plusieurs marche sur l’adresse en ligne.' : 'Personne d’autre pour l’instant.'), solo ? '' : button('Inviter un pote', () => copy(location.origin + location.pathname + (code ? `#invite=${encodeURIComponent(code)}` : ''), 'Lien copié'), 'go'),
       el('h3', {}, 'Planques'), list(...mine.hide.map(h => row(h.n, 'À toi', button('Y aller', () => { teleport(h.x, h.y, h.z, h.h); crew.close(); }), button('Retirer', () => say({ t: 'unhide', id: h.id })))), ...mine.guest.map(h => row(h.n, `Planque de ${h.of}`, button('Y aller', () => { teleport(h.x, h.y, h.z, h.h); crew.close(); })))));
     if (mine.hide.length < 3) { const n = el('input', { type: 'text', maxLength: 24, placeholder: 'Nom de la planque', autocomplete: 'off' }); n.setAttribute('aria-label', 'Nom de la planque'); crew.append(el('form', { onsubmit: e => { e.preventDefault(); if (me.car || city.view.sky) { err.textContent = 'Descends d’abord dans la rue, à pied.'; return; } tellNow(); say({ t: 'hide', n: n.value }); } }, n, el('button', { className: 'go' }, 'Planque ici, où je suis'), err), el('p', { style: 'margin-top:12px' }, 'Personne ne voit tes planques, sauf les potes que tu y amènes. Évite de donner ta vraie adresse.')); }
-    crew.append(el('h3', {}, 'Lieux'), list(...places.filter(s => !secret(s)).map(s => row(s.n, SUB(s), button('Itinéraire', () => { crew.close(); city.go(aim(s)); }), ...(s.k === 'ezymart' ? [] : [button('Entrer', () => { crew.close(); visit(s); })])))),
+    crew.append(el('h3', {}, 'Lieux'), list(...places.filter(s => !secret(s)).map(s => row(s.n, SUB(s), button('Itinéraire', () => { crew.close(); city.go(aim(s)); }), ...(WALK.has(s.k) ? [] : [button('Entrer', () => { crew.close(); visit(s); })])))),
       el('div', { className: 'row' }, button('Mon perso', () => form(), 'quiet'), ...(solo ? [] : [button('Continuer sur un autre appareil', () => copy(`${location.origin}${location.pathname}#perso=${token}`, 'Lien copié. Garde-le pour toi, il ouvre ton perso.'), 'quiet')]), button('Fermer', () => crew.close(), 'quiet')));
   }
-  const aim = s => ({ x: s.p[0], z: s.p[1], n: s.n, lieu: s.id }), SUB = s => s.k === 'cercle' ? open(s) ? 'Membre, la grande table t’est ouverte' : 'Blackjack et roulette, ouvert à tous' : s.k === 'hertz' ? 'Tes voitures de location, et de la place pour les autres' : s.k === 'parking' ? 'Tes voitures au même endroit' : s.k === 'planque' ? 'Lit, miroir, penderie' : 'Ta boutique. La caisse se relève auprès du caissier';
+  const aim = s => ({ x: s.p[0], z: s.p[1], n: s.n, lieu: s.id }), WALK = new Set(['ezymart', 'mickey', 'armurerie']), SUB = s => s.k === 'mickey' ? 'Vend des clopes, rachète tes trouvailles' : s.k === 'armurerie' ? 'Armes et munitions' : s.k === 'cercle' ? open(s) ? 'Membre, la grande table t’est ouverte' : 'Blackjack et roulette, ouvert à tous' : s.k === 'hertz' ? 'Tes voitures de location, et de la place pour les autres' : s.k === 'parking' ? 'Tes voitures au même endroit' : s.k === 'planque' ? 'Lit, miroir, penderie' : 'Ta boutique. La caisse se relève auprès du caissier';
 
   /* What a phone or a menu needs, ready to display; every action is a function to call on tap.
      online.on('change', f) calls f whenever something here moved on. */
@@ -229,7 +232,7 @@ export async function start(city) {
     me: { name: mine.name, role: mine.role, jetons: mine.inv.jetons ?? 0, ibis: mine.ibis.length, ibisTotal: world.ibis.length, who: mine.who, titre: CAST[mine.who]?.t ?? 'De passage', busy }, setBusy(v) { busy = v; try { localStorage.setItem('brisbane.busy', v ? '1' : '0'); } catch { /* private browsing */ } tellState(); changed(); }, invite: () => copy(location.origin + location.pathname + (code ? `#invite=${encodeURIComponent(code)}` : ''), 'Lien copié, envoie-le à ton pote'), loan: mine.loan, solo, soon: PERSOS[mine.who]?.bientot ?? [], change: choose,
     friends: [...players.values()].map(o => ({ id: o.id, name: o.name, role: o.role, titre: CAST[o.who]?.t ?? 'De passage', car: o.car || null, state: state(o).t, dispo: state(o).c, call: () => callFriend(o), x: o.x, z: o.z, metres: o.x === undefined ? null : round(hypot(o.x - me.x, o.z - me.z)), join: () => joinFriend(o), route: () => city.go({ x: o.x, z: o.z, n: o.name }) })),
     hideouts: [...mine.hide.map(h => [h, null]), ...mine.guest.map(h => [h, h.of])].map(([h, of]) => ({ id: h.id, name: h.n, owner: of, x: h.x, z: h.z, go: () => teleport(h.x, h.y, h.z, h.h), route: () => city.go({ x: h.x, z: h.z, n: h.n }), remove: of ? null : () => say({ t: 'unhide', id: h.id }) })),
-    places: places.filter(s => !secret(s)).map(s => ({ id: s.id, name: s.n, kind: s.k, sub: SUB(s), open: open(s), x: s.x, z: s.z, go: s.k === 'ezymart' ? null : () => visit(s), route: () => city.go(aim(s)) })),
+    places: places.filter(s => !secret(s)).map(s => ({ id: s.id, name: s.n, kind: s.k, sub: SUB(s), open: open(s), x: s.x, z: s.z, go: WALK.has(s.k) ? null : () => visit(s), route: () => city.go(aim(s)) })),
     canHide: mine.hide.length < 3, hide: n => { tellNow(); say({ t: 'hide', n }); },
   } : null;
   online.open = () => friends.onclick(); online.enterParking = enter; online.look = () => mine?.look; Object.defineProperty(online, 'token', { get: () => token });

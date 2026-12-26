@@ -95,3 +95,4 @@ body.aiming:has(#scope:not([hidden])) #aim{width:4px;height:4px;margin:-2px;back
 .gun #score{top:auto;left:auto;transform:none;right:calc(30px + env(safe-area-inset-right,0px));bottom:calc(230px + var(--safe-b));font-size:30px;margin:0}
 @media(max-height:520px){.gun #score{bottom:182px;font-size:26px;right:calc(150px + env(safe-area-inset-right,0px))}}@media(pointer:fine){.gun #score{bottom:94px}#arms{bottom:96px}}
 @media(max-width:759px) and (min-height:521px){.gun #tools{max-width:250px}.gun #score{right:20px;bottom:calc(252px + var(--safe-b))}#arms{bottom:calc(252px + var(--safe-b))}}
+#arms{max-height:min(430px,60dvh);overflow:auto;overscroll-behavior:contain}#arms button{flex:none;gap:16px;justify-content:space-between}#arms small{opacity:.65;font-variant-numeric:tabular-nums;font-size:14px}@media(max-height:520px){#arms{max-height:calc(100dvh - 24px)}}

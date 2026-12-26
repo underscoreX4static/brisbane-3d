@@ -8,14 +8,16 @@ const WISH = [
   { id: 'c1', n: 'Cercle du Fleuve', k: 'cercle', for: 'serveur', at: [-45, -150], r: 60 }, { id: 'c2', n: 'Cercle Charlotte', k: 'cercle', for: 'serveur', at: [-215, -10], r: 50 }, { id: 'c3', n: 'Cercle du Botanique', k: 'cercle', for: 'serveur', at: [-140, 315], r: 60 },
   { id: 'felix', n: 'Planque Felix Street', k: 'planque', style: 'loft', haut: 46, for: ['chauffeur', 'epicier'], at: [-44, -20], r: 40 },
   { id: 'sky', n: 'Planque Skytower', k: 'planque', style: 'tour', haut: 190, for: 'serveur', at: [-157, 148], r: 40 }, { id: 'mary', n: 'Planque Mary Street', k: 'planque', style: 'brique', haut: 24, for: 'serveur', at: [-205, 110], r: 40 },
+  { id: 'mickey', n: 'Chez Mickey', k: 'mickey', for: '*', at: [-985, -300], r: 45, big: 1 },
+  { id: 'arm1', n: 'Armurerie du Centre', k: 'armurerie', for: '*', at: [-300, -60], r: 70, big: 1 }, { id: 'arm2', n: 'Armurerie de Roma Street', k: 'armurerie', for: '*', at: [-1010, -420], r: 90, big: 1 }, { id: 'arm3', n: 'Armurerie de South Bank', k: 'armurerie', for: '*', at: [-660, 1080], r: 110, big: 1 },
 ];
 (async () => {
   const { url, close } = await serve(), b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage(); p.on('pageerror', e => console.log(e.message));
   await p.addInitScript(() => { window.__still = true; }); await local(p); await p.goto(url); await p.waitForFunction(() => window.city, null, { timeout: 180000 });
   const out = await p.evaluate(WISH => {
     const c = window.city, r1 = v => Math.round(v * 10) / 10, r3 = v => Math.round(v * 1000) / 1000, done = [];
-    for (const { at, r, car, ...w } of WISH) {
-      let best = null; for (const g of c.walls.at(at[0], at[1], r)) { const [ax, az, bx, bz] = g.s, l = Math.hypot(bx - ax, bz - az), need = car ? 6 : 2.6; if (l < need || g.hand && w.id !== 'felix' || g.y < c.groundY(ax, az) + 4) continue;
+    for (const { at, r, car, big, ...w } of WISH) {
+      let best = null; for (const g of c.walls.at(at[0], at[1], r)) { const [ax, az, bx, bz] = g.s, l = Math.hypot(bx - ax, bz - az), need = car ? 6 : big ? 4.8 : 2.6; if (l < need || g.hand && w.id !== 'felix' || g.y < c.groundY(ax, az) + 4) continue;
         for (let t = need / 2; t <= l - need / 2; t += .7) for (const s of [1, -1]) {
           const X0 = ax + (bx - ax) * t / l; if (X0 > 0 && az < 40 && az > -260) continue;      // the building site by the river
           const x = ax + (bx - ax) * t / l, z = az + (bz - az) * t / l, nx = -(bz - az) / l * s, nz = (bx - ax) / l * s, X = x + nx * 1.5, Z = z + nz * 1.5, tx = (bx - ax) / l, tz = (bz - az) / l; if (c.solidAt(X, Z) || c.wet(X, Z) || !c.solidAt(x - nx * .6, z - nz * .6)) continue;

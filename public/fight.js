@@ -3,6 +3,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 import { clamp, project } from './kit.js';
 import { makeHero } from './hero.js';
 import { OPT } from './people.js';
+import { GOODS } from './trade.js';
 import { pool } from './impacts.js';
 const { sin, cos, atan2, hypot, min, max, abs, PI, random, ceil, round } = Math, $ = id => document.getElementById(id), el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; }, near = (a, b) => atan2(sin(a - b), cos(a - b));
 // left straight, right straight, hook, kick: how long, when it lands, how much it hurts, how far it pushes
@@ -67,7 +68,7 @@ export class Fight {
 
   /* ---------- pockets ---------- */
   prey() { const { me } = this.w; if (me.car || this.ko) return null; return this.L.find(n => n.st === 'down' && n.t > .7 && !n.robbed && hypot(n.x - me.x, n.z - me.z) < 1.9) ?? null; }
-  async rob(n) { if (n.robbed) return; n.robbed = true; this.bend = 1; this.play.sound('step', .5); const r = await window.city?.online?.call?.({ t: 'rob' }); if (!r?.ok) { n.robbed = false; return this.w.tip(r ? 'Doucement, une poche après l’autre' : 'Pas de connexion, réessaie', 2500); } this.play.sound(r.n ? 'chip' : 'click', .6); this.w.tip(r.n ? r.n > 1500 ? `Jackpot ! Une liasse de billets : +${r.n.toLocaleString('fr')} $` : r.n >= 150 ? `Le gros lot ! Portefeuille bien garni : +${r.n} $` : `Tu lui fais les poches : +${r.n} $` : 'Ses poches sont vides', 3000); }
+  async rob(n) { if (n.robbed) return; n.robbed = true; this.bend = 1; this.play.sound('step', .5); const r = await window.city?.online?.call?.({ t: 'rob' }); if (!r?.ok) { n.robbed = false; return this.w.tip(r ? 'Doucement, une poche après l’autre' : 'Pas de connexion, réessaie', 2500); } this.play.sound(r.n || r.g ? 'chip' : 'click', .6); const G = GOODS[r.g]; this.w.tip(G ? `${G.p >= 700 ? 'Jackpot ! ' : ''}Dans ses poches : ${G.n.toLowerCase().replace('macbook', 'MacBook')}${r.n ? ` et ${r.n.toLocaleString('fr')} $` : ''}` : r.n ? r.n > 1500 ? `Jackpot ! Une liasse de billets : +${r.n.toLocaleString('fr')} $` : r.n >= 150 ? `Le gros lot ! Portefeuille bien garni : +${r.n} $` : `Tu lui fais les poches : +${r.n} $` : 'Ses poches sont vides', 3000); }
 
   /* ---------- friends ---------- */
   listen() {

@@ -87,5 +87,5 @@ export function start(city, online) {
     add('chauffeur', o.x == null || o.aboard ? null : o, job === 'come' ? 'Il vient te chercher' : job === 'wait' ? 'Il t’attend' : `Il roule${o.w?.n ? ` sur ${o.w.n}` : ' en ville'}`, call); add('serveur', doorOf(/the star/i), 'Au resto Pompette, à The Star', () => tip('« Je suis en salle. Passe, je te garde une table. »', 5000)); add('epicier', keeper?.at, 'Devant son EzyMart', () => tip('« La porte est ouverte. Prends-moi un café en venant. »', 5000)); return l;
   };
   city.hooks.push((dt, T) => { box.hidden = !!city.room; if (city.room) return; draw(dt, T); if (o.aboard) ridden(dt); shop(dt, T); });
-  city.friends = { o, board, to, leave, skip, call, places, get job() { return job; }, get car() { return car; }, get goal() { return goal; } };
+  city.friends = { get keeper() { return keeper; }, o, board, to, leave, skip, call, places, get job() { return job; }, get car() { return car; }, get goal() { return goal; } };
 }

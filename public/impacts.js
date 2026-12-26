@@ -51,7 +51,7 @@ export class Impacts {
     this.scene = scene; this.sets = {}; this.bits = []; this.dust = []; const M = this.M = new THREE.Matrix4(); this.q = new THREE.Quaternion(); this.v = new V3(); this.s = new V3();
     const s = this.sparks = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial(), 150); s.frustumCulled = false; s.visible = false; scene.add(s); s.setColorAt(0, col('#fff'));
     const soft = draw(64, x => { x.fillStyle = radial(x, 0, 1, 'rgba(255,255,255,.8)', 'rgba(255,255,255,.35)', 'rgba(255,255,255,0)'); x.fillRect(-1, -1, 2, 2); });
-    this.puffs = [...Array(18)].map(() => { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: soft, transparent: true, depthWrite: false })); o.visible = false; scene.add(o); return o; });
+    this.puffs = [...Array(26)].map(() => { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: soft, transparent: true, depthWrite: false })); o.visible = false; scene.add(o); return o; });
   }
   set(k) {
     if (this.sets[k]) return this.sets[k]; const m = new THREE.InstancedMesh(new THREE.PlaneGeometry(2, 2), patch(lam({ map: draw(k === 'glass' ? 512 : 256, PICT[k]), vertexColors: false, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -20 }), { key: 'hole' }), MAX);
@@ -71,6 +71,10 @@ export class Impacts {
     else if (k === 'metal') { for (let i = 0; i < 18; i++) this.bit({ p: p.clone(), v: at(6, 2.6), t: R(.12, .45), g: 9, w: .007, l: .022, hot: 1 }); puff('#b8b8b8', .22, .35, .5, .35); }
     else if (k === 'glass') { for (let i = 0; i < 20; i++) this.bit({ p: p.clone(), v: at(2.2, 1.3), t: R(.5, 1), g: 9.8, w: R(.006, .02), l: 0, c: col(i % 3 ? '#dcecef' : '#8fb0b8'), spin: R(4, 20) }); puff('#e8f2f4', .3, .5, .6, .4); }
     else { const c = { brick: ['#a3573c', '#7d3f2c', '#cf9b82'], stone: ['#cfc8ba', '#a39c8f', '#e8e3d8'], tar: ['#3a3a3a', '#5b5a57', '#8a8883'] }[k] || ['#aaa']; for (let i = 0; i < 14; i++) this.bit({ p: p.clone(), v: at(3, 1.5), t: R(.4, .9), g: 9.8, w: R(.008, .028), l: 0, c: col(c[i % 3]), spin: R(3, 14) }); for (let i = 0; i < 3; i++) puff(k === 'brick' ? '#c39a86' : k === 'tar' ? '#8d8b86' : '#d8d1c4', R(.35, .7), R(.7, 1.2), R(.5, 1.4), .6); if (k !== 'brick') for (let i = 0; i < 4; i++) this.bit({ p: p.clone(), v: at(5, 2), t: R(.08, .2), g: 9, w: .006, l: .02, hot: 1 }); }
+  }
+  blast(p) {
+    const up = new V3(0, 1, 0); for (let i = 0; i < 60; i++) this.bit({ p: p.clone(), v: new V3(R(-9, 9), R(2, 13), R(-9, 9)), t: R(.4, 1.3), g: 9.8, w: R(.02, .07), l: .02, hot: i % 3 ? 1 : 0, c: col('#3a3632'), spin: 8 });
+    for (let i = 0; i < 14; i++) { const o = this.puffs.find(o => !o.visible); if (!o) break; const fire = i < 6; o.visible = true; o.position.copy(p).add(new V3(R(-1, 1), R(0, 1.4), R(-1, 1))); o.material.color.set(fire ? '#ffb347' : '#4a4642').multiplyScalar(fire ? 2 : 1 - .6 * U.uNight.value); o.material.rotation = R(0, 6); this.dust.push({ o, t: 0, life: fire ? R(.35, .6) : R(1.6, 2.6), size: fire ? R(3.5, 6) : R(4, 7), a: .9, v: up.clone().multiplyScalar(R(1, 3)).add(new V3(R(-1, 1), 0, R(-1, 1))) }); }
   }
   update(dt) {
     this.follow(); const s = this.sparks, M = this.M; this.bits = this.bits.filter(b => (b.t -= dt) > 0);

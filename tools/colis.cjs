@@ -1,0 +1,12 @@
+// Parcels left at the entrances of buildings: writes "colis" in public/world.json. Run it again after the map changes: node tools/colis.cjs
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), { serve, local } = require('../tests/serve.cjs'), F = path.join(__dirname, '../public/world.json');
+(async () => {
+  const { url, close } = await serve(), b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage(); await p.addInitScript(() => { window.__still = true; }); await local(p); await p.goto(url); await p.waitForFunction(() => window.city, null, { timeout: 180000 });
+  const W = JSON.parse(fs.readFileSync(F)), out = await p.evaluate(taken => {
+    const c = city, L = [], r2 = v => Math.round(v * 100) / 100, all = []; for (const g of c.walls.at(-400, 200, 1500)) { const [ax, az, bx, bz] = g.s, l = Math.hypot(bx - ax, bz - az); if (l > 5 && g.y > c.groundY(ax, az) + 14) all.push(g); } let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647; for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+    for (const g of all) { if (L.length >= 110) break; const [ax, az, bx, bz] = g.s, l = Math.hypot(bx - ax, bz - az), t = .3 + rnd() * .4, x = ax + (bx - ax) * t, z = az + (bz - az) * t; for (const s of [1, -1]) {
+      const nx = -(bz - az) / l * s, nz = (bx - ax) / l * s, X = x + nx * .5, Z = z + nz * .5; if (!c.solidAt(x - nx * .6, z - nz * .6) || [.5, 1.2, 2, 3].some(d => c.solidAt(x + nx * d, z + nz * d) || c.wet(x + nx * d, z + nz * d)) || Math.abs(c.groundY(x, z) - c.groundY(x + nx * 2, z + nz * 2)) > .3) continue;
+      const near = Math.hypot(X, Z) < 420 ? 42 : 75; if (L.some(q => Math.hypot(q.p[0] - X, q.p[1] - Z) < near) || taken.some(q => Math.hypot(q[0] - X, q[1] - Z) < 6)) continue; const way = c.nearest(X, Z, 7, q => q.net && q.t !== 'd'); if (!way || c.plan(-5, -10, X, Z) === null) continue; L.push({ id: 'k' + L.length, p: [r2(X), r2(Z)], a: r2(Math.atan2(nx, nz) + (rnd() - .5) * .5) }); break; } }
+    return L; }, W.places.map(q => q.p));
+  W.colis = out; fs.writeFileSync(F, JSON.stringify(W)); console.log(out.length, 'parcels,', out.filter(q => Math.hypot(...q.p) < 420).length, 'near Felix Street'); await b.close(); close();
+})().catch(e => { console.error(e); process.exit(1); });

@@ -3,6 +3,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 import { col, clamp, Geo, project, pbr } from './kit.js';
 import { makeHero } from './hero.js';
 import { Fight, WOUND } from './fight.js';
+import { armed, rounds } from './trade.js';
 import { ARMS, arm, menu } from './arms.js';
 import { Impacts, facadeAt, matKind } from './impacts.js';
 const { sin, cos, max, min, abs, PI, hypot, exp, sqrt, floor, random, atan2 } = Math, V3 = THREE.Vector3, $ = id => document.getElementById(id);
@@ -29,7 +30,7 @@ export class Play {
   set(m) {
     if (this.ring) this.endRing(true); this.mode = m; this.hold = false; const c = document.body.classList; c.toggle('gun', m === 'gun'); c.toggle('ball', m === 'ball'); c.toggle('fist', m === 'fist'); $('fist')?.setAttribute('aria-pressed', m === 'fist'); if (m !== 'fist' && this.fight) this.fight.up = false; $('ball').setAttribute('aria-pressed', m === 'ball'); $('gun').setAttribute('aria-pressed', m === 'gun'); $('jump').textContent = m === 'ball' ? 'Frapper' : m === 'gun' ? 'Tirer' : m === 'fist' ? 'Frapper' : 'Sauter';
     const { me, avatar } = this.w; if (m === 'gun') { this.carry(); this.hud(); } else { this.gun?.removeFromParent(); this.menu.close(); } this.sight(false); $('gun').textContent = m === 'gun' ? 'Ranger' : 'Armes';
-    if (m === 'ball') { const f = me.yaw + PI; this.drop(me.x + sin(f) * .8, me.z + cos(f) * .8); this.w.tip(this.w.phone ? 'Cours dans le ballon pour dribbler. Reste appuyé sur « Frapper » pour tirer plus fort.' : 'Cours dans le ballon pour dribbler. R pour frapper, garde appuyé pour tirer plus fort.', 4500); } else $('score').textContent = m === 'gun' ? this.ammo : '';
+    if (m === 'ball') { const f = me.yaw + PI; this.drop(me.x + sin(f) * .8, me.z + cos(f) * .8); this.w.tip(this.w.phone ? 'Cours dans le ballon pour dribbler. Reste appuyé sur « Frapper » pour tirer plus fort.' : 'Cours dans le ballon pour dribbler. R pour frapper, garde appuyé pour tirer plus fort.', 4500); } else if (m === 'gun') this.hud(); else $('score').textContent = '';
   }
   down() { if (this.w.me.car || this.fight.ko) return; if (!this.mode) return this.w.jump(); if (this.mode === 'fist') return this.fight.hit(); this.hold = this.t; if (this.mode === 'gun') this.shoot(); else if (this.ring) this.tap(); }
   up() { if (this.mode === 'ball' && this.hold !== false && !this.ring) this.kick(clamp((this.t - this.hold) / .7, 0, 1)); this.hold = false; }
@@ -42,7 +43,7 @@ export class Play {
     const v = 7 + 17 * power, up = 1.5 + 5.5 * power + max(0, me.pitch) * 9; b.v.set(-sin(me.yaw) * v, up, -cos(me.yaw) * v); b.mine = true; me.face = me.yaw; this.sound('kick', .25 + .5 * power); this.send();
   }
   send() { const b = this.b, r = v => +v.toFixed(2); this.net?.send('ball', { p: b.p.toArray().map(r), v: b.v.toArray().map(r) }); this.sent = this.t; }
-  listen() { const n = this.net; if (!n || this.hears) return; this.hears = true; n.on('ball', d => { if (this.ring) return; const b = this.b; b.mine = false; b.on = this.ball.visible = true; b.p.fromArray(d.p); b.v.fromArray(d.v); }); n.on('shot', d => { const A = new V3(...d.a), B = new V3(...d.b); this.tracer(A, B); if (KINDS.has(d.m) && d.n) this.land({ p: B, n: new V3(...d.n).normalize(), m: d.m, away: !!d.h }, B.clone().sub(A).normalize()); if (d.w !== '') this.sound(ARMS[d.w]?.loud ?? 'shot', .25 * exp(-hypot(d.a[0] - this.w.me.x, d.a[2] - this.w.me.z) / 60)); }); }
+  listen() { const n = this.net; if (!n || this.hears) return; this.hears = true; n.on('ball', d => { if (this.ring) return; const b = this.b; b.mine = false; b.on = this.ball.visible = true; b.p.fromArray(d.p); b.v.fromArray(d.v); }); n.on('shot', d => { const A = new V3(...d.a), B = new V3(...d.b); this.tracer(A, B); if (d.w === 'roquette') this.blast(B, 7, null, true); if (KINDS.has(d.m) && d.n) this.land({ p: B, n: new V3(...d.n).normalize(), m: d.m, away: !!d.h }, B.clone().sub(A).normalize()); if (d.w !== '') this.sound(ARMS[d.w]?.loud ?? 'shot', .25 * exp(-hypot(d.a[0] - this.w.me.x, d.a[2] - this.w.me.z) / 60)); }); }
   roll(dt) {
     const b = this.b, w = this.w, me = w.me, n = max(1, Math.ceil(b.v.length() * dt / .1)), h = dt / n; let f = this.floor(b.p.x, b.p.z, b.p.y);
     for (let k = 0; k < n; k++) {
@@ -78,26 +79,34 @@ export class Play {
   endRing(quiet) { this.ring = null; this.mates.forEach(m => m.removeFromParent()); $('round').textContent = 'Brésilienne'; $('score').textContent = ''; document.body.classList.remove('ring'); $('jump').style.setProperty('--on', 0); if (!quiet) this.w.tip(`Record : ${this.best} touches`, 2000); }
 
   /* ---------- pistol ---------- */
-  hud() { $('score').textContent = this.reload ? '…' : this.ammo; }
+  hud() { if (this.mode === 'gun') $('score').textContent = `${this.reload ? '…' : this.ammo}${this.arm.free ? '' : ` / ${this.rest}`}`; }
+  get inv() { return this.net?.me?.inv ?? {}; }
+  get rest() { return this.arm.free ? Infinity : rounds(this.inv, this.arm.c); }
   get arm() { return ARMS[this.kind]; }
   // another gun in the hand; each keeps its own magazine
-  take(k) { if (!ARMS[k]) return; this.kind = k; try { localStorage.setItem('arme', k); } catch { /* private browsing */ } this.reload = 0; this.ammo = this.mags[k]; this.sight(false); if (this.mode === 'gun') { this.carry(); this.hud(); this.sound('click', .3); } this.menu.show(); }
-  carry() { const { avatar } = this.w, g = arm(this.kind); if (this.gun !== g) this.gun?.removeFromParent(); this.gun = g; avatar.J[-1].el.add(g); g.position.set(0, -.30, .03); g.rotation.set(PI / 2, 0, 0); g.add(this.flash); this.flash.position.z = this.arm.tip - .16; this.flash.scale.setScalar(this.arm.long ? 1.5 : 1); }
+  take(k) { if (!ARMS[k] || !armed(this.inv).includes(k)) return; this.kind = k; try { localStorage.setItem('arme', k); } catch { /* private browsing */ } this.reload = 0; this.ammo = this.mags[k]; this.sight(false); if (this.mode === 'gun') { this.carry(); this.hud(); this.sound('click', .3); } this.menu.show(); }
+  carry() { if (!armed(this.inv).includes(this.kind)) { this.kind = 'pistolet'; this.ammo = this.mags.pistolet; } const { avatar } = this.w, g = arm(this.kind); if (this.gun !== g) this.gun?.removeFromParent(); this.gun = g; avatar.J[-1].el.add(g); g.position.set(0, -.30, .03); g.rotation.set(PI / 2, 0, 0); g.add(this.flash); this.flash.position.z = this.arm.tip - .16; this.flash.scale.setScalar(this.arm.long ? 1.5 : 1); }
   sight(on) { on &&= this.mode === 'gun'; this.aiming = on; document.body.classList.toggle('aiming', !!on); $('scope').hidden = !(on && this.arm.scope); this.menu.show(); }
   shoot() {
     const A = this.arm; if (this.reload || this.t - (this.shot ?? -9) < A.gap * .9) return; this.shot = this.t; if (!this.ammo) return this.refill(); this.ammo--; this.mags[this.kind] = this.ammo; this.hud(); const w = this.w, c = w.cam, dir = new V3(0, 0, -1).applyQuaternion(c.quaternion), r = v => +v.toFixed(2);
     this.act.recoil = 1; this.gun.updateWorldMatrix(true, false); const a = this.gun.localToWorld(new V3(0, .03, A.tip)), wide = A.wide * (this.aiming ? (A.scope ? 0 : .3) : 1) * (1 + min(1, w.me.sp / 4)), hits = new Map(); this.flash.visible = true; this.flash.rotation.z = random() * 6; this.sound(A.loud, .5);
     for (let i = 0; i < (A.pellets ?? 1); i++) {
       const q = random() * 6.283, s = wide * sqrt(random()), d = dir.clone().add(new V3(cos(q) * s, sin(q) * s, 0).applyQuaternion(c.quaternion)).normalize(), o = c.position.clone().addScaledVector(d, hypot(c.position.x - w.me.x, c.position.z - w.me.z) + .3), h = this.cast(o, d), hurt = A.hurt * (h.t > A.near ? max(.25, A.near / h.t) : 1);
-      if (i === 0) this.tracer(a, h.p); this.land(h, d, i); if (h.o) h.o.stun = 2.5; if (h.k === 'person') this.fight.shot(h.who, h.zone, d, h.p, hurt); if (h.k === 'ball') { this.b.v.addScaledVector(d, 13 / (A.pellets ?? 1) + (A.pellets ? 2 : 0)).y += A.pellets ? .8 : 3; this.b.mine = true; }
+      if (i === 0) this.tracer(a, h.p); this.land(h, d, i); if (A.boom && h.k !== 'none') this.blast(h.p, A.boom, hits); if (h.o) h.o.stun = 2.5; if (h.k === 'person') this.fight.shot(h.who, h.zone, d, h.p, hurt); if (h.k === 'ball') { this.b.v.addScaledVector(d, 13 / (A.pellets ?? 1) + (A.pellets ? 2 : 0)).y += A.pellets ? .8 : 3; this.b.mine = true; }
       if (i < 3) this.net?.send('shot', { a: a.toArray().map(r), b: h.p.toArray().map(r), m: h.m, n: h.n.toArray().map(r), h: h.host ? 1 : 0, w: i ? '' : this.kind }); if (h.k === 'player') { const e = hits.get(h.id) ?? { d: 0, v: d }; e.d += (h.zone === 'head' && !A.pellets ? 1 : WOUND[h.zone] * hurt * (h.zone === 'head' ? .8 : 1)) * 100; hits.set(h.id, e); }
     }
     for (const [to, e] of hits) { this.net?.send('hit', { to, d: r(min(100, e.d)), x: r(e.v.x), z: r(e.v.z), g: 1 }); this.mark(e.d >= 100); }
-    const calm = this.aiming ? .55 / (A.scope ? 3 : 1) : 1; w.look((random() - .5) * A.kick * .5 * calm, -A.kick * calm); this.scare(); if (A.gap > .5 && this.ammo) this.rack = this.t + .32; if (!this.ammo) this.refill();
+    const calm = this.aiming ? .55 / (A.scope ? 3 : 1) : 1; w.look((random() - .5) * A.kick * .5 * calm, -A.kick * calm); if (!A.quiet || hits.size) this.scare(); if (A.gap > .5 && this.ammo) this.rack = this.t + .32; if (!this.ammo) this.refill();
+  }
+  // a rocket: everybody and everything around it
+  blast(p, R, hits, away) {
+    this.fx.blast(p); this.sound('boom', 1 / (1 + p.distanceTo(this.w.cam.position) / 40)); if (away) return; for (const n of [...this.fight.L]) if (!n.dead) hit.call(this, n, n.x, n.z); for (const o of this.w.peds.a) if (!o.busy && o.x != null) hit.call(this, o, o.x, o.z); for (const c of this.w.cars.a) if (c.x != null && hypot(c.x - p.x, c.z - p.z) < R) c.stun = 9;
+    function hit(q, x, z) { const d = hypot(x - p.x, z - p.z); if (d < R) this.fight.shot(q, 'body', { x: x - p.x || .01, y: 0, z: z - p.z }, p, d < R * .6 ? 4 : 1.6); } const P = this.net?.players; if (P instanceof Map) for (const [id, q] of P) if (q.x !== undefined && !q.r && !q.down) { const d = hypot(q.x - p.x, q.z - p.z); if (d < R) hits.set(id, { d: d < R * .6 ? 100 : 55, v: { x: (q.x - p.x) / (d || 1), z: (q.z - p.z) / (d || 1) } }); }
+    const me = this.w.me, d = hypot(me.x - p.x, me.z - p.z); if (d < R * .8) this.fight.take(d < R * .4 ? 100 : 50, [(me.x - p.x) / (d || 1), (me.z - p.z) / (d || 1)], true);
   }
   // the dot in the middle tells you that you hit somebody
   mark(kill) { const a = $('aim'); a.className = 'onfoot'; void a.offsetWidth; a.classList.add(kill ? 'kill' : 'touch'); }
-  refill() { if (this.reload || this.ammo === this.arm.mag) return; this.reload = this.t; this.hud(); this.sound('click', .3); }
+  refill() { if (this.reload || this.ammo === this.arm.mag) return; if (!this.rest) { this.shot = this.t; this.sound('click', .5); return this.w.tip('Plus de munitions. Il y en a à l’armurerie, ton téléphone t’y emmène.', 3500); } this.reload = this.t; this.hud(); this.sound('click', .3); }
   cast(o, d) {
     let best = { t: this.arm.scope ? 320 : 140, k: 'none', n: new V3(0, 1, 0) }; const w = this.w, seen = new Set(), L = hypot(d.x, d.z), try_ = (t, k, n, x) => { if (t > .05 && t < best.t) best = { t, k, n, ...x }; };
     for (let s = 0; s < best.t; s += 5) for (const g of w.walls.at(o.x + d.x * s, o.z + d.z * s, 4)) { if (seen.has(g)) continue; seen.add(g); const [ax, az, bx, bz] = g.s, sx = bx - ax, sz = bz - az, q = d.x * sz - d.z * sx; if (abs(q) < 1e-6) continue; const t = ((ax - o.x) * sz - (az - o.z) * sx) / q, u = ((ax - o.x) * d.z - (az - o.z) * d.x) / q; if (t > 0 && u >= 0 && u <= 1 && o.y + d.y * t < g.y) { const l = hypot(sx, sz), f = Math.sign(q); try_(t, 'wall', new V3(-sz / l * f, 0, sx / l * f), { g, m: g.f ? facadeAt(g.f, g.f.u + u * l, o.y + d.y * t - g.f.y) : 'stone' }); } }
@@ -126,7 +135,7 @@ export class Play {
     this.t += dt; const { me, avatar, peds } = this.w, a = this.act; this.listen(); if (me.car && this.mode) { this.set(null); }
     if (this.b.on) { if (this.ring) this.keepUp(dt); else this.roll(dt); }
     a.kick = max(0, a.kick - dt * 3.2); a.recoil = max(0, a.recoil - dt * 8); if (a.recoil < .6) this.flash.visible = false; if (this.trace.visible && (this.trace.t -= dt) < 0) this.trace.visible = false;
-    if (this.reload && this.t - this.reload > this.arm.load) { this.reload = 0; this.ammo = this.mags[this.kind] = this.arm.mag; if (this.mode === 'gun') this.hud(); this.sound('click', .3); } if (this.mode === 'gun' && this.hold !== false && this.t - this.shot > this.arm.gap) this.shoot(); if (this.rack && this.t > this.rack) { this.rack = 0; this.sound('rack', .4); } if (this.aiming && (this.reload || me.sp > 4.5)) this.sight(false);
+    if (this.reload && this.t - this.reload > this.arm.load) { this.reload = 0; const n = min(this.arm.mag - this.ammo, this.rest), v = this.inv; this.ammo = this.mags[this.kind] = this.ammo + n; if (!this.arm.free && n) { (v.balles ??= {})[this.arm.c] = this.rest - n; this.net?.call?.({ t: 'deal', do: 'load', g: this.arm.c, n }); } if (this.mode === 'gun') this.hud(); this.sound('click', .3); } if (this.mode === 'gun' && this.hold !== false && this.t - this.shot > this.arm.gap) this.shoot(); if (this.rack && this.t > this.rack) { this.rack = 0; this.sound('rack', .4); } if (this.aiming && (this.reload || me.sp > 4.5)) this.sight(false);
     for (const o of peds.a) if (o.fear > 0 && (o.fear -= dt) <= 0) o.v = o.calm;
     const J = avatar.J, swing = (j, k) => { if (k > 0) { const u = sin((1 - k) * PI); j.hp.rotation.x = -.95 * u + .35 * (k > .75 ? (k - .75) * 4 : 0); j.kn.rotation.x = .55 * u; j.an.rotation.x = .25; } };
     if (!me.car) { swing(J[-1], a.kick); if (this.mode === 'gun' && this.arm.long) { const p = clamp(me.pitch, -1, .7), k = a.recoil * .10, u = this.rack ? sin(clamp(1 - (this.rack - this.t) / .32, 0, 1) * PI) : 0; J[-1].sh.rotation.set(-.92 - p + k, .08, -.20); J[-1].el.rotation.set(-PI / 2 + .84 - k * 1.6, 0, .20); J[1].sh.rotation.set(-1.22 - p + .22 * u, -.52, 0); J[1].el.rotation.set(-.30 - .4 * u, 0, 0); if (this.reload) { J[1].sh.rotation.set(-.55, -.45, 0); J[1].el.rotation.set(-1.25 + .3 * sin(this.t * 7), 0, 0); } }

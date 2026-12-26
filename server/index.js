@@ -2,6 +2,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import world from '../public/world.json';
 import { RICH, START, lost, play, pockets } from '../public/rules.js';
+import { around, deal, gain, inPocket, inParcel } from '../public/trade.js';
 import { PERSOS, has, owns, till } from '../public/persos.js';
 import { Table21, tableAt } from '../public/table21.js';
 import { cleanLook } from '../public/look.js';
@@ -72,7 +73,9 @@ export class World extends DurableObject {
     if (m.t === 's') return this.moved(o, m.p, now);
     if (m.t === 'x') { if (TOPICS.has(m.k)) this.all({ t: 'x', i: id, k: m.k, d: m.d }, id); return; }
     if (m.t === 'pay' || m.t === 'add') { const n = m.n, ok = Number.isInteger(n) && n > 0 && n <= 1e6 && (m.t === 'add' || n <= this.money(o)); if (ok) { this.gain(o, m.t === 'add' ? n : -n); this.save(o); } return this.send(ws, { t: 'cash', r: m.r, ok, m: this.money(o) }); }
-    if (m.t === 'rob') { const ok = now - (o.robbed ?? 0) > 2500 && !!o.p && !o.p[5]; if (!ok) return this.send(ws, { t: 'cash', r: m.r, ok, m: this.money(o) }); o.robbed = now; const n = pockets(); this.gain(o, n); this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok, n, m: this.money(o) }); }
+    if (m.t === 'rob') { const ok = now - (o.robbed ?? 0) > 2500 && !!o.p && !o.p[5]; if (!ok) return this.send(ws, { t: 'cash', r: m.r, ok, m: this.money(o) }); o.robbed = now; const n = pockets(), g = inPocket(); this.gain(o, n); gain(o.data.inv, g); this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok, n, g, m: this.money(o), inv: o.data.inv }); }
+    // selling what you found, buying guns, rounds and cigarettes: trade.js knows the rules
+    if (m.t === 'deal') { const r = deal(o.data.inv, m, around(world.places, o.p && [o.p[0], o.p[2]])); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'ko') { const n = now - (o.koed ?? 0) > 5000 ? lost(this.money(o)) : 0; o.koed = now; this.gain(o, -n); this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: true, n, m: this.money(o) }); }
     if (m.t === 'play') { const g = String(m.g), r = play(g, o.data.play?.[g] ?? null, m.a, this.money(o)); if (!r.why && (r.delta || m.a.do !== 'look')) { this.gain(o, r.delta); (o.data.play ??= {})[g] = r.state; this.save(o); } return this.send(ws, { t: 'cash', r: m.r, ok: !r.why, why: r.why, v: r.view, m: this.money(o) }); }
     if (m.t === 'caisse') { const at = o.p && [o.p[0], o.p[2]], r = till(o.data, at && world.places.find(p => p.k === 'ezymart' && dist(p.p, at) < 14), now); if (!r) return; if (r.n) this.gain(o, r.n); this.save(o); this.send(ws, r); return this.send(ws, this.mine(o)); }
@@ -173,11 +176,11 @@ export class World extends DurableObject {
     }
   }
   pick(o, id, now) {
-    if (!o.p) return; const at = [o.p[0], o.p[2]], bird = world.ibis.find(q => q.id === id), it = world.loot.find(q => q.id === id);
+    if (!o.p) return; const at = [o.p[0], o.p[2]], bird = world.ibis.find(q => q.id === id), it = world.loot.find(q => q.id === id) ?? world.colis.find(q => q.id === id);
     if (bird) { if (o.data.ibis.includes(id) || dist(at, bird.p) > PICK) return; o.data.ibis.push(id); this.save(o); this.send(o.ws, { t: 'got', k: 'ibis', n: o.data.ibis.length, of: world.ibis.length }); return this.send(o.ws, this.mine(o)); }
     if (!it || dist(at, it.p) > PICK) return; const was = this.sql.exec('SELECT until FROM taken WHERE id = ?', id).toArray()[0]; if (was && was.until > now) return;
-    this.sql.exec('INSERT OR REPLACE INTO taken VALUES (?, ?)', id, now + RESPAWN); o.data.inv[it.k] = (o.data.inv[it.k] ?? 0) + it.n; this.save(o);
-    this.all({ t: 'taken', id, ms: RESPAWN }); this.send(o.ws, { t: 'got', k: it.k, n: it.n }); this.send(o.ws, this.mine(o));
+    this.sql.exec('INSERT OR REPLACE INTO taken VALUES (?, ?)', id, now + RESPAWN); const g = it.k ? null : inParcel(); if (it.k) o.data.inv[it.k] = (o.data.inv[it.k] ?? 0) + it.n; else gain(o.data.inv, g); this.save(o);
+    this.all({ t: 'taken', id, ms: RESPAWN }); this.send(o.ws, { t: 'got', k: it.k ?? 'colis', n: it.n, g }); this.send(o.ws, this.mine(o));
   }
   hide(o, m) {
     if (!o.p || o.data.hide.length >= MAX_HIDEOUTS) return; const [x, y, z, h] = o.p;
