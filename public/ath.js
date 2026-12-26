@@ -21,12 +21,12 @@ export function start(city) {
   const busy = () => !!document.querySelector('dialog[open]'), typing = e => /INPUT|SELECT|TEXTAREA/.test(e.target?.tagName ?? ''), driving = () => !!me.car && !me.ride;
 
   /* ---------- the pieces ---------- */
-  const goal = el('button', { id: 'but', hidden: true }, el('i'), el('b'), el('span')), bars = el('button', { id: 'jauges' }), exit = el('button', { id: 'sortie', hidden: true }), fists = el('button', { id: 'poing' }), ammo = el('button', { id: 'balles', ariaLabel: 'Recharger' }), arc = el('i', { id: 'coup' });
+  const goal = el('button', { id: 'but', hidden: true }, el('i'), el('b'), el('span')), bars = el('button', { id: 'jauges' }), exit = el('button', { id: 'sortie', hidden: true }), away = el('p', { id: 'reste', hidden: true }, el('b'), el('span')), fists = el('button', { id: 'poing' }), ammo = el('button', { id: 'balles', ariaLabel: 'Recharger' }), arc = el('i', { id: 'coup' });
   bars.innerHTML = `<span>${svg('<path d="M12 20S4 15 4 9.500A4 4 0 0 1 12 8a4 4 0 0 1 8 1.500C20 15 12 20 12 20z"/>')}<u><b></b></u></span><span>${svg('<path d="M13 3 6 13h5l-1 8 7-10h-5z"/>')}<u><b></b></u></span>`;
   // the bag, beside the map, one touch away wherever you are; the autopilot, offered again when you have taken over
   const sack = el('button', { id: 'sacoche', ariaLabel: 'Ton sac' }), again = el('button', { id: 'reprendre', hidden: true }); sack.innerHTML = `${svg('<path d="M8.500 8V6.500a3.500 3.500 0 0 1 7 0V8h-1.800V6.500a1.700 1.700 0 0 0-3.400 0V8zM5.500 8h13A1.500 1.500 0 0 1 20 9.500V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9.500A1.500 1.500 0 0 1 5.500 8zM8 13.500v2h3.200V17h1.600v-1.500H16v-2z"/>')}<b></b>`;
   sack.onclick = () => { snd.play('tap'); city.trade ? city.trade.mine() : city.tip('Une seconde', 1200); }; again.onclick = () => { snd.play('tap'); if (route.path && !route.auto) city.toggleAuto(); };
-  document.body.append(goal, bars, exit, arc, sack); $('tools').append(fists, ammo); document.body.append($('tel'), $('where'));
+  document.body.append(goal, bars, exit, arc, sack, away); $('tools').append(fists, ammo); document.body.append($('tel'), $('where'));
   const [life, energy] = bars.querySelectorAll('b'), text = (e, t) => { if (e.textContent !== t) e.textContent = t; };
   if (city.tel) { city.tel.w.hour = () => set.heure ? $('heure').textContent : ''; }
 
@@ -63,6 +63,12 @@ export function start(city) {
     else { if (performance.now() - stepAt > 1500) { stepAt = performance.now(); now_ = step(); } if (now_) { q = { t: now_.t, far: '›', soft: 1 }; act = now_.go; } }
     goal.hidden = !q; if (!q) { if (C.contains('ouvert')) unfold(false); return; } text(goal.children[1], q.t); text(goal.children[2], q.far); goal.classList.toggle('late', !!q.hot); goal.classList.toggle('conseil', !!q.soft);
     if (going && route.to !== offered) { offered = route.to; if (!C.contains('working') && !wanted() && !route.auto && !$('uber').hidden) unfold(true, 5000); } if (!going) offered = null; if (act && C.contains('ouvert')) unfold(false);
+  }
+
+  // the film view hides the objective: how far it still is, and its name, stay under the street
+  function remains() {
+    const J = city.jobs?.goal, P = city.vie?.trip?.p, to = J && !$('job')?.hidden ? J : P?.x != null ? P : null, going = !!route.path && !route.roam, on = C.contains('cine') && !city.room && !view.sky && !city.race?.now && (going || !!to); away.hidden = !on; if (!on) return;
+    text(away.children[0], metres(going ? max(0, route.len - route.at) : hypot(to.x - me.x, to.z - me.z))); text(away.children[1], (going ? route.to?.n : to.n) ?? ''); away.style.top = `${round($('where').getBoundingClientRect().bottom + 8)}px`;
   }
 
   /* ---------- the way out of the film view, the view from above and the automatic trip ---------- */
@@ -127,7 +133,7 @@ export function start(city) {
     const L = max(0, round(F.life)), E = round(city.energy?.now ?? 100), k = `${L}|${E}`; if (bars.dataset.k !== k) { bars.dataset.k = k; life.style.width = `${L}%`; energy.style.width = `${E}%`; life.parentNode.classList.toggle('bas', L < 35); energy.parentNode.classList.toggle('bas', E < 15); bars.setAttribute('aria-label', `Vie : ${L} sur 100. Énergie : ${E} sur 100. Toucher pour voir ton argent`); }
     if (mode === 'gun') text(ammo, $('score').textContent.replace(' / ', '\n')); const m = city.money, b = m ? `${m.balance}|${m.bank}` : null; if (b !== bal) { if (bal !== null && had) money(); bal = b; if (city.online?.me) had = 1; } C.toggle('argent', performance.now() < until || !!$('counter')?.open);
     const v = V(), alert = !!(city.lignes?.unread() || v && Object.keys(v.du).length || city.reseau?.state?.cmd?.length || city.reseau?.state?.four?.raid || city.online?.phone?.()?.asked && !city.online.phone().gang); $('tel').classList.toggle('neuf', alert);
-    objective(); learn(); const e = $('tip'), o = $('tip2'); if (!o.classList.contains('off')) { const r = e.classList.contains('off') ? null : e.getBoundingClientRect(); o.style.top = r ? `${round(r.bottom + 6)}px` : ''; }
+    objective(); remains(); learn(); const e = $('tip'), o = $('tip2'); if (!o.classList.contains('off')) { const r = e.classList.contains('off') ? null : e.getBoundingClientRect(); o.style.top = r ? `${round(r.bottom + 6)}px` : ''; }
   });
   // a first pay, whatever the job: the server answered to the end of a shift, a ride or a delivery
   const watch = () => { const o = city.online; if (!o?.call || o.watched) return; o.watched = true; const call = o.call; o.call = async m => { const r = await call.call(o, m); if (r?.ok && r.n > 0 && (m.t === 'vie' && m.do === 'fini' || m.t === 'job' && m.do === 'end')) store.set('paie', 1); return r; }; }; hooks.push(() => n % 60 === 1 && watch());

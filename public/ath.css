@@ -22,7 +22,8 @@ body:not(.ouvert) :is(#route,#job){display:none!important}
 #ville{left:calc(12px + var(--sl))!important;top:calc(var(--mt) + 58px)!important}#ville:not(:has(b)),.danger #ville,.ouvert #ville{display:none!important}
 /* the street and the suburb, always, in the film view too */
 #where{position:fixed;left:calc(26px + var(--sl));bottom:calc(196px + var(--safe-b));margin:0;max-width:min(300px,60vw);font-size:18px;opacity:.95;z-index:1;pointer-events:none}#where::after{content:attr(data-q);display:block;margin-top:3px;font-size:13.5px;font-weight:600;opacity:.85}.ouvert #where{opacity:0}
-body.cine :is(#labels,#tags){display:block!important}.cine #labels button{pointer-events:none}.cine #where,.gaucher.cine #where{left:auto!important;right:calc(26px + var(--sr))!important;bottom:auto!important;top:calc(9vh + 16px)!important;font-size:23px;text-align:right}
+body.cine :is(#labels,#tags){display:block!important}.cine #labels button{pointer-events:none}body.cine:not(.inroom,.tel,.racing) #where{display:block}.cine #where,.gaucher.cine #where{left:auto!important;right:calc(26px + var(--sr))!important;bottom:auto!important;top:calc(9vh + 16px)!important;font-size:23px;text-align:right}
+#reste{position:fixed;right:calc(26px + var(--sr));margin:0;z-index:1;pointer-events:none;text-align:right;color:#fff;text-shadow:0 1px 3px #000b,0 0 12px #0007;max-width:min(300px,60vw)}#reste[hidden],body:is(.tel,.menu) #reste{display:none}#reste b{display:block;font-size:26px;line-height:1.1;font-weight:800;color:#ffb52e;font-variant-numeric:tabular-nums}#reste span{display:block;font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* top right */
 #mini,.tel #mini{top:var(--mt)!important;right:calc(12px + var(--sr))!important;width:var(--mw)!important;height:var(--mh)!important}
