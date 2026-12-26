@@ -58,6 +58,7 @@ Tests : `node tests/pace.mjs` (qualité automatique), `node tests/loin.cjs` (obj
 | --- | --- |
 | `public/main.js` | Monde, avatar, caméra, trafic, itinéraires, interface |
 | `public/garage.js`, `public/parking.js`, `public/collection.js` | Voitures, parking souterrain, trottinettes |
+| `public/car-griffe.bin` | La Gaspish GT3, dessinée par `tools/griffe.mjs` (`THREE_DIR=<dossier de three> node tools/griffe.mjs`) |
 | `public/car-*.bin` | Modèles allégés par `tools/cars.mjs`, auteurs dans `public/credits.html` |
 | `public/felix.js` | Felix Street refaite à la main |
 | `public/met.js`, `public/danse.js` | The MET, 256 Wickham Street : façade, salle française, grande salle techno, salle latino, dernier bar, toilettes et balcon fumeur, une musique par salle (plan inventé d’après une description et une photo). `danse.js` : les pas de danse. Test : `node tests/met.cjs` |
@@ -93,6 +94,7 @@ Tests : `node tests/pace.mjs` (qualité automatique), `node tests/loin.cjs` (obj
 | `public/star.js` | The Star : entrée sur George Street et salle de casino (inventées) |
 | `public/pompette.js` | Le restaurant Pompette, dans The Star (plan, carte et prix inventés) |
 | `public/fuel.js` | Essence : réservoir par voiture, jauge, huit stations inventées (aucune vraie sur la carte) |
+| `public/jerry.js` | Jerry, le pote au jerrycan : on l’appelle depuis « Potes », il vient faire le plein sur place (prix de la pompe + déplacement) |
 | `public/world.json` | Emplacements du loot, des ibis et des lieux, fabriqués par `node tools/world.cjs` |
 | `server/index.js` | Monde partagé : WebSocket et sauvegarde (Durable Object) |
 | `public/loin.js` | Objets répétés (circulation, voitures garées, pergola, trottinettes) : seules les copies visibles sont dessinées, avec moins de triangles au loin quand l'écart est d'environ un pixel. Un nouvel objet répété et lourd s'ajoute avec `city.many.add(mesh)` |
