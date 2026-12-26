@@ -70,11 +70,11 @@ export async function start(city) {
   /* ---------- the others ---------- */
   const tags = el('div', { id: 'tags' }); document.getElementById('labels').after(tags); const tag = c => { const s = el('span', { className: c, hidden: true }); tags.append(s); return s; };
   function join(o) {
-    let p = players.get(o.id); if (p) { scene.remove(p.body); p.body.removeFromParent(); } else { p = { id: o.id, q: [], tag: tag(''), cars: {}, sp: 0 }; players.set(o.id, p); }
+    let p = players.get(o.id); if (p) { scene.remove(p.body); p.body.removeFromParent(); p.wet?.removeFromParent(); p.wet?.free?.(); p.wet = null; } else { p = { id: o.id, q: [], tag: tag(''), cars: {}, sp: 0 }; players.set(o.id, p); }
     Object.assign(p, { gang: o.gang ?? null, st: o.st ?? null, r: o.r ?? null, name: o.name, role: o.role, who: o.who, look: o.look, body: makeHero({ ...o.look, who: o.who }) }); p.body.visible = false; scene.add(p.body); if (o.p && !p.q.length) heardAt(p, o.p);
   }
   function heardAt(p, s) { const now = performance.now(), l = p.q.at(-1); if (l && (now - l.at > 1000 || hypot(s[0] - l.s[0], s[2] - l.s[2]) > 40)) p.q = hypot(s[0] - l.s[0], s[2] - l.s[2]) > 40 ? [] : [{ at: now - 100, s: l.s }]; p.q.push({ at: now, s }); if (p.q.length > 12) p.q.shift(); }
-  function drop(k) { const p = players.get(k); if (!p) return; p.body.removeFromParent(); for (const c in p.cars) scene.remove(p.cars[c]); p.lime?.removeFromParent(); p.tag.remove(); p.rtag?.remove(); players.delete(k); }
+  function drop(k) { const p = players.get(k); if (!p) return; p.body.removeFromParent(); p.wet?.removeFromParent(); p.wet?.free?.(); for (const c in p.cars) scene.remove(p.cars[c]); p.lime?.removeFromParent(); p.tag.remove(); p.rtag?.remove(); players.delete(k); }
   function carOf(p, k) {                             // same model as in the garage, sharing its geometry
     if (p.cars[k]) return p.cars[k]; if (parse(k)) { if (!(p.wait ??= new Set()).has(k)) { p.wait.add(k); wheelsOf(k, F.copy).then(src => { if (players.get(p.id) !== p) return; for (const q in p.cars) if (parse(q)?.how === parse(k).how) { scene.remove(p.cars[q]); delete p.cars[q]; } const c = p.cars[k] = src.shell ? src : F.copy(src); c.visible = true; }).catch(() => 0).finally(() => p.wait.delete(k)); } return null; } const model = k === 'uber' ? UBER : k, src = city.garage[model]; if (!src) { if (F.all[model]) F.load(model).catch(() => 0); return null; } const c = p.cars[k] = F.copy(src); c.visible = true; return c;
   }
@@ -100,27 +100,27 @@ export async function start(city) {
     if (sent && s.every((v, i) => typeof v === 'string' ? v === sent[i] : abs(v - sent[i]) < .015)) return; sent = s; sentAt = now; say({ t: 's', p: s });
   }
   function teleport(x, y, z, h) { if (me.car) city.leaveCar(true); if (city.route.path) document.getElementById('stop').click(); for (let k = 0; k < 8 && [...players.values()].some(p => hypot(p.x - x, p.z - z) < .9); k++) { const a = x + sin(k * .785) * 1.4, b = z + cos(k * .785) * 1.4; if (!city.solidAt(a, b) && !city.wet(a, b) && ![...players.values()].some(p => hypot(p.x - a, p.z - b) < .9)) { x = a; z = b; } } me.x = x; me.z = z; me.y = me.ty = city.height(x, z, y); F.ride(false); me.vx = me.vz = me.vy = me.jy = me.sp = 0; if (h !== undefined) { me.face = h - PI; me.yaw = h - PI; } city.setSky(false); }
-  function joinFriend(p) { if (p.x === undefined) return; for (const [a, b] of [[1.6, 0], [-1.6, 0], [0, 1.6], [0, -1.6], [0, 0]]) if (!city.solidAt(p.x + a, p.z + b) && !city.wet(p.x + a, p.z + b)) return teleport(p.x + a, p.y, p.z + b, atan2(-a, -b)); }
+  function joinFriend(p) { const up = p.r?.[0] === 'lina' && places.find(s => s.id === 'lina'); if (up) return visit(up); if (p.x === undefined) return; for (const [a, b] of [[1.6, 0], [-1.6, 0], [0, 1.6], [0, -1.6], [0, 0]]) if (!city.solidAt(p.x + a, p.z + b) && !city.wet(p.x + a, p.z + b)) return teleport(p.x + a, p.y, p.z + b, atan2(-a, -b)); }
   // is a friend free, and what are they doing
   const state = p => p.st?.away ? { c: 'away', t: 'Absent' } : p.st?.busy ? { c: 'busy', t: 'Occupé' } : { c: 'free', t: p.st?.at || (p.car && p.car !== 'lime' ? 'En voiture' : p.car ? 'En trottinette' : 'Libre') };
   let busy = false, told = '', inside = '', insideId = ''; try { busy = localStorage.getItem('brisbane.busy') === '1'; } catch { /* private browsing */ }
-  const IN = { parking: 'Au parking', hertz: 'Au garage Hertz', cercle: 'Au cercle', planque: 'Dans sa planque', hostel: 'À l’hostel' }, doing = () => !city.room ? '' : document.body.classList.contains('attable') ? 'À une table de jeu' : city.room.door?.name ? `Dans ${city.room.door.name}` : IN[inside] || 'À l’intérieur';
+  const IN = { parking: 'Au parking', hertz: 'Au garage Hertz', cercle: 'Au cercle', planque: 'Dans sa planque', hostel: 'À l’hostel', rooftop: 'Au Lina Rooftop' }, doing = () => !city.room ? '' : document.body.classList.contains('attable') ? 'À une table de jeu' : city.room.door?.name ? `Dans ${city.room.door.name}` : IN[inside] || 'À l’intérieur';
   function tellState() { if (!id) { told = ''; return; } const s = { at: doing(), busy, away: document.hidden }, k = id + JSON.stringify(s); if (k !== told) { told = k; say({ t: 'st', ...s }); } }
   setInterval(() => { tellState(); badge(); }, 700); addEventListener('visibilitychange', tellState);
   /* inside a building: which room I am in and where, and the friends who are in there with me */
   const flat = city.inroomTags = el('div', { id: 'rtags' }); document.body.append(flat); let gone = null, goneAt = 0;
   function whereIn() {
     const top = city.room, R = top?.under ?? top; if (!R) return null; const r = v => Math.round(v * 100) / 100, W = R.walker, S = R.seated && top !== R ? R.seated : null;
-    if (W) return S ? [insideId, r(S.x), r(S.z), r(S.h), 0, 1] : R.mode && R.mode !== 'foot' ? [insideId, 0, 0, 0, 0, 2] : [insideId, r(W.x), r(W.z), r(W.face), r(W.sp), 0];
+    if (W) return S ? [insideId, r(S.x), r(S.z), r(S.h), 0, 1] : R.mode && R.mode !== 'foot' ? [insideId, 0, 0, 0, 0, 2] : [insideId, r(W.x), r(W.z), r(W.face), r(W.sp), R.doing?.() ?? 0];      // 4: in the water, 5: dancing
     if (R.p && R.door) { const s = R.seat, k = `${(R.door.name || 'x').toLowerCase().replace(/[^a-z]/g, '').slice(0, 12)}:${round(R.door.x)}.${round(R.door.z)}`; return s ? [k, r(s.x), r(s.z), r(s.yaw + PI), 0, s.high > .6 ? 3 : 1] : [k, r(R.p.x), r(R.p.z), r(R.p.face + PI), r(R.p.sp), 0]; } return null;
   }
   function tellRoom(now) { if (!id || now - goneAt < 100) return; const w = whereIn(), k = JSON.stringify(w); if (k === gone) return; gone = k; goneAt = now; say({ t: 'r', p: w }); }
   function together(dt, T) {
     const top = city.room, R = top?.under ?? top, w = top && whereIn(); for (const p of players.values()) {
-      const q = p.r, here = w && top === R && q && q[0] === w[0] && q[5] !== 2; if (p.rtag) p.rtag.hidden = true; if (!here) { if (R && p.body.parent === R.scene) p.body.removeFromParent(); continue; }
+      const q = p.r, here = w && top === R && q && q[0] === w[0] && q[5] !== 2; if (p.rtag) p.rtag.hidden = true; const swim = here && q[5] === 4; if (p.wet && !swim) p.wet.removeFromParent(); if (!here) { if (R && p.body.parent === R.scene) p.body.removeFromParent(); continue; }
       const first = p.rx === undefined, e = first ? 1 : min(1, dt * 9); if (first) { p.rx = q[1]; p.rz = q[2]; p.rh = q[3]; p.rs = 0; } p.rx += (q[1] - p.rx) * e; p.rz += (q[2] - p.rz) * e; p.rh = turn(p.rh, q[3], e); p.rs += (q[4] - p.rs) * e;
-      if (p.body.parent !== R.scene) R.scene.add(p.body); p.body.visible = true; p.body.scale.setScalar(1); p.body.rotation.set(0, p.rh, 0); p.body.position.set(p.rx, q[5] === 3 ? .18 : 0, p.rz); q[5] ? p.body.sit?.(T, .5) : p.body.pose(dt, p.rs, 0, 0, T);
-      const t = p.rtag ??= flat.appendChild(el('span')); V.set(p.rx, q[5] ? 1.62 : 2.02, p.rz).project(R.cam); const on = V.z < 1 && abs(V.x) < 1.05 && abs(V.y) < 1; t.hidden = !on; if (on) { if (t.textContent !== p.name) t.textContent = p.name; t.style.transform = `translate(${((V.x + 1) / 2 * innerWidth).toFixed(1)}px,${((1 - V.y) / 2 * innerHeight).toFixed(1)}px) translate(-50%,-100%)`; }
+      if (p.body.parent !== R.scene) R.scene.add(p.body); p.body.visible = !swim; const B = swim ? p.wet ??= makeHero({ ...p.look, who: p.who, bain: 1 }) : p.body; if (swim && B.parent !== R.scene) R.scene.add(B); B.visible = true; B.scale.setScalar(1); B.rotation.set(0, p.rh, 0); B.position.set(p.rx, q[5] === 3 ? .18 : 0, p.rz); if (q[5] > 3) R.guest?.(B, q[5], dt, p.rs); else q[5] ? B.sit?.(T, .5) : B.pose(dt, p.rs, 0, 0, T);
+      const t = p.rtag ??= flat.appendChild(el('span')); V.set(p.rx, swim ? .72 : q[5] && q[5] < 4 ? 1.62 : 2.02, p.rz).project(R.cam); const on = V.z < 1 && abs(V.x) < 1.05 && abs(V.y) < 1; t.hidden = !on; if (on) { if (t.textContent !== p.name) t.textContent = p.name; t.style.transform = `translate(${((V.x + 1) / 2 * innerWidth).toFixed(1)}px,${((1 - V.y) / 2 * innerHeight).toFixed(1)}px) translate(-50%,-100%)`; }
     }
   }
   const callFriend = p => { say({ t: 'call', to: p.id }); tip(`Tu appelles ${p.name}`, 3000); };
