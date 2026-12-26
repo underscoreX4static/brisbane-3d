@@ -1,6 +1,6 @@
 // All sound is synthesised here: engine, gun, ball, steps, crashes and the city around you. No audio files.
 const { max, min, abs, exp, random, PI, sin } = Math;
-const FAMILY = { amg: 'v8', sls: 'v8', r8: 'v10', r8evo: 'v10', huracan: 'v10' };      // cars that share an engine layout
+const FAMILY = { amg: 'v8', sls: 'v8', r8: 'v10', r8evo: 'v10', huracan: 'v10', griffe: 'v8' };      // cars that share an engine layout
 export class Sound {
   constructor() {
     this.vol = 1; this.loops = {};

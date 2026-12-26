@@ -34,7 +34,7 @@ export function start(city) {
     const k = me.car, need = tank(k) - left(k), go = (n, litres) => async () => { if (!await pay(n, 'Essence')) return false; if (me.car !== k) return true; flow = { k, left: litres, x: me.x, z: me.z }; city.snd.play('click', .6); tip('Le plein est en cours, reste à la pompe', 3000); return true; };
     if (need < 1) return tip('Ton réservoir est déjà plein', 2500); const full = ceil(need * PRICE); panel('Pompe Croc Fuel', `Il te manque ${Math.round(need)} litres, à ${PRICE} $ le litre.`, [{ n: 'Faire le plein', s: `${Math.round(need)} litres`, price: full, pic: '#0f6b3c', act: go(full, need) }, ...(full > 20 ? [{ n: 'Juste un peu', s: `${20 / PRICE} litres`, price: 20, pic: '#e3b323', act: go(20, 20 / PRICE) }] : [])]);
   }
-  city.fuel = { left, tank, fill, pumps, set: (k, n) => { fuel[k] = n; } };
+  city.fuel = { left, tank, fill, pumps, price: PRICE, save, add: (k, n) => { fuel[k] = min(tank(k), left(k) + n); }, set: (k, n) => { fuel[k] = n; } };
   let look = 0; city.hooks.push(() => { if (look++ % 15 === 0) for (const S of SITES) { const e = city.cam.position; S.all.visible = hypot(S.x - e.x, S.z - e.z) < FAR; } });
   city.hooks.push(dt => {
     if (city.fleet && !joined) { joined = true; city.fleet.near.push(() => !flow && close() && left(me.car) < tank(me.car) - 1 ? ['Mettre de l’essence', fill] : null); }
@@ -42,7 +42,7 @@ export function start(city) {
     gauge.hidden = !!d.car?.S.mute; if (gauge.hidden) { d.power = 1; return; }      // a bicycle
     if (flow) { if (flow.k !== k || hypot(me.x - flow.x, me.z - flow.z) > 3) { flow = null; tip('Tu es parti avant la fin du plein', 3000); save(); } else { const n = min(flow.left, SPEED * dt); fuel[k] = min(tank(k), left(k) + n); flow.left -= n; if (flow.left <= .001) { flow = null; save(); city.snd.play('good', .6); tip('C’est bon, bonne route', 2500); } } }
     else fuel[k] = max(0, left(k) - abs(d.v) * dt * PER_M * (k === 'moto' ? .5 : 1)); const q = left(k) / tank(k); d.power = q > 0 ? 1 : .08;
-    if (q <= 0 && city.route.auto) city.setAuto(false); const w = q <= 0 ? 'vide' : q < .12 ? 'bas' : ''; if (w !== warned) { warned = w; if (w) { const s = SITES.reduce((a, b) => hypot(a.x - me.x, a.z - me.z) < hypot(b.x - me.x, b.z - me.z) ? a : b); tip(w === 'vide' ? `Panne d’essence. Ta voiture avance encore tout doucement, va chez ${s.n}.` : `Tu es sur la réserve. Cherche « ${s.n} » pour faire le plein.`, 6000); } }
+    if (q <= 0 && city.route.auto) city.setAuto(false); const w = q <= 0 ? 'vide' : q < .12 ? 'bas' : ''; if (w !== warned) { warned = w; if (w) { const s = SITES.reduce((a, b) => hypot(a.x - me.x, a.z - me.z) < hypot(b.x - me.x, b.z - me.z) ? a : b); tip(w === 'vide' ? `Panne d’essence. Ta voiture avance encore tout doucement, va chez ${s.n}, ou appelle Jerry dans tes potes : il vient te faire le plein.` : `Tu es sur la réserve. Cherche « ${s.n} » pour faire le plein.`, 6000); } }
     if (tick++ % 12 === 0) { gauge.style.setProperty('--f', `${(q * 100).toFixed(0)}%`); gauge.classList.toggle('low', q < .12); gauge.setAttribute('aria-label', `Essence, ${Math.round(q * 100)} %`); } if ((saved += dt) > 5) { saved = 0; save(); }
   });
 }

@@ -10,7 +10,7 @@ export const BONES = ['hips', 'spine', 'chest', 'head', 'sh-1', 'el-1', 'hp-1', 
 export const HAIRS = ['#1b1512', '#2a1f18', '#3d2a1d', '#5a3d26', '#8d6a43', '#b99763', '#6a6560', '#141210', '#4a2417'];
 
 /* ---------- passers-by: every pose of the walk is stored in a small picture, each person reads their own line of it ---------- */
-const F = { walk: 48, run: 32, idle: 48, sit: 1, phone: 24, talk: 48, coffee: 48, wait: 24, lie: 12, slump: 24, slumpstand: 24, stagger: 48, beg: 24, rage: 32 }, AT = {}; let ROWS = 0; for (const k in F) { AT[k] = ROWS; ROWS += F[k]; }
+const F = { walk: 48, run: 32, idle: 48, sit: 1, phone: 24, talk: 48, coffee: 48, wait: 24, lie: 12, slump: 24, slumpstand: 24, stagger: 48, beg: 24, rage: 32, d0: 96, d1: 96, d2: 96, d3: 96, d4: 96, d5: 96, d6: 96 }, AT = {}; let ROWS = 0; for (const k in F) { AT[k] = ROWS; ROWS += F[k]; }
 export function bakeWalk(rig) {        // rig(kind, 0..1) poses the skeleton and gives back its 14 matrices relative to the rest pose
   const d = new Float32Array(BONES.length * 3 * ROWS * 4); let r = 0;
   for (const [k, n] of Object.entries(F)) for (let i = 0; i < n; i++, r++) rig(k, i / n).forEach((m, b) => { const e = m.elements; for (let q = 0; q < 3; q++) d.set([e[q], e[q + 4], e[q + 8], e[q + 12]], (r * BONES.length * 3 + b * 3 + q) * 4); });

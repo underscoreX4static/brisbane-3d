@@ -5,6 +5,20 @@ import { character as makeHero } from './who.js';
 const { sin, cos, atan2, hypot, min, max, abs, round, floor, random, PI } = Math, wrap = a => atan2(sin(a), cos(a)), el = (t, p = {}, ...c) => { const e = Object.assign(document.createElement(t), p); e.append(...c); return e; };
 const TAXI = 'm4';
 
+// for a car on an errand (o.path in traffic.js). spot: the street next to a point, and how far along it
+export function spot(flow, p) { const W = flow.w; const q = W.nearest(p.x, p.z, 160, w => flow.ok(w) && w.t === 'r' && w.c !== 'service' && !/motorway|trunk/.test(w.c)); if (!q) return null; let s = 0, d = 1e9; for (let k = 0; k <= q.w.len; k += 1.5) { const a = W.along(q.w, k), e = hypot(a.x - p.x, a.z - p.z); if (e < d) { d = e; s = k; } } return { w: q.w, s: min(q.w.len - 3, max(3, s)) }; }
+// the shortest way to a spot by the rules of the traffic, from where the car is; false when there is none
+export function lead(flow, o, g) {
+  const W = flow.w;
+  const on = q => q.w === g.w ? (q.f > 0 ? g.s : g.w.len - g.s) : null, first = o.next && o.next !== 'none' ? { w: o.next.w, f: o.next.f, turn: o.next.turn } : null, from = { w: o.w, f: o.f }; if (on(from) !== null && on(from) - o.s > 12) { o.path = [from]; return true; }
+  const key = q => `${q.w.p[0]},${q.w.p[1]},${q.w.a},${q.w.b},${q.f}`, seen = new Map(), open = [first ? { q: first, d: 0, up: { q: from } } : { q: from, d: 0 }]; let end = null;
+  for (let n = 0; open.length && n < 9000; n++) {
+    let b = 0; for (let i = 1; i < open.length; i++) if (open[i].d < open[b].d) b = i; const c = open[b]; open[b] = open.at(-1); open.pop(); const k = key(c.q); if (seen.has(k)) continue; seen.set(k, 1); if (c.up && c.q.w === g.w) { end = c; break; }
+    const id = c.q.f > 0 ? c.q.w.b : c.q.w.a, e = W.along(c.q.w, c.q.f > 0 ? c.q.w.len : 0), h = c.q.f > 0 ? e.a : e.a + PI; for (const w of W.nodes.get(id).e) { if (w === c.q.w || !flow.ok(w) || w.o && w.a !== id || w.c === 'service') continue; const f = w.a === id ? 1 : -1, p = W.along(w, f > 0 ? 0 : w.len), turn = wrap((f > 0 ? p.a : p.a + PI) - h); if (abs(turn) < 2.5) open.push({ q: { w, f, turn }, d: c.d + w.len + abs(turn) * 12, up: c }); }
+  }
+  if (!end) return false; const path = []; for (let c = end; c; c = c.up) path.unshift(c.q); o.path = path; o.plan = null; o.next = path[1] ?? null; return true;
+}
+
 export function start(city, online) {
   const { flow, me, cam, tip, scene } = city, W = flow.w, F = city.fleet, V = new THREE.Vector3(), here = o => hypot(o.x - me.x, o.z - me.z);
   const box = el('div', { id: 'crewtags' }), tag = () => { const t = el('span', { hidden: true }); box.append(t); return t; }; document.getElementById('labels').after(box);
@@ -18,17 +32,8 @@ export function start(city, online) {
   function put(near, lo, hi) {                                               // on some street between two distances of a point
     const l = roads.filter(w => { const d = hypot(w.mx - near.x, w.mz - near.z); return d > lo && d < hi; }), w = l[floor(random() * l.length)]; if (!w) return false; flow.take(o, null); Object.assign(o, { w, f: w.o || random() < .5 ? 1 : -1, s: w.len * .4, next: null, plan: null, path: null, a: null, x: null, v: 7, stun: 0, wait: 0, ox: 0, oz: 0, kx: 0, kz: 0, spin: 0, ks: 0, panic: 0 }); flow.step(o, 0); return true;
   }
-  // shortest way there by the rules of the traffic; the goal is a street and a distance along it
-  function target(p) { const q = W.nearest(p.x, p.z, 160, w => flow.ok(w) && w.t === 'r' && w.c !== 'service' && !/motorway|trunk/.test(w.c)); if (!q) return null; let s = 0, d = 1e9; for (let k = 0; k <= q.w.len; k += 1.5) { const a = W.along(q.w, k), e = hypot(a.x - p.x, a.z - p.z); if (e < d) { d = e; s = k; } } return { w: q.w, s: min(q.w.len - 3, max(3, s)) }; }
-  function errand(p, name = '') {
-    const g = target(p); if (!g) return false; g.at = { ...p, x: p.x, z: p.z }; g.name = name; const on = q => q.w === g.w ? (q.f > 0 ? g.s : g.w.len - g.s) : null, first = o.next && o.next !== 'none' ? { w: o.next.w, f: o.next.f, turn: o.next.turn } : null, from = { w: o.w, f: o.f }; if (on(from) !== null && on(from) - o.s > 12) { goal = g; o.path = [from]; return true; }
-    const key = q => `${q.w.p[0]},${q.w.p[1]},${q.w.a},${q.w.b},${q.f}`, seen = new Map(), open = [first ? { q: first, d: 0, up: { q: from } } : { q: from, d: 0 }]; let end = null;
-    for (let n = 0; open.length && n < 9000; n++) {
-      let b = 0; for (let i = 1; i < open.length; i++) if (open[i].d < open[b].d) b = i; const c = open[b]; open[b] = open.at(-1); open.pop(); const k = key(c.q); if (seen.has(k)) continue; seen.set(k, 1); if (c.up && c.q.w === g.w) { end = c; break; }
-      const id = c.q.f > 0 ? c.q.w.b : c.q.w.a, e = W.along(c.q.w, c.q.f > 0 ? c.q.w.len : 0), h = c.q.f > 0 ? e.a : e.a + PI; for (const w of W.nodes.get(id).e) { if (w === c.q.w || !flow.ok(w) || w.o && w.a !== id || w.c === 'service') continue; const f = w.a === id ? 1 : -1, p = W.along(w, f > 0 ? 0 : w.len), turn = wrap((f > 0 ? p.a : p.a + PI) - h); if (abs(turn) < 2.5) open.push({ q: { w, f, turn }, d: c.d + w.len + abs(turn) * 12, up: c }); }
-    }
-    if (!end) return false; const path = []; for (let c = end; c; c = c.up) path.unshift(c.q); o.path = path; o.plan = null; o.next = path[1] ?? null; goal = g; return true;
-  }
+  const target = p => spot(flow, p);
+  function errand(p, name = '') { const g = target(p); if (!g) return false; g.at = { ...p, x: p.x, z: p.z }; g.name = name; if (!lead(flow, o, g)) return false; goal = g; return true; }
   const left = () => { if (!goal || o.w !== goal.w) return 1e9; const d = (o.f > 0 ? goal.s : goal.w.len - goal.s) - o.s; return d < -4 ? 1e9 : max(0, d); };
   o.halt = () => job === 'wave' || job === 'wait' ? 0 : job === 'come' || job === 'ride' ? left() : 1e9;
   const roam = () => { job = 'roam'; goal = o.path = null; rest = 0; };
@@ -86,6 +91,7 @@ export function start(city, online) {
     const l = [], add = (k, p, what, call) => { if (p && online.alone(k)) l.push({ k, name: online.nameOf(k), what, x: p.x, z: p.z, metres: round(hypot(p.x - me.x, p.z - me.z)), route: () => city.go({ x: p.x, z: p.z, n: online.nameOf(k) }), call }); };
     add('chauffeur', o.x == null || o.aboard ? null : o, job === 'come' ? 'Il vient te chercher' : job === 'wait' ? 'Il t’attend' : `Il roule${o.w?.n ? ` sur ${o.w.n}` : ' en ville'}`, call); add('serveur', doorOf(/the star/i), 'Au resto Pompette, à The Star', () => tip('« Je suis en salle. Passe, je te garde une table. »', 5000)); add('epicier', keeper?.at, 'Devant son EzyMart', () => tip('« La porte est ouverte. Prends-moi un café en venant. »', 5000)); { const t = city.talal; if (t) l.push({ k: 'talal', name: 'Talal', what: 'Devant son EzyMart de Felix Street, au téléphone', x: t.o.x, z: t.o.z, metres: round(here(t.o)), route: () => city.go({ x: t.o.x, z: t.o.z, n: 'Talal' }), call: () => tip('Ça sonne occupé. Avec Talal, c’est toujours occupé.', 4000) }); } return l;
   };
+  import('./jerry.js').then(m => m.start(city, online)).catch(e => console.error('jerry.js', e));
   city.hooks.push((dt, T) => { box.hidden = !!city.room; if (city.room) return; draw(dt, T); if (o.aboard) ridden(dt); shop(dt, T); });
   city.friends = { get keeper() { return keeper; }, o, board, to, leave, skip, call, places, get job() { return job; }, get car() { return car; }, get goal() { return goal; } };
 }

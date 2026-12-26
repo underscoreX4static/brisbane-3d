@@ -1,4 +1,5 @@
 // The character: a jointed body moved by code (idle, walk, jog, sprint, jump, sit), and the film cameras.
+import { groove } from './danse.js';
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { clamp } from './kit.js';
 import { BONES, bakeWalk } from './people.js';
@@ -80,7 +81,7 @@ function gesture(S, kind, t) {
 }
 export function crowdPoses() {
   const root = new THREE.Group(), S = skeleton(root); root.updateMatrixWorld(true); const rest = S.list.map(b => b.matrixWorld.clone().invert());
-  return bakeWalk((kind, t) => { if (kind === 'sit') { seated(S, false, 0); S.hips.position.y = .56; S.hips.rotation.x = -.12; } else if (!gesture(S, kind, t)) stance(S, kind === 'idle' ? { ph: 0, mv: 0, run: 0, T: t * 2 * PI / .45 } : { ph: t * 2 * PI, mv: 1, run: kind === 'run' ? .75 : 0 }); root.updateMatrixWorld(true); return S.list.map((b, i) => b.matrixWorld.clone().multiply(rest[i])); });
+  return bakeWalk((kind, t) => { if (kind === 'sit') { seated(S, false, 0); S.hips.position.y = .56; S.hips.rotation.x = -.12; } else if (/^d\d$/.test(kind)) { stance(S, { ph: 0, mv: 0, run: 0, T: 0 }); groove(S, t * 8, +kind[1]); } else if (!gesture(S, kind, t)) stance(S, kind === 'idle' ? { ph: 0, mv: 0, run: 0, T: t * 2 * PI / .45 } : { ph: t * 2 * PI, mv: 1, run: kind === 'run' ? .75 : 0 }); root.updateMatrixWorld(true); return S.list.map((b, i) => b.matrixWorld.clone().multiply(rest[i])); });
 }
 
 /* ---------- film cameras: each shot sees the subject, or it is not used ---------- */

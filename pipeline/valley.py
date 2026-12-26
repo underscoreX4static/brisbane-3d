@@ -134,6 +134,13 @@ for at,ang,d in ((1308.2,NE,-22),(1327.7,SW,22)): side(1,at,-660,-556,ang,d,7.5,
 for at,ang,d in ((1210,NE,-20),(1232.7,SW,20)): side(1,at,-660,-556,ang,d,7,11)
 for at,ang,d in ((1405,NE,-20),(1424.5,SW,20),(1126,NE,-20),(1147,SW,18)): side(1,at,-660,-564,ang,d,8,14)
 side(0,-852,1014,1308,NW,24,8,15); side(1,1014,-828,-731,SW,24,8,16)
+# the MET, drawn by met.js, in the place of the plain shops that stood there
+MET=(1377.7,-747.5,1419.7,-705)
+for r in [r for r in recs if r['t']=='b' and 'fait' not in r]:
+    q=[uv(*r['p'][i:i+2]) for i in range(0,8,2)]; mu,mv=sum(p[0] for p in q)/4,sum(p[1] for p in q)/4
+    if MET[0]-1<mu<MET[2]+1 and MET[1]<mv<MET[3]: recs.remove(r)
+done=[d for d in done if not(MET[0]-1<(d[0]+d[2])/2<MET[2]+1 and MET[1]<(d[1]+d[3])/2<MET[3])]+[MET]
+recs.append({'t':'b','y':16.5,'s':12,'c':'nightclub','fait':1,'n':'The MET','p':flat([xz(*q) for q in ((MET[0],MET[1]),(MET[2],MET[1]),(MET[2],MET[3]),(MET[0],MET[3]))],r2)})
 # ---------- trees, lamps, benches
 def thing(t,u,v,**k):
     x,z=xz(u,v)
@@ -141,7 +148,7 @@ def thing(t,u,v,**k):
 for v in range(-655,-545,18): thing('t',1218.5,v,k=0,y=6.5); thing('t',1314.5,v+6,k=0,y=7.5); thing('f',1224.5,v+8,k='bench'); thing('f',1321,v+3,k='bench'); thing('f',1224.6,v+11,k='bin')
 for u in range(1035,1400,24):
     for v in (-702.2,-687.6):
-        if min(abs(u-g) for g in (GI,DU,BR,WA))>14 and not(v<-700 and 1238<u<1268): thing('t',u,v,k=0,y=6)
+        if min(abs(u-g) for g in (GI,DU,BR,WA))>14 and not(v<-700 and (1238<u<1268 or 1378<u<1420)): thing('t',u,v,k=0,y=6)
 clear=green&~grow(tar,5)&~grow(old,3)
 for i in range(190):
     x,z=rnd.uniform(-50,650),rnd.uniform(-1550,-1035); X,Y=int((x-X0)*K),int((z-Z0)*K)
