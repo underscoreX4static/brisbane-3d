@@ -117,3 +117,5 @@ dialog:not(#persos) :is(li button,form button){background:none;color:inherit}dia
 /* life and energy stay on screen everywhere: shops, hostels, clubs, casino, tables */
 .inroom #jauges{display:grid!important;z-index:30;width:118px;height:30px;top:calc(60px + var(--safe-t))}.inroom:has(#roomui .out) #jauges{top:calc(108px + var(--safe-t))}
 .attable.inroom #jauges{top:calc(104px + var(--safe-t))}
+/* an update waits for a quiet moment */
+:is(.working,.mains,.cherche,.danger,.racing,.car,.auto,.inroom,.tel) #fresh{display:none!important}

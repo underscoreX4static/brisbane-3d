@@ -30,7 +30,7 @@ Au premier lancement, on choisit qui on joue. Chaque perso garde sa propre progr
 
 | Perso | À lui |
 | --- | --- |
-| Drice | Toute la collection, le garage Hertz de Charlotte Street et ses trois voitures de location, planque Felix Street |
+| Drice | Toute la collection, le garage Hertz de Charlotte Street, ses trois voitures de location, sept Alfa Romeo et une Beta 300 (`public/alfa.js`, `public/beta.js`), planque Felix Street |
 | Gas | Serveur à The Star, membre des trois cercles (la grande table), planques Skytower et Mary Street |
 | Mo | Trois EzyMart où il se sert gratis et relève la caisse, A 45, Série 4 Gran Coupé et X3, planque Felix Street |
 
@@ -50,7 +50,7 @@ Déplacer une porte ou en ajouter une : la liste `WISH` de `tools/lieux.cjs`, pu
 - **Rien de décisif côté page.** Les règles sont dans `public/rules.js`, exécutées par le serveur. Une seule bourse, en dollars du jeu (`public/money.js`).
 - **Une table se joue assis.** Un nouveau jeu est une fonction de `public/rules.js` et une vue ouverte par `city.tables.open`, la même partout en ville.
 
-Tests : `node tests/pace.mjs` (qualité automatique), `node tests/loin.cjs` (objets répétés : même image avant et après), `node tests/ath.cjs` (écran : rien ne se chevauche sur cinq tailles, clavier, manette), `node tests/lieux.cjs` (solo, de la porte au tapis vert), `node tests/inside.cjs` et `node tests/fuel.cjs` (intérieurs, essence), `node tests/drive.cjs` (adhérence), `node tests/race.cjs` (courses), `node tests/four.cjs` (deuxième téléphone et four), `node tests/police.cjs` (police), `node tests/flics.cjs http://localhost:8790` (police commune, tir au volant), `node tests/talal.cjs` (Talal), `node tests/boulots.cjs` (Uber, missions, halls), `node tests/boutique.cjs` (boutiques, voitures), `node tests/ombre.cjs` (prêteur, atelier), `node tests/energie.cjs` (énergie), `node tests/vie.cjs` et `node tests/loyer.mjs` (loyers, boulots, visa), `node tests/roues.cjs` (location et vol), `node tests/drogue.cjs` (marché noir), `node tests/clope.cjs` (la clope qu’on te réclame), `node tests/nuit.cjs` (la Valley la nuit : videurs, hôtesses, file), `node tests/prohibition.cjs` (le Prohibition : machines, panier, piste), `node tests/lina.cjs` (le rooftop), `node tests/streets.cjs` (Streets Beach, la nage, la longue-vue du Lina), `node tests/shots.cjs` (balles), `node tests/trade.cjs` (armurerie, revente, colis), `node tests/table21.mjs` (blackjack partagé), `node tests/fight.cjs` (bagarre), `node tests/silence.mjs` (connexions mortes), `npm test` (à plusieurs), `node tests/build.mjs`.
+Tests : `node tests/pace.mjs` (qualité automatique), `node tests/loin.cjs` (objets répétés : même image avant et après), `node tests/ath.cjs` (écran : rien ne se chevauche sur cinq tailles, clavier, manette), `node tests/lieux.cjs` (solo, de la porte au tapis vert), `node tests/inside.cjs` et `node tests/fuel.cjs` (intérieurs, essence), `node tests/drive.cjs` (adhérence), `node tests/race.cjs` (courses), `node tests/four.cjs` (deuxième téléphone et four), `node tests/police.cjs` (police), `node tests/reprise.cjs` (mission reprise après un rechargement), `node tests/flics.cjs http://localhost:8790` (police commune, tir au volant), `node tests/talal.cjs` (Talal), `node tests/boulots.cjs` (Uber, missions, halls), `node tests/boutique.cjs` (boutiques, voitures), `node tests/ombre.cjs` (prêteur, atelier), `node tests/energie.cjs` (énergie), `node tests/vie.cjs` et `node tests/loyer.mjs` (loyers, boulots, visa), `node tests/roues.cjs` (location et vol), `node tests/drogue.cjs` (marché noir), `node tests/clope.cjs` (la clope qu’on te réclame), `node tests/nuit.cjs` (la Valley la nuit : videurs, hôtesses, file), `node tests/prohibition.cjs` (le Prohibition : machines, panier, piste), `node tests/lina.cjs` (le rooftop), `node tests/streets.cjs` (Streets Beach, la nage, la longue-vue du Lina), `node tests/shots.cjs` (balles), `node tests/trade.cjs` (armurerie, revente, colis), `node tests/table21.mjs` (blackjack partagé), `node tests/fight.cjs` (bagarre), `node tests/silence.mjs` (connexions mortes), `npm test` (à plusieurs), `node tests/build.mjs`.
 
 ## Fichiers
 
@@ -68,6 +68,8 @@ Tests : `node tests/pace.mjs` (qualité automatique), `node tests/loin.cjs` (obj
 | `public/bd.js`, `public/look.js`, `public/hero.js` | Corps en BD et ses matières, apparence, animation et caméras cinéma |
 | `tools/persos.py` | Sculpte tous les persos (`pip install numpy scikit-image fast-simplification`) |
 | `public/berlines.js` | A 45, Série 4, X3 et les voitures de la circulation |
+| `public/alfa.js` | Les sept Alfa Romeo de Drice, garées chez Hertz : mesures, calandre, phares, feux, jantes |
+| `public/beta.js` | La Beta RR 300 2 temps en supermotard, chez Hertz aussi |
 | `public/interieur.js`, `public/cercle.js`, `public/planque.js` | Marcher à l'intérieur, cercles de jeu, planques et miroir |
 | `public/lieux.js`, `tools/lieux.cjs` | Les portes en ville |
 | `public/vie.js`, `public/quotidien.js` | Vie quotidienne : loyers, factures, lits, boulots, ferme, visa, coffre, places de voiture. Règles (partagées avec le serveur) et écrans |
@@ -75,7 +77,7 @@ Tests : `node tests/pace.mjs` (qualité automatique), `node tests/loin.cjs` (obj
 | `public/ombre.js`, `public/combines.js` | Prêteur et fausses fiches de paie : règles (partagées avec le serveur) et écrans |
 | `public/energie.js` | Énergie : ce qui fatigue, la jauge, commander à manger devant les vrais restos et cafés (montants dans `vie.js`) |
 | `public/minimap.js` | La carte : minicarte et grande carte du téléphone, icônes des lieux |
-| `public/reprise.js` | Après un rechargement, on reprend la mission, la livraison, Uber, la voiture, l’arme et la destination. Test : `node tests/reprise.cjs` |
+| `public/suite.js` | Après un rechargement, on retrouve la livraison, Uber, la voiture, l’arme et la destination (la mission : `reprise.js`). Tablettes et reprise : `node tests/ipad.cjs` |
 | `public/boite.js` | Boîte noire : une erreur ne fige plus le jeu, le dernier plantage se lit dans Téléphone > Réglages, et ce que demandent les premiers tirs est préparé au chargement. Test : `node tests/tir.cjs` |
 | `public/telephone.js`, `public/lignes.js` | Téléphones et numéros : jusqu’à quatre par joueur, cartes SIM dans les EzyMart, 7-Eleven, hostels et chez Mickey, contacts, messages entre joueurs. Règles (partagées avec le serveur) et écrans. Tests : `node tests/telephone.mjs [adresse]`, `node tests/telephone.cjs` |
 | `public/four.js`, `public/reseau.js` | Deuxième téléphone, clients réguliers, four avec vendeurs et guetteurs. Règles et écrans |

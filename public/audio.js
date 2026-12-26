@@ -1,6 +1,6 @@
 // All sound is synthesised here: engine, gun, ball, steps, crashes and the city around you. No audio files.
 const { max, min, abs, exp, random, PI, sin } = Math;
-const FAMILY = { amg: 'v8', sls: 'v8', r8: 'v10', r8evo: 'v10', huracan: 'v10', griffe: 'v8' };      // cars that share an engine layout
+const FAMILY = { amg: 'v8', sls: 'v8', r8: 'v10', r8evo: 'v10', huracan: 'v10', griffe: 'v8', a147: 'busso', a156: 'busso', giulia: 'm4', gtam: 'm4', beta: 'deuxtemps' };      // cars that share an engine layout
 export class Sound {
   constructor() {
     this.vol = 1; this.loops = {};
@@ -26,7 +26,7 @@ export class Sound {
      revs are sped up or slowed down to the current revs and cross-faded, which is also how recorded clips would be played. */
   engine(k) {
     if (this.engines[k]) return this.engines[k]; const c = this.c, S = { gr: { n: 3, body: [78, 165, 410], rough: .30, bite: .55 }, mx5: { n: 4, body: [105, 235, 620], rough: .14, bite: .42 },
-      m4: { n: 6, body: [92, 210, 560], rough: .16, bite: .48 }, v8: { n: 8, body: [62, 135, 360], rough: .12, bite: .55, beat: [1, .62, .95, 1, .58, .9, .66, 1] }, v10: { n: 10, body: [120, 300, 820], rough: .08, bite: .42 }, moto: { n: 4, body: [150, 390, 1050], rough: .12, bite: .5 }, f458: { n: 8, body: [135, 330, 900], rough: .07, bite: .44 } }[FAMILY[k] || k] || { n: 4, body: [95, 210, 520], rough: .2, bite: .5 }, L = [];
+      m4: { n: 6, body: [92, 210, 560], rough: .16, bite: .48 }, v8: { n: 8, body: [62, 135, 360], rough: .12, bite: .55, beat: [1, .62, .95, 1, .58, .9, .66, 1] }, v10: { n: 10, body: [120, 300, 820], rough: .08, bite: .42 }, moto: { n: 4, body: [150, 390, 1050], rough: .12, bite: .5 }, busso: { n: 6, body: [118, 290, 800], rough: .09, bite: .46 }, deuxtemps: { n: 2, body: [215, 640, 1650], rough: .34, bite: .85 }, f458: { n: 8, body: [135, 330, 900], rough: .07, bite: .44 } }[FAMILY[k] || k] || { n: 4, body: [95, 210, 520], rough: .2, bite: .5 }, L = [];
     for (const base of [1300, 3000, 5600]) {
       const cyc = 120 / base, N = Math.round(.9 / cyc), len = Math.round(N * cyc * c.sampleRate), b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0), hi = base / 5600, gain = Array.from({ length: S.n }, (_, i) => (S.beat?.[i] ?? 1) - S.rough * random());
       const M = Math.round(.06 * c.sampleRate), M2 = Math.round(.02 * c.sampleRate), one = new Float32Array(M), hiss = new Float32Array(M2);                    // one bang of the exhaust, repeated for every cylinder
@@ -36,7 +36,7 @@ export class Sound {
     } return this.engines[k] = L;
   }
   motor(dt, s, t) {
-    if (s.on) { this.kind = s.kind; this.engine(s.kind); } this.rv = (this.rv || 900) + (s.rpm - (this.rv || 900)) * min(1, dt * (s.rpm > (this.rv || 0) ? 9 : 6)); const r = this.rv + sin(t * 9) * 14, turbo = s.kind === 'gr' || s.kind === 'm4';
+    if (s.on) { this.kind = s.kind; this.engine(s.kind); } this.rv = (this.rv || 900) + (s.rpm - (this.rv || 900)) * min(1, dt * (s.rpm > (this.rv || 0) ? 9 : 6)); const r = this.rv + sin(t * 9) * 14, turbo = /^(gr|m4|mito|a159|a4c|giulia|gtam)$/.test(s.kind);
     for (const k in this.engines) for (const [i, l] of this.engines[k].entries()) { const B = [1300, 3000, 5600], x = i === 0 ? 1 - (r - B[0]) / (B[1] - B[0]) : i === 2 ? (r - B[1]) / (B[2] - B[1]) : r < B[1] ? (r - B[0]) / (B[1] - B[0]) : 1 - (r - B[1]) / (B[2] - B[1]); l.g.gain.setTargetAtTime(k === this.kind ? Math.sqrt(min(1, max(0, x))) : 0, t, .04); l.s.playbackRate.setTargetAtTime(min(4, max(.3, r / l.base)), t, .03); }
     this.ef.frequency.setTargetAtTime(700 + r * .28 + s.gas * 4200, t, .06); this.eg.gain.setTargetAtTime(s.on ? .24 + .10 * r / 7000 + s.gas * .30 : 0, t, .06);
     const lim = s.on && s.gas > .5 && this.rv > s.red - 160; this.cut.gain.setTargetAtTime(lim && (t * 15 % 1) < .45 ? .12 : s.shift ? .35 : 1, t, .006);                                            // the limiter cuts the spark many times a second

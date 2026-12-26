@@ -3,6 +3,7 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { pbr, lam, patch, col } from './kit.js';
 import { SEDANS, makeSedan } from './berlines.js';
+import { BETA, makeBeta } from './beta.js';
 const { min, abs, PI } = Math;
 
 // eye: the view over the bonnet, in front of the windscreen; acc, vmax (m/s), grip and red (rev limit) are how it drives; price in game money, 0 for the ones Pilote starts with
@@ -17,6 +18,7 @@ export const CARS = {
   griffe: { name: 'Gaspish GT3', sub: 'Voiture de course, V8 atmosphérique, 565 ch', color: '#0b0c0e', plate: 'GASP-46', eye: [0, 1.12, .95], acc: 10.4, vmax: 80, grip: 26, red: 9000 },      // drawn by tools/griffe.mjs
 };
 for (const k in SEDANS) CARS[k] = SEDANS[k];                                // Mo's three and the hire cars, drawn by berlines.js instead of read from a file
+CARS.beta = BETA;                                                             // a motorbike among them: beta.js
 const lamp = (key, k) => patch(lam(), { key, color: `glow=diffuseColor.rgb*mix(${k},uNight);` });
 let M; const mats = () => M ??= { dark: pbr({ roughness: .62, metalness: .1, side: THREE.DoubleSide }), chrome: pbr({ roughness: .22, metalness: .9, envMapIntensity: 1.2, side: THREE.DoubleSide }), inside: pbr({ roughness: .85, side: THREE.DoubleSide }), glass: pbr({ vertexColors: false, color: '#0c1115', roughness: .03, metalness: .1, transparent: true, opacity: .62, envMapIntensity: 1.6, side: THREE.DoubleSide, depthWrite: false }), head: lamp('head2', '.45,3.'), tail: lamp('tail2', '.30,1.5'), wheel: pbr({ roughness: .5, metalness: .35, side: THREE.DoubleSide }),
   rouge: pbr({ vertexColors: false, color: '#b3121a', roughness: .3, metalness: .15, clearcoat: 1, clearcoatRoughness: .04, side: THREE.DoubleSide }), argent: pbr({ vertexColors: false, color: '#9ca2a7', roughness: .3, metalness: .6, clearcoat: 1, clearcoatRoughness: .04, side: THREE.DoubleSide }), gloss: pbr({ roughness: .06, metalness: .1, envMapIntensity: 1.3, side: THREE.DoubleSide }),
@@ -50,7 +52,7 @@ function letters(L) {
   const o = new THREE.Mesh(g, pbr({ map: t, vertexColors: false, transparent: true, depthWrite: false, roughness: .35, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); o.renderOrder = 7; o.receiveShadow = true; return o;
 }
 const loaded = new Map();
-export const loadCar = key => { if (!loaded.has(key)) { const p = SEDANS[key] ? Promise.resolve().then(() => makeSedan(key)) : read(key).then(d => build(key, d)); p.catch(() => loaded.delete(key)); loaded.set(key, p); } return loaded.get(key); };      // the car, the same kind of object as in cars.js
+export const loadCar = key => { if (!loaded.has(key)) { const p = key === 'beta' ? Promise.resolve().then(() => makeBeta()) : SEDANS[key] ? Promise.resolve().then(() => makeSedan(key)) : read(key).then(d => build(key, d)); p.catch(() => loaded.delete(key)); loaded.set(key, p); } return loaded.get(key); };      // the car, the same kind of object as in cars.js
 function build(key, { head, geo }) {
   const D = CARS[key], { hub } = head, root = new THREE.Group(), body = new THREE.Group(), part = {}, m = { ...mats(), paint: paintOf(D.color) }; root.add(body);
   root.S = { L: head.L, hw: min(1, head.W / 2), front: hub.front.z, rear: hub.rear.z, R: hub.rear.R, track: hub.front.x, eye: D.eye, acc: D.acc, vmax: D.vmax, grip: D.grip, red: D.red, seat: D.seat, cock: D.seat };
