@@ -472,7 +472,7 @@ function follow(dt) {
   const a = atan2(-(n.x - me.x), -(n.z - me.z)); if (route.len - route.at > 3) { const b = atan2(sin(a - (me.face ?? a)), cos(a - (me.face ?? a))); me.face = (me.face ?? a) + b * min(1, dt * 6); if (!drag.on) me.yaw += atan2(sin(a - me.yaw), cos(a - me.yaw)) * min(1, dt * 2.2); }
 }
 function hud() {
-  const n = nearest(me.x, me.z, me.car ? 14 : 30, w => w.n && (CAR.has(w.c) || w.c === 'pedestrian' || w.t === 'd')) || nearest(me.x, me.z, 60, w => w.n), t = me.car && helper.name ? `Tu prends ${helper.name}` : n?.w.n || 'Brisbane'; if ($('where').textContent !== t) $('where').textContent = t;
+  const n = nearest(me.x, me.z, me.car ? 14 : 30, w => w.n && (CAR.has(w.c) || w.c === 'pedestrian' || w.t === 'd')) || nearest(me.x, me.z, 60, w => w.n), t = me.car && helper.name ? `Tu prends ${helper.name}` : n?.w.n || 'Brisbane'; if ($('where').textContent !== t) $('where').textContent = t; const q = suburb(me.x, me.z); if ($('where').dataset.q !== q) $('where').dataset.q = q;
   if (!route.path) return; const [s, d] = progress(); if (!route.auto) route.at = s; const left = route.len - s;
   if (left < (me.car ? 16 : 6) && d < 14) { const to = route.to, g = to.n, auto = route.auto; if (route.roam) return wander(); stopRoute(); if (window.city?.arrived?.(to, auto)) return; tip(me.car ? `Tu es arrivé : ${g}. Tu peux descendre.` : `Tu es arrivé : ${g}`); return; }
   if (d > (me.car ? 24 : 30) && !route.auto && T - (route.re || 0) > 2) { route.re = T; go(route.to); return; }
@@ -493,8 +493,9 @@ let slots = [];
 function chooseLabels() {
   const W = innerWidth, H = innerHeight, c = [], sky = view.k > .5; const test = (o, y, d) => { y += o.top === undefined ? groundY(o.x, o.z) : 0; P3.set(o.x, y, o.z).project(cam); if (P3.z < 1 && abs(P3.x) < .96 && abs(P3.y) < .9) c.push({ o, y, d, sx: (P3.x + 1) / 2 * W, sy: (1 - P3.y) / 2 * H }); };
   for (const p of places) { const d = hypot(p.x - me.x, p.z - me.z); if (p.shop) { if (sky ? (view.dist < 170 || p.r < 2) && d < view.dist * (p.r < 2 ? 1.4 : .9) : !(p.sign && p.r > 1) && d < (me.car ? p.r < 2 ? 260 : p.b ? 130 : p.r < 3 ? 80 : 0 : p.r < 2 ? 90 : 40) && d > 3 && (!p.inn || d < 25) && ray(me.x, me.z, p.x, p.z) > .96) test(p, sky ? 6 : 4.6, d); } else if (p.big && (sky ? d < view.dist * 3 : false)) test(p, min(p.top, U.uBase.value + 8 + max(0, d - p.r) * U.uCut.value.z) + 4, 40 + d); }
+  if (!sky) for (const s of streets) { const d = hypot(s.x - me.x, s.z - me.z); if (d > 12 && d < 140 && s.n !== $('where').textContent && ray(me.x, me.z, s.x, s.z) > .96) test(s, 5.5, d); }      // the streets around, as one walks or watches
   if (sky) for (const s of streets) { const d = hypot(s.x - me.x, s.z - me.z); if (d < view.dist * 1.8 && !ray3(s)) test(s, 1, d * .7); }
-  c.sort((a, b) => a.d - b.d); const out = [], bx = []; for (const q of c) { const w = q.o.n.length * 8 + 26, r = [q.sx - w / 2, q.sy - 17, q.sx + w / 2, q.sy + 17]; if (r[0] < 4 || r[2] > W - 4 || r[1] < 104 || r[3] > H - (phone ? 175 : 50) || out.some(o => o.o.n === q.o.n) || bx.some(b => r[0] < b[2] && r[2] > b[0] && r[1] < b[3] && r[3] > b[1])) continue; bx.push(r); out.push(q); if (out.length >= (sky ? 22 : 5)) break; }
+  c.sort((a, b) => a.d - b.d); const out = [], bx = []; for (const q of c) { const w = q.o.n.length * 8 + 26, r = [q.sx - w / 2, q.sy - 17, q.sx + w / 2, q.sy + 17]; if (r[0] < 4 || r[2] > W - 4 || r[1] < 104 || r[3] > H - (phone ? 175 : 50) || out.some(o => o.o.n === q.o.n) || bx.some(b => r[0] < b[2] && r[2] > b[0] && r[1] < b[3] && r[3] > b[1])) continue; bx.push(r); out.push(q); if (out.length >= (sky ? 22 : 7)) break; }
   slots = out; pool.forEach((b, i) => { const q = out[i]; b.hidden = !q; if (q && b.it !== q.o) { b.it = q.o; b.textContent = q.o.n; b.className = q.o.street ? 'street' : q.o.big ? 'big' : ''; } });
 }
 const ray3 = s => solidAt(s.x, s.z);
@@ -517,6 +518,8 @@ function findAddress(text) {
   const v = parseInt(no[1]), rank = a => a.no === no[1] || a.no === no[0] ? 0 : v >= a.lo && v <= a.hi && (a.hi === a.lo || (v - a.lo) % 2 === 0) ? 1 : 2 + min(abs(a.lo - v), abs(a.hi - v)), R = L.map(a => ({ a, r: rank(a) })).sort((p, q) => p.r - q.r || near(p.a) - near(q.a)); const good = R.filter(p => p.r < 2);
   return good.length ? good.slice(0, 8).map(p => p.a) : R.slice(0, 3).map(p => ({ ...p.a, say: `Numéro le plus proche du ${no[1]}` }));
 }
+// the suburb around a point: what most of the nearest addresses say, looked up again only after a few steps
+const hood = { x: 1e9, z: 0, n: '' }; function suburb(x, z) { if (!ADR.length || hypot(x - hood.x, z - hood.z) < 30) return hood.n; const L = []; for (const a of ADR) { const d = hypot(a.x - x, a.z - z); if (L.length < 7 || d < L[6][0]) { L.push([d, a.sub]); L.sort((p, q) => p[0] - q[0]); L.length = min(L.length, 7); } } const k = {}; for (const [, s] of L) k[s] = (k[s] || 0) + 1; Object.assign(hood, { x, z, n: Object.keys(k).sort((p, q) => k[q] - k[p])[0].replace(/ \(.*/, '') }); return hood.n; }
 const by = p => { let b = null, m = 30; for (const a of ADR) { const d = hypot(a.x - p.x, a.z - p.z); if (d < m) { m = d; b = a; } } return b; };
 function fillList() {
   const q = plainText($('q').value.trim()), all = [...places, ...new Map(streets.map(s => [s.n, { ...s, c: 'street' }])).values()].map(p => ({ p, d: hypot(p.x - me.x, p.z - me.z), t: plainText(p.n + ' ' + (FR[p.c] || '')) }));

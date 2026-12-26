@@ -22,7 +22,7 @@ export function start(city) {
   /* ---------- the pieces ---------- */
   const goal = el('button', { id: 'but', hidden: true }, el('i'), el('b'), el('span')), bars = el('button', { id: 'jauges' }), exit = el('button', { id: 'sortie', hidden: true }), fists = el('button', { id: 'poing' }), ammo = el('button', { id: 'balles', ariaLabel: 'Recharger' }), arc = el('i', { id: 'coup' });
   bars.innerHTML = `<span>${svg('<path d="M12 20S4 15 4 9.500A4 4 0 0 1 12 8a4 4 0 0 1 8 1.500C20 15 12 20 12 20z"/>')}<u><b></b></u></span><span>${svg('<path d="M13 3 6 13h5l-1 8 7-10h-5z"/>')}<u><b></b></u></span>`;
-  document.body.append(goal, bars, exit, arc); $('tools').append(fists, ammo); document.body.append($('tel'));
+  document.body.append(goal, bars, exit, arc); $('tools').append(fists, ammo); document.body.append($('tel'), $('where'));
   const [life, energy] = bars.querySelectorAll('b'), text = (e, t) => { if (e.textContent !== t) e.textContent = t; };
   if (city.tel) { city.tel.w.hour = () => set.heure ? $('heure').textContent : ''; }
 
@@ -65,8 +65,6 @@ export function start(city) {
   exit.onclick = () => { snd.play('tap'); if (view.sky) return city.setSky(false); if (route.auto) { city.toggleAuto(); if (me.cam === 'cine') city.setCam('dos'); return; } city.setCam('dos'); };
   /* ---------- money: when it moves, when one asks, in a shop ---------- */
   let had = null, until = 0; const money = () => { until = performance.now() + 5000; }; bars.onclick = () => { snd.play('tap'); money(); };
-  /* ---------- the name of the street, when it changes ---------- */
-  let street = '', since = 0, said = '';
 
   /* ---------- getting in and out of a car, after everything else ---------- */
   const offer = () => { if (me.ride || city.race?.now || me.fare) return null; if (me.car) return abs(city.drive.v) < MIN && !route.auto ? ['Descendre', () => $('drive').click(), 'auto'] : null; const k = me.jy > 0 ? null : city.nearCar(3.4); return k ? ['Monter', () => city.enterCar(k), 'auto'] : null; }; let joined = false;
@@ -123,7 +121,6 @@ export function start(city) {
     C.toggle('danger', !!city.danger); C.toggle('cherche', lv > 0); C.toggle('ciel', !!view.sky); exit.hidden = !out; if (out) text(exit, view.sky ? 'Revenir dans la rue' : route.auto ? 'Reprendre la main' : 'Quitter le cinéma');
     const L = max(0, round(F.life)), E = round(city.energy?.now ?? 100), k = `${L}|${E}`; if (bars.dataset.k !== k) { bars.dataset.k = k; life.style.width = `${L}%`; energy.style.width = `${E}%`; life.parentNode.classList.toggle('bas', L < 35); energy.parentNode.classList.toggle('bas', E < 15); bars.setAttribute('aria-label', `Vie : ${L} sur 100. Énergie : ${E} sur 100. Toucher pour voir ton argent`); }
     if (mode === 'gun') text(ammo, $('score').textContent.replace(' / ', '\n')); const m = city.money, b = m ? `${m.balance}|${m.bank}` : null; if (b !== bal) { if (bal !== null && had) money(); bal = b; if (city.online?.me) had = 1; } C.toggle('argent', performance.now() < until || !!$('counter')?.open);
-    const s = $('where').textContent, t = performance.now(); if (s !== street) { street = s; since = t; } else if (s !== said && t - since > 1600) { said = s; $('where').classList.add('vu'); since = t; } else if (s === said && t - since > 3200) $('where').classList.remove('vu');
     const v = V(), alert = !!(v && Object.keys(v.du).length || city.reseau?.state?.cmd?.length || city.reseau?.state?.four?.raid || city.online?.phone?.()?.asked && !city.online.phone().gang); $('tel').classList.toggle('neuf', alert);
     objective(); learn(); const e = $('tip'), o = $('tip2'); if (!o.classList.contains('off')) { const r = e.classList.contains('off') ? null : e.getBoundingClientRect(); o.style.top = r ? `${round(r.bottom + 6)}px` : ''; }
   });
