@@ -21,7 +21,7 @@ export function soloSocket(world, courses = []) {
       const d = this.d; if (!d) return; const at = d.pos && [d.pos[0], d.pos[2]]; { const r = pass(d.inv, d.who, world.places, now - (this.aged ?? now)); this.aged = now; if (r) { this.save(); this.tell({ t: 'facture', ...r }); this.mine(); } }
       if (m.t === 'vie') { const r = live(d.inv, d.who, m, close(world.places, at), world.places, at, now); if (r.ok) this.save(); return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }
       // money and tables, answered like the server does
-      if (m.t === 'pay' || m.t === 'add') { const n = m.n, ok = Number.isInteger(n) && n > 0 && n <= 1e6 && (m.t === 'add' || n <= hasMoney(d.inv)); if (ok) { if (m.t === 'add') d.inv.jetons = Math.min(RICH, d.inv.jetons + n); else spend(d.inv, n); this.save(); } return this.tell({ t: 'cash', r: m.r, ok, m: d.inv.jetons, inv: d.inv }); }
+      if (m.t === 'pay' || m.t === 'add') { const n = m.n, ok = Number.isInteger(n) && n > 0 && n <= 1e6 && (m.t === 'add' ? !!globalThis.__essai : n <= hasMoney(d.inv)); if (ok) { if (m.t === 'add') d.inv.jetons = Math.min(RICH, d.inv.jetons + n); else spend(d.inv, n); this.save(); } return this.tell({ t: 'cash', r: m.r, ok, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'ko') { const n = bill(d.inv, HOSPITAL); this.save(); return this.tell({ t: 'cash', r: m.r, ok: true, n: 0, bill: n, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'flics') { const k = pieces(d.inv.sac), n = m.do === 'bust' ? bill(d.inv, fine(m.level, m.calm === true)) : 0; d.inv.sac = {}; this.save(); return this.tell({ t: 'cash', r: m.r, ok: true, n, k, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'gang') return this.tell({ t: 'gang', no: 'solo' });

@@ -90,7 +90,7 @@ export class World extends DurableObject {
     if (!o || o.ws !== ws) return; this.age(o, now); o.seen = now;
     if (m.t === 's') return this.moved(o, m.p, now);
     if (m.t === 'x') { if (m.k === 'hit' && o.data.gang && this.live.get(m.d?.to)?.data.gang === o.data.gang) return; if (m.k === 'hit' && this.live.has(m.d?.to) && m.d.d > 0) this.live.get(m.d.to).hitBy = { id, at: now }; if (TOPICS.has(m.k)) this.all({ t: 'x', i: id, k: m.k, d: m.d }, id); return; }
-    if (m.t === 'pay' || m.t === 'add') { const n = m.n, ok = Number.isInteger(n) && n > 0 && n <= 1e6 && (m.t === 'add' || n <= hasMoney(o.data.inv)); if (ok) { if (m.t === 'add') this.gain(o, n); else spend(o.data.inv, n); this.save(o); } return this.send(ws, { t: 'cash', r: m.r, ok, m: this.money(o), inv: o.data.inv }); }
+    if (m.t === 'pay' || m.t === 'add') { const n = m.n, ok = Number.isInteger(n) && n > 0 && n <= 1e6 && (m.t === 'add' ? this.env.ESSAI === '1' : n <= hasMoney(o.data.inv)); if (ok) { if (m.t === 'add') this.gain(o, n); else spend(o.data.inv, n); this.save(o); } return this.send(ws, { t: 'cash', r: m.r, ok, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'rob') { const ok = now - (o.robbed ?? 0) > 2500 && !!o.p && !o.p[5]; if (!ok) return this.send(ws, { t: 'cash', r: m.r, ok, m: this.money(o) }); o.robbed = now; const n = pockets(), g = inPocket(); this.gain(o, n); gain(o.data.inv, g); this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok, n, g, m: this.money(o), inv: o.data.inv }); }
     // selling what you found, buying guns, rounds and cigarettes: trade.js knows the rules
     if (m.t === 'deal') { const r = deal(o.data.inv, m, around(world.places, o.p && [o.p[0], o.p[2]])); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
@@ -180,7 +180,7 @@ export class World extends DurableObject {
     const no = this.tables.get(o.tab[0])?.hear(o.id, m); if (no) this.send(o.ws, { t: 'tab', no });
   }
   rise(o) { const t = o.tab && this.tables.get(o.tab[0]); o.tab = null; if (!t) return; t.leave(o.id); if (o.ws) try { this.note(o); } catch { /* closed */ } if (!t.players.length && !t.cancel) this.tables.delete(t.id); }
-  /* Play money: whole dollars. For now a player may create as much as they like ('add'); the games are decided here. */
+  /* Play money: whole dollars. Nobody can create any: 'add' only answers when the tests start the server with ESSAI=1; the games are decided here. */
   money(o) { return o.data.inv.jetons ?? 0; }
   gain(o, n) { o.data.inv.jetons = Math.max(0, Math.min(RICH, this.money(o) + n)); }
   tellMine(o) { if (o.ws) this.send(o.ws, this.mine(o)); }
