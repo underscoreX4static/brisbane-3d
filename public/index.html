@@ -40,6 +40,7 @@ addEventListener('error', e => { if (/^(SCRIPT|LINK)$/.test(e.target?.tagName) &
   <label>Accélération automatique<input type="checkbox" data-set="gazauto"></label>
   <label>Tourner avec deux flèches<input type="checkbox" data-set="btn"></label>
   <label>Volume du son<input type="range" min="0" max="1.6" step=".1" data-set="vol"></label>
+  <label>Graphismes<select data-set="graph"><option value="1">Automatique</option><option value="2">Réalistes</option><option value="0">Légers</option></select></label>
   <label>Afficher la fluidité<input type="checkbox" data-set="fps"></label>
   <button id="shut">Fermer</button></dialog>
 <p id="fps" hidden></p>
