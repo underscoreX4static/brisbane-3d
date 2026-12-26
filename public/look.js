@@ -3,7 +3,7 @@
 export const LISTS = {
   coupe: ['Rasé', 'Court', 'Dégradé', 'Mèche', 'Bouclé', 'Long', 'Chauve'],
   barbe: ['Aucune', 'De trois jours', 'Courte', 'Pleine', 'Bouc', 'Moustache'],
-  haut: ['Veste', 'T-shirt', 'Sweat à capuche', 'Chemise', 'Costume'],
+  haut: ['Veste', 'T-shirt', 'Sweat', 'Chemise', 'Costume'],
   bas: ['Jean', 'Jogging', 'Short', 'Pantalon habillé'],
   pieds: ['Baskets', 'Montantes', 'Chaussures de ville'],
   acc: ['Rien', 'Lunettes', 'Lunettes de soleil', 'Casquette', 'Casquette et lunettes de soleil'],

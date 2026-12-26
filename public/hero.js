@@ -2,6 +2,7 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { clamp, pbr, CLOTHES, SKIN } from './kit.js';
 import { BONES, dressed, bakeWalk } from './people.js';
+import { person, store } from './personne.js';
 import { BONES as FLESH, flesh } from './corps.js';
 const { sin, cos, max, min, abs, PI, hypot, exp } = Math;
 
@@ -40,7 +41,7 @@ function seated(S, wheel, turn) {
 const cloth = pbr({ roughness: .88, envMapIntensity: .45 }, CLOTHES), flesh_ = pbr({ roughness: .48, envMapIntensity: .55 }, SKIN);
 export function makeHero(look = {}, detail = 1) {
   const root = new THREE.Group(), full = !!look.peau, rig = full ? new THREE.Group() : root; if (full) root.add(rig); const S = skeleton(rig); root.updateMatrixWorld(true);
-  if (full) { const F = flesh(look, detail), sk = new THREE.Skeleton(FLESH.map(n => S[n] ?? S.J[n.endsWith('R') ? -1 : 1][n.slice(0, 2)])); for (const [f, m] of [[F.cloth, cloth], [F.skin, flesh_]]) { const o = new THREE.SkinnedMesh(f.build(), m); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; rig.add(o); o.bind(sk, new THREE.Matrix4()); } rig.scale.setScalar(.94 + F.L.taille * .12); }
+  if (full) { const real = store.ok && detail >= 1 ? person(look) : null, F = real ?? flesh(look, detail), sk = new THREE.Skeleton(FLESH.map(n => S[n] ?? S.J[n.endsWith('R') ? -1 : 1][n.slice(0, 2)])); for (const [f, m] of real?.parts ?? [[F.cloth.build(), cloth], [F.skin.build(), flesh_]]) { const o = new THREE.SkinnedMesh(f, m); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; rig.add(o); o.bind(sk, new THREE.Matrix4()); } rig.scale.setScalar(.94 + F.L.taille * .12); }
   else { const body = dressed(S.list, look); root.add(body); root.updateMatrixWorld(true); body.bind(new THREE.Skeleton(S.list)); }
   root.hips = S.hips; root.free = () => { if (full) rig.traverse(o => o.geometry?.dispose()); };
   let ph = 0, run = 0, mv = 0, air = 0, lean = 0;

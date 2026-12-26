@@ -49,6 +49,6 @@ export function start(city) {
   const ctx = document.createElement('button'); ctx.id = 'ctx'; ctx.hidden = true; document.body.append(ctx); let act = null; ctx.onclick = () => act?.();
   city.hooks.push(() => {
     if (city.room) return; if (me.ride) { if (me.car) ride(false); else fleet.pose(city.avatar, mine, me.x, me.y, me.z, (me.face ?? me.yaw) + PI); }
-    let w = null; if (!city.view.sky) for (const f of fleet.near) if (w = f()) break; act = w?.[1]; ctx.hidden = !w; if (w && ctx.textContent !== w[0]) ctx.textContent = w[0];
+    let w = null; if (!city.view.sky) for (const f of fleet.near) if (w = f()) break; act = w?.[1]; document.body.classList.toggle('nearcar', !me.car && !me.fare && Object.values(garage).some(c => c.visible && hypot(c.position.x - me.x, c.position.z - me.z) < 5)); ctx.hidden = !w; if (w && ctx.textContent !== w[0]) ctx.textContent = w[0];
   });
 }

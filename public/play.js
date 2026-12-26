@@ -25,15 +25,16 @@ export class Play {
   }
   get net() { return this.w.online?.(); }
   wire() {
+    const shut = () => { document.body.classList.remove('wheel'); $('arme').setAttribute('aria-expanded', false); }; $('arme').onclick = () => $('arme').setAttribute('aria-expanded', document.body.classList.toggle('wheel')); $('tools').addEventListener('click', shut); $('fists').onclick = () => this.set(null); $('jump').onpointerdown = e => { e.preventDefault(); this.w.jump(); };
     $('ball').onclick = () => this.set(this.mode === 'ball' ? null : 'ball'); $('gun').onclick = () => this.set(this.mode === 'gun' ? null : 'gun'); $('round').onclick = () => this.ring ? this.endRing() : this.startRing();
-    const b = $('jump'); b.onpointerdown = e => { e.preventDefault(); b.setPointerCapture(e.pointerId); b.last = [e.clientX, e.clientY]; this.down(); }; b.onpointermove = e => { if (!b.last || this.mode !== 'gun') return; this.w.look((e.clientX - b.last[0]) * .8, (e.clientY - b.last[1]) * .8); b.last = [e.clientX, e.clientY]; }; b.onpointerup = b.onpointercancel = () => { b.last = null; this.up(); };
+    const b = $('hit'); b.onpointerdown = e => { e.preventDefault(); b.setPointerCapture(e.pointerId); b.last = [e.clientX, e.clientY]; this.down(); }; b.onpointermove = e => { if (!b.last || this.mode !== 'gun') return; this.w.look((e.clientX - b.last[0]) * .8, (e.clientY - b.last[1]) * .8); b.last = [e.clientX, e.clientY]; }; b.onpointerup = b.onpointercancel = () => { b.last = null; this.up(); };
   }
   set(m) {
-    if (this.ring) this.endRing(true); this.mode = m; this.hold = false; const c = document.body.classList; c.toggle('gun', m === 'gun'); c.toggle('ball', m === 'ball'); $('ball').setAttribute('aria-pressed', m === 'ball'); $('gun').setAttribute('aria-pressed', m === 'gun'); $('jump').textContent = m === 'ball' ? 'Frapper' : m === 'gun' ? 'Tirer' : 'Sauter';
+    if (this.ring) this.endRing(true); this.mode = m; this.hold = false; const c = document.body.classList; c.toggle('gun', m === 'gun'); c.toggle('ball', m === 'ball'); $('ball').setAttribute('aria-pressed', m === 'ball'); $('gun').setAttribute('aria-pressed', m === 'gun'); $('fists').setAttribute('aria-pressed', !m); $('hit').setAttribute('aria-label', m === 'ball' ? 'Tirer dans le ballon' : m === 'gun' ? 'Tirer' : 'Frapper');
     const { me, avatar } = this.w; if (m === 'gun') { avatar.J[-1].el.add(this.gun); this.gun.position.set(0, -.30, .03); this.gun.rotation.set(PI / 2, 0, 0); this.hud(); } else this.gun.removeFromParent();
-    if (m === 'ball') { const f = me.yaw + PI; this.drop(me.x + sin(f) * .8, me.z + cos(f) * .8); this.w.tip(this.w.phone ? 'Cours dans le ballon pour dribbler. Reste appuyé sur « Frapper » pour tirer plus fort.' : 'Cours dans le ballon pour dribbler. R pour frapper, garde appuyé pour tirer plus fort.', 4500); } else $('score').textContent = m === 'gun' ? this.ammo : '';
+    if (m === 'ball') { const f = me.yaw + PI; this.drop(me.x + sin(f) * .8, me.z + cos(f) * .8); this.w.tip(this.w.phone ? 'Cours dans le ballon pour dribbler. Reste appuyé sur le bouton du ballon pour tirer plus fort.' : 'Cours dans le ballon pour dribbler. R pour frapper, garde appuyé pour tirer plus fort.', 4500); } else $('score').textContent = m === 'gun' ? `${this.ammo} / ${MAG}` : '';
   }
-  down() { if (this.w.me.car) return; if (!this.mode) return this.w.jump(); this.hold = this.t; if (this.mode === 'gun') this.shoot(); else if (this.ring) this.tap(); }
+  down() { if (this.w.me.car) return; if (!this.mode) return this.punch(); this.hold = this.t; if (this.mode === 'gun') this.shoot(); else if (this.ring) this.tap(); }
   up() { if (this.mode === 'ball' && this.hold !== false && !this.ring) this.kick(clamp((this.t - this.hold) / .7, 0, 1)); this.hold = false; }
 
   /* ---------- football ---------- */
@@ -44,7 +45,7 @@ export class Play {
     const v = 7 + 17 * power, up = 1.5 + 5.5 * power + max(0, me.pitch) * 9; b.v.set(-sin(me.yaw) * v, up, -cos(me.yaw) * v); b.mine = true; me.face = me.yaw; this.sound('kick', .25 + .5 * power); this.send();
   }
   send() { const b = this.b, r = v => +v.toFixed(2); this.net?.send('ball', { p: b.p.toArray().map(r), v: b.v.toArray().map(r) }); this.sent = this.t; }
-  listen() { const n = this.net; if (!n || this.hears) return; this.hears = true; n.on('ball', d => { if (this.ring) return; const b = this.b; b.mine = false; b.on = this.ball.visible = true; b.p.fromArray(d.p); b.v.fromArray(d.v); }); n.on('shot', d => { const A = new V3(...d.a), B = new V3(...d.b); this.tracer(A, B); if (KINDS.has(d.m) && d.n) this.land({ p: B, n: new V3(...d.n).normalize(), m: d.m, away: !!d.h }, B.clone().sub(A).normalize()); this.sound('shot', .25 * exp(-hypot(d.a[0] - this.w.me.x, d.a[2] - this.w.me.z) / 60)); }); }
+  listen() { const n = this.net; if (!n || this.hears) return; this.hears = true; n.on('ball', d => { if (this.ring) return; const b = this.b; b.mine = false; b.on = this.ball.visible = true; b.p.fromArray(d.p); b.v.fromArray(d.v); }); n.on('hit', (d, p) => { if (d?.to !== n.id || this.w.me.car) return; const { me } = this.w; this.act.recoil = 1; if (p?.x !== undefined) { const l = hypot(me.x - p.x, me.z - p.z) || 1; me.vx += (me.x - p.x) / l * 3; me.vz += (me.z - p.z) / l * 3; } this.sound('kick', .6); this.w.tip(`${p?.name ?? 'Un pote'} t’a touché`, 1500); }); n.on('shot', d => { const A = new V3(...d.a), B = new V3(...d.b); this.tracer(A, B); if (KINDS.has(d.m) && d.n) this.land({ p: B, n: new V3(...d.n).normalize(), m: d.m, away: !!d.h }, B.clone().sub(A).normalize()); this.sound('shot', .25 * exp(-hypot(d.a[0] - this.w.me.x, d.a[2] - this.w.me.z) / 60)); }); }
   roll(dt) {
     const b = this.b, w = this.w, me = w.me, n = max(1, Math.ceil(b.v.length() * dt / .1)), h = dt / n; let f = this.floor(b.p.x, b.p.z, b.p.y);
     for (let k = 0; k < n; k++) {
@@ -75,12 +76,30 @@ export class Play {
     const r = this.ring, me = this.w.me, b = this.b; if (hypot(me.x - r.x, me.z - r.z) > .9 || me.car) return this.endRing(); r.u += dt / r.T;
     if (r.state === 'air') { const A = this.foot(r.from), B = this.foot(r.to), u = r.u, H = r.own ? .9 : 1.35, o = b.p.clone(); b.p.lerpVectors(A, B, min(1.25, u)); b.p.y += 4 * H * u * (1 - u); b.v.copy(b.p).sub(o).divideScalar(dt || 1); if (r.to !== 0 && u >= 1) this.pass(r.to); else if (r.to === 0) { if (r.hit && u >= .97) { if (r.good) { this.w.tip('Parfait !', 500); this.sound('good', 1); } this.pass(0); } else if (u > 1 + .20 / r.T) { r.state = 'lost'; r.over = this.t; this.w.tip(r.record && r.n > 3 ? `Raté ! ${r.n} touches, ton record` : `Raté ! ${r.n} touches. Record : ${this.best}`, 2600); } } }
     else { this.roll(dt); if (this.t - r.over > 2.4) { r.state = 'air'; r.n = 0; r.record = false; r.from = 1; r.to = 0; r.u = 0; r.T = 1.6; r.hit = false; $('score').textContent = '0'; } }
-    this.turnBall(dt); const near = r.state === 'air' && r.to === 0 ? clamp(1 - r.u, 0, 1) : 1; $('jump').style.setProperty('--ring', (1 + near * .9).toFixed(3)); $('jump').style.setProperty('--on', r.state === 'air' && r.to === 0 ? 1 : 0);
+    this.turnBall(dt); const near = r.state === 'air' && r.to === 0 ? clamp(1 - r.u, 0, 1) : 1; $('hit').style.setProperty('--ring', (1 + near * .9).toFixed(3)); $('hit').style.setProperty('--on', r.state === 'air' && r.to === 0 ? 1 : 0);
   }
-  endRing(quiet) { this.ring = null; this.mates.forEach(m => m.removeFromParent()); $('round').textContent = 'Brésilienne'; $('score').textContent = ''; document.body.classList.remove('ring'); $('jump').style.setProperty('--on', 0); if (!quiet) this.w.tip(`Record : ${this.best} touches`, 2000); }
+  endRing(quiet) { this.ring = null; this.mates.forEach(m => m.removeFromParent()); $('round').textContent = 'Brésilienne'; $('score').textContent = ''; document.body.classList.remove('ring'); $('hit').style.setProperty('--on', 0); if (!quiet) this.w.tip(`Record : ${this.best} touches`, 2000); }
+
+  /* ---------- fists: left, right, then a kick; three hits put somebody on the ground, who gets up again and runs ---------- */
+  punch() {
+    if (this.t - (this.hitAt ?? -9) < .30 || this.w.view?.sky) return; const { me } = this.w; this.combo = this.t - (this.hitAt ?? -9) < 1.1 ? (this.combo + 1) % 3 : 0; this.hitAt = this.t; this.due = this.t + .11; const f = me.sp > 1 ? me.face ?? me.yaw : me.yaw; let best = null, m = 2.3;
+    for (const o of this.folk()) { const dx = o.x - me.x, dz = o.z - me.z, d = hypot(dx, dz); if (d < m && (dx * -sin(f) + dz * -cos(f)) / (d || 1) > .25) { m = d; best = o; } } this.foe = best; me.face = best ? atan2(me.x - best.x, me.z - best.z) : f; if (best && m > .8) { me.vx -= sin(me.face) * 2.4; me.vz -= cos(me.face) * 2.4; }
+    if (this.combo === 2) this.act.kick = 1; else { this.act.punch = 1; this.act.side = this.combo ? -1 : 1; }
+  }
+  *folk() { for (const o of this.w.peds.a) if (o.x != null && !(o.down > 0)) yield o; for (const o of this.w.peds.still) if (!o.sit && !(o.down > 0)) yield o; const P = this.net?.players; if (P instanceof Map) for (const [id, p] of P) if (p.x !== undefined && p.body?.visible && !p.car) yield { x: p.x, z: p.z, id, mate: 1 }; }
+  strike() {
+    const o = this.foe, { me } = this.w; this.foe = null; if (!o || hypot(o.x - me.x, o.z - me.z) > 1.75) return; this.sound('kick', .55); if (o.mate) return this.net.send('hit', { to: o.id });
+    const walker = !!o.w, a = atan2(me.z - o.z, me.x - o.x); if (walker) o.a = a; else o.a = PI / 2 - a; o.hp = (o.hp ?? 3) - (this.combo === 2 ? 2 : 1); o.jolt = 1; o.stun = .7; if (o.hp <= 0) { o.down = 5; o.stun = 5.6; } (this.hurt ??= new Set()).add(o); this.panic(o.hp <= 0 ? 24 : 12, o);
+  }
+  panic(r, but) { const { me, peds } = this.w; for (const o of peds.a) if (o !== but && o.x != null && !(o.down > 0) && hypot(o.x - me.x, o.z - me.z) < r) this.run(o); }
+  run(o) { const { me } = this.w; if (!(o.fear > 0)) o.calm = o.v; o.v = 3.6 + random(); o.fear = 7; if (cos(o.a) * (o.x - me.x) + sin(o.a) * (o.z - me.z) < 0) { o.f = -o.f; o.s = o.w.len - o.s; } }
+  brawl(dt) {
+    if (this.due && this.t > this.due) { this.due = 0; this.strike(); } const k = min(1, dt * 7);
+    for (const o of this.hurt ?? []) { o.jolt = max(0, (o.jolt || 0) - dt * 3.2); const was = o.down; if (o.down > 0) o.down -= dt; const want = o.down > .5 ? 1.5 : .32 * sin((o.jolt || 0) * PI); o.tilt = (o.tilt || 0) + (want - (o.tilt || 0)) * (o.down > .5 ? k : min(1, dt * 5)); if (was > 0 && o.down <= 0 || !o.down && !o.jolt && o.tilt < .02) { if (o.w) this.run(o); if (!(o.down > 0)) { if (was > 0) o.hp = 3; o.down = 0; } } if (!o.down && !o.jolt && o.tilt < .01) { o.tilt = 0; this.hurt.delete(o); } }
+  }
 
   /* ---------- pistol ---------- */
-  hud() { $('score').textContent = this.reload ? '…' : this.ammo; }
+  hud() { $('score').textContent = this.reload ? '…' : `${this.ammo} / ${MAG}`; }
   shoot() {
     if (this.reload || this.t - (this.shot || -1) < .17) return; this.shot = this.t; if (!this.ammo) return this.refill(); this.ammo--; this.hud(); const w = this.w, c = w.cam, d = new V3(0, 0, -1).applyQuaternion(c.quaternion), o = c.position.clone().addScaledVector(d, hypot(c.position.x - w.me.x, c.position.z - w.me.z) + .3), h = this.cast(o, d); this.act.recoil = 1; w.look(0, -5);
     this.gun.updateWorldMatrix(true, false); const a = this.gun.localToWorld(new V3(0, .03, .16)); this.tracer(a, h.p); this.flash.visible = true; this.flash.rotation.z = random() * 6; this.sound('shot', .5); this.land(h, d);
@@ -110,11 +129,11 @@ export class Play {
   update(dt) {
     this.t += dt; const { me, avatar, peds } = this.w, a = this.act; this.listen(); if (me.car && this.mode) { this.set(null); }
     if (this.b.on) { if (this.ring) this.keepUp(dt); else this.roll(dt); }
-    a.kick = max(0, a.kick - dt * 3.2); a.recoil = max(0, a.recoil - dt * 8); if (a.recoil < .6) this.flash.visible = false; if (this.trace.visible && (this.trace.t -= dt) < 0) this.trace.visible = false;
+    this.brawl(dt); a.kick = max(0, a.kick - dt * 3.2); a.punch = max(0, (a.punch || 0) - dt * 4.2); a.recoil = max(0, a.recoil - dt * 8); if (a.recoil < .6) this.flash.visible = false; if (this.trace.visible && (this.trace.t -= dt) < 0) this.trace.visible = false;
     if (this.reload && this.t - this.reload > 1.1) { this.reload = 0; this.ammo = MAG; if (this.mode === 'gun') this.hud(); this.sound('click', .3); } if (this.mode === 'gun' && this.hold !== false && this.t - this.shot > .2) this.shoot();
     for (const o of peds.a) if (o.fear > 0 && (o.fear -= dt) <= 0) o.v = o.calm;
     const J = avatar.J, swing = (j, k) => { if (k > 0) { const u = sin((1 - k) * PI); j.hp.rotation.x = -.95 * u + .35 * (k > .75 ? (k - .75) * 4 : 0); j.kn.rotation.x = .55 * u; j.an.rotation.x = .25; } };
-    if (!me.car) { swing(J[-1], a.kick); if (this.mode === 'gun') { const p = clamp(me.pitch, -1, .7); J[-1].sh.rotation.set(-PI / 2 - p - .05 - a.recoil * .16, .10, 0); J[-1].el.rotation.set(-.04 - a.recoil * .1, 0, 0); J[1].sh.rotation.set(-1.32 - p, -.62, 0); J[1].el.rotation.set(-.42, 0, 0); if (this.reload) { J[-1].el.rotation.x = -.7; J[1].el.rotation.x = -1.1; } } }
+    if (!me.car) { swing(J[-1], a.kick); { const g = !this.mode && !this.ring && this.t - (this.hitAt ?? -9) < 2.2 ? 1 : 0; a.guard = (a.guard || 0) + (g - (a.guard || 0)) * min(1, dt * 12); if (a.guard > .02) for (const s of [-1, 1]) { const u = a.side === s && a.punch > 0 ? sin(min(1, (1 - a.punch) * 1.5) * PI) : 0, G = a.guard, sh = J[s].sh.rotation, el = J[s].el.rotation, to = (r, x, y, z) => r.set(r.x + (x - r.x) * G, r.y + (y - r.y) * G, r.z + (z - r.z) * G); to(sh, -.62 - .98 * u, -s * (.12 + .22 * u), s * (.20 - .14 * u)); to(el, -1.95 + 1.85 * u, 0, -s * .28 * (1 - u)); } } if (this.mode === 'gun') { const p = clamp(me.pitch, -1, .7); J[-1].sh.rotation.set(-PI / 2 - p - .05 - a.recoil * .16, .10, 0); J[-1].el.rotation.set(-.04 - a.recoil * .1, 0, 0); J[1].sh.rotation.set(-1.32 - p, -.62, 0); J[1].el.rotation.set(-.42, 0, 0); if (this.reload) { J[-1].el.rotation.x = -.7; J[1].el.rotation.x = -1.1; } } }
     if (this.w.phoneOut?.()) { J[1].sh.rotation.set(-.72, -.28, 0); J[1].el.rotation.set(-1.55, 0, 0); if (!this.cell) { this.cell = new THREE.Mesh(new THREE.BoxGeometry(.075, .15, .01), pbr({ vertexColors: false, color: '#0d0f12', roughness: .2, emissive: '#7fb7ff', emissiveIntensity: .25 })); J[1].el.add(this.cell); this.cell.position.set(0, -.30, .03); this.cell.rotation.x = 1.1; } this.cell.visible = true; } else if (this.cell) this.cell.visible = false;
     if (this.ring) this.mates.forEach((m, i) => { m.k = max(0, m.k - dt * 3.2); m.pose(dt, 0, 0, 0, this.t + i * 2); swing(m.J[i ? 1 : -1], m.k); });
     this.fx.update(dt);

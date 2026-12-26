@@ -136,9 +136,9 @@ export class Crowd {
   }
   begin() { for (const s of this.sets) s.m.count = 0; }
   // kind: walk, run, idle, sit; t: 0..1 through the movement
-  put(L, x, y, z, a, kind, t, far = false) {
+  put(L, x, y, z, a, kind, t, far = false, tilt = 0) {
     const s = this.sets[L.fem + (far ? 2 : 0)], i = s.m.count; if (i >= this.n) return; s.m.count++;
-    const row = kind === 'walk' ? floor(t * F.walk) % F.walk : kind === 'run' ? F.walk + floor(t * F.run) % F.run : kind === 'idle' ? F.walk + F.run + floor(t * F.idle) % F.idle : ROWS - 1, c = cos(a) * L.size, q = sin(a) * L.size, w = L.wide, e = s.m.instanceMatrix.array; e.set([c * w, 0, -q * w, 0, 0, L.size, 0, 0, q * w, 0, c * w, 0, x, y, z, 1], i * 16);
+    const row = kind === 'walk' ? floor(t * F.walk) % F.walk : kind === 'run' ? F.walk + floor(t * F.run) % F.run : kind === 'idle' ? F.walk + F.run + floor(t * F.idle) % F.idle : ROWS - 1, c = cos(a) * L.size, q = sin(a) * L.size, w = L.wide, e = s.m.instanceMatrix.array; e.set([c * w, 0, -q * w, 0, 0, L.size, 0, 0, q * w, 0, c * w, 0, x, y, z, 1], i * 16); if (tilt) { const u = cos(tilt), v = sin(tilt); e.set([-q * v, L.size * u, -c * v, 0, q * w * u, L.size * v, c * w * u, 0, x, y + .13 * v, z], i * 16 + 4); }      // knocked back, or lying on the ground
     s.at.iA.array.set([row, 0, L.f, L.seed], i * 4); L.top.toArray(s.at.iTop.array, i * 3); L.bot.toArray(s.at.iBot.array, i * 3); L.skin.toArray(s.at.iSkin.array, i * 3); L.hair.toArray(s.at.iHair.array, i * 3);
   }
   end() { for (const s of this.sets) { s.m.instanceMatrix.needsUpdate = true; for (const k in s.at) s.at[k].needsUpdate = true; } }

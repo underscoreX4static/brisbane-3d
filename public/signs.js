@@ -1,6 +1,7 @@
 // Real shops and landmarks (places.json) on the buildings: fascias, hanging signs, props, bus stops and street name signs.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { onMap, col, clamp, hash, Geo, Grid, CAR, PAVE, U, groundY, project, lam, plain } from './kit.js';
+import { Fronts, TALL } from './vitrines.js';
 import { trafficSedan } from './berlines.js';
 const { sin, cos, max, min, abs, PI, hypot, atan2, round, floor } = Math;
 const W = 2048, H = 4096, CH = 33;                                           // text atlas and height of one line of it
@@ -19,7 +20,7 @@ class Atlas {
 }
 
 export function buildSigns(w, data) {
-  const { scene, walls, solidAt, nearest, nodes, ways, deckAt, wet } = w, A = new Atlas(), S = new Geo({ uv: 2 }), P = new Geo(), put = [], list = [], white = col('#fff'), names = new Set(w.known);
+  const { scene, walls, solidAt, nearest, nodes, ways, deckAt, wet } = w, A = new Atlas(), S = new Geo({ uv: 2 }), P = new Geo(), glass = new Fronts(), taken = [], put = [], list = [], white = col('#fff'), names = new Set(w.known);
   // a board facing ang: centred on x,y,z, width ww, height h, its text keeping its own proportions
   const board = (x, y, z, ang, ww, h, r) => {
     const tx = cos(ang), tz = -sin(ang), n = [sin(ang), 0, cos(ang)], tw = min(ww, r.k * h), e = 1.5 / W, at = (s, v) => [x + tx * s, y + v, z + tz * s];
@@ -45,6 +46,12 @@ export function buildSigns(w, data) {
     const off = aw ? 2.58 : .14, h = hit.g.shops ? .46 : .72, ww = clamp(max(r.k * h * .8, p.w - .4), 1.6, max(1.6, min(room, 11))); let y = base + (aw ? 4.05 : hit.g.shops ? 3.88 : 3.66), rows = 0; const [fx, fz] = X(off);
     while (rows < 3 && !free(fx, y, fz, a, ww)) { y += .8; rows++; }
     if (rows < 3) { slab(...[X(off - .05)[0], y, X(off - .05)[1]], a, ww + .06, h + .06, .12, dark); board(...[X(off + .02)[0], y, X(off + .02)[1]], a, ww, h, r); put.push({ x: fx, y, z: fz, a, w: ww }); it.sign = 1; it.bg = bg; }
+    // the shop front itself, on the stretch of wall nobody else has taken
+    if (rows === 0 && !hit.g.hand && !/heritage|parking/.test(p.k)) {
+      let lo = -min(room, max(p.w, 3)) / 2, hi = -lo; for (const q of taken) { if (q.g !== hit.g) continue; const m = hit.t * hit.l, a0 = q.lo - m, a1 = q.hi - m; if (a1 <= lo || a0 >= hi) continue; if (a0 > 0) hi = min(hi, a0); else if (a1 < 0) lo = max(lo, a1); else hi = lo; }
+      const fw = hi - lo - .16, sgn = (hit.g.s[2] - hit.g.s[0]) * tx + (hit.g.s[3] - hit.g.s[1]) * tz > 0 ? 1 : -1, seed = hash(p.x * 3.1 + p.z), dk = brand ? ['#1b1d20', '#e4e4e0', '#2b2f33'][floor(seed * 2.99)] : ['#17191b', '#22282a', '#3b2c22', '#1f332e', '#8b8f91', '#262b38'][floor(seed * 5.99)];
+      if (fw > 1.7) { const m = (lo + hi) / 2 * sgn, [gx, gz] = X(.075, m); if (glass.add(gx, base + .02, gz, a, fw, p.k, seed, dk, brand && /convenience|liquor|pharmacy|supermarket|bank|post|electronics|gym|optician/.test(p.k) ? brand.bg : null)) { it.front = [gx, gz, a, fw]; taken.push({ g: hit.g, lo: hit.t * hit.l + lo, hi: hit.t * hit.l + hi }); for (const s of [-1, 1]) slab(...[X(.07, m + s * (fw / 2 + .05))[0], base + TALL / 2 - .2, X(.07, m + s * (fw / 2 + .05))[1]], a, .12, TALL + .4, .2, col(dk)); slab(...[X(.08, m)[0], base - .28, X(.08, m)[1]], a, fw, .6, .17, col('#6d6a64')); slab(...[X(.10, m)[0], base + TALL + .03, X(.10, m)[1]], a, fw + .2, .1, .26, col(dk)); } }
+    }
     const by = base + (aw ? 3.12 : 2.95), bo = aw ? 1.35 : .85, bh = .36, bw = min(aw ? 2 : 1.4, r.k * bh), sh = min(room / 2, p.w / 2) - .3, [ex, ez] = X(bo, max(0, sh));      // hanging sign, read from the pavement
     if (rows < 3 && free(ex, by, ez, a + PI / 2, 2)) { const q = a + PI / 2; slab(ex, by, ez, q, bw + .06, bh + .06, .08, dark); board(ex + sin(q) * .05, by, ez + cos(q) * .05, q, bw, min(bh, bw / r.k), r); board(ex - sin(q) * .05, by, ez - cos(q) * .05, q + PI, bw, min(bh, bw / r.k), r); put.push({ x: ex, y: by, z: ez, a: q, w: 2 });
       if (p.k === 'pharmacy') { const g = col('#19b45a'), [cx, cz] = X(.75, max(0, sh) - .9); slab(cx, by, cz, q, .62, .2, .12, g); slab(cx, by, cz, q, .2, .62, .12, g); } }
@@ -75,5 +82,5 @@ export function buildSigns(w, data) {
   }
 
   const t = new THREE.CanvasTexture(A.c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const mat = lam({ map: t, emissive: '#ffffff', emissiveMap: t }), add = (g, m, c) => { const o = new THREE.Mesh(g.build(), m); o.receiveShadow = true; o.castShadow = c; o.matrixAutoUpdate = false; scene.add(o); return o; };
-  const sm = add(S, mat, false); sm.onBeforeRender = () => { mat.emissiveIntensity = .06 + .85 * U.uNight.value; }; add(P, plain, true); return { list, count: { signs: put.length, stops: seen.length, posts: posts.length, fill: (A.y / H).toFixed(2) }, posts, atlas: A.c };
+  const sm = add(S, mat, false); sm.onBeforeRender = () => { mat.emissiveIntensity = .06 + .85 * U.uNight.value; }; add(P, plain, true); if (glass.n) glass.build(scene); return { list, count: { fronts: glass.n, signs: put.length, stops: seen.length, posts: posts.length, fill: (A.y / H).toFixed(2) }, posts, atlas: A.c };
 }

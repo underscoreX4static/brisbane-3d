@@ -40,9 +40,10 @@ Déplacer une porte ou en ajouter une : la liste `WISH` de `tools/lieux.cjs`, pu
 
 ## Le standard, à suivre pour la suite
 
-- **Un seul geste à la fois.** Un bouton chaud (`#ctx`) dit ce qu'on peut faire ici. Le reste est dans le téléphone ou derrière les trois points. Tout le style est dans `public/hud.css`.
+- **Un écran vide.** À pied : marcher, un gros bouton d'action (poings, pistolet ou ballon), sauter, courir. Un bouton chaud (`#ctx`) dit ce qu'on peut faire ici. Tout le reste est une appli du téléphone (`public/phone.js`). Tout le style est dans `public/hud.css`.
+- **On reconnaît la ville.** Chaque commerce de `places.json` a sa devanture (`public/vitrines.js`) : un nouveau métier est une entrée de `K` et de `ROOM`.
 - **On entre vraiment.** Un nouvel intérieur est une `Room` (`public/interieur.js`) : mêmes pouces, même corps, mêmes murs qu'ailleurs.
-- **Un seul corps.** Les persos viennent de `public/corps.js`, réglés par `public/look.js`. La foule et les clients des salles gardent la version légère de `public/people.js`, sur le même squelette.
+- **Un seul corps.** Les persos viennent de `public/personne.js` (corps et vêtements MakeHuman, CC0). Si le fichier ne charge pas, `public/corps.js` prend le relais. Tous sont, réglés par `public/look.js`. La foule et les clients des salles gardent la version légère de `public/people.js`, sur le même squelette.
 - **Le poids ne monte pas.** Ce qui est loin n'est pas dessiné, et la vie suit le joueur.
 - **Rien de décisif côté page.** Les règles sont dans `public/rules.js`, exécutées par le serveur. Une seule bourse, en dollars du jeu (`public/money.js`).
 - **Une table se joue assis.** Un nouveau jeu est une fonction de `public/rules.js` et une vue ouverte par `city.tables.open`, la même partout en ville.
@@ -59,6 +60,8 @@ Tests : `node tests/lieux.cjs` (solo, de la porte au tapis vert), `node tests/in
 | `public/felix.js` | Felix Street refaite à la main |
 | `public/landmarks.js` | Riparian Plaza, ponts, chantier du Waterfront |
 | `public/corps.js`, `public/look.js`, `public/hero.js` | Corps, visage et vêtements, apparence, animation et caméras cinéma |
+| `public/personne.js`, `public/corps.bin`, `public/corps-*.webp` | Persos vus de près, fabriqués par `pipeline/corps/bake.py` à partir du paquet npm `ara3d-data` |
+| `public/vitrines.js` | Devantures des vrais commerces, avec l'intérieur en profondeur |
 | `public/berlines.js` | A 45, Série 4, X3 et les voitures de la circulation |
 | `public/interieur.js`, `public/cercle.js`, `public/planque.js` | Marcher à l'intérieur, cercles de jeu, planques et miroir |
 | `public/lieux.js`, `tools/lieux.cjs` | Les portes en ville |

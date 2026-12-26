@@ -14,7 +14,7 @@ export function start(city, online) {
   const M = new THREE.Matrix4(), mark = tag(), seat = { m: { geometry: W.cars.m.geometry, instanceMatrix: {}, setMatrixAt(i, m) { M.copy(m); }, getMatrixAt(i, m) { m.copy(M); }, setColorAt() {} } };
   const o = { ...seat, i: 0, k: 'car', T: { L: 2.4, w: .95, q: [-1.3, 1.3], hi: .8, tail: [.7, .86, -2.3], head: [.7, .7, 2.3] }, x: null, v: 0, lane: 1, brave: 1.05, stun: 0, wait: 0, ox: 0, oz: 0, kx: 0, kz: 0, spin: 0, ks: 0, own, aboard: false, path: null };
   let car = null, asked = false, goal = null, job = 'roam', rest = 0, stop = 0, tries = 0;                      // job: roam, wave (stopping beside me), come (called), wait (at the kerb), ride (I am in)
-  const free = () => online.alone('chauffeur'), roads = flow.roads.filter(w => w.t === 'r' && w.len > 30 && !/motorway|trunk/.test(w.c)), P = w => W.along(w, w.len / 2);
+  let hired = false, wish = null; const named = () => online.alone('chauffeur'), free = () => named() || hired, who = () => named() ? online.nameOf('chauffeur') : 'Ton Uber', roads = flow.roads.filter(w => w.t === 'r' && w.len > 30 && !/motorway|trunk/.test(w.c)), P = w => W.along(w, w.len / 2);
   function put(near, lo, hi) {                                               // on some street between two distances of a point
     const l = roads.filter(w => { const d = hypot(w.mx - near.x, w.mz - near.z); return d > lo && d < hi; }), w = l[floor(random() * l.length)]; if (!w) return false; flow.take(o, null); Object.assign(o, { w, f: w.o || random() < .5 ? 1 : -1, s: w.len * .4, next: null, plan: null, path: null, a: null, x: null, v: 7, stun: 0, wait: 0, ox: 0, oz: 0, kx: 0, kz: 0, spin: 0, ks: 0, panic: 0 }); flow.step(o, 0); return true;
   }
@@ -31,21 +31,21 @@ export function start(city, online) {
   }
   const left = () => { if (!goal || o.w !== goal.w) return 1e9; const d = (o.f > 0 ? goal.s : goal.w.len - goal.s) - o.s; return d < -4 ? 1e9 : max(0, d); };
   o.halt = () => job === 'wave' || job === 'wait' ? 0 : job === 'come' || job === 'ride' ? left() : 1e9;
-  const roam = () => { job = 'roam'; goal = o.path = null; rest = 0; };
+  const roam = () => { if (!o.aboard) { hired = false; wish = null; } job = 'roam'; goal = o.path = null; rest = 0; };
   function own(dt) {
     if (!free()) { if (o.aboard) leave(); if (o.x != null) { flow.gone(o); if (car) car.visible = false; } roam(); return; }
     if (o.x == null && !put(me, 60, 700)) return; const lost = o.v < .3 && job !== 'wave' && job !== 'wait' ? stop += dt : stop = 0; if (lost > 45 && !o.aboard && here(o) > 90) { stop = 0; flow.gone(o); return; }
     flow.step(o, dt); if (o.x == null) { if (o.aboard) leave(); return; }
-    if ((job === 'come' || job === 'ride') && left() < 1.5 && o.v < .3) { if (job === 'ride') { tip(`On y est. ${goal.name ?? ''}`.trim(), 4000); leave(goal); job = 'wait'; rest = 6; } else { job = 'wait'; rest = 60; flow.honk(o, .5); tip(`${online.nameOf('chauffeur')} est là. Monte !`, 5000); } }
+    if ((job === 'come' || job === 'ride') && left() < 1.5 && o.v < .3) { if (job === 'ride') { tip(`On y est. ${goal.name ?? ''}`.trim(), 4000); leave(goal); job = 'wait'; rest = 6; } else { job = 'wait'; rest = 60; flow.honk(o, .5); tip(`${who()} est là. Monte !`, 5000); } }
     else if (job === 'come' || job === 'ride') { if (!o.path.some(q => q.w === o.w) || goal.w === o.w && left() > 1e8 && o.s > 6) { if (++tries < 6) errand(goal.at, goal.name); else if (o.aboard) skip(); else roam(); } }
     else if (job === 'wait' || job === 'wave') { rest -= dt; if (rest < 0 || job === 'wave' && here(o) > 40) roam(); }
   }
   W.cars.a.push(o);
-  const body = makeHero({ who: 'chauffeur' }); body.visible = false; scene.add(body); let ox = 0;
+  const body_ = makeHero({ who: 'chauffeur' }), other = makeHero({ jacket: '#50565c', jean: '#22262c', hair: '#6a6560', peau: '#8a5a3c', coupe: 1, barbe: 2, haut: 3 }); for (const b of [body_, other]) { b.visible = false; scene.add(b); } let ox = 0;
   function draw(dt, T) {
     const d = o.x == null ? 1e9 : here(o); if (d < 330 && !car && !asked) { asked = true; F.load(TAXI).then(() => { car = F.copy(city.garage[TAXI]); }).catch(() => setTimeout(() => { asked = false; }, 15000)); }
-    if (car) { car.visible = d < 420 && o.x != null; if (car.visible) { M.decompose(car.position, car.quaternion, V); const st = max(-.5, min(.5, wrap(o.a - ox) / max(dt, .001) * 2.7 / max(3, o.v))); ox = o.a; car.st = (car.st ?? 0) + (st - (car.st ?? 0)) * min(1, dt * 6); car.rims.forEach((w, i) => { w.rotation.y = i < 2 ? car.st : 0; w.children[0].rotation.x += o.v * dt / car.S.R; }); if (car.S.cock) { if (body.parent !== car.shell) { car.shell.add(body); body.scale.setScalar(.92); body.position.set(...car.S.seat || [-.36, -.45, -.52]); } body.visible = true; body.pose(dt, 0, null, car.st); } } }
-    label(mark, o.x != null && !o.aboard, o.x, o.y + 1.9, o.z, online.nameOf('chauffeur'));
+    if (car) { car.visible = d < 420 && o.x != null; if (car.visible) { M.decompose(car.position, car.quaternion, V); const st = max(-.5, min(.5, wrap(o.a - ox) / max(dt, .001) * 2.7 / max(3, o.v))); ox = o.a; car.st = (car.st ?? 0) + (st - (car.st ?? 0)) * min(1, dt * 6); car.rims.forEach((w, i) => { w.rotation.y = i < 2 ? car.st : 0; w.children[0].rotation.x += o.v * dt / car.S.R; }); if (car.S.cock) { const body = named() ? body_ : other; (named() ? other : body_).visible = false; if (body.parent !== car.shell) { car.shell.add(body); body.scale.setScalar(.92); body.position.set(...car.S.seat || [-.36, -.45, -.52]); } body.visible = true; body.pose(dt, 0, null, car.st); } } }
+    label(mark, o.x != null && !o.aboard, o.x, o.y + 1.9, o.z, who());
   }
 
   /* ---------- in the car as a passenger ---------- */
@@ -53,9 +53,9 @@ export function start(city, online) {
   const list = el('dialog', { id: 'trip' }); list.setAttribute('aria-label', 'Destination'); document.body.append(list); list.onclick = e => { if (e.target === list) list.close(); };
   const doorOf = n => { const d = (city.inside?.doors ?? []).filter(d => n.test(d.place?.n ?? '')).sort((a, b) => hypot(a.x - online.shop[0], a.z - online.shop[1]) - hypot(b.x - online.shop[0], b.z - online.shop[1]))[0]; return d && { x: d.x + d.nx * 1.6, z: d.z + d.nz * 1.6, nx: d.nx, nz: d.nz }; };
   function places() { const l = [['The Star, le casino', doorOf(/the star/i)], ['L’EzyMart de l’épicier', doorOf(/^ezy ?mart/i)], ['Felix Street, le parking', { x: -10.6, z: -14.9 }]]; if (city.route.to && !city.route.roam) l.unshift([city.route.to.n || 'Ton itinéraire', { x: city.route.to.x, z: city.route.to.z }]); return l.filter(q => q[1]); }
-  function ask() { list.replaceChildren(el('h2', {}, 'On va où ?'), ...places().map(([n, p]) => el('button', { onclick() { list.close(); to(n, p); } }, n, el('small', {}, `${round(hypot(p.x - me.x, p.z - me.z) / 10) * 10} m`))), el('button', { onclick() { list.close(); roam(); where.textContent = `${online.nameOf('chauffeur')} te promène en ville`; } }, 'Fais-moi faire un tour')); list.showModal(); }
+  function ask() { list.replaceChildren(el('h2', {}, 'On va où ?'), ...places().map(([n, p]) => el('button', { onclick() { list.close(); to(n, p); } }, n, el('small', {}, `${round(hypot(p.x - me.x, p.z - me.z) / 10) * 10} m`))), el('button', { onclick() { list.close(); roam(); where.textContent = `${who()} te promène en ville`; } }, 'Fais-moi faire un tour')); list.showModal(); }
   function to(n, p) { tries = 0; if (!errand(p, n)) return tip('Il ne peut pas y aller en voiture.'); job = 'ride'; where.textContent = `Vers ${n}`; }
-  function board() { F.ride(false); if (city.play.mode) city.play.set(null); if (city.route.auto) city.setAuto(false); o.aboard = true; me.fare = o; job = 'wait'; rest = 1e9; bar.hidden = false; document.body.classList.add('fare'); where.textContent = 'C’est offert, entre potes'; city.snd.play('door', .6); me.pitch = -.05; ask(); }
+  function board() { F.ride(false); if (city.play.mode) city.play.set(null); if (city.route.auto) city.setAuto(false); o.aboard = true; me.fare = o; job = 'wait'; rest = 1e9; bar.hidden = false; document.body.classList.add('fare'); where.textContent = named() ? 'C’est offert, entre potes' : 'Où est-ce qu’on va ?'; city.snd.play('door', .6); me.pitch = -.05; const g = wish; wish = null; if (g) to(g.n, g.p); else ask(); }
   function leave(g) {
     if (!o.aboard) return; o.aboard = false; me.fare = null; bar.hidden = true; if (list.open) list.close(); document.body.classList.remove('fare'); city.snd.play('door', .6); const at = g?.at; let best = null; for (const s of [1, -1]) for (const r of [2.2, 3.4, 5, 7]) for (const b of [0, -3, 3]) { const x = o.x + sin(o.a) * r * s + cos(o.a) * b, z = o.z - cos(o.a) * r * s + sin(o.a) * b; if (city.solidAt(x, z) || city.wet(x, z)) continue; const d = at ? hypot(x - at.x, z - at.z) : (s > 0 ? 0 : 20) + r; if (!best || d < best.d) best = { x, z, d }; }
     const p = at && hypot(at.x - o.x, at.z - o.z) < 45 && !city.solidAt(at.x, at.z) ? at : best ?? { x: o.x, z: o.z }; me.x = p.x; me.z = p.z; me.y = me.ty = city.height(p.x, p.z, o.y + 1); me.vx = me.vz = me.vy = me.sp = me.jy = 0; me.yaw = p.nx !== undefined ? atan2(p.nx, p.nz) : atan2(o.x - p.x, o.z - p.z); me.face = me.yaw; city.avatar.visible = true;
@@ -67,12 +67,16 @@ export function start(city, online) {
     me.x = o.x; me.z = o.z; me.y = me.ty = o.y; me.vx = me.vz = me.vy = me.jy = me.sp = 0; me.go = false; city.avatar.visible = false; const h = atan2(-cos(o.a), -sin(o.a)); me.face = h; fast.hidden = job !== 'ride'; if (city.view.sky || me.cam === 'cine') return;
     if (!city.drag.on && o.v > 1) me.yaw += wrap(h - me.yaw) * min(1, dt * 1.6); if (!city.drag.on) me.pitch += (-.05 - me.pitch) * min(1, dt); const D = cut.d = cam.aspect < 1 ? 7.6 : 6.4, y = me.yaw; eye.set(o.x + sin(y) * D, max(o.y, W.groundY(o.x + sin(y) * D, o.z + cos(y) * D)) + max(.6, 2.0 - me.pitch * 4), o.z + cos(y) * D); cam.position.copy(eye); cam.lookAt(o.x - sin(y) * 5, o.y + 1.0, o.z - cos(y) * 5); cam.fov = (cam.aspect < 1 ? 74 : 58) + min(8, o.v * .4); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   }
-  F.near.push(() => { if (me.car || me.ride || o.aboard || o.x == null || !free()) return null; const d = here(o); if (d < 4.6 && o.v < 1.5) return ['Monter avec le chauffeur', board]; return d < 24 && job === 'roam' ? ['Faire signe au chauffeur', () => { job = 'wave'; rest = 20; tip(`${online.nameOf('chauffeur')} s’arrête. Va à sa voiture.`, 3500); }] : null; });
+  F.near.push(() => { if (me.car || me.ride || o.aboard || o.x == null || !free()) return null; const d = here(o); if (d < 4.6 && o.v < 1.5) return [named() ? 'Monter avec le chauffeur' : 'Monter dans le Uber', board]; return d < 24 && job === 'roam' ? ['Faire signe au chauffeur', () => { job = 'wave'; rest = 20; tip(`${who()} s’arrête. Va à sa voiture.`, 3500); }] : null; });
   function call() {
-    if (me.car) return tip('Tu es déjà en voiture.'); if (o.aboard) return tip('Tu es déjà avec lui.'); if (o.x != null && here(o) < 14) { job = 'wave'; rest = 40; return tip('Il est juste à côté de toi.'); }
-    let ok = false; for (let k = 0; k < 14 && !ok; k++) { if (o.x == null || here(o) > 330 || k) { if (!put(me, 90, 230 + k * 20)) continue; } ok = errand(me); if (ok) { let n = 0; for (const q of o.path) n += q.w.len; ok = n < 420 + k * 60; } } if (!ok) { roam(); return tip('Il ne peut pas venir jusqu’ici. Va dans une rue.'); }
-    tries = 0; job = 'come'; tip(`« J’arrive, bouge pas. » ${online.nameOf('chauffeur')} est à ${round(here(o) / 10) * 10} m.`, 5000);
+    hired = !named(); if (me.car) return tip('Tu es déjà en voiture.'); if (o.aboard) return tip('Tu es déjà avec lui.'); if (o.x != null && here(o) < 14) { job = 'wave'; rest = 40; tip('Il est juste à côté de toi.'); return true; }
+    let ok = false; for (let k = 0; k < 14 && !ok; k++) { if (o.x == null || here(o) > 330 || k) { if (!put(me, 90, 230 + k * 20)) continue; } ok = errand(me); if (ok) { let n = 0; for (const q of o.path) n += q.w.len; ok = n < 420 + k * 60; } } if (!ok) { roam(); tip('Il ne peut pas venir jusqu’ici. Va dans une rue.'); return false; }
+    tries = 0; job = 'come'; tip(`${named() ? '« J’arrive, bouge pas. » ' : ''}${who()} est à ${round(here(o) / 10) * 10} m.`, 5000); return true;
   }
+  // the phone: a price, an order, and how it is going
+  const quote = p => { const d = hypot(p.x - me.x, p.z - me.z) * 1.35; return { km: (d / 1000).toFixed(1).replace('.', ','), min: max(1, round(d / 420)), price: named() ? 0 : round(6 + d / 1000 * 3.2) }; };
+  async function order(n, p, price) { if (me.car) return tip('Tu es déjà en voiture.'); if (call() !== true) return; if (price && !await city.money?.pay(price, 'Uber')) { hired = false; if (!named()) roam(); return; } wish = { n, p }; }
+  const status = () => o.aboard ? { title: 'En route', sub: goal?.name || 'Tu es à bord' } : job === 'come' || (job === 'wait' || job === 'wave') && (hired || wish) ? { title: job === 'come' ? `${who()} arrive` : `${who()} t’attend`, sub: `À ${round(here(o) / 10) * 10} m${wish ? `, puis ${wish.n}` : ''}` } : null;
 
   /* ---------- the shopkeeper at his door ---------- */
   let keeper = null; const sign = tag(), LINES = ['« Entre, il y a du frais. »', '« Le poker ? Je ne vois pas de quoi tu parles. Demande au fond. »', '« Si tu vois le chauffeur, dis-lui qu’il me doit un café. »', '« Ce soir ça joue derrière, si ça te dit. »']; let said = 0;
@@ -87,5 +91,5 @@ export function start(city, online) {
     add('chauffeur', o.x == null || o.aboard ? null : o, job === 'come' ? 'Il vient te chercher' : job === 'wait' ? 'Il t’attend' : `Il roule${o.w?.n ? ` sur ${o.w.n}` : ' en ville'}`, call); add('serveur', doorOf(/the star/i), 'Au resto Pompette, à The Star', () => tip('« Je suis en salle. Passe, je te garde une table. »', 5000)); add('epicier', keeper?.at, 'Devant son EzyMart', () => tip('« La porte est ouverte. Prends-moi un café en venant. »', 5000)); return l;
   };
   city.hooks.push((dt, T) => { box.hidden = !!city.room; if (city.room) return; draw(dt, T); if (o.aboard) ridden(dt); shop(dt, T); });
-  city.friends = { o, board, to, leave, skip, call, places, get job() { return job; }, get car() { return car; }, get goal() { return goal; } };
+  city.friends = { o, board, to, leave, skip, call: () => call(), places, quote, order, status, cancel() { if (o.aboard) { leave(); job = 'wait'; rest = 5; } else { wish = null; hired = false; roam(); } }, get free() { return named(); }, get job() { return job; }, get car() { return car; }, get goal() { return goal; } };
 }

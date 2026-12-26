@@ -147,7 +147,7 @@ export const facade = patch(lam(), {
     vec3 cl=cityLight(vW,N); vec3 su=uSunC*1.6*cl.x*(1.-.93*uNight), am=mix(uHor,uTop,.2)*(.42+.58*cl.y)+uNight*uNight*vec3(.07,.05,.035)*exp(-cl.z*.13)+pool(vW+N*2.,cl.z)*.20;
     float r1=fract(sd*7.31),r2=fract(sd*13.7),r3=fract(sd*29.3),shop=gr*step(u.y,4.4);
     float fl=st<.5?3.8:st<1.5?3.7:st<2.5?3.1:3.5, bw=st<.5?1.35+.5*r2:st<1.5?3.+1.6*r2:st<2.5?3.6+1.4*r2:2.1+1.3*r2, y0=4.4*gr; if(shop>.5){fl=4.4;y0=0.;bw=3.6+r2*1.6;}
-    vec2 g=vec2(u.x/bw,(u.y-y0)/fl),cell=floor(g)+sd*17.,f=fract(g); float px=max(fwidth(u.x/bw),fwidth(u.y/fl)),far=smoothstep(.22,.7,px),fine=smoothstep(.10,.02,max(fwidth(u.x),fwidth(vU.y)));
+    vec2 g=vec2(u.x/bw,(u.y-y0)/fl),cell=floor(g)+sd*17.,f=fract(g); float px=max(fwidth(u.x)/bw,fwidth(u.y)/fl),far=smoothstep(.22,.7,px),fine=smoothstep(.10,.02,max(fwidth(u.x),fwidth(vU.y)));
     // the opening in the cell, how deep the glass sits
     vec4 op=shop>.5?vec4(.04,.96,.07,.68):st<.5?vec4(.0,1.,.0,1.):st<1.5?vec4(r1<.45?.0:.05,r1<.45?1.:.95,.28,.84):st<2.5?vec4(.06,.94,.02,.90):vec4(.5-.17-.08*r1,.5+.17+.08*r1,.22,.76+.06*r3);
     float dep=shop>.5?.35:st<.5?.0:st<1.5?.10+.35*r3:st<2.5?1.35:.20+.14*r3, e=px*.75+1e-4; vec2 sz=vec2(bw,fl),sh=dl.xy/dl.z*dep/sz,q=f+sh*(1.-far);
@@ -175,7 +175,7 @@ export const facade = patch(lam(), {
     else if(t==tt.y){ lamp=dl.y>0.?band(hp.x/rs.x*2.,.36,.64)*band(hp.z/2.2,.25,.6):0.; room=dl.y>0.?vec3(.62):vec3(.20,.17,.15); }
     else if(t==tt.z) room*=.65+.4*step(.5,h1(floor(hp.xy*vec2(1.4,1.1))+rc));
     if(shop>.5&&t!=tt.y){ float qq=t==tt.z?hp.x:hp.z,sf=floor(hp.y/.46); vec2 it=vec2(qq/(.16+.14*h1(vec2(sf,rr))),hp.y/.46); float h=h1(floor(it)+rc); vec3 pc=mix(vec3(.62,.50,.38),.5+.5*cos(6.283*(h+vec3(0.,.33,.67))),.22)*(.45+.6*h);
-      float shelf=step(.45,r)*step(hp.y,2.2)*step(.4,hp.y)*fine; room=mix(room,vec3(.30,.24,.19),shelf); room=mix(room,pc,shelf*band(it.x,.08,.92)*band(it.y,.10,.35+.5*h)); if(shelf<.5){ float tn=h1(rc+2.3); vec3 wc=tn<.3?vec3(.20,.24,.23):tn<.55?vec3(.46,.40,.32):tn<.8?vec3(.34,.20,.14):vec3(.16,.17,.20); room=wc*(.8+.3*ns(vec2(qq*1.5,hp.y*2.)));
+      float shelf=step(.82,r)*step(hp.y,2.2)*step(.4,hp.y)*fine; room=mix(room,vec3(.30,.24,.19),shelf); room=mix(room,pc,shelf*band(it.x,.08,.92)*band(it.y,.10,.35+.5*h)); if(shelf<.5){ float tn=h1(rc+2.3); vec3 wc=tn<.3?vec3(.20,.24,.23):tn<.55?vec3(.46,.40,.32):tn<.8?vec3(.34,.20,.14):vec3(.16,.17,.20); room=wc*(.8+.3*ns(vec2(qq*1.5,hp.y*2.)));
         if(t==tt.z){ vec2 fq=vec2(qq/1.25+rr*3.,(hp.y-1.45)/.85); float fh=h1(vec2(floor(fq.x),rr)); vec3 art=.25+.5*fract(vec3(fh*3.1,fh*7.7,fh*5.3)); art*=.6+.7*ns(fq*vec2(5.,4.)+fh*9.); float fr1=band(fq.x,.12,.88)*step(0.,fq.y)*step(fq.y,1.),fr2=band(fq.x,.16,.84)*step(.05,fq.y)*step(fq.y,.95); room=mix(room,mix(vec3(.05),art,fr2),fr1*step(.35,fh)*fine);
           float cn=step(hp.y,1.08); room=mix(room,vec3(.30,.19,.11)*(.7+.5*ns(vec2(qq*14.,hp.y*1.5))),cn*fine); room=mix(room,vec3(.75,.72,.66),step(1.04,hp.y)*step(hp.y,1.10)*fine); }
         float px2=abs(fract(qq/.95+rr)-.5)*.95,pl=length(vec2(px2,(hp.y-2.62)*1.2)),ph2=smoothstep(.085,.06,pl)*fine*step(.4,tn); lamp=max(lamp,ph2*mix(.7,1.5,uNight)); room=mix(room,vec3(1.,.80,.50),ph2)+vec3(.20,.13,.06)*exp(-pl*2.6)*step(.4,tn); } }
@@ -207,7 +207,7 @@ export const facade = patch(lam(), {
     if(st>1.5&&st<2.5&&shop<.5){ float rail=band(g.y,.02,.35),bar=1.-band(u.x*8.,.0,.80),cap=band(g.y,.33,.35); wall*=1.+.14*(band(g.y,.90,1.)+band(g.y,0.,.02));
       if(r3<.6) win=mix(win,win*.45+rf*(.10+fr)+vec3(.02,.028,.026)*fL,rail*.9); else win=mix(win,vec3(.10)*fL,rail*mix(.35,bar,fine)); win=mix(win,vec3(.42)*fL,cap*fine); }
     if(shop>.5){ float d0=step(.42,h1(cell+6.)); fm=max(1.-band(g.x,.055,.945),d0*(band(g.x,.395,.41)+band(g.x,.505,.515)+band(g.x,.61,.625))*step(u.y,2.6)); fm=min(1.,max(fm,band(u.y,2.5,2.62))+band(u.y,.30,.36))*fine*k; win=mix(win,vec3(.045)*fL,fm); float hc=h1(cell+21.);
-      vec3 sg=hc<.2?vec3(.04,.09,.08):hc<.4?vec3(.05,.07,.12):hc<.5?vec3(.24,.05,.04):hc<.7?vec3(.05):hc<.85?vec3(.55,.52,.46):vec3(.13); wall=mix(wall*.85,sg*(.85+.3*big),band(g.y,.74,.92)*band(g.x,.02,.98)); }
+      vec3 sg=hc<.35?vec3(.055,.06,.062):hc<.6?wall*.55:hc<.8?wall*.8:vec3(.12,.115,.105); wall=mix(wall*.85,sg*(.85+.3*big),band(g.y,.74,.92)*band(g.x,.02,.98)); }
     float ww=mix(w,avg,far); diffuseColor.rgb=wall*(1.-ww)*mix(.80,1.,smoothstep(0.,.9,u.y*gr+(1.-gr)*3.)); glow+=ww*win;
   }
   `,
