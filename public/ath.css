@@ -125,3 +125,5 @@ dialog:not(#persos) :is(li button,form button){background:none;color:inherit}dia
 @media(max-width:759px) and (min-height:521px){#volet{left:10px;right:10px;width:auto;top:auto;height:min(620px,76dvh)}}@media(max-width:380px){#volet .corps img{width:50px}}
 .volet :is(#tip,#tip2){opacity:0!important}
 @media(max-height:365px){#vite{top:calc(var(--mt) + 50px);right:calc(74px + var(--mw) + var(--sr))}}
+/* an update waits for a quiet moment */
+:is(.working,.mains,.cherche,.danger,.racing,.car,.auto,.inroom,.tel) #fresh{display:none!important}
