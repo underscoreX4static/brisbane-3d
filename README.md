@@ -30,7 +30,7 @@ Au premier lancement, on choisit qui on joue. Chaque perso garde sa propre progr
 
 | Perso | À lui |
 | --- | --- |
-| Drice | Toute la collection, le garage Hertz de Charlotte Street et ses trois voitures de location, planque Felix Street |
+| Drice | Toute la collection, le garage Hertz de Charlotte Street, ses trois voitures de location, sept Alfa Romeo et une Beta 300 (`public/alfa.js`, `public/beta.js`), planque Felix Street |
 | Gas | Serveur à The Star, membre des trois cercles (la grande table), planques Skytower et Mary Street |
 | Mo | Trois EzyMart où il se sert gratis et relève la caisse, A 45, Série 4 Gran Coupé et X3, planque Felix Street |
 
@@ -68,6 +68,8 @@ Tests : `node tests/pace.mjs` (qualité automatique), `node tests/loin.cjs` (obj
 | `public/bd.js`, `public/look.js`, `public/hero.js` | Corps en BD et ses matières, apparence, animation et caméras cinéma |
 | `tools/persos.py` | Sculpte tous les persos (`pip install numpy scikit-image fast-simplification`) |
 | `public/berlines.js` | A 45, Série 4, X3 et les voitures de la circulation |
+| `public/alfa.js` | Les sept Alfa Romeo de Drice, garées chez Hertz : mesures, calandre, phares, feux, jantes |
+| `public/beta.js` | La Beta RR 300 2 temps en supermotard, chez Hertz aussi |
 | `public/interieur.js`, `public/cercle.js`, `public/planque.js` | Marcher à l'intérieur, cercles de jeu, planques et miroir |
 | `public/lieux.js`, `tools/lieux.cjs` | Les portes en ville |
 | `public/vie.js`, `public/quotidien.js` | Vie quotidienne : loyers, factures, lits, boulots, ferme, visa, coffre, places de voiture. Règles (partagées avec le serveur) et écrans |

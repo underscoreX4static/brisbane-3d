@@ -3,19 +3,19 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 import { col, Geo, lam, pbr, patch } from './kit.js';
 const { PI, sin, cos } = Math, V3 = THREE.Vector3, FZ = .72, RZ = -.70, R = .305;
 // r: half width for collisions, turn: tightest steering, seat: where the rider's feet-to-hips origin goes
-const S = { moto: true, L: 2.06, hw: .36, r: .42, reach: .62, front: FZ, rear: RZ, R, turn: .5, eye: [0, 1.46, -.02], seat: [0, -.075, -.235], stand: -.17, acc: 10.5, vmax: 68, grip: 16, red: 11000 };
-const paint = c => pbr({ color: c, vertexColors: true, roughness: .30, metalness: .35, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: 1.1, side: THREE.DoubleSide });
+export const S = { moto: true, L: 2.06, hw: .36, r: .42, reach: .62, front: FZ, rear: RZ, R, turn: .5, eye: [0, 1.46, -.02], seat: [0, -.075, -.235], stand: -.17, acc: 10.5, vmax: 68, grip: 16, red: 11000 };
+export const paint = c => pbr({ color: c, vertexColors: true, roughness: .30, metalness: .35, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: 1.1, side: THREE.DoubleSide });
 const MAT = { dark: pbr({ roughness: .62, side: THREE.DoubleSide }), metal: pbr({ roughness: .34, metalness: .85, envMapIntensity: 1.1 }), glass: pbr({ roughness: .05, metalness: .2, envMapIntensity: 1.3 }), head: patch(lam(), { key: 'head', color: 'glow=diffuseColor.rgb*mix(.55,3.,uNight);' }), tail: patch(lam(), { key: 'tail', color: 'glow=diffuseColor.rgb*mix(.35,1.5,uNight);' }) };
-const tube = (g, pts, r, c, n = 24, m = 9) => g.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new V3(...p)), false, 'centripetal'), n, r, m), col(c));
-const rod = (g, a, b, r, c, r2 = r) => { const A = new V3(...a), B = new V3(...b), l = A.distanceTo(B); return g.add(new THREE.CylinderGeometry(r2, r, l, 12).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new V3(0, 1, 0), B.clone().sub(A).normalize())).translate((A.x + B.x) / 2, (A.y + B.y) / 2, (A.z + B.z) / 2), col(c)); };
+export const tube = (g, pts, r, c, n = 24, m = 9) => g.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new V3(...p)), false, 'centripetal'), n, r, m), col(c));
+export const rod = (g, a, b, r, c, r2 = r) => { const A = new V3(...a), B = new V3(...b), l = A.distanceTo(B); return g.add(new THREE.CylinderGeometry(r2, r, l, 12).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new V3(0, 1, 0), B.clone().sub(A).normalize())).translate((A.x + B.x) / 2, (A.y + B.y) / 2, (A.z + B.z) / 2), col(c)); };
 // a closed skin through cross sections along z: [z, centre height, half width, half height up, half height down]
-function skin(g, rows, c, n = 20, box = .75) {
+export function skin(g, rows, c, n = 20, box = .75) {
   const ring = ([z, y, w, up, dn]) => Array.from({ length: n }, (_, i) => { const a = i / n * 2 * PI, s = sin(a), k = cos(a), q = v => Math.sign(v) * Math.abs(v) ** box; return [w * q(s), y + (k > 0 ? up : dn) * q(k), z]; }), P = rows.map(ring), I = [], pos = P.flat(2);
   for (let j = 0; j + 1 < rows.length; j++) for (let i = 0; i < n; i++) { const a = j * n + i, b = j * n + (i + 1) % n; I.push(a, b, a + n, b, b + n, a + n); }
   for (const [j, f] of [[0, 1], [rows.length - 1, 0]]) { const o = pos.length / 3; pos.push(0, rows[j][1], rows[j][0]); for (let i = 0; i < n; i++) { const a = j * n + i, b = j * n + (i + 1) % n; f ? I.push(o, b, a) : I.push(o, a, b); } }
   const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); q.setIndex(I); q.computeVertexNormals(); return g.add(q, col(c));
 }
-const build = o => { const G = new THREE.Group(); for (const k in o) if (o[k].p.length) { const m = new THREE.Mesh(o[k].build(), o[k].mat || MAT[k]); m.castShadow = m.receiveShadow = true; G.add(m); } return G; };
+export const build = o => { const G = new THREE.Group(); for (const k in o) if (o[k].p.length) { const m = new THREE.Mesh(o[k].build(), o[k].mat || MAT[k]); m.castShadow = m.receiveShadow = true; G.add(m); } return G; };
 function wheel(w, discs) {
   const d = new Geo(), m = new Geo(), rT = w * .5; d.add(new THREE.TorusGeometry(R - rT, rT, 14, 48).rotateY(PI / 2), col('#17181a')); d.add(new THREE.CylinderGeometry(R - rT * 1.35, R - rT * 1.35, w * .82, 40, 1, true).rotateZ(PI / 2), col('#1c1d1f'));
   for (const s of [-1, 1]) d.add(new THREE.TorusGeometry(R - rT * 1.55, .011, 8, 40).rotateY(PI / 2).translate(s * w * .38, 0, 0), col('#b5402b'));
@@ -65,7 +65,7 @@ export function makeMoto(color = '#b3261e') {
 export const leanOf = (s, v, steer) => Math.max(-.78, Math.min(.78, Math.atan(v * Math.max(-s.grip / Math.max(2, v), Math.min(s.grip / Math.max(2, v), v * Math.tan(steer) / (s.front - s.rear))) / 9.81)));
 /* ---------- two calmer ones for hire: a scooter and a bicycle, built like the motorbike so that they ride the same way ---------- */
 const rim = (r, w, spokes, tyre = '#17181a') => { const d = new Geo(), m = new Geo(); d.add(new THREE.TorusGeometry(r - w / 2, w / 2, 10, 40).rotateY(PI / 2), col(tyre)); m.add(new THREE.TorusGeometry(r - w * 1.1, w * .22, 6, 40).rotateY(PI / 2), col('#b9bec2')); for (let i = 0; i < spokes; i++) m.add(new THREE.CylinderGeometry(spokes > 9 ? .0016 : .012, spokes > 9 ? .0016 : .012, r - w, 5).translate(0, (r - w) / 2, 0).rotateX(i * 2 * PI / spokes), col('#a9afb3')); m.add(new THREE.CylinderGeometry(.022, .022, .09, 12).rotateZ(PI / 2), col('#8b9094')); return build({ dark: d, metal: m }); };
-function twoWheels(S, body, P, front, fork, r, fz, rz) {
+export function twoWheels(S, body, P, front, fork, r, fz, rz) {
   const root = new THREE.Group(), fw = new THREE.Group(), rw = new THREE.Group(), none = () => { const g = new THREE.Group(), c = new THREE.Group(); g.add(c); g.spin = c; return g; }; fw.add(front[0], build(fork)); fw.spin = front[0]; fw.position.set(0, r, fz); rw.add(front[1]); rw.spin = front[1]; rw.position.set(0, r, rz); const b = new THREE.Group(); b.add(...build(body).children); root.add(b); root.wheels = [fw, none(), rw, none()]; root.add(...root.wheels); Object.assign(root, { S, body: b, paint: P, cockpit() { } }); return root;
 }
 export function makeScooter(color = '#b3261e') {

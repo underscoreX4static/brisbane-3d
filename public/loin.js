@@ -15,7 +15,7 @@ export function simpler(g, cell) {
   const emit = (vs, put) => { for (const v of vs) index.push(put(v)); };
   for (const T of parts.values()) {
     let whole = 0; for (const t of T) whole += area(pos(at(t)), pos(at(t + 1)), pos(at(t + 2))); let done = false;
-    for (let c = cell; c > .008 && T.length > 12 && !done; c /= 2) {
+    for (let c = cell; c > cell / 7 && T.length > 12 && !done; c /= 2) {
       const cells = new Map(), where = v => { const k = `${round(P.getX(v) / c)},${round(P.getY(v) / c)},${round(P.getZ(v) / c)}`; let q = cells.get(k); if (!q) cells.set(k, q = { k, s: [0, 0, 0], n: 0 }); return q; }, seen = new Set();
       for (const t of T) for (let j = 0; j < 3; j++) { const v = at(t + j); if (seen.has(v)) continue; seen.add(v); const q = where(v); q.s[0] += P.getX(v); q.s[1] += P.getY(v); q.s[2] += P.getZ(v); q.n++; }
       const mid = q => q.p ??= q.s.map(s => s / q.n), keep = [], had = new Set(); let left = 0;
@@ -28,29 +28,31 @@ export function simpler(g, cell) {
   const q = new THREE.BufferGeometry(); for (const m of names) q.setAttribute(m, new THREE.Float32BufferAttribute(out[m], A[m].itemSize)); q.setIndex(index); return q;
 }
 
-const shapes = new WeakMap(), farShapes = g => { let L = shapes.get(g); if (!L) { const n = (g.index?.count ?? g.attributes.position.count) / 3; let last = n; L = []; for (const c of CELLS) { const q = simpler(g, c), t = q.index.count / 3; if (t < last * .8) { L.push([c, q]); last = t; } } shapes.set(g, L); } return L; };
+// unit: what one unit of this shape is worth in metres once placed (a tree is modelled 1 m tall)
+const shapes = new WeakMap(), farShapes = (g, unit = 1) => { let L = shapes.get(g); if (!L) { const n = (g.index?.count ?? g.attributes.position.count) / 3; let last = n; L = []; for (const c of CELLS) { const q = simpler(g, c / unit), t = q.index.count / 3; if (t < last * .8) { L.push([c / unit, q]); last = t; } } shapes.set(g, L); } return L; };
 export class Many {
   // lands: squares of ground { near: [meshes], far: mesh, box, err: metres between the two }
   constructor(scene, sun, lands = []) {
-    this.lands = lands; this.L = []; this.scene = scene; this.sun = sun; this.F = new THREE.Frustum(); this.S = new THREE.Frustum(); this.V = new THREE.Matrix4(); this.C = new THREE.Vector3(); this.B = new THREE.Sphere();
+    this.lands = lands; this.reach = 1; this.L = []; this.scene = scene; this.sun = sun; this.F = new THREE.Frustum(); this.S = new THREE.Frustum(); this.V = new THREE.Matrix4(); this.C = new THREE.Vector3(); this.B = new THREE.Sphere();
     scene.onBeforeRender = (r, s, cam) => { if (cam.layers.mask & 1) this.sort(r, cam); };      // for whichever camera is about to look
   }
+  // o.userData: far, shapes made by hand [[metres, geometry]]; unit, see above; max, not drawn beyond that many metres (times this.reach)
   // o keeps its matrices and stays the one everybody moves; what is drawn are copies of it, one mesh for each shape
   add(o) {
     const g = o.geometry; if (o.parent !== this.scene || Array.isArray(o.material) || Object.values(g.attributes).some(a => a.isInstancedBufferAttribute)) return false; if (!g.boundingSphere) g.computeBoundingSphere();
     const make = (geo, cell) => { const m = new THREE.InstancedMesh(geo, o.material, o.instanceMatrix.count); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); if (o.instanceColor) { m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(o.instanceColor.array.length), 3); m.instanceColor.setUsage(THREE.DynamicDrawUsage); } m.castShadow = o.castShadow; m.receiveShadow = o.receiveShadow; m.renderOrder = o.renderOrder; m.customDepthMaterial = o.customDepthMaterial; m.frustumCulled = false; m.matrixAutoUpdate = false; m.count = 0; m.cell = cell; m.raycast = () => { }; this.scene.add(m); return m; };
-    this.L.push({ o, k: o.layers.mask, D: [make(g, 0), ...(g.attributes.uv ? [] : farShapes(g)).map(([c, q]) => make(q, c))] }); o.layers.disableAll(); return true;
+    this.L.push({ o, k: o.layers.mask, D: [make(g, 0), ...(o.userData.far ?? (g.attributes.uv ? [] : farShapes(g, o.userData.unit))).map(([c, q]) => make(q, c))] }); o.layers.disableAll(); return true;
   }
   sort(r, cam) {
     const { F, S, B, C } = this, t = r.getRenderTarget(), high = t ? t.height : r.domElement.height, px = cam.isPerspectiveCamera ? 2 * tan(cam.fov * Math.PI / 360) / cam.zoom / high : 0, shade = r.shadowMap.enabled && r.shadowMap.needsUpdate && this.sun.castShadow;
     F.setFromProjectionMatrix(this.V.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); C.setFromMatrixPosition(cam.matrixWorld); if (shade) { this.sun.shadow.updateMatrices(this.sun); S.copy(this.sun.shadow.getFrustum()); }
     for (const q of this.lands) { const far = q.box.distanceToPoint(C) * px * FINE >= q.err; if (q.far.visible !== far) { q.far.visible = far; for (const m of q.near) m.visible = !far; } }
     for (const { o, D } of this.L) {
-      for (const m of D) m.count = 0; if (!o.visible) { for (const m of D) m.visible = false; continue; } const a = o.instanceMatrix.array, c = o.instanceColor?.array, s = o.geometry.boundingSphere, x = s.center.x, y = s.center.y, z = s.center.z;
+      for (const m of D) m.count = 0; if (!o.visible) { for (const m of D) m.visible = false; continue; } const a = o.instanceMatrix.array, c = o.instanceColor?.array, s = o.geometry.boundingSphere, top = (o.userData.max ?? 1e9) * this.reach, x = s.center.x, y = s.center.y, z = s.center.z;
       for (let i = 0, e = 0; i < o.count; i++, e += 16) {
         const k = sqrt(max(a[e] * a[e] + a[e + 1] * a[e + 1] + a[e + 2] * a[e + 2], a[e + 4] * a[e + 4] + a[e + 5] * a[e + 5] + a[e + 6] * a[e + 6], a[e + 8] * a[e + 8] + a[e + 9] * a[e + 9] + a[e + 10] * a[e + 10])); if (!k) continue;
         B.center.set(a[e] * x + a[e + 4] * y + a[e + 8] * z + a[e + 12], a[e + 1] * x + a[e + 5] * y + a[e + 9] * z + a[e + 13], a[e + 2] * x + a[e + 6] * y + a[e + 10] * z + a[e + 14]); B.radius = s.radius * k; if (!F.intersectsSphere(B) && !(shade && S.intersectsSphere(B))) continue;
-        const near = max(0, B.center.distanceTo(C) - B.radius) * px * FINE; let m = D[0]; for (let j = 1; j < D.length && D[j].cell * k <= near; j++) m = D[j];
+        if (hypot(B.center.x - C.x, B.center.z - C.z) > top) continue; const near = max(0, B.center.distanceTo(C) - B.radius) * px * FINE; let m = D[0]; for (let j = 1; j < D.length && D[j].cell * k <= near; j++) m = D[j];
         const w = m.count * 16, M = m.instanceMatrix.array; for (let q = 0; q < 16; q++) M[w + q] = a[e + q]; if (c) { const N = m.instanceColor.array, u = m.count * 3; N[u] = c[i * 3]; N[u + 1] = c[i * 3 + 1]; N[u + 2] = c[i * 3 + 2]; } m.count++;
       }
       for (const m of D) { m.visible = m.count > 0; if (!m.count) continue; m.instanceMatrix.clearUpdateRanges(); m.instanceMatrix.addUpdateRange(0, m.count * 16); m.instanceMatrix.needsUpdate = true; if (m.instanceColor) { m.instanceColor.clearUpdateRanges(); m.instanceColor.addUpdateRange(0, m.count * 3); m.instanceColor.needsUpdate = true; } }

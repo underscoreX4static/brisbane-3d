@@ -9,7 +9,7 @@ const SITES = [{ n: 'Croc Fuel, Mary Street', x: -284, z: 157, a: Math.atan2(.65
   { n: 'Croc Fuel, Elizabeth Street', x: -367, z: -64.6, a: .715 }, { n: 'Croc Fuel, George Street', x: -668.1, z: 47.9, a: 2.272 }, { n: 'Croc Fuel, Alice Street', x: -234.5, z: 407.7, a: .724 },
   { n: 'Croc Fuel, Roma Street', x: -1170.2, z: -478.5, a: -.285 }, { n: 'Croc Fuel, Wickham Terrace', x: -456.1, z: -651.4, a: .158 }, { n: 'Croc Fuel, Wickham Street', x: 122.8, z: -1133.8, a: 1.631 }];      // a: the way the station faces, towards the road
 const FAR = 420, once = {}, share = (k, f) => once[k] ??= f();      // past FAR metres a station is not drawn; signs and materials are made once for all of them
-const tank = k => /^(moto|lmoto|lscooter)/.test(k) ? 17 : 50;
+const tank = k => /^(moto|beta|lmoto|lscooter)/.test(k) ? 17 : 50;
 
 function station(city, S) {
   const { x, z, a } = S, all = S.all = new THREE.Group(), g = new Geo(), lit = new Geo(), deck = new Geo(), at = (s, o) => [x + cos(a) * s + sin(a) * o, z - sin(a) * s + cos(a) * o], y = city.groundY(x, z) + PAVE, green = col('#0f6b3c'), white = col('#f4f5f2'), grey = col('#b9bdbf'), dark = col('#24282b'), lime = col('#b9e234');
@@ -41,7 +41,7 @@ export function start(city) {
     const k = me.car, d = city.drive; if (!k || city.room) { if (!k) flow = null; return; }
     gauge.hidden = !!d.car?.S.mute; if (gauge.hidden) { d.power = 1; return; }      // a bicycle
     if (flow) { if (flow.k !== k || hypot(me.x - flow.x, me.z - flow.z) > 3) { flow = null; tip('Tu es parti avant la fin du plein', 3000); save(); } else { const n = min(flow.left, SPEED * dt); fuel[k] = min(tank(k), left(k) + n); flow.left -= n; if (flow.left <= .001) { flow = null; save(); city.snd.play('good', .6); tip('C’est bon, bonne route', 2500); } } }
-    else fuel[k] = max(0, left(k) - abs(d.v) * dt * PER_M * (k === 'moto' ? .5 : 1)); const q = left(k) / tank(k); d.power = q > 0 ? 1 : .08;
+    else fuel[k] = max(0, left(k) - abs(d.v) * dt * PER_M * (k === 'moto' || k === 'beta' ? .5 : 1)); const q = left(k) / tank(k); d.power = q > 0 ? 1 : .08;
     if (q <= 0 && city.route.auto) city.setAuto(false); const w = q <= 0 ? 'vide' : q < .12 ? 'bas' : ''; if (w !== warned) { warned = w; if (w) { const s = SITES.reduce((a, b) => hypot(a.x - me.x, a.z - me.z) < hypot(b.x - me.x, b.z - me.z) ? a : b); tip(w === 'vide' ? `Panne d’essence. Ta voiture avance encore tout doucement, va chez ${s.n}, ou appelle Jerry dans tes potes : il vient te faire le plein.` : `Tu es sur la réserve. Cherche « ${s.n} » pour faire le plein.`, 6000); } }
     if (tick++ % 12 === 0) { gauge.style.setProperty('--f', `${(q * 100).toFixed(0)}%`); gauge.classList.toggle('low', q < .12); gauge.setAttribute('aria-label', `Essence, ${Math.round(q * 100)} %`); } if ((saved += dt) > 5) { saved = 0; save(); }
   });
