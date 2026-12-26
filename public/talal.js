@@ -26,6 +26,6 @@ export function start(city) {
     ear += ((talk ? 0 : 1) - ear) * min(1, dt * 5); const J = h.J, w = rest ? 1 : .25; J[-1].sh.rotation.set(-.55 - .90 * ear, -.60 * ear, -.10 - .04 * ear); J[-1].el.rotation.set(-1.25 - 1.22 * ear, 0, .10 + .25 * ear); if (w > .3) { J[1].sh.rotation.set(-.30 - .28 * max(0, sin(T * 1.7)), 0, .12); J[1].el.rotation.set(-.85 - .45 * sin(T * 1.7 + .8), 0, -.25); }
     if ((next -= dt) < 0) { next = 9 + random() * 9; if (!talk && far < 13 && !me.car) say(CALL[floor(random() * CALL.length)], 3.2); }
   });
-  city.fleet?.near.push(() => h.visible && !me.car && !me.ride && hypot(o.x - me.x, o.z - me.z) < 2.6 ? ['Parler à Talal', () => { talk = 5; next = 11; say(HELLO[said++ % HELLO.length], 4.8); }] : null);
+  city.fleet?.near.push(() => h.visible && !me.car && !me.ride && hypot(o.x - me.x, o.z - me.z) < 2.6 ? ['Parler à Talal', () => { talk = 5; next = 11; say(HELLO[said++ % HELLO.length], 4.8); }, 'bavard'] : null);
   city.talal = { o, body: h, where, get talking() { return talk > 0; } };
 }

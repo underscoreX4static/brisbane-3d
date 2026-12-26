@@ -46,9 +46,11 @@ export function start(city) {
   fleet.near.push(() => { if (me.ride) return ['Laisser la trottinette', () => ride(false)]; if (me.car || me.jy > 0) return null; const s = stand.find(s => !s.gone && hypot(s.x - me.x, s.z - me.z) < 1.9); return s && ['Prendre la trottinette', () => ride(true, s)]; });
 
   /* ---------- one button for whatever is in reach ---------- */
-  const ctx = document.createElement('button'); ctx.id = 'ctx'; ctx.hidden = true; document.body.append(ctx); let act = null; ctx.onclick = () => act?.();
+  const ctx = document.createElement('button'); ctx.id = 'ctx'; ctx.hidden = true; const two = document.createElement('button'); two.id = 'ctx2'; two.hidden = true; const both = document.createElement('div'); both.id = 'agir'; both.append(two, ctx); document.body.append(both); let act = null, other = null; ctx.onclick = () => act?.(); two.onclick = () => other?.();
   city.hooks.push(() => {
     if (city.room) return; if (me.ride) { if (me.car) ride(false); else fleet.pose(city.avatar, mine, me.x, me.y, me.z, (me.face ?? me.yaw) + PI); }
-    let w = null; if (!city.view.sky) for (const f of fleet.near) if (w = f()) break; act = w?.[1]; ctx.hidden = !w; if (w && ctx.textContent !== w[0]) ctx.textContent = w[0];
+    // each one says [label, what it does, kind]. 'achat': buying something to eat, never while in danger and always after a door; 'bavard': talking, never while in danger; 'auto': getting in or out of a car, last. An empty label means: nothing now
+    const L = []; if (!city.view.sky) for (const f of fleet.near) { const q = f(); if (!q) continue; if (!q[0]) { L.length = 0; L.push(q); break; } if ((q[2] === 'achat' || q[2] === 'bavard') && city.danger || L.some(o => o[0] === q[0])) continue; L.push(q); } const rank = q => q[2] === 'auto' ? 2 : q[2] === 'achat' ? 1 : 0; L.sort((a, b) => rank(a) - rank(b));
+    const [w, v] = L; act = w?.[1]; other = v?.[1]; ctx.hidden = !w; two.hidden = !v; ctx.classList.toggle('calme', w?.[2] === 'auto'); if (w && ctx.textContent !== w[0]) ctx.textContent = w[0]; if (v && two.textContent !== v[0]) two.textContent = v[0];
   });
 }

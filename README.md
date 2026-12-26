@@ -40,14 +40,15 @@ Déplacer une porte ou en ajouter une : la liste `WISH` de `tools/lieux.cjs`, pu
 
 ## Le standard, à suivre pour la suite
 
-- **Un seul geste à la fois.** Un bouton chaud (`#ctx`) dit ce qu'on peut faire ici. Le reste est dans le téléphone ou derrière les trois points. Tout le style est dans `public/hud.css`.
+- **Une information, une place, et seulement si elle sert maintenant.** Haut gauche : téléphone et objectif. Haut droite : carte, vie, énergie, argent quand il bouge. Bas milieu : ce qu'on peut faire ici (`#ctx`, et `#ctx2` s'il y a deux choix). Coins du bas : les pouces. Tout le reste est dans le téléphone. Logique dans `public/ath.js`, style dans `public/ath.css`, chargé en dernier.
+- **Ajouter une action proche** : `city.fleet.near.push(() => [texte, action, genre])`. Genre `'achat'` pour manger ou boire (jamais en danger, toujours après une porte), `'bavard'` pour parler (jamais en danger), rien sinon.
 - **On entre vraiment.** Un nouvel intérieur est une `Room` (`public/interieur.js`) : mêmes pouces, même corps, mêmes murs qu'ailleurs.
 - **Un seul corps.** Les persos viennent de `public/corps.js`, réglés par `public/look.js`. La foule et les clients des salles gardent la version légère de `public/people.js`, sur le même squelette.
 - **Le poids ne monte pas.** Ce qui est loin n'est pas dessiné, et la vie suit le joueur.
 - **Rien de décisif côté page.** Les règles sont dans `public/rules.js`, exécutées par le serveur. Une seule bourse, en dollars du jeu (`public/money.js`).
 - **Une table se joue assis.** Un nouveau jeu est une fonction de `public/rules.js` et une vue ouverte par `city.tables.open`, la même partout en ville.
 
-Tests : `node tests/lieux.cjs` (solo, de la porte au tapis vert), `node tests/inside.cjs` et `node tests/fuel.cjs` (intérieurs, essence), `node tests/drive.cjs` (adhérence), `node tests/race.cjs` (courses), `node tests/four.cjs` (deuxième téléphone et four), `node tests/police.cjs` (police), `node tests/flics.cjs http://localhost:8790` (police commune, tir au volant), `node tests/talal.cjs` (Talal), `node tests/boulots.cjs` (Uber, missions, halls), `node tests/boutique.cjs` (boutiques, voitures), `node tests/ombre.cjs` (prêteur, atelier), `node tests/energie.cjs` (énergie), `node tests/vie.cjs` et `node tests/loyer.mjs` (loyers, boulots, visa), `node tests/roues.cjs` (location et vol), `node tests/drogue.cjs` (marché noir), `node tests/shots.cjs` (balles), `node tests/trade.cjs` (armurerie, revente, colis), `node tests/table21.mjs` (blackjack partagé), `node tests/fight.cjs` (bagarre), `node tests/silence.mjs` (connexions mortes), `npm test` (à plusieurs), `node tests/build.mjs`.
+Tests : `node tests/ath.cjs` (écran : rien ne se chevauche sur cinq tailles, clavier, manette), `node tests/lieux.cjs` (solo, de la porte au tapis vert), `node tests/inside.cjs` et `node tests/fuel.cjs` (intérieurs, essence), `node tests/drive.cjs` (adhérence), `node tests/race.cjs` (courses), `node tests/four.cjs` (deuxième téléphone et four), `node tests/police.cjs` (police), `node tests/flics.cjs http://localhost:8790` (police commune, tir au volant), `node tests/talal.cjs` (Talal), `node tests/boulots.cjs` (Uber, missions, halls), `node tests/boutique.cjs` (boutiques, voitures), `node tests/ombre.cjs` (prêteur, atelier), `node tests/energie.cjs` (énergie), `node tests/vie.cjs` et `node tests/loyer.mjs` (loyers, boulots, visa), `node tests/roues.cjs` (location et vol), `node tests/drogue.cjs` (marché noir), `node tests/shots.cjs` (balles), `node tests/trade.cjs` (armurerie, revente, colis), `node tests/table21.mjs` (blackjack partagé), `node tests/fight.cjs` (bagarre), `node tests/silence.mjs` (connexions mortes), `npm test` (à plusieurs), `node tests/build.mjs`.
 
 ## Fichiers
 
@@ -72,6 +73,7 @@ Tests : `node tests/lieux.cjs` (solo, de la porte au tapis vert), `node tests/in
 | `public/roues.js`, `public/volant.js` | Location de véhicules, vol de voitures, casse. Une clé comme `lveloc3` ou `vx3c1` dit : loué ou volé, modèle, couleur |
 | `public/hostel.js`, `public/boulot.js` | L’intérieur des hostels, les trois mini-jeux de travail |
 | `public/persos.js`, `public/solo.js` | À qui est quoi, monde sans serveur |
+| `public/ath.js`, `public/ath.css` | L'écran de jeu : objectif, vie et énergie, bouton des armes, premiers conseils, prochaine étape, clavier, souris, manette, aide à la visée |
 | `public/fight.js` | Bagarre : coups, vie, passants qui fuient ou répondent, poches |
 | `public/table21.js`, `public/blackjack.js` | Table de blackjack partagée : règles côté serveur, vue depuis la chaise |
 | `public/rules.js`, `public/tables.js`, `public/roulette.js` | Règles des jeux, tables vues de la chaise |

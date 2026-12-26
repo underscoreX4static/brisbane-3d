@@ -79,7 +79,7 @@ export function start(city, online) {
   function shop(dt, T) {
     const d = doorOf(/^ezy ?mart/i); if (!d) return; const x = d.x + d.nz * 1.7, z = d.z - d.nx * 1.7; if (!keeper) { keeper = makeHero({ who: 'epicier', jacket: '#b3202a' }); scene.add(keeper); } keeper.at = { x, z }; const m = hypot(x - me.x, z - me.z), on = online.alone('epicier') && m < 160; keeper.visible = on; if (on) { const h = m < 7 ? atan2(me.x - x, me.z - z) : atan2(d.nx, d.nz); keeper.rotation.y += wrap(h - keeper.rotation.y) * min(1, dt * 4); keeper.position.set(x, city.height(x, z, 9), z); keeper.pose(dt, 0, 0, 0, T); } label(sign, on && m < 90, x, keeper.position.y + 2.05, z, online.nameOf('epicier'));
   }
-  F.near.push(() => keeper?.visible && !me.car && !me.ride && here(keeper.at) < 2.3 ? ['Parler à l’épicier', () => tip(LINES[said++ % LINES.length], 4500)] : null);
+  F.near.push(() => keeper?.visible && !me.car && !me.ride && here(keeper.at) < 2.3 ? ['Parler à l’épicier', () => tip(LINES[said++ % LINES.length], 4500), 'bavard'] : null);
 
   /* ---------- for the phone and the map ---------- */
   city.tel.w.crew = () => {
