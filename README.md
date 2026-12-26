@@ -47,7 +47,7 @@ Déplacer une porte ou en ajouter une : la liste `WISH` de `tools/lieux.cjs`, pu
 - **Rien de décisif côté page.** Les règles sont dans `public/rules.js`, exécutées par le serveur. Une seule bourse, en dollars du jeu (`public/money.js`).
 - **Une table se joue assis.** Un nouveau jeu est une fonction de `public/rules.js` et une vue ouverte par `city.tables.open`, la même partout en ville.
 
-Tests : `node tests/lieux.cjs` (solo, de la porte au tapis vert), `node tests/inside.cjs` et `node tests/fuel.cjs` (intérieurs, essence), `node tests/drive.cjs` (adhérence), `node tests/shots.cjs` (balles), `node tests/trade.cjs` (armurerie, revente, colis), `node tests/table21.mjs` (blackjack partagé), `node tests/fight.cjs` (bagarre), `node tests/silence.mjs` (connexions mortes), `npm test` (à plusieurs), `node tests/build.mjs`.
+Tests : `node tests/lieux.cjs` (solo, de la porte au tapis vert), `node tests/inside.cjs` et `node tests/fuel.cjs` (intérieurs, essence), `node tests/drive.cjs` (adhérence), `node tests/race.cjs` (courses), `node tests/shots.cjs` (balles), `node tests/trade.cjs` (armurerie, revente, colis), `node tests/table21.mjs` (blackjack partagé), `node tests/fight.cjs` (bagarre), `node tests/silence.mjs` (connexions mortes), `npm test` (à plusieurs), `node tests/build.mjs`.
 
 ## Fichiers
 
@@ -116,4 +116,4 @@ Même origine et mêmes axes que `city.json`. La hauteur du sol n'y est pas : ut
 
 Pour refaire le fichier : `sh pipeline/places_fetch.sh && python3 pipeline/places.py && python3 pipeline/ezymart.py`. Les bureaux, les artisans et les activités à domicile sont écartés.
 
-Armes, prix, objets trouvés et règles de vente : `public/trade.js` (partagé avec le serveur). Colis : `node tools/colis.cjs` après un changement de carte.
+Armes, prix, objets trouvés et règles de vente : `public/trade.js` (partagé avec le serveur). Courses : `public/epreuves.js` pour les prix, `node tools/courses.cjs` pour les tracés. Colis : `node tools/colis.cjs` après un changement de carte.

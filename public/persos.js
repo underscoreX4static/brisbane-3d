@@ -5,9 +5,9 @@ export const PERSOS = {
   serveur: { n: 'Gas', titre: 'Le joueur', sub: 'Serveur à The Star, membre des trois cercles de jeu, deux planques en ville', cars: [], planques: ['sky', 'mary'], look: { jacket: '#1c2026', jean: '#16191e', hair: '#15110f', peau: '#c98f6c', coupe: 3, barbe: 2, haut: 4, bas: 3, pieds: 2, shoe: '#17181a', carrure: .5 } },
   epicier: { n: 'Mo', titre: 'L’épicier', sub: 'Trois EzyMart à faire tourner, où il se sert gratis, et trois voitures à lui', cars: ['a45', 's4', 'x3'], planques: ['felix'], bientot: ['Entrepôt de West End', 'Deuxième planque'], look: { jacket: '#2f7d4f', jean: '#24344d', hair: '#15110f', peau: '#b97f58', coupe: 2, barbe: 3, haut: 2, bas: 1, pieds: 1, carrure: .7, poids: .45 } },
 };
-const LISTED = Object.values(PERSOS).flatMap(p => Array.isArray(p.cars) ? p.cars : []);
+const LISTED = Object.values(PERSOS).flatMap(p => Array.isArray(p.cars) ? p.cars : []).concat('or1');
 // does this character own this car? '*' is everything nobody else has
-export const owns = (who, car) => { const c = PERSOS[who]?.cars; return c === '*' ? !LISTED.includes(car) : !!c?.includes(car); };
+export const owns = (who, car, inv) => { const c = PERSOS[who]?.cars; return !!inv?.autos?.includes(car) || (c === '*' ? !LISTED.includes(car) : !!c?.includes(car)); };
 // d: { who, keys } of a player; place: one of world.json
 export const has = (d, place) => place.for === '*' || [].concat(place.for).includes(d.who) || d.keys.includes(place.id);
 // the till of a shop: what it gives and how long it takes to fill again

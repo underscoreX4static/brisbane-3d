@@ -8,6 +8,7 @@ import { PALETTE } from './look.js';
 import { PERSOS, has, owns } from './persos.js';
 import { soloSocket } from './solo.js';
 import { buildDoor } from './lieux.js';
+import { start as racing } from './race.js';
 import { start as business } from './affaires.js';
 const { hypot, sin, cos, atan2, min, max, abs, PI, round } = Math;
 const LATE = 160;
@@ -18,7 +19,7 @@ const keep = { all() { try { return JSON.parse(localStorage.getItem('brisbane.pe
 
 export async function start(city) {
   const ok = await fetch('/api/health').then(r => r.ok && r.json()).catch(() => null), solo = !ok?.online;
-  const world = await fetch('world.json').then(r => r.json()), Socket = solo ? soloSocket(world) : WebSocket, bag = keep.all(), { me, scene, cam, tip } = city, V = new THREE.Vector3();
+  const [world, courses] = await Promise.all(['world.json', 'courses.json'].map(u => fetch(u).then(r => r.json()))), Socket = solo ? soloSocket(world, courses) : WebSocket, bag = keep.all(), { me, scene, cam, tip } = city, V = new THREE.Vector3();
   document.head.append(el('link', { rel: 'stylesheet', href: 'online.css' }), el('link', { rel: 'stylesheet', href: 'hud.css' }));
 
   /* ---------- connection ---------- */
@@ -156,11 +157,11 @@ export async function start(city) {
   const visit = s => { if (city.room) return; teleport(s.p[0], s.y, s.p[1], s.door?.[2]); go(s); };
   city.arrived = (to, auto) => { const s = to.lieu && places.find(p => p.id === to.lieu); if (!s) return false; if (auto || me.car && (s.k === 'parking' || s.k === 'hertz')) setTimeout(() => go(s), 250); return true; };
   online.home = () => { const s = places.find(p => PERSOS[mine?.who]?.planques.includes(p.id)); if (s) teleport(s.p[0] + sin(s.door[2]) * 1.2, s.y, s.p[1] + cos(s.door[2]) * 1.2, s.door[2]); };
-  online.taken = taken; online.take = i => { tellNow(); say({ t: 'pick', id: i }); }; online.trade = city.trade = business(city, online, world, places);
+  online.taken = taken; online.take = i => { tellNow(); say({ t: 'pick', id: i }); }; online.trade = city.trade = business(city, online, world, places); setTimeout(() => { city.race = racing(city, online, courses); });
   const enter = () => visit(places.find(p => p.k === 'parking'));
 
   /* ---------- whose car is it ---------- */
-  const own = k => !!mine && owns(mine.who, k), holder = k => [...players.values()].find(p => owns(p.who, k)), the = k => F.name(k);
+  const own = k => !!mine && owns(mine.who, k, mine.inv), holder = k => [...players.values()].find(p => owns(p.who, k)), the = k => F.name(k);
   Object.assign(online, {
     owns: k => !mine || own(k) || mine.loan?.car === k, may: k => !mine || (own(k) ? !mine.lent[k] : mine.loan?.car === k), lentTo: k => own(k) && mine.lent[k]?.n || '', own, holder,
     refuse(k) { if (own(k)) return tip(`Ta ${the(k)} est prêtée à ${mine.lent[k].n}. Reprends-la dans le téléphone, à « Voitures ».`, 5000); if (mine.loan) return tip(`Rends d’abord la ${the(mine.loan.car)} de ${mine.loan.n}.`, 4000); const p = holder(k); p ? ask(p, k) : tip('Cette voiture n’est pas à toi. Demande à son propriétaire quand il est en ville, ou prends une trottinette.', 6000); },

@@ -3,6 +3,8 @@ import { DurableObject } from 'cloudflare:workers';
 import world from '../public/world.json';
 import { RICH, START, lost, play, pockets } from '../public/rules.js';
 import { around, deal, gain, inPocket, inParcel } from '../public/trade.js';
+import courses from '../public/courses.json';
+import { race } from '../public/epreuves.js';
 import { PERSOS, has, owns, till } from '../public/persos.js';
 import { Table21, tableAt } from '../public/table21.js';
 import { cleanLook } from '../public/look.js';
@@ -77,6 +79,7 @@ export class World extends DurableObject {
     // selling what you found, buying guns, rounds and cigarettes: trade.js knows the rules
     if (m.t === 'deal') { const r = deal(o.data.inv, m, around(world.places, o.p && [o.p[0], o.p[2]])); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'ko') { const n = now - (o.koed ?? 0) > 5000 ? lost(this.money(o)) : 0; o.koed = now; this.gain(o, -n); this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: true, n, m: this.money(o) }); }
+    if (m.t === 'course') { const r = race(o.data, m, now, courses.find(c => c.id === m.id)?.len); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'play') { const g = String(m.g), r = play(g, o.data.play?.[g] ?? null, m.a, this.money(o)); if (!r.why && (r.delta || m.a.do !== 'look')) { this.gain(o, r.delta); (o.data.play ??= {})[g] = r.state; this.save(o); } return this.send(ws, { t: 'cash', r: m.r, ok: !r.why, why: r.why, v: r.view, m: this.money(o) }); }
     if (m.t === 'caisse') { const at = o.p && [o.p[0], o.p[2]], r = till(o.data, at && world.places.find(p => p.k === 'ezymart' && dist(p.p, at) < 14), now); if (!r) return; if (r.n) this.gain(o, r.n); this.save(o); this.send(ws, r); return this.send(ws, this.mine(o)); }
     if (m.t === 'pick') return this.pick(o, String(m.id), now);
@@ -135,7 +138,7 @@ export class World extends DurableObject {
     if (now - o.at < 1000) return; o.at = now; this.together(o); if (now - (o.saved ?? 0) > 60e3) { o.saved = now; this.save(o); }
   }
   /* Each character has their own cars. Anyone else drives one only while its owner lends it; e-scooters are for everyone. */
-  may(o, k) { return !k || k === SCOOTER || k === TAXI || (owns(o.data.who, k) ? !o.data.lent?.[k] : o.data.loan?.car === k); }
+  may(o, k) { return !k || k === SCOOTER || k === TAXI || (owns(o.data.who, k, o.data.inv) ? !o.data.lent?.[k] : o.data.loan?.car === k); }
   person(id) { const o = this.live.get(id); if (o) return o; const d = this.load(id); return d && { id, ...d }; }
   /* Tables played together. The money on the cloth is remembered as data.stake until the round is over. */
   tableOf(id) { for (const t of this.tables.values()) if (t.seats.some(s => s?.id === id)) return t; return null; }
@@ -154,11 +157,11 @@ export class World extends DurableObject {
   gain(o, n) { o.data.inv.jetons = Math.max(0, Math.min(RICH, this.money(o) + n)); }
   tellMine(o) { if (o.ws) this.send(o.ws, this.mine(o)); }
   ask(o, m) {
-    const q = this.live.get(m.to), no = why => this.send(o.ws, { t: 'cant', why }); if (typeof m.car !== 'string' || !CAR.test(m.car) || m.car === SCOOTER || m.car === TAXI || owns(o.data.who, m.car)) return; if (!q || !owns(q.data.who, m.car)) return no('away'); if (o.data.loan) return no('one'); if (q.data.lent?.[m.car]) return no('lent');
+    const q = this.live.get(m.to), no = why => this.send(o.ws, { t: 'cant', why }); if (typeof m.car !== 'string' || !CAR.test(m.car) || m.car === SCOOTER || m.car === TAXI || owns(o.data.who, m.car, o.data.inv)) return; if (!q || !owns(q.data.who, m.car, q.data.inv)) return no('away'); if (o.data.loan) return no('one'); if (q.data.lent?.[m.car]) return no('lent');
     o.data.asked = { of: q.id, car: m.car }; this.save(o); this.send(q.ws, { t: 'ask', i: o.id, name: o.name, car: m.car });
   }
   lend(o, m) {
-    const q = this.live.get(m.to), a = q?.data.asked; if (!a || a.of !== o.id || a.car !== m.car || q.data.loan || !owns(o.data.who, m.car) || o.data.lent?.[a.car]) return;
+    const q = this.live.get(m.to), a = q?.data.asked; if (!a || a.of !== o.id || a.car !== m.car || q.data.loan || !owns(o.data.who, m.car, o.data.inv) || o.data.lent?.[a.car]) return;
     q.data.asked = null; q.data.loan = { of: o.id, n: o.name, car: a.car }; o.data.lent = { ...o.data.lent, [a.car]: { id: q.id, n: q.name } }; this.save(o); this.save(q); this.tellMine(o); this.tellMine(q); this.send(q.ws, { t: 'lent', by: o.name, car: a.car });
   }
   back(o, k) {                                                               // the owner takes it back, or the friend returns it

@@ -1,12 +1,13 @@
 // The same world without a server: speaks the protocol of server/index.js to online.js, and keeps the characters in this browser.
 import { RICH, START, lost, play, pockets } from './rules.js';
 import { around, deal, gain, inPocket, inParcel } from './trade.js';
+import { race } from './epreuves.js';
 import { PERSOS, till } from './persos.js';
 import { cleanLook } from './look.js';
 import { Table21, tableAt } from './table21.js';
 const KEY = 'brisbane.solo.2', RESPAWN = 10 * 60e3, rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; }, dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), text = (v, n) => String(v ?? '').replace(/[\p{C}<>]/gu, '').replace(/\s+/g, ' ').trim().slice(0, n);
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }; let memory = null;
-export function soloSocket(world) {
+export function soloSocket(world, courses = []) {
   return class {
     constructor() { this.readyState = 0; this.all = memory ??= { players: {}, taken: {}, ...read() }; setTimeout(() => { this.readyState = 1; this.onopen?.(); }, 0); }
     tell(m) { setTimeout(() => this.readyState === 1 && this.onmessage?.({ data: JSON.stringify(m) }), 0); }
@@ -21,6 +22,7 @@ export function soloSocket(world) {
       if (m.t === 'pay' || m.t === 'add') { const n = m.n, ok = Number.isInteger(n) && n > 0 && n <= 1e6 && (m.t === 'add' || n <= d.inv.jetons); if (ok) { d.inv.jetons = Math.min(RICH, d.inv.jetons + (m.t === 'add' ? n : -n)); this.save(); } return this.tell({ t: 'cash', r: m.r, ok, m: d.inv.jetons }); }
       if (m.t === 'rob' || m.t === 'ko') { const rob = m.t === 'rob', n = rob ? pockets() : lost(d.inv.jetons); d.inv.jetons = Math.max(0, Math.min(RICH, d.inv.jetons + (rob ? n : -n))); const g = rob ? inPocket() : null; gain(d.inv, g); this.save(); return this.tell({ t: 'cash', r: m.r, ok: true, n, g, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'deal') { const r = deal(d.inv, m, around(world.places, at)); if (r.ok) this.save(); return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }
+      if (m.t === 'course') { const r = race(d, m, now, courses.find(c => c.id === m.id)?.len); if (r.ok) this.save(); return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'play') { const g = String(m.g), r = play(g, d.play?.[g] ?? null, m.a, d.inv.jetons); if (!r.why) { d.inv.jetons = Math.max(0, Math.min(RICH, d.inv.jetons + r.delta)); (d.play ??= {})[g] = r.state; this.save(); } return this.tell({ t: 'cash', r: m.r, ok: !r.why, why: r.why, v: r.view, m: d.inv.jetons }); }
       if (m.t === 'tab') {
         if (m.do === 'sit') { const rule = tableAt(m.id, world.places, p => [].concat(p.for).includes(d.who) || d.keys.includes(p.id)); if (!rule) return this.tell({ t: 'tab', no: 'closed' }); this.table?.leave(this.k); const cash = () => { this.save(); this.tell({ t: 'cash', m: d.inv.jetons }); };
