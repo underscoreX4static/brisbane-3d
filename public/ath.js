@@ -49,9 +49,9 @@ export function start(city) {
   function step() {
     const v = V(); if (!v || !v.du || !set.etapes || !city.online?.me) return null; const debts = Object.keys(v.du).length, e = city.energy?.now ?? 100, who = city.online.who?.() ?? city.online.me.who, first = !store.get('etapes');
     if (debts) return { t: `Paie tes factures (${debts})`, go: page('vie') }; if (e < 15) return { t: 'Mange un peu, ou va dormir', go: page('vie') }; if (!first) return null;
-    if (!v.sim) return { t: 'Achète une carte SIM', go: () => city.lignes?.lead() }; if (!v.compte) return { t: 'Ouvre un compte en banque', go: page('papiers') }; if (v.tfn === null) return { t: 'Demande ton TFN', go: page('papiers') };
+    if (!v.sim) return { t: 'Achète une carte SIM', go: () => city.lignes?.lead() }; if (!v.compte) return { t: 'Ouvre un compte en banque', go: page('papiers') }; if (city.pistes && !city.pistes.open('papiers')) return { t: 'Va voir Théo, au Tequila', go: city.pistes.home }; if (v.tfn === null) return { t: 'Demande ton TFN', go: page('papiers') };
     if (!bed(v) && !homes(v, who).length) return { t: 'Trouve un lit pour la nuit', go: page('vie') }; if (!Object.keys(v.papiers ?? {}).length) return { t: 'Passe un papier pour travailler', go: page('papiers') };
-    if (!store.get('paie')) return { t: 'Fais ton premier boulot', go: page('boulots') }; store.set('etapes', 1); tip('Tu sais te débrouiller. La ville est à toi.', 6000); return null;
+    if (city.pistes && city.pistes.left().length > 8) return { t: 'Parle à Bruno, au Tequila', go: city.pistes.home }; if (!store.get('paie')) return { t: 'Fais ton premier boulot', go: page('boulots') }; store.set('etapes', 1); tip('Tu sais te débrouiller. La ville est à toi.', 6000); return null;
   }
   let act = null, stepAt = 0, now_ = null; goal.onclick = () => { snd.play('tap'); if (act) return act(); unfold(!C.contains('ouvert')); };
   function objective() {

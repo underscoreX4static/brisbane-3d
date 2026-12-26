@@ -31,6 +31,7 @@ export function start(city, online, courses) {
 
   /* ---------- choosing ---------- */
   function menu() {
+    if (city.pistes && !city.pistes.open('courses')) return tip('Il faut connaître quelqu’un du milieu. On en croise la nuit, à Fortitude Valley.', 5000);
     const v = inv(), w = won(v); panel('Courses', w.length === ids.length ? 'Tu as tout gagné. Reste à battre tes temps.' : `${w.length} victoire${w.length > 1 ? 's' : ''} sur ${ids.length}. Gagne les cinq pour recevoir la Série 4 en or.`, ids.map((k, i) => { const r = RACES[k], c = v.courses?.[k], open = !i || v.courses?.[ids[i - 1]]?.w || c; return { n: r.n, s: !open ? `Gagne d’abord « ${RACES[ids[i - 1]].n} »` : `${(course(k).len / 1000).toFixed(1).replace('.', ',')} km. ${r.sub}.${r.fee ? ` Inscription ${usd(r.fee)}.` : ' Gratuit.'}${c?.t ? ` Ton record : ${clock(c.t)}` : ''}`, tag: open ? usd(prizeOf(v, k, 1)) : 'Fermée', pic: c?.w ? '#c99a2e' : open ? '#e8432e' : '#8b9095', ic: c?.w ? '★' : String(i + 1), act: () => { if (!open) { tip('Pas encore débloquée', 2000); return false; } setTimeout(() => me.car && online.may(me.car) ? launch(k, me.car) : cars(k)); return true; } }; }));
   }
   const spec = k => garage[k]?.S ?? F.all[k] ?? {};
@@ -59,7 +60,7 @@ export function start(city, online, courses) {
   let calm = 0; const taken = (x, z) => { for (const k in garage) { const c = garage[k]; if (c.visible && hypot(c.position.x - x, c.position.z - z) < 5) return true; } return false; };
   function update(dt) {
     if (!R && (calm += dt) > 1) { calm = 0; city.street.back(me.x, me.z, taken); }
-    for (const s of starts) s.o.visible = !R && hypot(s.x - me.x, s.z - me.z) < 170; if (puff.visible) { puff.scale.multiplyScalar(1 + dt * 2.6); puff.material.opacity -= dt * 3; if (puff.material.opacity <= 0) puff.visible = false; } if (!R?.C) return; const { C, I } = R; if (me.car !== R.k) return stop('Tu as quitté la course');
+    for (const s of starts) s.o.visible = !R && city.pistes?.open('courses') !== false && hypot(s.x - me.x, s.z - me.z) < 170; if (puff.visible) { puff.scale.multiplyScalar(1 + dt * 2.6); puff.material.opacity -= dt * 3; if (puff.material.opacity <= 0) puff.visible = false; } if (!R?.C) return; const { C, I } = R; if (me.car !== R.k) return stop('Tu as quitté la course');
     R.t += dt; if (R.t < 0) { const [x, z, h] = R.hold, n = ceil(-R.t); Object.assign(drive, { x, z, h, v: 0, vx: 0, vz: 0, w: 0 }); if (n < R.beep && n <= 3) { R.beep = n; shout(n); beep(520, .16, .25, 'square'); } } else if (R.beep) { R.beep = 0; shout('GO !', 'win'); beep(1040, .5, .3, 'square'); }
     // where I am along the course: looked for near where I was
     { let b = R.i, m = 1e9; for (let i = max(0, R.i - 8); i < min(C.n, R.i + 26); i++) { const d = hypot(C.P[i][0] - drive.x, C.P[i][1] - drive.z); if (d < m) { m = d; b = i; } } R.i = b; R.s = C.s[b]; R.off = m; }
@@ -81,6 +82,6 @@ export function start(city, online, courses) {
   }
   city.hooks.push(dt => update(min(dt, .05)));
   function rescue() { const p = R.next ? R.C.rings[R.next - 1] : R.C.at(1.5); drive.enter(garage[R.k], p.x, p.z, p.h, city.height(p.x, p.z, p.y + 1)); R.lost = 0; R.i = p.i; city.chase.yaw = p.h + PI; }
-  F.near.unshift(() => { if (R) return R.lost > 2.2 ? ['Revenir au dernier anneau', rescue] : R.C ? ['', null] : null; if (city.room) return null; const s = starts.find(s => hypot(s.x - me.x, s.z - me.z) < (me.car ? 9 : 5)); return s && [`Course : ${RACES[s.id].n}`, menu]; });
+  F.near.unshift(() => { if (R) return R.lost > 2.2 ? ['Revenir au dernier anneau', rescue] : R.C ? ['', null] : null; if (city.room) return null; if (city.pistes && !city.pistes.open('courses')) return null; const s = starts.find(s => hypot(s.x - me.x, s.z - me.z) < (me.car ? 9 : 5)); return s && [`Course : ${RACES[s.id].n}`, menu]; });
   return { menu, launch, stop, course, starts, rescue, get now() { return R; }, get last() { return last; }, get path() { return R?.C?.P ?? null; }, go: () => { const s = starts.slice().sort((a, b) => hypot(a.x - me.x, a.z - me.z) - hypot(b.x - me.x, b.z - me.z))[0]; city.go({ x: s.x, z: s.z, n: RACES[s.id].n }); } };
 }

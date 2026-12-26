@@ -3,6 +3,7 @@
 import { DOSES, GOODS, bill, dopey, doses, spend, hasMoney } from './trade.js';
 import { PERSOS, owns } from './persos.js';
 import { KEYS, RANG, bill as lineBill, phones, tels, works } from './telephone.js';
+import { piste } from './pistes.js';
 export const DAY = 24 * 60e3, WEEK = 7 * DAY, GRACE = 3 * DAY, YEAR = 365 * DAY, FARM = 88, SHIFTDAYS = 2, VISA = 650;
 // energy, out of 100. A job uses 25 for each point of tire. Food and drinks give back MEAL at most in one day of play, or until one sleeps: only a bed gives it all
 export const FULL = 100, MEAL = 60, EFFORT = 25;
@@ -24,7 +25,7 @@ export const NEED = { plonge: 'rsa', chantier: 'white', livraison: 'abn', uber: 
 const luck = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 2 ** 32; };
 
 export function begin(inv) {      // called when a character comes to town; people who were here before have their papers already
-  if (inv.vie) return false; const old = (inv.banque ?? 0) !== 0 || inv.jetons !== 1000 || !!inv.sac || !!inv.armes; inv.vie = { t: 0, due: WEEK, fin: YEAR, an: 1, jours: 0, sim: old ? 1 : 0, compte: old ? 1 : 0, tfn: old ? 0 : null, du: {}, loue: [], rendu: [], coffre: {}, depot: [], ordre: [], lit: null, en: FULL, job: null }; return true;
+  if (inv.vie) return false; const old = (inv.banque ?? 0) !== 0 || inv.jetons !== 1000 || !!inv.sac || !!inv.armes; inv.vie = { t: 0, due: WEEK, fin: YEAR, an: 1, jours: 0, sim: old ? 1 : 0, compte: old ? 1 : 0, tfn: old ? 0 : null, du: {}, loue: [], rendu: [], coffre: {}, depot: [], ordre: [], lit: null, en: FULL, job: null, ...(old ? {} : { pistes: {} }) }; return true;
 }
 export const expired = v => v.t >= v.fin, legal = v => !!v.compte && v.tfn !== null && v.tfn <= v.t && !expired(v), ready = (v, job) => legal(v) && (!NEED[job] || holds(v, NEED[job])), late = (v, k) => v.du[k] && v.du[k].t + GRACE < v.t;
 export const homes = (v, who) => [...(PERSOS[who]?.planques ?? []).filter(k => !v.rendu.includes(k)), ...v.loue.filter(k => !PERSOS[who]?.planques.includes(k))];
@@ -51,6 +52,7 @@ export function live(inv, who, m, near, places, at, now) {
   if (m.do === 'tick') { const was = energy(v), u = +m.u; if (u > 0) tire(v, Math.min(FULL, u)); return { ok: true, keep: Math.floor(was / 5) !== Math.floor(energy(v) / 5) }; }
   if (m.do === 'manger') { const n = Math.max(0, Math.min(+m.e || 0, 50, meal(v), FULL - energy(v))), d = Math.floor(v.t / DAY); v.mange = { d, n: MEAL - meal(v) + n }; v.en = energy(v) + n; delete v.fat; return { ok: true, n, reste: meal(v) }; }
   if (KEYS.has(m.do)) return phones(inv, m, near, at);      // phones, SIM cards, contacts: telephone.js
+  if (m.do === 'piste') return piste(inv, String(m.k), near, at);      // who told you about it: pistes.js
   if (m.do === 'compte') { if (v.compte) return no('have'); if (!by('banque') && !phone(v)) return no('far'); v.compte = 1; return { ok: true }; }
   if (m.do === 'tfn') { if (v.tfn !== null) return no('have'); if (!phone(v)) return no('phone'); v.tfn = v.t + DAY / 4; return { ok: true }; }
   if (m.do === 'papier') { const k = String(m.k), P = Object.hasOwn(PAPERS, k) && PAPERS[k]; if (!P) return no('none'); if (v.papiers?.[k] !== undefined) return no('have'); if (!phone(v)) return no('phone'); if (k === 'abn' && (v.tfn === null || v.tfn > v.t)) return no('tfn'); if (P.ask) { const good = P.ask.filter((q, i) => m.a?.[i] === q.r).length; if (!spend(inv, P.p)) return no('money'); if (good < 3) return { ok: true, rate: true, good }; } (v.papiers ??= {})[k] = v.t + P.wait; return { ok: true, n: P.p }; }

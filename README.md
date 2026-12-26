@@ -86,7 +86,8 @@ Tests : `node tests/pace.mjs` (qualité automatique), `node tests/loin.cjs` (obj
 | `public/four.js`, `public/reseau.js` | Deuxième téléphone, clients réguliers, four avec vendeurs et guetteurs. Règles et écrans |
 | `public/drogue.js`, `public/marche.js` | Marché noir : grossiste qui change de coin, revente aux passants, amendes. Règles et écrans |
 | `public/roues.js`, `public/volant.js` | Location de véhicules, vol de voitures, casse. Une clé comme `lveloc3` ou `vx3c1` dit : loué ou volé, modèle, couleur |
-| `public/hostel.js`, `public/boulot.js` | L’intérieur des hostels, les trois mini-jeux de travail |
+| `public/hostel.js`, `public/boulot.js`, `public/chantier.js` | L’intérieur des hostels, les mini-jeux de travail. Le chantier en a quatre, tirés au sort sans répétition : le mur, la charpente, la dalle, la poutre |
+| `public/pistes.js`, `public/contacts.js` | Comment on trouve du travail : rien dans le téléphone au début, puis des personnages (Théo et Bruno au Tequila, Sami, Nadia, Enzo, Zack, Lenny) et des affiches ouvrent chaque boulot. Règles (partagées avec le serveur), personnages et affiches. Test : `node tests/pistes.cjs` |
 | `public/persos.js`, `public/solo.js` | À qui est quoi, monde sans serveur |
 | `public/ath.js`, `public/ath.css` | L'écran de jeu : objectif, vie et énergie, bouton des armes, premiers conseils, prochaine étape, clavier, souris, manette, aide à la visée |
 | `public/fight.js` | Bagarre : coups, vie, passants qui fuient ou répondent, poches |

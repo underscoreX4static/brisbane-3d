@@ -10,6 +10,7 @@ import { creator } from './invite.js';
 import { soloSocket } from './solo.js';
 import { buildDoor } from './lieux.js';
 import { start as working } from './boulots.js';
+import { start as meeting } from './contacts.js';
 import { start as hallways } from './halls.js';
 import { start as schemes } from './combines.js';
 import { start as feeling } from './energie.js';
@@ -178,14 +179,14 @@ export async function start(city) {
     if (going || city.room) return; going = true; inside = s.k; insideId = s.id; try {
       if (city.route.path) document.getElementById('stop').click();
       if (s.k === 'parking' || s.k === 'hertz') { tellNow(); return await F.enter(s.id); } if (me.car) city.leaveCar(true); if (!rooms[s.id]) { tip('Une seconde', 900); const { makeCercle } = s.k === 'cercle' ? await import('./cercle.js') : {}, { makePlanque } = s.k === 'planque' ? await import('./planque.js') : {}, { makeHostel } = s.k === 'hostel' ? await import('./hostel.js') : {}; const { makeLina } = s.k === 'rooftop' ? await import('./lina.js') : {}, { makeClub } = s.k === 'club' ? await import('./prohibition.js') : s.k === 'met' ? { makeClub: (await import('./met.js')).makeMet } : {}; const B = s.k === 'mode' || s.k === 'auto' ? await import('./boutique.js') : null; await new Promise(r => setTimeout(r, 30)); rooms[s.id] = (B ? s.k === 'mode' ? B.makeBoutique : B.makeShowroom : makeClub ?? makeLina ?? makeCercle ?? makePlanque ?? makeHostel)(city, s, online); }
-      const a = s.door[2]; me.x = s.p[0] + sin(a) * .3; me.z = s.p[1] + cos(a) * .3; me.y = me.ty = city.height(me.x, me.z, s.y); me.vx = me.vz = 0; tellNow(); city.filons?.dress(rooms[s.id], s.id); rooms[s.id].enter(); me.face = me.yaw; rooms[s.id].walker.kept = { yaw: a + PI, pitch: -.08, face: a + PI };
+      const a = s.door[2]; me.x = s.p[0] + sin(a) * .3; me.z = s.p[1] + cos(a) * .3; me.y = me.ty = city.height(me.x, me.z, s.y); me.vx = me.vz = 0; tellNow(); city.filons?.dress(rooms[s.id], s.id); city.pistes?.dress(rooms[s.id], s.id); rooms[s.id].enter(); me.face = me.yaw; rooms[s.id].walker.kept = { yaw: a + PI, pitch: -.08, face: a + PI };
     } catch (e) { console.error(e); tip('La porte coince. Réessaie.'); } finally { going = false; }
   }
   // from anywhere: straight to the door and in
   const visit = s => { if (city.room) return; teleport(s.p[0], s.y, s.p[1], s.door?.[2]); go(s); };
   city.arrived = (to, auto) => { const s = to.lieu && places.find(p => p.id === to.lieu); if (!s) return false; if (auto || me.car && (s.k === 'parking' || s.k === 'hertz')) setTimeout(() => go(s), 250); return true; };
   online.home = () => { const s = places.find(p => PERSOS[mine?.who]?.planques.includes(p.id)); if (s) teleport(s.p[0] + sin(s.door[2]) * 1.2, s.y, s.p[1] + cos(s.door[2]) * 1.2, s.door[2]); };
-  online.taken = taken; online.take = i => { tellNow(); say({ t: 'pick', id: i }); }; online.trade = city.trade = business(city, online, world, places); living(city, online, world); lines(city, online, world); market(city, online); network(city, online, world); wheeling(city, online); online.told = () => tellCars(); online.fresh = () => { sortCars(); changed(); }; for (const q of (online.later ?? []).splice(0)) online.trade.drop(q); setTimeout(() => { city.race = racing(city, online, courses); city.jobs = working(city, online, world); schemes(city, online); feeling(city, online); leads(city, online, world); hallways(city, online, world.halls); });
+  online.taken = taken; online.ici = tellNow; online.take = i => { tellNow(); say({ t: 'pick', id: i }); }; online.trade = city.trade = business(city, online, world, places); living(city, online, world); lines(city, online, world); market(city, online); network(city, online, world); wheeling(city, online); online.told = () => tellCars(); online.fresh = () => { sortCars(); changed(); }; for (const q of (online.later ?? []).splice(0)) online.trade.drop(q); setTimeout(() => { city.race = racing(city, online, courses); city.jobs = working(city, online, world); schemes(city, online); feeling(city, online); meeting(city, online); leads(city, online, world); hallways(city, online, world.halls); });
   // carried away: to the hospital or the police station that is closest
   online.carry = k => { const s = places.filter(p => p.k === k).sort((a, b) => hypot(a.x - me.x, a.z - me.z) - hypot(b.x - me.x, b.z - me.z))[0]; if (s) teleport(s.p[0] + sin(s.door[2]) * 1.2, s.y, s.p[1] + cos(s.door[2]) * 1.2, s.door[2]); return s?.n; };
   const enter = () => visit(places.find(p => p.k === 'parking'));
