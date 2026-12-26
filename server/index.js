@@ -17,7 +17,7 @@ const MAX_ONLINE = 24, MAX_PLAYERS = 500, MAX_HIDEOUTS = 3, NEAR = 6, PICK = 6, 
 /* The three characters (persos.js). Everybody keeps a life of their own with each of them, but in the city there is only one of each at a time.
    The Worker's CAST secret may hold the names to show, {"chauffeur":"…"}; they are only sent when an INVITE code protects the city. */
 const CAST = Object.keys(PERSOS), roleOf = who => who === 'chauffeur' ? 'pilote' : 'joueur';
-const TOPICS = new Set(['ball', 'shot', 'hit', 'act', 'stow', 'cars']), CAR = /^[a-z0-9]{1,12}$/, SCOOTER = 'lime', TAXI = 'uber';
+const TOPICS = new Set(['ball', 'shot', 'hit', 'act', 'stow', 'cars', 'flics']), CAR = /^[a-z0-9]{1,12}$/, SCOOTER = 'lime', TAXI = 'uber';
 /* A phone that falls asleep can leave a dead connection behind: every client pings every 25 s, and one that has been silent this long is gone. */
 const SILENT = 150e3;
 // four parcels in each entrance hall: h…-0 to h…-3
