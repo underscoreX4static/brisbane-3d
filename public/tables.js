@@ -53,7 +53,7 @@ function seat(city, o, game) {
     wait: s => new Promise(done => moves.push({ t: 0, d: s, done })), mark(text, at, cls = '') { const e = el('span', { className: cls }, text); marks.append(e); e.at = at; return e; },
     say(text, cls = '') { big.textContent = text; big.className = 'big ' + cls; big.hidden = !text; }, close() { if (S.closed) return; S.closed = true; for (const m of moves.splice(0)) m.done?.(); city.money.free(); ui.remove(); city.room = before ?? null; document.body.classList.toggle('inroom', had); document.body.classList.remove('attable'); removeEventListener('keydown', key, true); gone(); } };
   S.done = new Promise(r => gone = r); const key = e => { if (e.code === 'Escape') { if (!quit.disabled) S.close(); } else if (e.code === 'Enter' || e.code === 'Space') { if (document.activeElement?.closest?.('#table')) { e.stopPropagation(); return; } bar.querySelector('.hot:not(:disabled)')?.click(); e.preventDefault(); } e.stopPropagation(); }; addEventListener('keydown', key, true); quit.onclick = () => S.close(); S.quit = quit;
-  const v = new V3(); S.room = { scene, cam, game: S, update(dt) {
+  const v = new V3(); S.room = { scene, cam, game: S, under: before?.under ?? before, update(dt) {
     t += dt; S.t = t; for (const m of [...moves]) { m.t += dt; const k = min(1, m.t / m.d); if (m.m) { const e = ease(k); m.m.position.lerpVectors(m.a, m.b, e); m.m.position.y += sin(k * PI) * m.up; m.m.rotation.set(m.r.x + (m.q.x - m.r.x) * e, m.r.y + (m.q.y - m.r.y) * e, m.r.z + (m.q.z - m.r.z) * e); } if (k >= 1) { moves.splice(moves.indexOf(m), 1); m.land?.(); m.done(); } }
     cam.aspect = innerWidth / innerHeight; S.look?.(cam.aspect < 1, t); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); for (const f of S.ticks) f(dt, t); for (const e of marks.children) if (e.at) { v.copy(e.at).project(cam); let x = (v.x + 1) / 2 * innerWidth; if (e.className === 'plate') { const w = e.offsetWidth / 2 + 6; x = max(w, min(innerWidth - w, x)); } e.style.transform = `translate(${x.toFixed(1)}px,${((1 - v.y) / 2 * innerHeight).toFixed(1)}px) translate(-50%,-50%)`; } city.renderer.shadowMap.needsUpdate = true;
     city.snd.frame(dt, { rpm: 900, red: 7000, gas: 0, on: false, v: 0, skid: 0, city: .10, near: 0, pan: 0, water: 0, night: false, green: 0, cross: 0 });
@@ -85,44 +85,7 @@ function cardTable(S, place, print) {
   S.ticks.push((dt, t) => { dealer.pose(dt, 0, 0, 0, t); const reach = S.reach = max(0, S.reach - dt * 1.6); for (const q of [-1, 1]) { const J = dealer.J[q]; J.sh.rotation.set(-.62 - (q > 0 ? .5 * reach : 0), 0, q * .14); J.el.rotation.set(-.95 + (q > 0 ? .5 * reach : 0), 0, 0); } });
 }
 
-/* ---------- blackjack ---------- */
-async function blackjack(city, o) {
-  const S = seat(city, o, 'Blackjack'), { scene, cam } = S, snd = S.snd = sounds(city.snd), money = city.money;
-  cardTable(S, o.place ?? 'star', (x, X, Y, k, arc) => {
-    arc('LE BLACKJACK PAIE 3 POUR 2', .40, 40, '#f1d28a', 5); arc('Le croupier reste à 17', .448, 22, '#f7ecd6cc', 2); x.strokeStyle = '#f1d28a'; x.lineWidth = 4; for (const r of [.36, .48]) { x.beginPath(); x.arc(X(0), Y(Z), r * k, PI * .2, PI * .8); x.stroke(); }
-    for (const a of [-.95, -.5, 0, .5, .95]) { x.beginPath(); x.arc(X(sin(a) * .905), Y(Z + cos(a) * .905), .052 * k, 0, 7); x.lineWidth = a ? 3 : 6; x.stroke(); }
-  });
-  S.look = (tall, t) => { cam.fov = tall ? 68 : 50; cam.position.set(sin(t * .3) * .012, tall ? .74 : .60, tall ? .66 : .60); cam.lookAt(0, tall ? .02 : -.05, tall ? -.16 : -.2); };
-
-  const SHOE = new V3(.55, .035, -.25), GONE = new V3(-.62, .03, -.36), BANK = new V3(0, .03, -.45); let hands = [], bank = [], stacks = [], hole = null, busy = false;
-  const handAt = (i, n, j) => new V3((n > 1 ? (i ? .22 : -.24) : -.03) + j * .046, .002 + j * .0016, .10 - j * .014), bankAt = j => new V3(-.07 + j * .135, .002 + j * .0012, -.25), pileAt = (i, n) => new V3((n > 1 ? (i ? .22 : -.24) : -.03) + .17, 0, .13);
-  const throwCard = (c, to, hidden) => { const m = card(c); m.position.copy(SHOE); m.rotation.set(0, -.5, PI); scene.add(m); S.reach = 1; snd.card(); const p = S.go(m, to, .42, { y: (random() - .5) * .07, z: hidden ? PI : 0 }); m.arrive = p; return m; };
-  const sums = v => { for (const e of [...S.marks.querySelectorAll('.sum')]) e.remove(); v.hands.forEach((h, i) => { if (h.c.length) S.mark(`${h.soft && h.n < 21 && !h.res ? `${h.n - 10} ou ` : ''}${h.n}`, handAt(i, v.hands.length, -2.2).add(new V3(0, .01, .0)), 'sum' + (!v.over && i === v.at ? ' on' : '')); }); if (bank.length) S.mark(String(v.dn), bankAt(-.85).add(new V3(0, .01, 0)), 'sum'); };
-  const clear = async () => { const all = [...hands.flat(), ...bank]; hands = []; bank = []; hole = null; for (const e of [...S.marks.children]) e.remove(); S.say(''); for (const s of stacks) s.removeFromParent(); stacks = []; await Promise.all(all.map((m, i) => S.go(m, GONE, .35, { z: PI, up: .05 }).then(() => m.removeFromParent()))); };
-  const stake = (i, n, bet, from) => { const s = stackOf(bet); s.position.copy(from ?? new V3(.1, .02, .72)); scene.add(s); snd.chip(); S.go(s, pileAt(i, n), .35, { up: .05 }); return s; };
-  // bring the table to what the rules say, one card at a time
-  async function show(v, quick) {
-    const n = v.hands.length; if (hands.length === 1 && n === 2) { const m = hands[0].pop(); hands.push([m]); await Promise.all([S.go(hands[0][0], handAt(0, 2, 0), .3), S.go(m, handAt(1, 2, 0), .3), S.go(stacks[0], pileAt(0, 2), .3)]); stacks[1] = stake(1, 2, v.hands[1].bet); }
-    if (!hands.length) { hands = v.hands.map(() => []); if (!stacks.length) stacks = v.hands.map((h, i) => stake(i, n, h.bet)); }
-    const first = !bank.length, part = () => ({ ...v, over: false, dn: 0, hands: v.hands.map((h, i) => ({ ...h, res: null, c: hands[i], n: h.c.length === hands[i].length ? h.n : 0 })) });
-    if (first) { for (const j of [0, 1]) { for (let i = 0; i < n; i++) { hands[i].push(throwCard(v.hands[i].c[j], handAt(i, n, j))); await S.wait(quick ? .05 : .26); } const c = v.d[j], down = j === 1; bank.push(throwCard(down ? -1 : c, bankAt(j), down)); if (down) hole = bank[1]; await S.wait(quick ? .05 : .26); } await S.wait(.25); }
-    for (let i = 0; i < n; i++) while (hands[i].length < v.hands[i].c.length) { const j = hands[i].length, h = v.hands[i]; if (h.bet > 0 && stacks[i].bet && stacks[i].bet !== h.bet) { scene.remove(stacks[i]); stacks[i] = stackOf(h.bet); stacks[i].position.copy(pileAt(i, n)); scene.add(stacks[i]); snd.chip(); } const m = throwCard(h.c[j], handAt(i, n, j)); hands[i].push(m); await m.arrive; }
-    v.hands.forEach((h, i) => stacks[i].bet = h.bet);
-    if (!v.over) return sums(v);
-    sums({ ...v, over: false, at: -1, dn: total1(v.d[0]) }); if (hole && v.d.length > 1) { hole.know(v.d[1]); await S.wait(.25); snd.card(); await S.go(hole, bankAt(1), .45, { z: 0, up: .12 }); hole = null; } while (bank.length < v.d.length) { await S.wait(.22); const m = throwCard(v.d[bank.length], bankAt(bank.length)); bank.push(m); await m.arrive; } sums({ ...v, at: -1 }); await S.wait(.3);
-    const back = v.hands.reduce((a, h) => a + h.pay, 0), put = v.hands.reduce((a, h) => a + h.bet, 0); v.hands.forEach((h, i) => { if (n > 1) S.mark({ win: 'Gagné', blackjack: 'Blackjack', push: 'Égalité', lose: 'Perdu', bust: 'Sauté' }[h.res], pileAt(i, n).add(new V3(0, .06, 0)), 'res'); if (h.pay > h.bet) { const w = stackOf(h.pay - h.bet); w.position.copy(BANK); scene.add(w); snd.chip(); S.go(w, pileAt(i, n).add(new V3(.075, 0, .0)), .45); stacks.push(w); } else if (!h.pay) S.go(stacks[i], BANK, .45); });
-    const only = v.hands[0].res; S.say(back > put ? `${n === 1 && only === 'blackjack' ? 'Blackjack ! ' : ''}+${money.text(back - put)}` : back === put ? 'Égalité, tu gardes ta mise' : n === 1 && only === 'bust' ? `${v.hands[0].n}, tu sautes` : back ? `−${money.text(put - back)}` : `Le croupier gagne${v.dn <= 21 && only !== 'bust' ? ` avec ${v.dn}` : ''}`, back > put ? 'won' : ''); if (back > put) snd.win(); money.free(); await S.wait(.5);
-  }
-  const total1 = c => c % 13 === 0 ? 11 : min(10, c % 13 + 1);
-  async function act(a, taken = 0) {
-    if (busy || S.closed) return; busy = true; for (const b of S.bar.querySelectorAll('button')) b.disabled = true; S.quit.disabled = true; const at = money.balance; if (a.do === 'deal') { S.say(''); if (hands.length) await clear(); } money.hold(at - taken); const r = await money.play('blackjack', a);
-    if (S.closed) return; if (!r.ok) { money.free(); S.say(WHY[r.why] ?? 'Ça n’a pas marché, réessaie.'); } else { view = r.v; await show(r.v); } busy = false; if (S.closed) return; S.quit.disabled = false; buttons();
-  }
-  let view = { over: true, can: ['deal'] }; const NAMES_ = { hit: 'Carte', stand: 'Rester', double: 'Doubler', split: 'Séparer' };
-  function buttons() { if (view.over) return betBar(S, 'Distribuer', bet => act({ do: 'deal', bet }, bet), o.min ?? 5); const h = view.hands[view.at]; S.bar.replaceChildren(...view.can.map(k => el('button', { className: k === 'hit' ? 'hot' : '', onclick: () => act({ do: k }, k === 'double' || k === 'split' ? h.bet : 0) }, NAMES_[k]))); }
-  const r = await money.play('blackjack', { do: 'look' }); if (r.ok && !r.v.over) { view = r.v; busy = true; S.quit.disabled = true; show(r.v, true).then(() => { busy = false; S.quit.disabled = false; if (!S.closed) buttons(); }); } else buttons(); S.act = act; Object.defineProperty(S, 'view', { get: () => view }); Object.defineProperty(S, 'busy', { get: () => busy });
-  return S.done;
-}
+const total1 = c => c % 13 === 0 ? 11 : min(10, c % 13 + 1);
 
 /* ---------- slot machine ---------- */
 const art = {                                      // each drawn in a 200 x 200 square
@@ -183,6 +146,6 @@ async function baccarat(city, o) {
   buttons(); Object.defineProperty(S, 'view', { get: () => view }); Object.defineProperty(S, 'busy', { get: () => busy }); return S.done;
 }
 
-export { V3, WHY, around, betBar, card, chip, el, paint, seat, sounds, stackOf, std };
-const OPEN = { roulette: async (...a) => (await import('./roulette.js')).roulette(...a), blackjack, slots, baccarat, poker: async (...a) => (await import('./poker.js')).poker(...a), dogs: async (...a) => (await import('./dogs.js')).dogs(...a), keno: async (...a) => (await import('./keno.js')).keno(...a) }, HIDDEN = ['baccarat', 'poker'];
+export { cardTable, V3, total1, WHY, around, betBar, card, chip, el, paint, seat, sounds, stackOf, std };
+const OPEN = { roulette: async (...a) => (await import('./roulette.js')).roulette(...a), blackjack: async (...a) => (await import('./blackjack.js')).blackjack(...a), slots, baccarat, poker: async (...a) => (await import('./poker.js')).poker(...a), dogs: async (...a) => (await import('./dogs.js')).dogs(...a), keno: async (...a) => (await import('./keno.js')).keno(...a) }, HIDDEN = ['baccarat', 'poker'];
 export const open = (city, g, o = {}) => OPEN[g] ? OPEN[g](city, { place: HIDDEN.includes(g) ? 'ezy' : 'star', ...o }) : Promise.resolve();

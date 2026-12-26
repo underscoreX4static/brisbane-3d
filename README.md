@@ -47,7 +47,7 @@ Déplacer une porte ou en ajouter une : la liste `WISH` de `tools/lieux.cjs`, pu
 - **Rien de décisif côté page.** Les règles sont dans `public/rules.js`, exécutées par le serveur. Une seule bourse, en dollars du jeu (`public/money.js`).
 - **Une table se joue assis.** Un nouveau jeu est une fonction de `public/rules.js` et une vue ouverte par `city.tables.open`, la même partout en ville.
 
-Tests : `node tests/lieux.cjs` (solo, de la porte au tapis vert), `node tests/inside.cjs` et `node tests/fuel.cjs` (intérieurs, essence), `node tests/drive.cjs` (adhérence), `npm test` (à plusieurs), `node tests/build.mjs`.
+Tests : `node tests/lieux.cjs` (solo, de la porte au tapis vert), `node tests/inside.cjs` et `node tests/fuel.cjs` (intérieurs, essence), `node tests/drive.cjs` (adhérence), `node tests/table21.mjs` (blackjack partagé), `node tests/silence.mjs` (connexions mortes), `npm test` (à plusieurs), `node tests/build.mjs`.
 
 ## Fichiers
 
@@ -63,6 +63,7 @@ Tests : `node tests/lieux.cjs` (solo, de la porte au tapis vert), `node tests/in
 | `public/interieur.js`, `public/cercle.js`, `public/planque.js` | Marcher à l'intérieur, cercles de jeu, planques et miroir |
 | `public/lieux.js`, `tools/lieux.cjs` | Les portes en ville |
 | `public/persos.js`, `public/solo.js` | À qui est quoi, monde sans serveur |
+| `public/table21.js`, `public/blackjack.js` | Table de blackjack partagée : règles côté serveur, vue depuis la chaise |
 | `public/rules.js`, `public/tables.js`, `public/roulette.js` | Règles des jeux, tables vues de la chaise |
 | `public/cars.js` | Voitures, conduite, son du moteur |
 | `public/online.js` | Potes en direct, planques, lieux à débloquer, loot |

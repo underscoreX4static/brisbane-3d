@@ -3,6 +3,7 @@ import { DurableObject } from 'cloudflare:workers';
 import world from '../public/world.json';
 import { RICH, START, play } from '../public/rules.js';
 import { PERSOS, has, owns, till } from '../public/persos.js';
+import { Table21, tableAt } from '../public/table21.js';
 import { cleanLook } from '../public/look.js';
 import { v as VERSION } from '../dist/version.json';
 
@@ -35,18 +36,20 @@ export default {
 
 export class World extends DurableObject {
   constructor(ctx, env) {
-    super(ctx, env); this.sql = ctx.storage.sql; this.live = new Map(); this.rate = new WeakMap();
+    super(ctx, env); this.sql = ctx.storage.sql; this.live = new Map(); this.tables = new Map(); this.rate = new WeakMap();
     this.sql.exec('CREATE TABLE IF NOT EXISTS players (id TEXT PRIMARY KEY, tok TEXT UNIQUE, name TEXT, data TEXT, seen INTEGER)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS taken (id TEXT PRIMARY KEY, until INTEGER)');
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
-    for (const ws of ctx.getWebSockets()) { const a = ws.deserializeAttachment(), kept = a && this.load(a.id); if (kept) this.live.set(a.id, { ws, id: a.id, p: a.p, st: a.st, at: 0, seen: Date.now(), ...kept }); }   // back from hibernation
+    for (const ws of ctx.getWebSockets()) { const a = ws.deserializeAttachment(), kept = a && this.load(a.id); if (kept) this.live.set(a.id, { ws, id: a.id, p: a.p, st: a.st, r: a.r, tab: null, at: 0, seen: Date.now(), ...kept }); }
+    // only an idle table goes to sleep with the world: whoever sat there finds the same seat again
+    for (const ws of ctx.getWebSockets()) { const a = ws.deserializeAttachment(), o = a?.tab && this.live.get(a.id); if (o) this.sit(o, ...a.tab); }   // back from hibernation
   }
   load(id) { const r = this.sql.exec('SELECT name, data FROM players WHERE id = ?', id).toArray()[0]; return r && { name: r.name, data: JSON.parse(r.data) }; }
   save(o) { o.data.pos = o.p?.slice(0, 4) ?? o.data.pos; this.sql.exec('UPDATE players SET name = ?, data = ?, seen = ? WHERE id = ?', o.name, JSON.stringify(o.data), Date.now(), o.id); }
   send(ws, m) { try { ws.send(JSON.stringify(m)); } catch { /* the socket is closing */ } }
   all(m, but) { const s = JSON.stringify(m); for (const o of this.live.values()) if (o.id !== but) try { o.ws.send(s); } catch { /* closing */ } }
-  card(o) { return { id: o.id, name: o.name, role: o.data.role, who: o.data.who ?? null, look: o.data.look, p: o.p, st: o.st ?? null }; }
-  note(o) { o.ws.serializeAttachment({ id: o.id, p: o.p, st: o.st }); }
+  card(o) { return { id: o.id, name: o.name, role: o.data.role, who: o.data.who ?? null, look: o.data.look, p: o.p, st: o.st ?? null, r: o.r ?? null }; }
+  note(o) { o.ws.serializeAttachment({ id: o.id, p: o.p, st: o.st, r: o.r, tab: o.tab }); }
   sweep(now = Date.now()) { const T = +(this.env.SILENT ?? SILENT); for (const o of [...this.live.values()]) { const at = Math.max(o.seen ?? 0, +(this.ctx.getWebSocketAutoResponseTimestamp(o.ws) ?? 0)); if (now - at < T) continue; this.gone(o.ws); try { o.ws.close(4000, 'silence'); } catch { /* already dead */ } } }
   async alarm() { this.sweep(); if (this.live.size) await this.ctx.storage.setAlarm(Date.now() + Math.min(60e3, +(this.env.SILENT ?? SILENT) / 2)); }
 
@@ -78,13 +81,16 @@ export class World extends DurableObject {
     if (m.t === 'who') return this.become(o, m.who);
     // what I am up to: where, and whether friends may call me
     if (m.t === 'st') { o.st = { at: text(m.at, 24), busy: m.busy === true, away: m.away === true }; this.note(o); return this.all({ t: 'st', i: id, s: o.st }, id); }
+    // where I am inside a building: [room, x, z, heading, speed, seated]; only those in the same room follow every step
+    if (m.t === 'r') { const p = m.p; if (p !== null && !(Array.isArray(p) && p.length === 6 && typeof p[0] === 'string' && /^[a-z0-9:.-]{1,32}$/.test(p[0]) && p.slice(1).every(v => num(v) && Math.abs(v) < 500))) return; const was = o.r?.[0], r = p?.[0]; o.r = p; if (was !== r) { this.note(o); return this.all({ t: 'r', i: id, p }, id); } for (const q of this.live.values()) if (q !== o && q.r?.[0] === r) this.send(q.ws, { t: 'r', i: id, p }); return; }
+    if (m.t === 'tab') return this.table(o, m);
     if (m.t === 'call') { const q = this.live.get(m.to); if (!q || q === o) return this.send(ws, { t: 'cant', why: 'away' }); if (q.st?.busy) return this.send(ws, { t: 'cant', why: 'busy' }); if (now - (o.called ?? 0) < 4000) return; o.called = now; return this.send(q.ws, { t: 'call', i: id, name: o.name }); }
     if (m.t === 'later') { const q = this.live.get(m.to); if (q) this.send(q.ws, { t: 'later', by: o.name }); return; }
     if (m.t === 'ask') return this.ask(o, m);
     if (m.t === 'lend') return this.lend(o, m);
     if (m.t === 'deny') { const q = this.live.get(m.to); if (q?.data.asked?.of === id) { q.data.asked = null; this.save(q); this.send(q.ws, { t: 'deny', by: o.name }); } return; }
     if (m.t === 'back') return this.back(o, m.car);
-    if (m.t === 'forget') { if (o.data.loan) this.back(o, o.data.loan.car); for (const k of Object.keys(o.data.lent ?? {})) this.back(o, k); this.sql.exec('DELETE FROM players WHERE id = ?', id); this.live.delete(id); this.all({ t: 'out', i: id }); return ws.close(4003, 'effacé'); }
+    if (m.t === 'forget') { this.rise(o); if (o.data.loan) this.back(o, o.data.loan.car); for (const k of Object.keys(o.data.lent ?? {})) this.back(o, k); this.sql.exec('DELETE FROM players WHERE id = ?', id); this.live.delete(id); this.all({ t: 'out', i: id }); return ws.close(4003, 'effacé'); }
   }
   async join(ws, m) {
     this.sweep();
@@ -100,7 +106,8 @@ export class World extends DurableObject {
     }
     { const who = this.load(row.id).data.who, h = who && this.holder(who); if (h && h !== row.id) { this.send(ws, { t: 'cast', c: this.cast(m.code) }); return this.send(ws, { t: 'no', why: 'taken' }); } }
     const old = this.live.get(row.id); if (!old && this.live.size >= MAX_ONLINE) return this.send(ws, { t: 'no', why: 'full' });
-    if (old) { this.live.delete(row.id); this.save(old); old.ws.close(4001, 'ouvert ailleurs'); }
+    if (old) { this.rise(old); this.live.delete(row.id); this.save(old); old.ws.close(4001, 'ouvert ailleurs'); }
+    { const d = this.load(row.id); if (d.data.stake && !this.tableOf(row.id)) { d.data.inv.jetons = Math.min(RICH, (d.data.inv.jetons ?? 0) + d.data.stake); d.data.stake = 0; this.sql.exec('UPDATE players SET data = ? WHERE id = ?', JSON.stringify(d.data), row.id); } }      // the world stopped in the middle of a hand: the bets come back
     const o = { ws, id: row.id, p: null, st: null, at: 0, seen: Date.now(), ...this.load(row.id) }; o.p = o.data.pos ? [...o.data.pos, 0, '', 0, 0] : null; this.note(o); this.live.set(o.id, o); if (await this.ctx.storage.getAlarm() === null) await this.ctx.storage.setAlarm(Date.now() + Math.min(60e3, +(this.env.SILENT ?? SILENT) / 2));
     const now = Date.now(); this.sql.exec('DELETE FROM taken WHERE until < ?', now);
     this.send(ws, { t: 'welcome', v: VERSION, id: o.id, token, pos: o.data.pos, players: [...this.live.values()].filter(q => q !== o).map(q => this.card(q)), taken: this.sql.exec('SELECT id, until FROM taken').toArray().map(r => [r.id, r.until - now]) });
@@ -125,6 +132,18 @@ export class World extends DurableObject {
   /* Each character has their own cars. Anyone else drives one only while its owner lends it; e-scooters are for everyone. */
   may(o, k) { return !k || k === SCOOTER || k === TAXI || (owns(o.data.who, k) ? !o.data.lent?.[k] : o.data.loan?.car === k); }
   person(id) { const o = this.live.get(id); if (o) return o; const d = this.load(id); return d && { id, ...d }; }
+  /* Tables played together. The money on the cloth is remembered as data.stake until the round is over. */
+  tableOf(id) { for (const t of this.tables.values()) if (t.seats.some(s => s?.id === id)) return t; return null; }
+  sit(o, id, at) {
+    const rule = tableAt(id, world.places, p => has(o.data, p)); if (!rule) return false; let t = this.tables.get(id); if (!t) { const edit = (i, f) => { const q = this.person(i); if (!q) return false; f(q); this.save(q); if (q.ws) this.send(q.ws, { t: 'cash', m: this.money(q) }); return true; };
+      this.tables.set(id, t = new Table21(id, rule.min, { balance: i => { const q = this.person(i); return q ? this.money(q) : 0; }, take: (i, n) => { const q = this.person(i); return !!q && this.money(q) >= n && edit(i, q => { this.gain(q, -n); q.data.stake = (q.data.stake ?? 0) + n; }); }, give: (i, n) => edit(i, q => this.gain(q, n)), done: i => { const q = this.person(i); if (q?.data.stake) { q.data.stake = 0; this.save(q); } }, tell: (i, v) => { const q = this.live.get(i); if (q) this.send(q.ws, { t: 'tab', v }); }, after: (ms, f) => { const k = setTimeout(f, ms); return () => clearTimeout(k); } })); }
+    const seat = t.sit(o.id, o.name, at); if (seat < 0) return false; o.tab = [id, seat]; this.note(o); return true;
+  }
+  table(o, m) {
+    if (m.do === 'sit') { if (o.tab && o.tab[0] !== m.id) this.rise(o); if (!this.sit(o, m.id)) this.send(o.ws, { t: 'tab', no: tableAt(m.id, world.places, p => has(o.data, p)) ? 'full' : 'closed' }); return; } if (!o.tab) return; if (m.do === 'leave') return this.rise(o);
+    const no = this.tables.get(o.tab[0])?.hear(o.id, m); if (no) this.send(o.ws, { t: 'tab', no });
+  }
+  rise(o) { const t = o.tab && this.tables.get(o.tab[0]); o.tab = null; if (!t) return; t.leave(o.id); if (o.ws) try { this.note(o); } catch { /* closed */ } if (!t.players.length && !t.cancel) this.tables.delete(t.id); }
   /* Play money: whole dollars. For now a player may create as much as they like ('add'); the games are decided here. */
   money(o) { return o.data.inv.jetons ?? 0; }
   gain(o, n) { o.data.inv.jetons = Math.max(0, Math.min(RICH, this.money(o) + n)); }
@@ -162,7 +181,7 @@ export class World extends DurableObject {
     if (!o.p || o.data.hide.length >= MAX_HIDEOUTS) return; const [x, y, z, h] = o.p;
     o.data.hide.push({ id: secret(3), n: text(m.n, 24) || 'Planque', x, y, z, h }); this.save(o); this.send(o.ws, this.mine(o)); this.together(o);
   }
-  gone(ws) { const id = ws.deserializeAttachment()?.id, o = this.live.get(id); if (!o || o.ws !== ws) return; this.save(o); this.live.delete(id); this.all({ t: 'out', i: id }); }
+  gone(ws) { const id = ws.deserializeAttachment()?.id, o = this.live.get(id); if (!o || o.ws !== ws) return; this.rise(o); this.save(o); this.live.delete(id); this.all({ t: 'out', i: id }); }
   webSocketClose(ws) { this.gone(ws); }
   webSocketError(ws) { this.gone(ws); }
 }

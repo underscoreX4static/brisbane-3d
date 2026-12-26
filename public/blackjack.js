@@ -1,0 +1,70 @@
+// Blackjack at a shared table, seen from your chair: everybody's cards, bets and names, one dealer. The table itself is table21.js, on the server; this shows it and passes on what you do.
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+import { CHIPS, V3, WHY, card, cardTable, el, seat, sounds, stackOf, total1 } from './tables.js';
+const { sin, cos, PI, min, max, random, ceil } = Math, Z = -.5, A = [-.5, 0, .5, .95], P = (a, r, y = .002, t = 0) => new V3(sin(a) * r + cos(a) * t, y, Z + cos(a) * r - sin(a) * t);
+const SHOE = new V3(.55, .035, -.25), GONE = new V3(-.62, .03, -.36), BANK = new V3(0, .03, -.45), RES = { win: 'Gagné', blackjack: 'Blackjack', push: 'Égalité', lose: 'Perdu', bust: 'Sauté' }, SPOT = { m: 'Mise', p: 'Paires', t: '21+3' }, OFF = { m: [.90, 0], p: [.915, -.115], t: [.915, .115] };
+let kept = { m: 25, p: 0, t: 0 }, pick = 'm';
+export async function blackjack(city, o) {
+  const S = seat(city, o, 'Blackjack'), { scene, cam } = S, snd = S.snd = sounds(city.snd), { money, online } = city, put = m => { online.send_({ t: 'tab', ...m }); }; S.ui.classList.add('jack');
+  cardTable(S, o.place ?? 'star', (x, X, Y, k, arc) => {
+    arc('LE BLACKJACK PAIE 3 POUR 2', .40, 38, '#f1d28a', 5); arc('Le croupier reste à 17, l’assurance paie 2 pour 1', .447, 20, '#f7ecd6cc', 2); x.strokeStyle = '#f1d28a'; x.lineWidth = 4; for (const r of [.36, .478]) { x.beginPath(); x.arc(X(0), Y(Z), r * k, PI * .2, PI * .8); x.stroke(); }
+    for (const a of A) for (const s in OFF) { const [r, t] = OFF[s], q = P(a, r, 0, t); x.lineWidth = s === 'm' ? 5 : 3; x.beginPath(); x.arc(X(q.x), Y(q.z), (s === 'm' ? .05 : .036) * k, 0, 7); x.stroke(); if (s !== 'm') { const w = P(a, r - .055, 0, t); x.save(); x.translate(X(w.x), Y(w.z)); x.rotate(-a); x.font = '700 19px Georgia,serif'; x.fillStyle = '#f1d28a'; x.fillText(s === 'p' ? 'PAIRES' : '21+3', 0, 0); x.restore(); } }
+  });
+  let view = null, mine = -1, seats = A.map(() => null), bank = [], hole = null, round = 0, due = 0, running = false, warned = 0, side = {}; const queue = [];
+  S.look = (tall, t) => { const a = A[max(0, mine)] ?? 0, s = mine < 0 ? 0 : sin(a); S.ax = (S.ax ?? s) + (s - (S.ax ?? s)) * .06; const x = S.ax * (tall ? .40 : .34); const low = innerHeight < 520; cam.fov = tall ? 76 : low ? 54 : 50; cam.position.set(x + sin(t * .3) * .012, tall ? 1.02 : .92, tall ? .74 : .72); cam.lookAt(x * .9, 0, tall ? .06 : low ? .17 : .05); };
+
+  const throwCard = (c, to, y = 0, hidden) => { const m = card(c); m.position.copy(SHOE); m.rotation.set(0, -.5, PI); scene.add(m); S.reach = 1; snd.card(); m.arrive = S.go(m, to, .38, { y: y + (random() - .5) * .06, z: hidden ? PI : 0 }); return m; };
+  // the cards of a hand lie side by side along the edge of the table; a split hand makes room for the other
+  const cardAt = (i, h, n, j) => P(A[i], .655 + j * .006, .002 + j * .0016, (n > 1 ? (h ? .085 : -.115) + j * .026 : -.03 + j * .043)), bankAt = j => new V3(-.07 + j * .135, .002 + j * .0012, -.25), betAt = (i, s, h = 0, n = 1) => P(A[i], OFF[s][0], 0, OFF[s][1] + (n > 1 ? h ? .045 : -.045 : 0));
+  const lay = (i, s, n, h = 0, of = 1) => { const q = stackOf(n); q.n = n; q.position.copy(P(A[i], 1.28, .05)); scene.add(q); snd.chip(); S.go(q, betAt(i, s, h, of), .32, { up: .06 }); return q; }, bin = (q, to = BANK) => q && S.go(q, to, .4).then(() => q.removeFromParent());
+  const pay = (i, s, n, h = 0, of = 1) => { const w = stackOf(n); w.position.copy(BANK); scene.add(w); snd.chip(); S.go(w, betAt(i, s, h, of).add(new V3(cos(A[i]) * .07, 0, -sin(A[i]) * .07)), .45); return w; };
+  function marks(v, shownBank) {
+    for (const e of [...S.marks.children]) if (!e.stay) e.remove(); v.seats.forEach((s, i) => {
+      if (!s) return; const me = i === mine, on = v.turn?.[0] === i; if (!me) { const b = s.bet; S.mark(s.gone ? `${s.n} est parti` : s.n + (v.phase === 'bet' && b ? ', prêt' : ''), P(A[i], .795, .004), 'who' + (on ? ' on' : '')); }
+      s.hands.forEach((h, k) => { if (h.c.length) S.mark(`${h.soft && h.n < 21 && !h.res ? `${h.n - 10} ou ` : ''}${h.n}`, cardAt(i, k, s.hands.length, -2.1).add(new V3(0, .01, 0)), 'sum' + (on && v.turn[1] === k ? ' on' : '')); if (h.res && v.done) S.mark(RES[h.res], betAt(i, 'm', k, s.hands.length).add(new V3(0, .07, 0)), 'res' + (h.pay > h.bet ? ' won' : '')); });
+    }); if (shownBank) S.mark(String(shownBank), bankAt(-.85).add(new V3(0, .01, 0)), 'sum');
+  }
+  async function clear() { const all = []; for (const s of seats) if (s) { for (const h of s.hands) { all.push(...h.cards); h.stack?.removeFromParent(); h.won?.removeFromParent(); } for (const k in s.bets) s.bets[k]?.removeFromParent(); for (const w of s.won) w.removeFromParent(); } all.push(...bank); seats = A.map(() => null); bank = []; hole = null; side = {}; for (const e of [...S.marks.children]) e.remove(); S.say(''); await Promise.all(all.map(m => S.go(m, GONE, .32, { z: PI, up: .05 }).then(() => m.removeFromParent()))); }
+  const flash = (i, text, won) => { const e = S.mark(text, P(A[i], .80, .12), 'side' + (won ? ' won' : '')); e.stay = true; S.wait(2.6).then(() => e.remove()); };
+
+  // bring the cloth to what the table says, in the order a dealer would
+  async function show(v, quick) {
+    if (round && (v.round !== round && v.d.length || v.phase === 'bet') && bank.length) await clear(); const D = quick ? .03 : .24;
+    v.seats.forEach((s, i) => { const q = seats[i] ??= s && { hands: [], bets: {}, won: [] }; if (!q) return; if (!s) { for (const k in q.bets) q.bets[k]?.removeFromParent(); if (!q.hands.length) seats[i] = null; return; } if (!q.hands.length) for (const k of ['m', 'p', 't']) { const n = s.bet?.[k] || 0; if (q.bets[k] && q.bets[k].n !== n) { q.bets[k].removeFromParent(); q.bets[k] = null; } if (n && !q.bets[k]) q.bets[k] = lay(i, k, n); } });
+    if (v.d.length && !bank.length) {
+      round = v.round; S.say(''); marks({ ...v, seats: v.seats.map(s => s && { ...s, hands: [] }), turn: null }); const L = v.seats.map((s, i) => [s, i]).filter(([s]) => s?.hands.length); for (const [, i] of L) { seats[i].hands = [{ cards: [], stack: seats[i].bets.m }]; seats[i].bets.m = null; }
+      for (const j of [0, 1]) { for (const [s, i] of L) { seats[i].hands[0].cards.push(throwCard(s.hands.length > 1 && j ? s.hands[1].c[0] : s.hands[0].c[j], cardAt(i, 0, 1, j), A[i])); await S.wait(D); } const down = j === 1; bank.push(throwCard(down ? -1 : v.d[0], bankAt(j), 0, down)); if (down) hole = bank[1]; await S.wait(D); } await S.wait(.2);
+      for (const [s, i] of L) for (const k of ['p', 't']) { const r = s.side[k], q = seats[i].bets[k]; if (!r) continue; if (r.pay) { seats[i].won.push(pay(i, k, r.pay - s.bet[k])); flash(i, `${k === 'p' ? 'Paire ' : ''}${r.n} +${money.text(r.pay - s.bet[k])}`, true); if (i === mine) snd.win(); } else { bin(q); seats[i].bets[k] = null; } }
+      if (L.some(([s]) => s.side.p?.pay || s.side.t?.pay)) { marks({ ...v, turn: null }, total1(v.d[0])); await S.wait(quick ? 0 : .7); }
+    }
+    for (const [i, s] of v.seats.entries()) { const q = seats[i]; if (!s || !q) continue; const n = s.hands.length; if (n === 2 && q.hands.length === 1) { const c = q.hands[0].cards.pop(); q.hands.push({ cards: [c] }); await Promise.all([S.go(q.hands[0].cards[0], cardAt(i, 0, 2, 0), .3), S.go(c, cardAt(i, 1, 2, 0), .3), q.hands[0].stack && S.go(q.hands[0].stack, betAt(i, 'm', 0, 2), .3)]); q.hands[1].stack = lay(i, 'm', s.hands[1].bet, 1, 2); }
+      for (const [k, h] of s.hands.entries()) { const H = q.hands[k]; if (!H) continue; if (H.stack && H.stack.n !== h.bet) { H.stack.removeFromParent(); H.stack = lay(i, 'm', h.bet, k, n); } while (H.cards.length < h.c.length) { const j = H.cards.length, m = throwCard(h.c[j], cardAt(i, k, n, j), A[i]); H.cards.push(m); await m.arrive; } } }
+    if (v.phase !== 'end' || !bank.length) return marks(v, bank.length ? v.dn : 0);
+    marks({ ...v, turn: null }, total1(v.d[0])); if (hole) { hole.know(v.d[1]); await S.wait(.25); snd.card(); await S.go(hole, bankAt(1), .42, { z: 0, up: .12 }); hole = null; } while (bank.length < v.d.length) { await S.wait(.18); const m = throwCard(v.d[bank.length], bankAt(bank.length)); bank.push(m); await m.arrive; } marks({ ...v, done: true }, v.dn); await S.wait(.25);
+    v.seats.forEach((s, i) => s?.hands.forEach((h, k) => { const H = seats[i]?.hands[k]; if (!H) return; if (h.pay > h.bet) H.won = pay(i, 'm', h.pay - h.bet, k, s.hands.length); else if (!h.pay) { bin(H.stack); H.stack = null; } })); const s = v.seats[mine]; if (!s?.bet || !s.hands.length) return;
+    const back = s.hands.reduce((a, h) => a + h.pay, 0) + (s.side.p?.pay || 0) + (s.side.t?.pay || 0) + (s.ins && v.d.length === 2 && v.dn === 21 ? s.ins * 3 : 0), spent = s.hands.reduce((a, h) => a + h.bet, 0) + s.bet.p + s.bet.t + (s.ins || 0), only = s.hands[0].res, one = s.hands.length === 1;
+    S.say(back > spent ? `${one && only === 'blackjack' ? 'Blackjack ! ' : ''}+${money.text(back - spent)}` : back === spent ? 'Égalité, tu gardes ta mise' : back ? `−${money.text(spent - back)}` : one && only === 'bust' ? `${s.hands[0].n}, tu sautes` : `Le croupier gagne${v.dn <= 21 ? ` avec ${v.dn}` : ''}`, back > spent ? 'won' : ''); if (back > spent) snd.win();
+  }
+  async function run() {
+    if (running) return; running = true; while (queue.length && !S.closed) { const [v, at] = queue.shift(); view = v; const was = mine; mine = v.seats.findIndex(s => s && !s.gone && s.i === online.id); if (mine !== was && mine >= 0) o.seated?.(mine); due = v.left ? at + v.left : 0; if (v.phase !== 'bet' || v.seats[mine]?.bet) money.hold(); wait_(v); await show(v, queue.length > 2 || first); first = false; if (S.closed) return; if (v.phase === 'bet' && !v.seats[mine]?.bet) money.free(); else { money.free(); money.hold(money.balance); } } running = false; if (!S.closed) buttons();
+  } let first = true;
+
+  /* ---------- the bar ---------- */
+  const NAMES = { hit: 'Carte', stand: 'Rester', double: 'Doubler', split: 'Séparer' }, note = el('span', { className: 'note' }), btn = (t, f, c = '') => el('button', { className: c, onclick: () => { for (const b of S.bar.querySelectorAll('button')) b.disabled = true; f(); } }, t);
+  const wait_ = () => { if (S.bar.querySelector('button')) S.bar.replaceChildren(note); };
+  // who we are waiting for, and for how long
+  S.ticks.push(() => { if (!view) return; const left = due ? max(0, ceil((due - performance.now()) / 1000)) : 0, L = view.seats.filter(s => s && !s.gone), me = view.seats[mine], turn = view.turn && view.seats[view.turn[0]]; let t = ''; if (view.phase === 'bet') { const slow = L.filter(s => !s.bet && s !== me).map(s => s.n); t = me?.bet ? slow.length ? `On attend ${slow.join(' et ')}, ${left} s` : '' : left ? `Distribution dans ${left} s` : L.length > 1 ? `À table avec ${L.filter(s => s !== me).map(s => s.n).join(' et ')}` : ''; } else if (running) t = ''; else if (view.phase === 'ins') t = me?.bet && me.ins === null ? `Le croupier montre un as, ${left} s` : 'Assurance en cours'; else if (turn) t = turn === me ? left < 11 ? `À toi, ${left} s` : 'À toi' : me?.bet ? `Au tour de ${turn.n}` : 'Partie en cours, tu joues la prochaine'; if (note.textContent !== t) note.textContent = t; if (turn === me && left === 5 && warned !== due) { warned = due; snd.tick(); } });
+  function betting() {
+    const min_ = view.min, all = () => kept.m + kept.p + kept.t, fit = () => { for (const k of ['t', 'p', 'm']) while (kept[k] && all() > money.balance) kept[k] = max(0, kept[k] - 5); }; kept.m = max(kept.m, min_); fit(); const spots = el('div', { className: 'spots' }), go = btn('', () => put({ do: 'bet', b: [kept.m, kept.p, kept.t] }), 'hot');
+    const draw = () => { spots.replaceChildren(...Object.entries(SPOT).map(([k, n]) => el('button', { className: k === pick ? 'pick' : '', ariaPressed: String(k === pick), onclick() { pick = k; draw(); } }, n, el('small', {}, kept[k] ? money.text(kept[k]) : k === 'm' ? '' : k === 'p' ? 'jusqu’à 25:1' : 'jusqu’à 100:1')))); go.textContent = `Miser ${money.text(all())}`; go.disabled = kept.m < min_ || all() > money.balance; }; draw();
+    S.bar.replaceChildren(note, spots, ...CHIPS.map(([v, c]) => el('button', { className: 'chip', style: `--c:${c}`, ariaLabel: `Ajouter ${v} $ sur ${SPOT[pick]}`, onclick() { if (all() + v > money.balance) return S.say(WHY.money); S.say(''); snd.chip(); kept[pick] += v; draw(); } }, String(v))).reverse(), el('button', { onclick() { kept[pick] = 0; draw(); } }, 'Effacer'), go); S.betting = draw;
+  }
+  function buttons() {
+    const me = view?.seats[mine]; if (!me) return S.bar.replaceChildren(note); if (view.phase === 'bet') return me.bet ? S.bar.replaceChildren(note, ...(view.seats.filter(s => s && !s.gone).length > 1 ? [btn('Reprendre ma mise', () => put({ do: 'unbet' }))] : [])) : betting();
+    if (view.phase === 'ins' && me.bet && me.ins === null) return S.bar.replaceChildren(note, btn(`Assurance, ${money.text(Math.floor(me.bet.m / 2))}`, () => put({ do: 'ins', yes: true })), btn('Sans assurance', () => put({ do: 'ins', yes: false }), 'hot'));
+    S.bar.replaceChildren(note, ...(view.phase === 'play' && view.turn?.[0] === mine ? view.can.map(k => btn(NAMES[k], () => put({ do: k }), k === 'hit' ? 'hot' : '')) : []));
+  }
+  let on = null; const heard = m => { if (S.closed) return; if (m.no) { if (m.no === 'full' || m.no === 'closed') { city.tip(m.no === 'full' ? 'La table est pleine' : 'Cette table est réservée aux membres', 4000); return S.close(); } S.say(WHY[m.no] ?? 'Pas possible maintenant.'); if (!running) buttons(); return; } if (m.v?.id === o.table) { queue.push([m.v, performance.now()]); run(); } };
+  online.on('tab', heard); S.ticks.push(() => { if (online.id !== on) { on = online.id; if (on) put({ do: 'sit', id: o.table }); else S.say('Connexion perdue, je réessaie'); } }); Object.defineProperty(S, 'view', { get: () => view }); Object.defineProperty(S, 'mine', { get: () => mine }); Object.defineProperty(S, 'busy', { get: () => running });
+  await S.done; online.off('tab', heard); put({ do: 'leave' });
+}

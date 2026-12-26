@@ -87,7 +87,7 @@ export function makeParking(city, fleet, { onLeave, lot = 'parking', dress = {} 
     goal.set(clamp(b.x + sin(a) * d, X0 + .6, X1 - .6), 1.4 + sin(t * .3) * .12, b.z - b.s * cos(a) * d * .95); eye.lerp(goal, e); aim.lerp(p3.set(b.x, tall ? .45 : .6, b.z - b.s * .4), e); cam.fov = tall ? 58 : 46; city.snd.frame(dt, { rpm: 900, red: 7000, gas: 0, on: false, v: 0, skid: 0, city: .12, near: 0, pan: 0, water: 0, night: false, green: 0, cross: 0 });
   }
   const room = {
-    scene, cam, drive, bays, inside, get mode() { return mode; }, get at() { return at; }, park,
+    scene, cam, drive, bays, inside, walker, get mode() { return mode; }, get at() { return at; }, park,
     // key and car: arriving at the wheel; without them, on foot
     open(key, car) {
       document.body.append(ui); document.body.classList.add('inroom'); addEventListener('keydown', onkey, true); city.room = room; at = null; setMode('look'); t = 0;
