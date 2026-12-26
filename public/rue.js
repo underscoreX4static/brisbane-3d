@@ -37,5 +37,5 @@ export function start(city) {
   });
   // shots nearby, or a bullet: they shout and keep away; nobody here can be killed
   const FEAR = ['T’es malade ou quoi ?!', 'Hé ! Ça va pas, non ?', 'Pas moi, pas moi !', 'J’appelle les flics !']; const hurt = o => { say(o, any(FEAR), 3); if (crew.includes(o)) { if (act?.o === o) act = null; o.left = 1; o.to = null; o.rest = 0; pause = 60; } else if (o.kind === 'lie') o.kind = 'slump'; }, panic = () => { if (T < until) return; const o = city.peds.still.find(o => o.rue && o.x != null && !o.hidden && hypot(o.x - me.x, o.z - me.z) < 18); if (o) hurt(o); };
-  city.rue = { hurt, panic, spots, crew, meet: k => { const o = crew[0]; Object.assign(o, { x: me.x - sin(me.yaw) * 5, z: me.z - cos(me.yaw) * 5, y: me.y, hidden: false, left: 0 }); act = { o, k, t: 17 }; } };
+  city.rue = { say, hurt, panic, spots, crew, meet: k => { const o = crew[0]; Object.assign(o, { x: me.x - sin(me.yaw) * 5, z: me.z - cos(me.yaw) * 5, y: me.y, hidden: false, left: 0 }); act = { o, k, t: 17 }; } };
 }

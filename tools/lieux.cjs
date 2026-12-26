@@ -11,6 +11,7 @@ const WISH = [
   { id: 'mickey', n: 'Chez Mickey', k: 'mickey', for: '*', at: [-985, -300], r: 45, big: 1 },
   { id: 'arm1', n: 'Armurerie du Centre', k: 'armurerie', for: '*', at: [-300, -60], r: 70, big: 1 }, { id: 'arm2', n: 'Armurerie de Roma Street', k: 'armurerie', for: '*', at: [-1010, -420], r: 90, big: 1 }, { id: 'arm3', n: 'Armurerie de South Bank', k: 'armurerie', for: '*', at: [-660, 1080], r: 110, big: 1 },
   { id: 'arm4', n: 'Armurerie de Mary Street', k: 'armurerie', for: '*', at: [-75, 45], r: 70, big: 1 },
+  { id: 'hop1', n: 'Hôpital de Spring Hill', k: 'hopital', for: '*', at: [-771, -604], r: 60, big: 1 }, { id: 'hop2', n: 'Hôpital de South Brisbane', k: 'hopital', for: '*', at: [-560, 1180], r: 120, big: 1 }, { id: 'pol1', n: 'Poste de police du Centre', k: 'police', for: '*', at: [-410, 276], r: 60, big: 1 }, { id: 'pol2', n: 'Police de Roma Street', k: 'police', for: '*', at: [-1188, -442], r: 90, big: 1 },
   ...[['west1', 'Westpac', -110, -70], ['west2', 'Westpac', -271, -297], ['west3', 'Westpac', -506, -55], ['cba1', 'CommBank', -150, 60], ['cba2', 'CommBank', -300, -262], ['cba3', 'CommBank', -577, -144], ['anz1', 'ANZ', -202, -88], ['nab1', 'NAB', -398, -181], ['west4', 'Westpac', -620, 1060], ['cba4', 'CommBank', -960, -260]].map(([id, n, x, z]) => ({ id, n, k: 'banque', for: '*', at: [x, z], r: 80, big: 1 })),
 ];
 (async () => {

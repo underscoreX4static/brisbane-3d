@@ -47,8 +47,17 @@ export const RATE = { mo: { elec: 1, luxe: 1, divers: 1 }, mickey: { elec: .9, l
 export const worth = (inv, who, g) => Math.round(GOODS[g].p * RATE[who][GOODS[g].k] * (1 + bonus(inv.rep)));
 export const rounds = (inv, c) => inv.balles?.[c] ?? AMMO[c].start, armed = inv => [...BASE, ...(inv.armes ?? [])], CLOPES = { n: 20, price: 45 };
 // money is in two places: jetons is the cash in your pocket, which can be stolen, banque is on your account, which cannot. A shop takes the cash first and the card for the rest.
-export const START_CASH = 1000, hasMoney = inv => (inv.jetons ?? 0) + (inv.banque ?? 0);
+// HOSPITAL: what a night there costs; the bank lets the account go down to -OVER for it, and for a fine
+export const START_CASH = 1000, HOSPITAL = 550, OVER = 600, hasMoney = inv => (inv.jetons ?? 0) + Math.max(0, inv.banque ?? 0);
 export function spend(inv, n) { if (!(n >= 0) || hasMoney(inv) < n) return false; const c = Math.min(inv.jetons ?? 0, n); inv.jetons = (inv.jetons ?? 0) - c; if (n > c) inv.banque -= n - c; return true; }
+// a bill nobody can refuse: cash, then the account, then the overdraft; returns what was really paid
+export function bill(inv, n) { const c = Math.min(inv.jetons ?? 0, n), b = Math.max(0, Math.min(n - c, (inv.banque ?? 0) + OVER)); inv.jetons = (inv.jetons ?? 0) - c; inv.banque = (inv.banque ?? 0) - b; return c + b; }
+// everything you carry: cash and goods. Guns and savings stay yours
+export function strip(inv) { const q = { n: inv.jetons ?? 0, sac: { ...(inv.sac ?? {}) } }; inv.jetons = 0; inv.sac = {}; return q; }
+export function collect(inv, q) { inv.jetons = Math.min(1e9, (inv.jetons ?? 0) + q.n); for (const [g, n] of Object.entries(q.sac ?? {})) if (Object.hasOwn(GOODS, g) && n > 0) (inv.sac ??= {})[g] = Math.min(999, (inv.sac[g] ?? 0) + n); }
+export const pieces = sac => Object.values(sac ?? {}).reduce((s, n) => s + n, 0);
+// the police: a fine by level, and they keep what was stolen. Giving yourself up halves it
+export const fine = (level, calm) => Math.round((100 + 200 * Math.max(1, Math.min(5, level | 0))) * (calm ? .5 : 1));
 export const openAccount = inv => { if (inv.banque !== undefined) return false; const n = Math.max(0, (inv.jetons ?? 0) - START_CASH); inv.banque = n; inv.jetons = (inv.jetons ?? 0) - n; return n; };      // savings from before the banks go straight on the account
 export const gain = (inv, g) => { if (g) (inv.sac ??= {})[g] = Math.min(999, (inv.sac[g] ?? 0) + 1); };
 // m: what is asked; kinds: what sort of shops are within reach. Changes inv and says what happened, or why not.

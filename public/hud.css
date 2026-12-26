@@ -104,3 +104,4 @@ body.aiming:has(#scope:not([hidden])) #aim{width:4px;height:4px;margin:-2px;back
 .racing #tip{top:calc(120px + var(--safe-t))}@media(max-width:759px) and (min-height:521px){.racing #tip{top:auto}}
 #arms .buy{background:var(--hot);color:#fff;margin-top:4px}
 @media(max-width:759px) and (min-height:521px){#heure{top:calc(240px + var(--safe-t))}}
+#phone .colors{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 12px}#phone .colors button{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;box-shadow:inset 0 0 0 2px #fff3}#phone .colors button[aria-pressed=true]{box-shadow:0 0 0 3px #14191e,0 0 0 6px #fff}#phone .band{flex:none;width:14px;height:34px;border-radius:5px}
