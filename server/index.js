@@ -2,7 +2,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import world from '../public/world.json';
 import { RICH, START, play, pockets } from '../public/rules.js';
-import { HOSPITAL, dopeFine, around, bill, collect, deal, fine, gain, hasMoney, inHall, inPocket, inParcel, openAccount, pieces, spend, strip } from '../public/trade.js';
+import { HOSPITAL, dopeFine, around, bill, collect, deal, fine, gain, hasMoney, inPocket, openAccount, pieces, spend, strip } from '../public/trade.js';
 import { begin, close, live, pass, rest, usable } from '../public/vie.js';
 import { KEYS, clean, file, number, settle, tels, works } from '../public/telephone.js';
 import { allowed, parse, wheels } from '../public/roues.js';
@@ -12,6 +12,7 @@ import { dope } from '../public/drogue.js';
 import courses from '../public/courses.json';
 import { work } from '../public/travail.js';
 import { race } from '../public/epreuves.js';
+import { fait, lot } from '../public/carriere.js';
 import { PERSOS, has, owns, restyle, till } from '../public/persos.js';
 import { Table21, tableAt } from '../public/table21.js';
 import { shop, wear } from '../public/mode.js';
@@ -255,8 +256,8 @@ export class World extends DurableObject {
     const bird = world.ibis.find(q => q.id === id), it = world.loot.find(q => q.id === id) ?? world.colis.find(q => q.id === id) ?? inside(id);
     if (bird) { if (o.data.ibis.includes(id) || dist(at, bird.p) > PICK) return; o.data.ibis.push(id); this.save(o); this.send(o.ws, { t: 'got', k: 'ibis', n: o.data.ibis.length, of: world.ibis.length }); return this.send(o.ws, this.mine(o)); }
     if (!it || dist(at, it.p) > PICK) return; const was = this.sql.exec('SELECT until FROM taken WHERE id = ?', id).toArray()[0]; if (was && was.until > now) return;
-    this.sql.exec('INSERT OR REPLACE INTO taken VALUES (?, ?)', id, now + RESPAWN); const g = it.k ? null : it.hall ? inHall() : inParcel(); if (it.k) o.data.inv[it.k] = (o.data.inv[it.k] ?? 0) + it.n; else gain(o.data.inv, g); this.save(o);
-    this.all({ t: 'taken', id, ms: RESPAWN }); this.send(o.ws, { t: 'got', k: it.k ?? 'colis', n: it.n, g }); this.send(o.ws, this.mine(o));
+    this.sql.exec('INSERT OR REPLACE INTO taken VALUES (?, ?)', id, now + RESPAWN); const g = it.k ? null : lot(o.data.inv, it.hall), carr = it.k ? null : fait(o.data.inv, 'colis'); if (it.k) o.data.inv[it.k] = (o.data.inv[it.k] ?? 0) + it.n; else gain(o.data.inv, g); this.save(o);
+    this.all({ t: 'taken', id, ms: RESPAWN }); this.send(o.ws, { t: 'got', k: it.k ?? 'colis', n: it.n, g, carr }); this.send(o.ws, this.mine(o));
   }
   hide(o, m) {
     if (!o.p || o.data.hide.length >= MAX_HIDEOUTS) return; const [x, y, z, h] = o.p;

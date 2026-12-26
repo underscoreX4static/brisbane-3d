@@ -1,6 +1,7 @@
 // Uber and missions: what each pays (washing up, building site, deliveries and the farm are in vie.js), and when the server believes it was done. Shared by the game, the server and solo.js. Play money only.
 // Rides are paid on the account, or less and in cash as long as the papers are not in order, like any other job; a mission is paid in cash, which others can take from you.
 import { holds, legal } from './vie.js';
+import { fait, hausse } from './carriere.js';
 export const JOBS = {
   uber: { n: 'Chauffeur Uber', sub: 'Avec ta voiture, quand tu veux', fare: d => Math.min(65, 10 + d / 30), tip: 10 },
 };
@@ -13,7 +14,7 @@ export const MISSIONS = {
   gars: { who: 'ezymart', n: 'Les gars d’en face', sub: 'Trois types embêtent ses clients', pay: 1500, min: 20, after: 'stock' },
   coup: { who: 'ezymart', n: 'Le gros coup', sub: 'Une mallette, bien gardée, et la police pas loin', pay: 4000, min: 40, after: 'gars' },
 };
-export const REST = 8 * 60e3, done = inv => inv.missions ?? {}, first = (inv, id) => !done(inv)[id]?.n, openTo = (inv, id) => !MISSIONS[id].after || !!done(inv)[MISSIONS[id].after]?.n, payOf = (inv, id) => Math.round(MISSIONS[id].pay * (first(inv, id) ? 1.5 : 1));
+export const REST = 8 * 60e3, done = inv => inv.missions ?? {}, first = (inv, id) => !done(inv)[id]?.n, openTo = (inv, id) => !MISSIONS[id].after || !!done(inv)[MISSIONS[id].after]?.n, payOf = (inv, id) => Math.round(MISSIONS[id].pay * (first(inv, id) ? 1.5 : 1) * hausse(inv, 'missions'));
 const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), CAP = 1e9;
 // d: the player { inv, job }; at: [x, z]; kinds: the sort of places within reach
 export function work(d, m, now, at, kinds) {
@@ -24,9 +25,9 @@ export function work(d, m, now, at, kinds) {
   }
   if (m.do === 'end') {
     const j = d.job; if (j?.k !== id) return { why: 'none' }; const s = (now - j.at) / 1000, q = Math.max(0, Math.min(1, +m.q || 0)), dist = far(at, j.p);
-    if (J) { if (dist < 60 || s < dist / 50) return { why: 'none' }; const noir = !!inv.vie && !legal(inv.vie), n = Math.round((J.fare(dist) + q * J.tip) * (noir ? .6 : 1)), k = noir ? 'jetons' : 'banque'; d.job = null; inv[k] = Math.min(CAP, (inv[k] ?? 0) + n); return { ok: true, n, noir }; }
+    if (J) { if (dist < 60 || s < dist / 50) return { why: 'none' }; const noir = !!inv.vie && !legal(inv.vie), n = Math.round((J.fare(dist) + q * J.tip) * (noir ? .6 : 1) * hausse(inv, id)), k = noir ? 'jetons' : 'banque'; d.job = null; inv[k] = Math.min(CAP, (inv[k] ?? 0) + n); return { ok: true, n, noir, carr: fait(inv, id) }; }
     if (s < M.min || dist > 40) return { why: 'none' };
-    const n = payOf(inv, id), f = (inv.missions ??= {})[id] ??= { n: 0 }; f.n++; f.at = now; d.job = null; inv.jetons = Math.min(CAP, (inv.jetons ?? 0) + n); return { ok: true, n };
+    const n = payOf(inv, id), f = (inv.missions ??= {})[id] ??= { n: 0 }; f.n++; f.at = now; d.job = null; inv.jetons = Math.min(CAP, (inv.jetons ?? 0) + n); return { ok: true, n, carr: fait(inv, 'missions') };
   }
   if (m.do === 'drop') { d.job = null; return { ok: true }; }
   return { why: 'none' };

@@ -4,6 +4,7 @@ import { DOSES, GOODS, bill, dopey, doses, spend, hasMoney } from './trade.js';
 import { PERSOS, owns } from './persos.js';
 import { KEYS, RANG, bill as lineBill, phones, tels, works } from './telephone.js';
 import { piste } from './pistes.js';
+import { equipe, fait, hausse, salaires } from './carriere.js';
 export const DAY = 24 * 60e3, WEEK = 7 * DAY, GRACE = 3 * DAY, YEAR = 365 * DAY, FARM = 88, SHIFTDAYS = 2, VISA = 650;
 // energy, out of 100. A job uses 25 for each point of tire. Food and drinks give back MEAL at most in one day of play, or until one sleeps: only a bed gives it all
 export const FULL = 100, MEAL = 60, EFFORT = 25;
@@ -42,8 +43,8 @@ export function bills(inv, who, places) {
 }
 // time goes by; every seventh day the bills leave the account by themselves. A bill that is still waiting is not sent twice: a debt never grows
 export function pass(inv, who, places, ms) {
-  const v = inv.vie; if (!v || !(ms > 0)) return null; v.t += Math.min(ms, 60e3); if (v.t < v.due) return null; v.due += WEEK; let paid = 0; const miss = [];
-  for (const b of bills(inv, who, places)) { if (v.du[b.k]) { miss.push(b.n); continue; } if ((inv.banque ?? 0) >= b.p) { inv.banque -= b.p; paid += b.p; } else { v.du[b.k] = { n: b.n, p: b.p, t: v.t }; miss.push(b.n); } } return { paid, miss };
+  const v = inv.vie; if (!v || !(ms > 0)) return null; v.t += Math.min(ms, 60e3); const paie = salaires(inv), more = paie ? { equipe: paie } : {}; if (v.t < v.due) return paie ? { paid: 0, miss: [], ...more } : null; v.due += WEEK; let paid = 0; const miss = [];
+  for (const b of bills(inv, who, places)) { if (v.du[b.k]) { miss.push(b.n); continue; } if ((inv.banque ?? 0) >= b.p) { inv.banque -= b.p; paid += b.p; } else { v.du[b.k] = { n: b.n, p: b.p, t: v.t }; miss.push(b.n); } } return { paid, miss, ...more };
 }
 const count = q => Object.values(q?.sac ?? {}).reduce((s, n) => s + n, 0), whole = n => Number.isInteger(n) && n > 0;
 // m: what is asked; near: the places of world.json within reach; at: where the player stands [x, z]
@@ -53,6 +54,7 @@ export function live(inv, who, m, near, places, at, now) {
   if (m.do === 'manger') { const n = Math.max(0, Math.min(+m.e || 0, 50, meal(v), FULL - energy(v))), d = Math.floor(v.t / DAY); v.mange = { d, n: MEAL - meal(v) + n }; v.en = energy(v) + n; delete v.fat; return { ok: true, n, reste: meal(v) }; }
   if (KEYS.has(m.do)) return phones(inv, m, near, at);      // phones, SIM cards, contacts: telephone.js
   if (m.do === 'piste') return piste(inv, String(m.k), near, at);      // who told you about it: pistes.js
+  if (m.do === 'equipe') return equipe(inv, String(m.k), !!m.on);      // somebody works for you: carriere.js
   if (m.do === 'compte') { if (v.compte) return no('have'); if (!by('banque') && !phone(v)) return no('far'); v.compte = 1; return { ok: true }; }
   if (m.do === 'tfn') { if (v.tfn !== null) return no('have'); if (!phone(v)) return no('phone'); v.tfn = v.t + DAY / 4; return { ok: true }; }
   if (m.do === 'papier') { const k = String(m.k), P = Object.hasOwn(PAPERS, k) && PAPERS[k]; if (!P) return no('none'); if (v.papiers?.[k] !== undefined) return no('have'); if (!phone(v)) return no('phone'); if (k === 'abn' && (v.tfn === null || v.tfn > v.t)) return no('tfn'); if (P.ask) { const good = P.ask.filter((q, i) => m.a?.[i] === q.r).length; if (!spend(inv, P.p)) return no('money'); if (good < 3) return { ok: true, rate: true, good }; } (v.papiers ??= {})[k] = v.t + P.wait; return { ok: true, n: P.p }; }
@@ -75,15 +77,15 @@ export function live(inv, who, m, near, places, at, now) {
   if (m.do === 'ferme') { const f = Object.hasOwn(FARMS, String(m.k)); if (!f) return no('none'); if (!by('bus')) return no('far'); v.job = { k: 'ferme', f: m.k, at: now }; return { ok: true, job: v.job }; }
   if (m.do === 'fini') {
     const j = v.job, s = Math.max(0, Math.min(1, +m.s || 0)); v.job = null; if (!j) return no('none'); const el = now - j.at, ok = ready(v, j.k);
-    if (j.k === 'livraison') { if (!one(j.to)) { v.job = j; return no('far'); } if (el < j.min) return no('fast'); const n = Math.round(j.p * (el > j.ms ? .5 : 1)); return pay(inv, v, n, ok, { late: el > j.ms }); }
+    if (j.k === 'livraison') { if (!one(j.to)) { v.job = j; return no('far'); } if (el < j.min) return no('fast'); const n = Math.round(j.p * (el > j.ms ? .5 : 1)); return pay(inv, v, n, ok, { late: el > j.ms }, j.k); }
     if (el < (j.k === 'ferme' ? 20e3 : JOBS[j.k].min) || el > 15 * 60e3) return no('fast');
-    if (j.k === 'ferme') { const F = FARMS[j.f], sign = ok && luck() < F.sign; if (sign) v.jours = Math.min(FARM, v.jours + SHIFTDAYS); return pay(inv, v, Math.round(F.p * SHIFTDAYS * (.5 + .5 * s)), ok, { sign, jours: v.jours }); }
-    tire(v, JOBS[j.k].tire * EFFORT); return pay(inv, v, Math.round(JOBS[j.k].p * (.5 + .5 * s)), ok, {});
+    if (j.k === 'ferme') { const F = FARMS[j.f], sign = ok && luck() < F.sign; if (sign) v.jours = Math.min(FARM, v.jours + SHIFTDAYS); return pay(inv, v, Math.round(F.p * SHIFTDAYS * (.5 + .5 * s)), ok, { sign, jours: v.jours }, 'ferme'); }
+    tire(v, JOBS[j.k].tire * EFFORT); return pay(inv, v, Math.round(JOBS[j.k].p * (.5 + .5 * s)), ok, {}, j.k);
   }
   if (m.do === 'visa') { if (v.jours < FARM) return no('jours'); if (!phone(v)) return no('phone'); if (!spend(inv, VISA)) return no('money'); if (v.faux && luck() < v.faux / FARM * .4) { v.jours = Math.max(0, v.jours - v.faux); v.faux = 0; return { ok: true, refus: 1, n: VISA + bill(inv, 2000), jours: v.jours }; } v.jours = v.faux = 0; v.an++; v.fin = Math.max(v.t, v.fin) + YEAR; return { ok: true, n: VISA }; }
   return no('none');
 }
 // with papers it goes on the account; without, less, in cash
-function pay(inv, v, n, ok, more) { if (!ok) n = Math.round(n * .6); const k = ok ? 'banque' : 'jetons'; inv[k] = Math.min(1e9, (inv[k] ?? 0) + n); return { ok: true, n, noir: !ok, ...more }; }
+function pay(inv, v, n, ok, more, job) { n = Math.round(n * hausse(inv, job)); if (!ok) n = Math.round(n * .6); const k = ok ? 'banque' : 'jetons'; inv[k] = Math.min(1e9, (inv[k] ?? 0) + n); return { ok: true, n, noir: !ok, ...more, carr: fait(inv, job) }; }
 export const money = hasMoney;
 export const close = (places, at) => at ? places.filter(p => Math.hypot(p.p[0] - at[0], p.p[1] - at[1]) < 14) : [];
