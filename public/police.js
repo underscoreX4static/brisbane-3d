@@ -7,7 +7,7 @@ import { makeHero } from './hero.js';
 import { panel } from './inside.js';
 import { fine } from './trade.js';
 const { hypot, sin, cos, atan2, min, max, abs, PI, random, ceil, round, floor } = Math, wrap = a => atan2(sin(a), cos(a)), el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; }, usd = n => `${n.toLocaleString('fr')} $`;
-export const CRIMES = { shot: 9, hurt: 16, kill: 30, cop: 40, punch: 8, rob: 14, parcel: 12, boom: 45 }, stars = h => h <= 0 ? 0 : min(5, ceil(h / 20));
+export const CRIMES = { shot: 9, hurt: 16, kill: 30, cop: 40, punch: 8, rob: 14, parcel: 12, boom: 45, louche: 26 }, stars = h => h <= 0 ? 0 : min(5, ceil(h / 20));
 
 export function start(city) {
   const { me, drive, scene, tip, snd, garage } = city, fight = city.play.fight, W = city.play.w, online = () => city.online, wild = () => !!city.race?.now;

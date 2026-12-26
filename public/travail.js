@@ -1,9 +1,7 @@
-// Work: what each little job and each mission pays, and when the server believes it was done. Shared by the game, the server and solo.js. Play money only.
-// Declared jobs are paid on the account; a mission is paid in cash, which others can take from you.
+// Uber and missions: what each pays (washing up, building site, deliveries and the farm are in vie.js), and when the server believes it was done. Shared by the game, the server and solo.js. Play money only.
+// Rides are paid on the account, or less and in cash as long as the papers are not in order, like any other job; a mission is paid in cash, which others can take from you.
+import { legal } from './vie.js';
 export const JOBS = {
-  plonge: { n: 'Plonge', sub: 'Laver huit assiettes en cuisine', pay: 120, min: 22, at: 'resto', tip: 40 },
-  chantier: { n: 'Chantier', sub: 'Porter six sacs de ciment', pay: 180, min: 40, at: 'chantier', tip: 0 },
-  livraison: { n: 'Livraison', sub: 'Un repas à porter avant qu’il refroidisse, à pied ou en voiture', fare: d => Math.min(40, 14 + d / 40), tip: 8 },
   uber: { n: 'Chauffeur Uber', sub: 'Avec ta voiture, quand tu veux', fare: d => Math.min(65, 10 + d / 30), tip: 10 },
 };
 // who gives it, what it pays, how many seconds it takes at the very least, which one must be done before
@@ -21,12 +19,12 @@ const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), CAP = 1e9;
 export function work(d, m, now, at, kinds) {
   const inv = d.inv, id = String(m.k), J = Object.hasOwn(JOBS, id) && JOBS[id], M = Object.hasOwn(MISSIONS, id) && MISSIONS[id]; if (!at || !J && !M) return { why: 'none' };
   if (m.do === 'start') {
-    if (J ? J.at && !kinds.includes(J.at) : !kinds.includes(M.who)) return { why: 'far' }; if (M) { if (!openTo(inv, id)) return { why: 'closed' }; if (now - (done(inv)[id]?.at ?? 0) < REST) return { why: 'rest' }; } d.job = { k: id, at: now, p: [at[0], at[1]] }; return { ok: true };
+    if (M && !kinds.includes(M.who)) return { why: 'far' }; if (M) { if (!openTo(inv, id)) return { why: 'closed' }; if (now - (done(inv)[id]?.at ?? 0) < REST) return { why: 'rest' }; } d.job = { k: id, at: now, p: [at[0], at[1]] }; return { ok: true };
   }
   if (m.do === 'end') {
     const j = d.job; if (j?.k !== id) return { why: 'none' }; const s = (now - j.at) / 1000, q = Math.max(0, Math.min(1, +m.q || 0)), dist = far(at, j.p);
-    if (J?.fare) { if (dist < 60 || s < dist / 50) return { why: 'none' }; const n = Math.round(J.fare(dist) + q * J.tip); d.job = null; inv.banque = Math.min(CAP, (inv.banque ?? 0) + n); return { ok: true, n }; }
-    if (s < (J || M).min || dist > 40) return { why: 'none' }; if (J) { const n = Math.round(J.pay + q * J.tip); d.job = null; inv.banque = Math.min(CAP, (inv.banque ?? 0) + n); return { ok: true, n }; }
+    if (J) { if (dist < 60 || s < dist / 50) return { why: 'none' }; const noir = !!inv.vie && !legal(inv.vie), n = Math.round((J.fare(dist) + q * J.tip) * (noir ? .6 : 1)), k = noir ? 'jetons' : 'banque'; d.job = null; inv[k] = Math.min(CAP, (inv[k] ?? 0) + n); return { ok: true, n, noir }; }
+    if (s < M.min || dist > 40) return { why: 'none' };
     const n = payOf(inv, id), f = (inv.missions ??= {})[id] ??= { n: 0 }; f.n++; f.at = now; d.job = null; inv.jetons = Math.min(CAP, (inv.jetons ?? 0) + n); return { ok: true, n };
   }
   if (m.do === 'drop') { d.job = null; return { ok: true }; }

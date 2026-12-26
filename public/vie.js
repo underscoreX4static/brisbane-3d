@@ -1,0 +1,73 @@
+// Everyday life: rent, bills, a bed, jobs, the farm and the visa. Play money only. Shared by the game, the server and solo.js: the server decides.
+// Everything a player owns here is in inv.vie. Time (vie.t) is the time spent in town, in ms: nothing runs while you are away.
+import { GOODS, spend, hasMoney } from './trade.js';
+import { PERSOS, owns } from './persos.js';
+export const DAY = 24 * 60e3, WEEK = 7 * DAY, GRACE = 3 * DAY, YEAR = 365 * DAY, FARM = 88, SHIFTDAYS = 2, VISA = 650, TIRED = 4;
+export const SIZE = { 1: { n: 'Petite planque', p: 1200, cash: 20000, of: 60 }, 2: { n: 'Planque moyenne', p: 3000, cash: 100000, of: 200 }, 3: { n: 'Grande planque', p: 8000, cash: 1000000, of: 900 } };
+export const BED = { dortoir: { n: 'Lit en dortoir', p: 40 }, chambre: { n: 'Chambre privée', p: 90 } }, PRICE = { sim: 30, tel: 30, elec: 80, parking: 200, assur: 60 };
+export const JOBS = { plonge: { n: 'Plonge et service', at: 'cafe', p: 120, tire: 1, min: 15e3 }, chantier: { n: 'Manœuvre sur le chantier', at: 'chantier', p: 180, tire: 2, min: 15e3 }, livraison: { n: 'Livrer un repas', at: 'cafe', tire: 0, min: 0 } };
+// a boss with papers signs every day; the other one pays more, and one time in three he does not sign
+export const FARMS = { bundaberg: { n: 'Tomates à Bundaberg', p: 160, sign: 1 }, stanthorpe: { n: 'Pommes à Stanthorpe', p: 160, sign: 1 }, louche: { n: 'Patron louche, à Childers', p: 220, sign: .67 } };
+const FLEET = ['mx5', 'gr', 'm4', 'amg', 'sls', 'r8', 'r8evo', 'f458', 'huracan', 'moto', 'a45', 's4', 'x3', 'or1'];      // the Hertz cars live in the Hertz garage
+const luck = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 2 ** 32; };
+
+export function begin(inv) {      // called when a character comes to town; people who were here before have their papers already
+  if (inv.vie) return false; const old = (inv.banque ?? 0) !== 0 || inv.jetons !== 1000 || !!inv.sac || !!inv.armes; inv.vie = { t: 0, due: WEEK, fin: YEAR, an: 1, jours: 0, sim: old ? 1 : 0, compte: old ? 1 : 0, tfn: old ? 0 : null, du: {}, loue: [], rendu: [], coffre: {}, depot: [], ordre: [], lit: null, fat: 0, job: null }; return true;
+}
+export const expired = v => v.t >= v.fin, legal = v => !!v.compte && v.tfn !== null && v.tfn <= v.t && !expired(v), late = (v, k) => v.du[k] && v.du[k].t + GRACE < v.t;
+export const homes = (v, who) => [...(PERSOS[who]?.planques ?? []).filter(k => !v.rendu.includes(k)), ...v.loue.filter(k => !PERSOS[who]?.planques.includes(k))];
+export const shut = (v, id) => !!late(v, 'loyer:' + id), phone = v => !!v.sim && !late(v, 'tel');
+export const bed = v => v.lit && v.lit.fin > v.t ? v.lit : null;
+// cars: the first ones sleep at the hideouts, one each; the others each need a paid space; those without a space stay locked up
+export function cars(inv, who) {
+  const v = inv.vie, all = FLEET.filter(k => owns(who, k, inv)), L = all.filter(k => !v.depot.includes(k)).sort((a, b) => (v.ordre.indexOf(a) + 1 || 99) - (v.ordre.indexOf(b) + 1 || 99)), n = homes(v, who).filter(k => !shut(v, k)).length; return { all, home: L.slice(0, n), paid: L.slice(n), none: all.filter(k => v.depot.includes(k)) };
+}
+export const usable = (inv, who, k) => { const v = inv.vie; if (!v || !FLEET.includes(k) || !owns(who, k, inv)) return true; const c = cars(inv, who); return c.home.includes(k) || c.paid.includes(k) && !late(v, 'parking'); };
+export function bills(inv, who, places) {
+  const v = inv.vie, H = homes(v, who), c = cars(inv, who), out = H.map(id => { const p = places.find(p => p.id === id); return { k: 'loyer:' + id, n: `Loyer, ${p?.n ?? id}`, p: SIZE[p?.taille ?? 1].p }; });
+  if (v.sim) out.push({ k: 'tel', n: 'Abonnement téléphone', p: PRICE.tel }); if (H.length) out.push({ k: 'elec', n: 'Électricité et internet', p: PRICE.elec * H.length }); if (c.paid.length) out.push({ k: 'parking', n: `Parking, ${c.paid.length} place${c.paid.length > 1 ? 's' : ''}`, p: PRICE.parking * c.paid.length }); const m = c.home.length + c.paid.length; if (m) out.push({ k: 'assur', n: `Assurance, ${m} véhicule${m > 1 ? 's' : ''}`, p: PRICE.assur * m }); return out;
+}
+// time goes by; every seventh day the bills leave the account by themselves. A bill that is still waiting is not sent twice: a debt never grows
+export function pass(inv, who, places, ms) {
+  const v = inv.vie; if (!v || !(ms > 0)) return null; v.t += Math.min(ms, 60e3); if (v.t < v.due) return null; v.due += WEEK; let paid = 0; const miss = [];
+  for (const b of bills(inv, who, places)) { if (v.du[b.k]) { miss.push(b.n); continue; } if ((inv.banque ?? 0) >= b.p) { inv.banque -= b.p; paid += b.p; } else { v.du[b.k] = { n: b.n, p: b.p, t: v.t }; miss.push(b.n); } } return { paid, miss };
+}
+const count = q => Object.values(q?.sac ?? {}).reduce((s, n) => s + n, 0), whole = n => Number.isInteger(n) && n > 0;
+// m: what is asked; near: the places of world.json within reach; at: where the player stands [x, z]
+export function live(inv, who, m, near, places, at, now) {
+  const v = inv.vie, by = k => near.some(p => p.k === k), no = why => ({ why }), one = id => near.find(p => p.id === id); if (!v) return no('none');
+  if (m.do === 'tick') return { ok: true };
+  if (m.do === 'sim') { if (v.sim) return no('have'); if (!by('hostel') && !by('mickey') && !by('ezymart')) return no('far'); if (!spend(inv, PRICE.sim)) return no('money'); v.sim = 1; return { ok: true, n: PRICE.sim }; }
+  if (m.do === 'compte') { if (v.compte) return no('have'); if (!by('banque')) return no('far'); v.compte = 1; return { ok: true }; }
+  if (m.do === 'tfn') { if (v.tfn !== null) return no('have'); if (!phone(v)) return no('phone'); v.tfn = v.t + DAY / 4; return { ok: true }; }
+  if (m.do === 'lit') { const q = Object.hasOwn(BED, String(m.k)) && BED[m.k], p = near.find(p => p.k === 'hostel'); if (!q || ![1, 7].includes(m.n)) return no('none'); if (!p) return no('far'); if (!spend(inv, q.p * m.n)) return no('money'); const b = bed(v), same = b?.id === p.id && b.k === m.k; v.lit = { id: p.id, k: m.k, fin: (same ? b.fin : v.t) + m.n * DAY }; return { ok: true, n: q.p * m.n }; }
+  if (m.do === 'dormir') { const b = bed(v); if (!(b && one(b.id)) && !homes(v, who).some(k => one(k) && !shut(v, k))) return no('bed'); v.fat = 0; return { ok: true }; }
+  if (m.do === 'louer') { const p = one(m.id); if (!p || p.k !== 'planque') return no('far'); const own = PERSOS[who]?.planques.includes(p.id); if (homes(v, who).includes(p.id)) return no('have'); if (!p.louer && !own) return no('none'); if (!v.compte) return no('compte'); const n = Math.ceil(SIZE[p.taille ?? 1].p * Math.max(0, v.due - v.t) / WEEK); if (!spend(inv, n)) return no('money'); if (own) v.rendu = v.rendu.filter(k => k !== p.id); else v.loue.push(p.id); return { ok: true, n }; }
+  if (m.do === 'rendre') { const id = String(m.id); if (!homes(v, who).includes(id)) return no('none'); if (v.du['loyer:' + id]) return no('du'); const c = v.coffre[id]; if (c && (c.n || count(c))) return no('full'); v.loue = v.loue.filter(k => k !== id); if (PERSOS[who]?.planques.includes(id)) v.rendu.push(id); return { ok: true }; }
+  if (m.do === 'payer') { const L = m.k === '*' ? Object.keys(v.du) : Object.hasOwn(v.du, String(m.k)) ? [m.k] : []; const n = L.reduce((s, k) => s + v.du[k].p, 0); if (!L.length) return no('none'); if (!spend(inv, n)) return no('money'); for (const k of L) delete v.du[k]; return { ok: true, n }; }
+  if (m.do === 'coffre') {      // cash and goods, in or out of the safe of a hideout: safe from everybody
+    const p = one(m.id); if (!p || !homes(v, who).includes(p.id)) return no('far'); if (shut(v, p.id)) return no('shut'); const S = SIZE[p.taille ?? 1], c = v.coffre[p.id] ??= { n: 0, sac: {} };
+    if (m.g === undefined) { const a = m.in ? inv.jetons ?? 0 : c.n, n = m.n === '*' ? Math.min(a, m.in ? S.cash - c.n : a) : m.n; if (!whole(n)) return no(m.in && c.n >= S.cash ? 'room' : 'none'); if (n > a) return no('money'); if (m.in && c.n + n > S.cash) return no('room'); c.n += m.in ? n : -n; inv.jetons = (inv.jetons ?? 0) + (m.in ? -n : n); return { ok: true, n }; }
+    const g = String(m.g); if (!Object.hasOwn(GOODS, g)) return no('none'); inv.sac ??= {}; const a = m.in ? inv.sac : c.sac, b = m.in ? c.sac : inv.sac; let n = a[g] ?? 0; if (!n) return no('none'); if (m.in) n = Math.min(n, S.of - count(c)); if (n < 1) return no('room'); a[g] -= n; if (!a[g]) delete a[g]; b[g] = (b[g] ?? 0) + n; return { ok: true, n };
+  }
+  if (m.do === 'place') { const k = String(m.car); if (!cars(inv, who).all.includes(k)) return no('none'); if (m.on) { if (!v.depot.includes(k)) return no('have'); if (v.du.parking) return no('du'); v.depot = v.depot.filter(q => q !== k); const n = cars(inv, who).paid.includes(k) ? Math.ceil(PRICE.parking * Math.max(0, v.due - v.t) / WEEK) : 0; if (n && !spend(inv, n)) { v.depot.push(k); return no('money'); } return { ok: true, n }; } if (!v.depot.includes(k)) v.depot.push(k); return { ok: true, n: 0 }; }
+  if (m.do === 'garer') { const k = String(m.car), c = cars(inv, who); if (!c.paid.includes(k) || !c.home.length) return no('none'); if (late(v, 'parking')) return no('du'); v.ordre = [k, ...v.ordre.filter(q => q !== k)]; return { ok: true }; }
+  if (m.do === 'job') {
+    const J = Object.hasOwn(JOBS, String(m.k)) && JOBS[m.k]; if (!J) return no('none'); if (!by(J.at)) return no('far'); if (v.fat + J.tire > TIRED) return no('tired'); v.job = { k: m.k, at: now };
+    if (m.k === 'livraison') { const L = places.filter(p => ['banque', 'hopital', 'ezymart', 'hostel', 'police', 'mickey'].includes(p.k)).map(p => ({ p, d: Math.hypot(p.p[0] - at[0], p.p[1] - at[1]) })).filter(q => q.d > 180 && q.d < 1100); if (!L.length) return no('none'); const q = L[Math.floor(luck() * L.length)]; v.job.to = q.p.id; v.job.p = Math.min(30, Math.max(15, Math.round(12 + q.d / 50))); v.job.ms = 60e3 + q.d * 420; v.job.min = q.d / 45 * 1e3; } return { ok: true, job: v.job };
+  }
+  if (m.do === 'ferme') { const f = Object.hasOwn(FARMS, String(m.k)); if (!f) return no('none'); if (!by('bus')) return no('far'); v.job = { k: 'ferme', f: m.k, at: now }; return { ok: true, job: v.job }; }
+  if (m.do === 'fini') {
+    const j = v.job, s = Math.max(0, Math.min(1, +m.s || 0)); v.job = null; if (!j) return no('none'); const el = now - j.at, ok = legal(v);
+    if (j.k === 'livraison') { if (!one(j.to)) { v.job = j; return no('far'); } if (el < j.min) return no('fast'); const n = Math.round(j.p * (el > j.ms ? .5 : 1)); return pay(inv, v, n, ok, { late: el > j.ms }); }
+    if (el < (j.k === 'ferme' ? 20e3 : JOBS[j.k].min) || el > 15 * 60e3) return no('fast');
+    if (j.k === 'ferme') { const F = FARMS[j.f], sign = ok && luck() < F.sign; if (sign) v.jours = Math.min(FARM, v.jours + SHIFTDAYS); return pay(inv, v, Math.round(F.p * SHIFTDAYS * (.5 + .5 * s)), ok, { sign, jours: v.jours }); }
+    v.fat += JOBS[j.k].tire; return pay(inv, v, Math.round(JOBS[j.k].p * (.5 + .5 * s)), ok, {});
+  }
+  if (m.do === 'visa') { if (v.jours < FARM) return no('jours'); if (!phone(v)) return no('phone'); if (!spend(inv, VISA)) return no('money'); v.jours = 0; v.an++; v.fin = Math.max(v.t, v.fin) + YEAR; return { ok: true, n: VISA }; }
+  return no('none');
+}
+// with papers it goes on the account; without, less, in cash
+function pay(inv, v, n, ok, more) { if (!ok) n = Math.round(n * .6); const k = ok ? 'banque' : 'jetons'; inv[k] = Math.min(1e9, (inv[k] ?? 0) + n); return { ok: true, n, noir: !ok, ...more }; }
+export const money = hasMoney;
+export const close = (places, at) => at ? places.filter(p => Math.hypot(p.p[0] - at[0], p.p[1] - at[1]) < 14) : [];
