@@ -1,4 +1,4 @@
-// Two clients talk to a running server (npm run dev): presence, unlocks, hideouts, loot, persistence.
+// Two clients talk to a running server (npx wrangler dev --var ESSAI:1, which lets the test give itself money): presence, unlocks, hideouts, loot, persistence.
 // node tests/online.mjs [http://localhost:8787]  Needs a world where nobody has played yet: delete .wrangler/state first.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

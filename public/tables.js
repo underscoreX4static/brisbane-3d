@@ -60,7 +60,7 @@ function seat(city, o, game) {
   } };
   document.body.append(ui); document.body.classList.add('inroom', 'attable'); city.room = S.room; return S;
 }
-const WHY = { money: 'Tu n’as pas assez. Touche ton argent pour en créer.', net: 'Pas de connexion, réessaie.', bet: 'Choisis une mise.', playing: 'Finis d’abord cette main.', move: 'Pas possible maintenant.' };
+const WHY = { money: 'Tu n’as pas assez de cash. Passe au distributeur, ou vends tes trouvailles.', net: 'Pas de connexion, réessaie.', bet: 'Choisis une mise.', playing: 'Finis d’abord cette main.', move: 'Pas possible maintenant.' };
 const sounds = s => ({ card: () => s.c && s.burst({ v: .32, d: .07, type: 'bandpass', f0: 3600, f1: 1500, Q: .7 }), chip: () => { if (s.c) for (const at of [0, .035]) s.tone(3100 + random() * 700, .05, .09, 'triangle', 2700, 0, at); }, win: () => { if (s.c) [523, 659, 784, 1047].forEach((f, i) => s.tone(f, .28, .14, 'triangle', f, 0, i * .09)); }, tick: () => s.c && s.tone(1500, .02, .05, 'square', 900) });
 // choosing a bet with chips; the last bet stays
 let last = 50; function betBar(S, label, start, least = 5, step = 5) {
