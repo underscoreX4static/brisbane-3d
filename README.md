@@ -74,6 +74,7 @@ Tests : `node tests/pace.mjs` (qualité automatique), `node tests/loin.cjs` (obj
 | `public/mode.js`, `public/boutique.js` | Boutiques et concessionnaires : prix et règles (partagés avec le serveur), intérieurs, essayage |
 | `public/ombre.js`, `public/combines.js` | Prêteur et fausses fiches de paie : règles (partagées avec le serveur) et écrans |
 | `public/energie.js` | Énergie : ce qui fatigue, la jauge, commander à manger devant les vrais restos et cafés (montants dans `vie.js`) |
+| `public/raccourci.js` | Le bouton sous le sac : véhicules à pied, GPS au volant (dormir, planques, derniers trajets, le plus proche, recherche). Une nouvelle destination utile s'ajoute dans `where()`. Test : `node tests/raccourci.cjs` |
 | `public/minimap.js` | La carte : minicarte et grande carte du téléphone, icônes des lieux |
 | `public/boite.js` | Boîte noire : une erreur ne fige plus le jeu, le dernier plantage se lit dans Téléphone > Réglages, et ce que demandent les premiers tirs est préparé au chargement. Test : `node tests/tir.cjs` |
 | `public/telephone.js`, `public/lignes.js` | Téléphones et numéros : jusqu’à quatre par joueur, cartes SIM dans les EzyMart, 7-Eleven, hostels et chez Mickey, contacts, messages entre joueurs. Règles (partagées avec le serveur) et écrans. Tests : `node tests/telephone.mjs [adresse]`, `node tests/telephone.cjs` |
