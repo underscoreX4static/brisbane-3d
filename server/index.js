@@ -5,6 +5,7 @@ import { RICH, START, play, pockets } from '../public/rules.js';
 import { HOSPITAL, dopeFine, around, bill, collect, deal, fine, gain, hasMoney, inHall, inPocket, inParcel, openAccount, pieces, spend, strip } from '../public/trade.js';
 import { begin, close, live, pass, usable } from '../public/vie.js';
 import { allowed, parse, wheels } from '../public/roues.js';
+import { shade } from '../public/ombre.js';
 import { dope } from '../public/drogue.js';
 import courses from '../public/courses.json';
 import { work } from '../public/travail.js';
@@ -114,6 +115,7 @@ export class World extends DurableObject {
     if (m.t === 'gang') return this.gang(o, m, now);
     if (m.t === 'course') { const r = race(o.data, m, now, courses.find(c => c.id === m.id)?.len); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'shop') { const at = o.p && [o.p[0], o.p[2]], r = shop(o.data.inv, o.data.who, m, close(world.places, at)); if (r.ok) { this.save(o); if (m.do === 'auto' || m.do === 'reprise') this.tellMine(o); } return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
+    if (m.t === 'ombre') { const at = o.p && [o.p[0], o.p[2]], r = shade(o.data.inv, m, close(world.places, at)); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'job') { const at = o.p && [o.p[0], o.p[2]], r = work(o.data, m, now, at, around(world.places, at)); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'play') { const g = String(m.g), r = play(g, o.data.play?.[g] ?? null, m.a, this.money(o)); if (!r.why && (r.delta || m.a.do !== 'look')) { this.gain(o, r.delta); (o.data.play ??= {})[g] = r.state; this.save(o); } return this.send(ws, { t: 'cash', r: m.r, ok: !r.why, why: r.why, v: r.view, m: this.money(o) }); }
     if (m.t === 'caisse') { const at = o.p && [o.p[0], o.p[2]], r = till(o.data, at && world.places.find(p => p.k === 'ezymart' && dist(p.p, at) < 14), now); if (!r) return; if (r.n) this.gain(o, r.n); this.save(o); this.send(ws, r); return this.send(ws, this.mine(o)); }

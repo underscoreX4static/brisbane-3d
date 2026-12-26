@@ -68,5 +68,5 @@ export function start(city, online, world) {
 
   F.near.unshift(() => { if (city.room || !R?.near) return null; return R.near() || null; });
   city.hooks.push(dt => { dt = min(dt, .06); T += dt; if (city.room) return; if (R && (fight.ko || city.police?.busy)) return stop('C’est raté.'); if (city.race?.now && R) return stop('Tu laisses tomber pour la course.'); if (uber && !R && me.car && !city.race?.now && (uber.wait -= dt) < 0) client(); if (!R) return; R.tick?.(dt); if (!R) return; strip.children[2].textContent = R.left !== undefined ? clock(R.left) : ''; strip.classList.toggle('late', R.left !== undefined && R.left < 20); if (goal) beam.scale.set(1 + .06 * sin(T * 3), 1, 1 + .06 * sin(T * 3)); if (goal && here(goal) < 45 && here(goal) > 30 && !city.route.path) city.go({ x: goal.x, z: goal.z, n: goal.n }); });
-  return { menu, board, setUber, mission, stop, lead, get now() { return R; }, get goal() { return goal; }, get uber() { return uber; }, client };
+  return { gang, menu, board, setUber, mission, stop, lead, get now() { return R; }, get goal() { return goal; }, get uber() { return uber; }, client };
 }

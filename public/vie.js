@@ -1,6 +1,6 @@
 // Everyday life: rent, bills, a bed, jobs, the farm and the visa. Play money only. Shared by the game, the server and solo.js: the server decides.
 // Everything a player owns here is in inv.vie. Time (vie.t) is the time spent in town, in ms: nothing runs while you are away.
-import { DOSES, GOODS, dopey, doses, spend, hasMoney } from './trade.js';
+import { DOSES, GOODS, bill, dopey, doses, spend, hasMoney } from './trade.js';
 import { PERSOS, owns } from './persos.js';
 export const DAY = 24 * 60e3, WEEK = 7 * DAY, GRACE = 3 * DAY, YEAR = 365 * DAY, FARM = 88, SHIFTDAYS = 2, VISA = 650, TIRED = 4;
 export const SIZE = { 1: { n: 'Petite planque', p: 1200, cash: 20000, of: 60 }, 2: { n: 'Planque moyenne', p: 3000, cash: 100000, of: 200 }, 3: { n: 'Grande planque', p: 8000, cash: 1000000, of: 900 } };
@@ -72,7 +72,7 @@ export function live(inv, who, m, near, places, at, now) {
     if (j.k === 'ferme') { const F = FARMS[j.f], sign = ok && luck() < F.sign; if (sign) v.jours = Math.min(FARM, v.jours + SHIFTDAYS); return pay(inv, v, Math.round(F.p * SHIFTDAYS * (.5 + .5 * s)), ok, { sign, jours: v.jours }); }
     v.fat += JOBS[j.k].tire; return pay(inv, v, Math.round(JOBS[j.k].p * (.5 + .5 * s)), ok, {});
   }
-  if (m.do === 'visa') { if (v.jours < FARM) return no('jours'); if (!phone(v)) return no('phone'); if (!spend(inv, VISA)) return no('money'); v.jours = 0; v.an++; v.fin = Math.max(v.t, v.fin) + YEAR; return { ok: true, n: VISA }; }
+  if (m.do === 'visa') { if (v.jours < FARM) return no('jours'); if (!phone(v)) return no('phone'); if (!spend(inv, VISA)) return no('money'); if (v.faux && luck() < v.faux / FARM * .4) { v.jours = Math.max(0, v.jours - v.faux); v.faux = 0; return { ok: true, refus: 1, n: VISA + bill(inv, 2000), jours: v.jours }; } v.jours = v.faux = 0; v.an++; v.fin = Math.max(v.t, v.fin) + YEAR; return { ok: true, n: VISA }; }
   return no('none');
 }
 // with papers it goes on the account; without, less, in cash

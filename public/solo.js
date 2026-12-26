@@ -7,6 +7,7 @@ import { wheels } from './roues.js';
 import { dope } from './drogue.js';
 import { race } from './epreuves.js';
 import { PERSOS, till } from './persos.js';
+import { shade } from './ombre.js';
 import { shop, wear } from './mode.js';
 import { Table21, tableAt } from './table21.js';
 const KEY = 'brisbane.solo.2', RESPAWN = 10 * 60e3, rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; }, dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), text = (v, n) => String(v ?? '').replace(/[\p{C}<>]/gu, '').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -34,6 +35,7 @@ export function soloSocket(world, courses = []) {
       if (m.t === 'deal') { const r = deal(d.inv, m, around(world.places, at)); if (r.ok) this.save(); return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'course') { const r = race(d, m, now, courses.find(c => c.id === m.id)?.len); if (r.ok) this.save(); return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'shop') { const r = shop(d.inv, d.who, m, close(world.places, at)); if (r.ok) { this.save(); if (m.do === 'auto' || m.do === 'reprise') this.mine(); } return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }
+      if (m.t === 'ombre') { const r = shade(d.inv, m, close(world.places, at)); if (r.ok) this.save(); return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'job') { const r = work(d, m, now, at, around(world.places, at)); if (r.ok) this.save(); return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'play') { const g = String(m.g), r = play(g, d.play?.[g] ?? null, m.a, d.inv.jetons); if (!r.why) { d.inv.jetons = Math.max(0, Math.min(RICH, d.inv.jetons + r.delta)); (d.play ??= {})[g] = r.state; this.save(); } return this.tell({ t: 'cash', r: m.r, ok: !r.why, why: r.why, v: r.view, m: d.inv.jetons }); }
       if (m.t === 'tab') {

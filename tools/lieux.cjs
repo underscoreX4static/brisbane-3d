@@ -16,6 +16,7 @@ const WISH = [
   ...[['foot', 'Foot Locker', -446, -40], ['jd', 'JD Sports', -418, 17], ['kings', 'Culture Kings', -296, -89]].map(([shop, n, x, z]) => ({ id: 'mode-' + shop, n, k: 'mode', shop, for: '*', at: [x, z], r: 70, big: 1 })),
   { id: 'auto-kev', n: 'Occasions de Kev', k: 'auto', shop: 'kev', for: '*', at: [-1010, -240], r: 130, big: 1 }, { id: 'auto-prestige', n: 'Prestige du Centre', k: 'auto', shop: 'prestige', for: '*', at: [-215, -30], r: 80, big: 1 },
   { id: 'salon1', n: 'Salon Velours', k: 'salon', for: '*', at: [-600, -420], r: 110, big: 1 }, { id: 'salon2', n: 'Salon Velours', k: 'salon', for: '*', at: [-330, 190], r: 110, big: 1 },
+  { id: 'preteur', n: 'Chez Dennis', k: 'preteur', for: '*', at: [-790, -130], r: 110, big: 1 }, { id: 'papiers', n: 'Imprimerie Express', k: 'papiers', for: '*', at: [-660, -230], r: 100, big: 1 },
   { id: 'depot', n: 'Le Dépôt', k: 'depot', for: '*', at: [-640, -300], r: 90, big: 1 }, { id: 'bijou', n: 'Bijoux Valou', k: 'bijou', for: '*', at: [-420, -170], r: 80, big: 1 },
   // halls of buildings one can walk into: kept apart, nothing in the game says where they are
   ...[[-70, 95], [-170, -190], [-250, 40], [-345, 60], [-390, -300], [-470, -200], [-640, 40], [-740, -380], [-880, -200], [-160, 210]].map(([x, z], i) => ({ id: 'hall' + i, n: 'Hall', k: 'hall', for: '*', at: [x, z], r: 70 })),
