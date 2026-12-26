@@ -42,7 +42,7 @@ export function dance(h, t, k = 0) {
   const S = h.bones; if (!S) return; const b = beat(t) * PI + k * .4, dn = abs(sin(b)), sw = sin(b / 2 + k), v = floor(k) % 4; crouch(S, .16 + .26 * dn); S.hips.position.x += .05 * sw; S.hips.rotation.set(0, .22 * sw, -.07 * sw); S.spine.rotation.set(.05 + .06 * dn, -.12 * sw, .06 * sw); S.chest.rotation.set(.03, -.22 * sw, .06 * sw); S.head.rotation.set(.10 * dn - .04, .20 * sin(b / 4 + k), -.08 * sw);
   for (const s of [-1, 1]) { const j = S.J[s], q = sin(b + (s > 0 ? 0 : PI) * (v % 2)); if (v === 0) { j.sh.rotation.set(-2.55 + .25 * q, 0, s * (.30 + .12 * sw * s)); j.el.rotation.set(-.55 - .30 * dn, 0, 0); } else if (v === 1) { j.sh.rotation.set(-.75 + .35 * q, 0, s * .25); j.el.rotation.set(-1.55 - .25 * q, 0, -s * .35); } else if (v === 2) { j.sh.rotation.set(s > 0 ? -2.75 + .2 * q : -.25 + .2 * q, 0, s * .22); j.el.rotation.set(s > 0 ? -.35 - .4 * dn : -.95, 0, 0); } else { j.sh.rotation.set(-.35 + .30 * sw * s, 0, s * (.62 + .18 * dn)); j.el.rotation.set(-1.05 - .35 * dn, 0, -s * .2); } }
 }
-const POSES = {
+export const POSES = {
   dance: (h, t, k) => { h.pose(.016, 0, 0, 0, t); dance(h, t, k); },
   sit: (h, t, k) => { h.sit(t + k, .15 + .2 * hash(k)); if (h.glass) { const q = max(0, sin(t * .5 + k)) ** 6; h.J[-1].sh.rotation.x = -.72 - .5 * q; h.J[-1].el.rotation.x = -1.2 - .75 * q; } },
   drink: (h, t, k) => { h.pose(.016, 0, 0, 0, t + k); const q = max(0, sin(t * .45 + k)) ** 5, R = h.J[-1], l = h.J[1]; R.sh.rotation.set(-.42 - .45 * q, .15, .08); R.el.rotation.set(-1.35 - .72 * q, 0, .30 * (1 - q)); l.sh.rotation.set(-.2 - .25 * max(0, sin(t * 1.3 + k)), 0, .12); l.el.rotation.set(-.6 - .5 * max(0, sin(t * 1.3 + k)), 0, -.2); h.bones.head.rotation.set(.04, .28 * sin(t * .6 + k), .03); },
@@ -57,7 +57,7 @@ const POSES = {
 };
 const SK = ['#e3b797', '#c98f6c', '#d9a583', '#8a5a3c', '#a66f4c', '#e8c4a8', '#5d3a27'], HR = ['#1b1512', '#5a3d26', '#b99763', '#2a1f18', '#8d6a43', '#d8bf8a', '#4a2417'], SWIM = ['#12a5b4', '#d8433a', '#1d2b4a', '#f0b429', '#141519', '#e36a94', '#2f7d4f'], DRESS = ['#e36a94', '#f3f0e8', '#d8433a', '#8fb8d8', '#f0b429', '#5c8f6a', '#c9a3d6'], SHIRT = ['#f3f0e8', '#8fb8d8', '#1d2b4a', '#c98a5a', '#2f7d4f', '#17181a', '#e6d3b0'];
 const bather = i => i % 2 ? { fem: 1, long: i % 4 === 1, bain: SWIM[i % 7], skin: SK[i % 7], hair: HR[(i * 3) % 7] } : { bain: SWIM[(i + 3) % 7], skin: SK[(i + 2) % 7], hair: HR[(i * 5) % 7], curls: i % 3 === 0 };
-const guest = i => i % 2 ? { fem: 1, long: i % 4 === 1, skirt: 1, short: 1, skin: SK[(i * 2) % 7], hair: HR[(i * 3 + 1) % 7], jacket: DRESS[i % 7], jean: DRESS[i % 7], shoe: '#e9e4da' } : { short: 1, shorts: i % 4 === 0, beard: i % 3 === 1, skin: SK[(i + 1) % 7], hair: HR[(i * 5 + 2) % 7], jacket: SHIRT[i % 7], jean: ['#d9cdb4', '#24344d', '#6f7a80', '#17181a'][i % 4], shoe: '#efece4' };
+export const guest = i => i % 2 ? { fem: 1, long: i % 4 === 1, skirt: 1, short: 1, skin: SK[(i * 2) % 7], hair: HR[(i * 3 + 1) % 7], jacket: DRESS[i % 7], jean: DRESS[i % 7], shoe: '#e9e4da' } : { short: 1, shorts: i % 4 === 0, beard: i % 3 === 1, skin: SK[(i + 1) % 7], hair: HR[(i * 5 + 2) % 7], jacket: SHIRT[i % 7], jean: ['#d9cdb4', '#24344d', '#6f7a80', '#17181a'][i % 4], shoe: '#efece4' };
 
 /* ---------- up there ---------- */
 export function makeLina(city, place) {
