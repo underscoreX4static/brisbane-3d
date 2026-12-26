@@ -15,6 +15,7 @@ export function strike(b, k, u, guard = 0) {
   const e = u < .38 ? sin(u / .38 * PI / 2) : cos((u - .38) / .62 * PI / 2), a = k === 0 ? L : R, s = k === 0 ? 1 : -1; b.hips && (b.hips.rotation.y += (k === 0 ? -.35 : k === 3 ? .25 : .55) * e);
   if (k < 2) { a.sh.rotation.set(-1.05 - .55 * e, s * -.18 * e, s * -.06); a.el.rotation.set(-1.95 * (1 - e) - .06, 0, 0); } else if (k === 2) { a.sh.rotation.set(-1.35, 0, s * (.75 - 1.15 * e)); a.el.rotation.set(-1.25 + .35 * e, 0, 0); } else { a.hp.rotation.x = -1.45 * e; a.kn.rotation.x = 1.5 * (u < .38 ? 1 - e * .85 : (1 - e) * .8 + .15); a.an.rotation.x = .35 * e; }
 }
+const mortal = s => !s.actor && !window.city?.reseau?.team?.includes(s);
 const lie = (b, k) => { b.rotation.order = 'YXZ'; b.rotation.x = -PI / 2 * k; for (const s of [-1, 1]) { const j = b.J[s]; j.sh.rotation.set(-.15, 0, s * 1.0 * k); j.el.rotation.set(-.35, 0, 0); j.hp.rotation.set(-.10 * k * (s > 0 ? 3 : 1), 0, s * .16 * k); j.kn.rotation.x = .25 * k * (s > 0 ? 2.4 : 1); } };
 const reel = (b, k) => { b.hips && (b.hips.rotation.x -= .20 * k); for (const s of [-1, 1]) b.J[s].hp.rotation.x += .20 * k; b.J[1].sh.rotation.x -= .5 * k; b.J[-1].sh.rotation.x -= .4 * k; };
 
@@ -55,7 +56,8 @@ export class Fight {
     n.hp -= dmg * (.85 + random() * .3) * (n.st === 'flee' ? 1.2 : 1); n.hit = 1; n.act = null; n.cool = max(n.cool, .35 + random() * .4); n.push = [dir[0] * push * 5, dir[1] * push * 5]; if (n.st === 'flee' && random() < .3) n.st = 'fight'; if (n.cop) { } else if (!n.brave && n.hp > 0) { n.st = 'flee'; n.t = 0; } if (!n.cop && n.brave && n.hp < n.max * .22 && random() < .5) { n.st = 'flee'; n.t = 0; } if (n.hp <= 0) { n.hp = 0; n.st = 'down'; n.t = 0; n.h = f + PI; this.play.sound('kick', .8); }
   }
   // somebody who was not walking gets up; the people who live in the street are left out of it: they shout and go away (rue.js)
-  stand(s) { if (s.rue) { window.city?.rue?.hurt?.(s); return null; } return this.w.rouse(s); }
+  // a bullet makes no difference between people: those who live in the street die like the others. Only the characters of the story and the sellers of a den are spared
+  stand(s, bullet) { if (s.rue && !(bullet && mortal(s))) { window.city?.rue?.hurt?.(s); return null; } const o = this.w.rouse(s); if (o && s.rue) window.city?.rue?.gone?.(s); return o; }
   // a bullet: who is a passer-by or somebody already out of the crowd
   shot(who, zone, d, p, hurt = 1) {
     if (!who) return; const n = who.b ? who : this.engage(who, false, true); if (!n || n.dead) return; const l = hypot(d.x, d.z) || 1, x = d.x / l, z = d.z / l; n.shot = true; n.hp -= n.max * WOUND[zone] * (zone === 'head' ? max(.5, min(1, hurt * 2)) : hurt * (.95 + random() * .12)); n.hit = 1; n.act = null; n.push = [x * 1.6, z * 1.6]; if (this.thud !== this.t) { this.thud = this.t; this.play.sound('kick', .35 / (1 + hypot(n.x - this.w.me.x, n.z - this.w.me.z) / 15)); }

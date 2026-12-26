@@ -121,6 +121,7 @@ export function start(city) {
   }
   city.hooks.push(dt => { dt = min(dt, .06); update(dt); others(dt); share(); });
   city.fleet?.near.push(() => heat > 0 && !busy && units.some(u => u.crew.some(n => n.st === 'cop' && fight.L.includes(n) && hypot(n.x - me.x, n.z - me.z) < 9)) ? ['Se rendre (amende à moitié prix)', () => bust(true)] : null);
-  const warm = () => { const c = make(true); c.o.removeFromParent(); return [c.o]; };
-  city.police = { warm, crime, walk, pose, forget, bust, desk, control, spawn, units, theirs, targets, wound, get all() { return [...units, ...[...theirs.values()].flatMap(G => [...G.U.values()])]; }, get heat() { return heat; }, set heat(v) { heat = v; }, get level() { return stars(heat); }, get held() { return held; }, get busy() { return busy; } };
+  // one car and one officer, for boite.js to draw before they are needed
+  const models = () => { const { o } = make(true); o.removeFromParent(); const b = body(); b.removeFromParent(); return [o, b]; };
+  city.police = { models, crime, walk, pose, forget, bust, desk, control, spawn, units, theirs, targets, wound, get all() { return [...units, ...[...theirs.values()].flatMap(G => [...G.U.values()])]; }, get heat() { return heat; }, set heat(v) { heat = v; }, get level() { return stars(heat); }, get held() { return held; }, get busy() { return busy; } };
 }

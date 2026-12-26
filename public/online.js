@@ -9,7 +9,6 @@ import { PERSOS, has, owns } from './persos.js';
 import { soloSocket } from './solo.js';
 import { buildDoor } from './lieux.js';
 import { start as working } from './boulots.js';
-import { because } from './reprise.js';
 import { start as hallways } from './halls.js';
 import { start as schemes } from './combines.js';
 import { start as feeling } from './energie.js';
@@ -46,7 +45,7 @@ export async function start(city) {
   }
   setInterval(() => { if (ws?.readyState !== 1) return; const at = performance.now(), s = ws; s.send('ping'); setTimeout(() => { if (s === ws && alive < at && s.readyState === 1 && !document.hidden) { s.onclose({ code: 1006 }); s.close(); } }, 8000); }, 25000);      // a phone that changes network can keep a dead connection open
   addEventListener('visibilitychange', () => { if (!document.hidden && !stopped && (token || draft) && ws?.readyState > 1) { wait = 1000; connect(); } });
-  const VERSION = document.querySelector('base')?.dataset.version, NEW = 'Nouvelle version', fresh = el('button', { id: 'fresh', hidden: true, onclick: () => { if (fresh.dataset.sure) { because('version'); return location.reload(); } fresh.dataset.sure = 1; fresh.textContent = 'Toucher encore pour recharger'; setTimeout(() => { delete fresh.dataset.sure; fresh.textContent = NEW; }, 3500); } }, NEW); document.body.append(fresh);      // twice, so that a stray thumb never reloads the game
+  const VERSION = document.querySelector('base')?.dataset.version, NEW = 'Nouvelle version', fresh = el('button', { id: 'fresh', hidden: true, onclick: () => { if (fresh.dataset.sure) return location.reload(); fresh.dataset.sure = 1; fresh.textContent = 'Toucher encore pour recharger'; setTimeout(() => { delete fresh.dataset.sure; fresh.textContent = NEW; }, 3500); } }, NEW); document.body.append(fresh);      // twice, so that a stray thumb never reloads the game
   let calls = 0; const waiting = new Map(); online.call = m => new Promise(ok => { if (!id || ws?.readyState !== 1) return ok(null); const r = ++calls; waiting.set(r, ok); say({ ...m, r }); setTimeout(() => { if (waiting.delete(r)) ok(null); }, 8000); });      // a question to the server and its answer, null when it does not come
   const HEAR = {
     cash(m) { if (mine && m.inv) mine.inv = m.inv; if (mine) mine.inv.jetons = m.m; waiting.get(m.r)?.(m); waiting.delete(m.r); changed(); },
@@ -156,14 +155,14 @@ export async function start(city) {
     }
     if (!what && !me.car && mine && !mine.loan) for (const p of players.values()) for (const k in p.cars) { const c = p.cars[k]; if (c.visible && k !== p.car && !own(k) && hypot(c.position.x - me.x, c.position.z - me.z) < 3.6) what = [`Demander la ${F.short(k)} à ${p.name}`, () => ask(p, k)]; }
   }
-  const VERB = { loc: 'Louer un véhicule', casse: 'Parler au casseur', preteur: 'Voir Dennis', papiers: 'Entrer à l’imprimerie', mode: 'Entrer dans la boutique', auto: 'Entrer au showroom', salon: 'Entrer au salon', depot: 'Entrer au Dépôt', bijou: 'Entrer chez Valou', hostel: 'Entrer à l’hostel', rooftop: 'Prendre l’ascenseur', cafe: 'Demander du boulot', chantier: 'Demander du boulot', bus: 'Prendre le car', mickey: 'Voir Mickey', banque: 'Entrer à la banque', hopital: 'Entrer à l’hôpital', police: 'Entrer au poste', armurerie: 'Entrer à l’armurerie', parking: 'Entrer au parking', hertz: 'Entrer au garage Hertz', cercle: 'Entrer au cercle', planque: 'Entrer dans la planque' }, rooms = {}; let going = false;
+  const VERB = { loc: 'Louer un véhicule', casse: 'Parler au casseur', preteur: 'Voir Dennis', papiers: 'Entrer à l’imprimerie', mode: 'Entrer dans la boutique', auto: 'Entrer au showroom', salon: 'Entrer au salon', depot: 'Entrer au Dépôt', bijou: 'Entrer chez Valou', hostel: 'Entrer à l’hostel', rooftop: 'Prendre l’ascenseur', club: 'Entrer au Prohibition', cafe: 'Demander du boulot', chantier: 'Demander du boulot', bus: 'Prendre le car', mickey: 'Voir Mickey', banque: 'Entrer à la banque', hopital: 'Entrer à l’hôpital', police: 'Entrer au poste', armurerie: 'Entrer à l’armurerie', parking: 'Entrer au parking', hertz: 'Entrer au garage Hertz', cercle: 'Entrer au cercle', planque: 'Entrer dans la planque' }, rooms = {}; let going = false;
   // through a door: the room is made the first time, then kept
   async function go(s) {
     if (WALK.has(s.k)) { if (me.car) city.leaveCar(true); tellNow(); return online.trade.open(s); }
     if (s.k === 'planque' && mine.inv.vie && (city.vie.mine(s.id) ? city.vie.shut(s.id) : !mine.keys.includes(s.id))) { if (me.car) city.leaveCar(true); tellNow(); return city.vie.rent(s); }
     if (going || city.room) return; going = true; inside = s.k; insideId = s.id; try {
       if (city.route.path) document.getElementById('stop').click();
-      if (s.k === 'parking' || s.k === 'hertz') { tellNow(); return await F.enter(s.id); } if (me.car) city.leaveCar(true); if (!rooms[s.id]) { tip('Une seconde', 900); const { makeCercle } = s.k === 'cercle' ? await import('./cercle.js') : {}, { makePlanque } = s.k === 'planque' ? await import('./planque.js') : {}, { makeHostel } = s.k === 'hostel' ? await import('./hostel.js') : {}; const { makeLina } = s.k === 'rooftop' ? await import('./lina.js') : {}; const B = s.k === 'mode' || s.k === 'auto' ? await import('./boutique.js') : null; await new Promise(r => setTimeout(r, 30)); rooms[s.id] = (B ? s.k === 'mode' ? B.makeBoutique : B.makeShowroom : makeLina ?? makeCercle ?? makePlanque ?? makeHostel)(city, s, online); }
+      if (s.k === 'parking' || s.k === 'hertz') { tellNow(); return await F.enter(s.id); } if (me.car) city.leaveCar(true); if (!rooms[s.id]) { tip('Une seconde', 900); const { makeCercle } = s.k === 'cercle' ? await import('./cercle.js') : {}, { makePlanque } = s.k === 'planque' ? await import('./planque.js') : {}, { makeHostel } = s.k === 'hostel' ? await import('./hostel.js') : {}; const { makeLina } = s.k === 'rooftop' ? await import('./lina.js') : {}, { makeClub } = s.k === 'club' ? await import('./prohibition.js') : {}; const B = s.k === 'mode' || s.k === 'auto' ? await import('./boutique.js') : null; await new Promise(r => setTimeout(r, 30)); rooms[s.id] = (B ? s.k === 'mode' ? B.makeBoutique : B.makeShowroom : makeClub ?? makeLina ?? makeCercle ?? makePlanque ?? makeHostel)(city, s, online); }
       const a = s.door[2]; me.x = s.p[0] + sin(a) * .3; me.z = s.p[1] + cos(a) * .3; me.y = me.ty = city.height(me.x, me.z, s.y); me.vx = me.vz = 0; tellNow(); rooms[s.id].enter(); me.face = me.yaw; rooms[s.id].walker.kept = { yaw: a + PI, pitch: -.08, face: a + PI };
     } catch (e) { console.error(e); tip('La porte coince. Réessaie.'); } finally { going = false; }
   }

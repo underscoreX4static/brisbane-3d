@@ -1,10 +1,12 @@
 // Brisbane à pied : a walkable 3D quarter built from open map data (city.json).
 // Units are metres, x = east, z = south, origin = Felix Street.
+import { oops, start as blackBox, warm } from './boite.js';
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
-import { squares, MAP, onMap, V3, col, clamp, PAVE, WATER, EYE, CAR, NOWALK, hash, Geo, pts, area, inside, inPoly, Grid, project, U, LOOK, GLSL, patch, lam, facade, facadeShadow, ground, river, plain, lamps, leaves, wear, reflective, pbr, TRAFFIC, setRelief, groundY } from './kit.js';
+import { squares, MAP, NORD, onMap, V3, col, clamp, PAVE, WATER, EYE, CAR, NOWALK, hash, Geo, pts, area, inside, inPoly, Grid, project, U, LOOK, GLSL, patch, lam, facade, facadeShadow, ground, river, plain, lamps, leaves, wear, reflective, pbr, TRAFFIC, setRelief, groundY } from './kit.js';
 import { buildFelix, HAND, SHOPS } from './felix.js';
 import { buildMary, prepare, MARY, find as findMary } from './mary.js';
 import { buildLina } from './lina.js';
+import { buildValley, extendRelief } from './valley.js';
 import { buildLandmarks, FACADE, STORY, night, dot } from './landmarks.js';
 import { makeCars, Drive } from './cars.js';
 import { trafficSedan } from './berlines.js';
@@ -31,7 +33,6 @@ import { buildSigns } from './signs.js';
 import { bakeMaterials, bakeHeights, bakeLight, skyMaterial, Probe } from './surface.js';
 import { buildCarDecks, carDeck, HIGH } from './decks.js';
 import { slim, freed } from './leger.js';
-import { because, watch } from './reprise.js';
 import { Many } from './loin.js';
 
 const $ = id => document.getElementById(id), { hypot, sin, cos, atan2, min, max, abs, PI, floor, round, random, exp } = Math;
@@ -40,8 +41,8 @@ async function load() {
   const r = await fetch('city.json'), rd = r.body.getReader(), parts = []; let n = 0;
   if (!r.ok) throw Error('city.json ' + r.status);
   for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; $('msg').textContent = `Quartier de Felix Street, ${(n / 1e6).toFixed(1).replace('.', ',')} Mo reçus`; }
-  const rl = await (await fetch('relief.json')).json(); setRelief(rl); PL = await (await fetch('places.json')).json(); doors = (await (await fetch('world.json')).json()).places.filter(p => p.door).map(p => [p.door[0] + sin(p.door[2]) * 3, p.door[1] + cos(p.door[2]) * 3, /parking|hertz/.test(p.k)]);
-  const by = {}; for (const x of JSON.parse(await new Blob(parts).text())) (by[x.t] ??= []).push(x);
+  const rl = await (await fetch('relief.json')).json(), north = await (await fetch('valley.json')).json(); setRelief(extendRelief(rl)); PL = await (await fetch('places.json')).json(); doors = (await (await fetch('world.json')).json()).places.filter(p => p.door).map(p => [p.door[0] + sin(p.door[2]) * 3, p.door[1] + cos(p.door[2]) * 3, /parking|hertz/.test(p.k)]);
+  const by = {}; for (const x of JSON.parse(await new Blob(parts).text()).concat(north)) (by[x.t] ??= []).push(x);
   by.f = (by.f ?? []).filter(f => !doors.some(d => hypot(d[0] - f.p[0], d[1] - f.p[1]) < (d[2] ? 6.5 : 3.6)));      // nothing stands in front of a door
   return by;
 }
@@ -53,7 +54,7 @@ const phone = matchMedia('(pointer:coarse)').matches;
 const small = min(screen.width, screen.height) < 600, SHADOW = small ? 1536 : 2048; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
 renderer.toneMapping = THREE.CustomToneMapping;
 // iOS may drop the picture in the background: it is drawn again when the context comes back, and the page reloads if it never does
-{ let lost = false; const wait = () => setTimeout(() => { if (lost && !document.hidden) location.reload(); }, 5000); canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; because('image'); dispatchEvent(new Event('coupure')); wait(); }); canvas.addEventListener('webglcontextrestored', () => lost = false); document.addEventListener('visibilitychange', () => { if (lost) wait(); }); }
+{ let lost = false; const wait = () => setTimeout(() => { if (lost && !document.hidden) location.reload(); }, 5000); canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; dispatchEvent(new Event('coupure')); wait(); }); canvas.addEventListener('webglcontextrestored', () => lost = false); document.addEventListener('visibilitychange', () => { if (lost) wait(); }); }
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(68, 1, .15, 3200);
 scene.fog = new THREE.Fog('#cfe2ea', 350, 1500);
 const sun = new THREE.DirectionalLight('#fff', 3), amb = new THREE.HemisphereLight('#fff', '#998', 1.5);
@@ -93,8 +94,8 @@ function buildGround() {
   const K = { aK: 1 }, g = new Geo(K), x = k => ({ aK: [k] }), asphalt = col('#5c5e61'), pave = col('#b9b1a5');
   const tar = new Geo(K); for (const o of D.a) tar.poly(o.p, o.h, 0, asphalt, x(0)); mesh(tar.drape(.035, 4).build(), ground, false).layers.enable(1);
   for (const o of D.g) g.poly(o.p, o.h, PAVE, pave, x(1));
-  const F = 4000, X = MAP.x1, Xw = MAP.x0, N = MAP.z0, S = MAP.z1, out = col('#9aa58f');
-  const far = new Geo(K); for (const r of [[-F, -F, F, N], [-F, S, F, F], [-F, N, Xw, S], [X, N, F, S]]) far.poly([r[0], r[1], r[2], r[1], r[2], r[3], r[0], r[3]], null, 0, out, x(9)); mesh(far.drape(2, 60, 500).build(), ground, false).layers.enable(1);
+  const F = 4000, X = MAP.x1, Xw = MAP.x0, N = NORD.z, S = MAP.z1, out = col('#9aa58f');
+  const far = new Geo(K); for (const r of [[-F, -F, F, MAP.z0], [-F, MAP.z0, NORD.x0, N], [NORD.x1, MAP.z0, F, N], [-F, S, F, F], [-F, N, Xw, S], [X, N, F, S]]) far.poly([r[0], r[1], r[2], r[1], r[2], r[3], r[0], r[3]], null, 0, out, x(9)); mesh(far.drape(2, 60, 500).build(), ground, false).layers.enable(1);
   const kc = col('#d3cdc2');
   const side = (p, lo, hi, c, k) => { for (let i = 0; i + 3 < p.length; i += 2) { const [a, b, d, e] = p.slice(i, i + 4), l = hypot(d - a, e - b); if (l < .02) continue; for (const s of [1, -1]) g.quad([a, lo, b], [d, lo, e], [d, hi, e], [a, hi, b], [(e - b) / l * s, 0, -(d - a) / l * s], c, [x(k), x(k), x(k), x(k)]); } };
   for (const o of D.k) side(o.p, 0, PAVE, kc, 9);
@@ -330,17 +331,17 @@ function driving(dt) {
   if (tick % 4 === 0) { $('kmh').textContent = round(abs(drive.v) * 3.6); $('gear').textContent = drive.gear; }
 }
 // the edge of the map: come back on the other side of the road
-const LIM = [MAP.x0 + 28, MAP.x1 - 28, MAP.z0 + 38, MAP.z1 - 28], edgeAhead = () => { const f = 9 + abs(drive.v) * .25, x = drive.x + sin(drive.h) * f, z = drive.z + cos(drive.h) * f; if (drive.v < 1) return false; for (const q of rails.at(x, z, 4)) if (q.end && drive.y < q.y && project(x, z, q.s).d < 4) return true; return deckAt(drive.x, drive.z, drive.y) === null && (x < LIM[0] || x > LIM[1] || z < LIM[2] || z > LIM[3]); };
+const edgeAhead = () => { const f = 9 + abs(drive.v) * .25, x = drive.x + sin(drive.h) * f, z = drive.z + cos(drive.h) * f; if (drive.v < 1) return false; for (const q of rails.at(x, z, 4)) if (q.end && drive.y < q.y && project(x, z, q.s).d < 4) return true; return deckAt(drive.x, drive.z, drive.y) === null && !onMap(x, z, 30); };
 function turnBack() {
   chase.turns = T - (chase.turned ?? -99) < 12 ? (chase.turns || 0) + 1 : 0; chase.turned = T; const R = 28 + 45 * min(4, chase.turns), hx = sin(drive.h), hz = cos(drive.h), away = deckAt(drive.x, drive.z, drive.y) !== null, l = hypot(drive.x, drive.z) || 1, ux = away ? -hx : -drive.x / l, uz = away ? -hz : -drive.z / l, X = drive.x + ux * R, Z = drive.z + uz * R; let b = null;
-  for (const q of wayGrid.at(X, Z, 60)) { const w = q.w; if (!CAR.has(w.c) && !HIGH.has(w.c)) continue; const p = project(X, Z, q.s), y = w.t === 'd' ? w.y[q.i / 2] + (w.y[q.i / 2 + 1] - w.y[q.i / 2]) * p.t : groundY(p.x, p.z); if (abs(y - drive.y) > (away ? 6 : 14) || solidAt(p.x, p.z)) continue; let a = atan2(q.s[2] - q.s[0], q.s[3] - q.s[1]); if (!w.o && sin(a) * ux + cos(a) * uz < 0) a += PI; const c = sin(a) * ux + cos(a) * uz, ex = p.x + sin(a) * 45, ez = p.z + cos(a) * 45, s = p.d + (c < .3 ? 60 : 0) + (!away && (ex < LIM[0] || ex > LIM[1] || ez < LIM[2] || ez > LIM[3]) ? 200 : 0); if (!b || s < b.s) b = { s, x: p.x, z: p.z, y, a, w }; }
+  for (const q of wayGrid.at(X, Z, 60)) { const w = q.w; if (!CAR.has(w.c) && !HIGH.has(w.c)) continue; const p = project(X, Z, q.s), y = w.t === 'd' ? w.y[q.i / 2] + (w.y[q.i / 2 + 1] - w.y[q.i / 2]) * p.t : groundY(p.x, p.z); if (abs(y - drive.y) > (away ? 6 : 14) || solidAt(p.x, p.z)) continue; let a = atan2(q.s[2] - q.s[0], q.s[3] - q.s[1]); if (!w.o && sin(a) * ux + cos(a) * uz < 0) a += PI; const c = sin(a) * ux + cos(a) * uz, ex = p.x + sin(a) * 45, ez = p.z + cos(a) * 45, s = p.d + (c < .3 ? 60 : 0) + (!away && !onMap(ex, ez, 30) ? 200 : 0); if (!b || s < b.s) b = { s, x: p.x, z: p.z, y, a, w }; }
   if (!b) { drive.v = drive.vx = drive.vz = 0; return; } const v = min(9, abs(drive.v)); glide(); helper.turn = null; drive.enter(drive.car, b.x, b.z, b.a, b.y + .03); drive.v = v; drive.vx = sin(b.a) * v; drive.vz = cos(b.a) * v; chase.yaw = b.a + PI; chase.look = 0; tip('La carte s’arrête ici pour l’instant, demi-tour', 2500);
 }
 // stuck against something with the gas down: back onto the street, facing the right way
 function unstick(I, dt) {
   chase.stuck = I.gas > .3 && !I.hand && abs(drive.v) < .8 ? (chase.stuck || 0) + dt : solidAt(drive.x, drive.z) && drive.y - groundY(drive.x, drive.z) < 1.5 ? (chase.stuck || 0) + dt * 4 : 0; if (chase.stuck < 2.2) return; chase.stuck = 0; const again = T - (chase.freed ?? -99) < 9; chase.freed = T; let L = null; for (const d of [2.5, 5, 8]) { const x = drive.x - sin(drive.h) * d, z = drive.z - cos(drive.h) * d; if (solidAt(drive.x, drive.z)) break; if (!L && !again && !solidAt(x, z) && drive.api.ok(x, z, drive.y) && !drive.hit(x, z) && !drive.hit(x - sin(drive.h) * 1.4, z - cos(drive.h) * 1.4)) L = { x, z, h: drive.h, y: roadY(x, z, drive.y) }; }
   const fine = q => q && drive.api.ok(q.x, q.z, q.y) && !solidAt(q.x, q.z) && !drive.hit(q.x, q.z) ? q : null; L = (!again && fine(helper.lane(4))) || L || fine(helper.lane(14)) || fine(helper.lane(60));
-  if (!L) for (const R of [60, 200, 600]) { const n = nearest(clamp(drive.x, -740, 740), clamp(drive.z, -960, 740), R, w => CAR.has(w.c) && w.t !== 'd'); if (n && (L = fine({ x: n.x, z: n.z, h: PI / 2 - n.ang, y: groundY(n.x, n.z) }))) break; } if (!L) return; glide(); drive.enter(drive.car, L.x, L.z, L.h, L.y + .02); chase.yaw = L.h + PI; tip('Remis sur la route', 1500);
+  if (!L) for (const R of [60, 200, 600]) { const n = nearest(clamp(drive.x, -740, 740), clamp(drive.z, -1500, 740), R, w => CAR.has(w.c) && w.t !== 'd'); if (n && (L = fine({ x: n.x, z: n.z, h: PI / 2 - n.ang, y: groundY(n.x, n.z) }))) break; } if (!L) return; glide(); drive.enter(drive.car, L.x, L.z, L.h, L.y + .02); chase.yaw = L.h + PI; tip('Remis sur la route', 1500);
 }
 const roadY = (x, z, y) => { let b = null; for (const d of decks.at(x, z)) { const p = project(x, z, d.s); if (p.d > d.w) continue; const h = d.y0 + (d.y1 - d.y0) * p.t; if (h <= y + 1.1 && (b === null || h > b)) b = h; } const g = groundAt(x, z); return b !== null && b > g - .3 ? b : g; };
 const groundAt = (x, z) => groundY(x, z) + (nearestRoad(x, z) ? .02 : PAVE + .01);
@@ -593,7 +594,7 @@ canvas.addEventListener('webglcontextrestored', () => { if (!window.city) return
 // refresh what glass and water mirror, one face per frame, when the player has moved on
 function mirrorCity() { if (probe.face < 0 && hypot(me.x - probe.at.x, me.z - probe.at.z) > (me.car ? 45 : 22)) { probe.start(me.x, me.y + 14, me.z); if (!U.uEnvOn.value) probe.all(me.x, me.y + 14, me.z); } else if (tick % 2) probe.step(); }
 function update(dt) { const n = rush(); DT = dt; pass(dt); for (let i = 0; i < n; i++) { T += dt; walk(dt); traffic(dt, T); if (i && tick % 4 === 0) hud(); } U.uTime.value = T; if (tick % 2 === 0) touch(); camera(T); play.update(dt); tyres.update(dt, me.car && !route.auto ? drive : null, me.car && drive.input.hand && drive.input.gas > .3 && abs(drive.v) < 1.5); hear(dt); tel?.update(tick); moveSun(); mirrorCity(); if (tick % 8 === 0) { thin(); street.update(cam, view.k > .1); glare.choose(cam.position); } glare.begin(); if (glare.on) { for (const o of cars.a) if (o.x != null) glare.car(o.x, o.y, o.z, PI / 2 - o.a, cam.position, o.brk > 0); if (me.car && !garage[me.car].S.moto) glare.car(drive.x, drive.y, drive.z, drive.h, cam.position, drive.input.brake > 0); } glare.end(); if (tick % 20 === 0) $('drive').lastElementChild.textContent = me.car ? 'Descendre' : nearCar() ? 'Monter' : 'Conduire'; if (U.uNight.value > .2 && me.car) { beamL.intensity = 160 * U.uNight.value; beamL.position.set(drive.x + sin(drive.h) * 2.4, drive.y + .8, drive.z + cos(drive.h) * 2.4); beamL.target.position.set(drive.x + sin(drive.h) * 14, drive.y - .3, drive.z + cos(drive.h) * 14); beamL.target.updateMatrixWorld(); } else beamL.intensity = 0; if (beacon.visible) beacon.children[0].position.y = 7 + sin(T * 2.4) * .5, beacon.scale.setScalar(max(1, view.dist * view.k / 70)); if (tick++ % 12 === 0) { chooseLabels(); hud(); } moveLabels(); for (const f of hooks) f(dt, T); }
-function frame(t) { const raw = min(.06, (t - last) / 1000 || 0), dt = even = abs(raw - even) < .006 ? even + (raw - even) * .15 : raw; pace(t - last); last = t; const room = window.city.room; if (room) { room.update(dt); for (const f of hooks) f(dt, T); } else update(dt); paint(); requestAnimationFrame(frame); }
+function frame(t) { requestAnimationFrame(frame); const raw = min(.06, (t - last) / 1000 || 0), dt = even = abs(raw - even) < .006 ? even + (raw - even) * .15 : raw; pace(t - last); last = t; const room = window.city.room; try { if (room) { room.update(dt); for (const f of hooks) f(dt, T); } else update(dt); } catch (e) { oops(e); } try { paint(); } catch (e) { oops(e); } }      // one bad picture never stops the game (boite.js)
 function paint() { const room = window.city.room; U.uLitOn.value = room ? 0 : 1; finish.level = quality(); finish.fast = me.car && me.cam !== 'cine' && !view.sky ? min(1, abs(drive.v) / 22) * .6 : 0; finish.draw(room ? room.scene : scene, room ? room.cam : cam, plainly(), !!room); }
 const plainly = () => set.graph === 0 || set.graph !== 2 && sharp.slow && sharp.ratio <= .86, quality = () => set.graph === 2 ? 2 : sharp.lite ? 1 : 2;      // a device that cannot keep up first loses the light in the air, then sharpness, then the rest
 let studioScene;
@@ -611,7 +612,7 @@ function portrait(look, w = 300, h = 380) {      // head and shoulders of a char
 async function main(saved) {
   try {
     [D] = await Promise.all([load(), loadPeople(), document.fonts?.load('700 52px Figtree').catch(() => 0)]); $('msg').textContent = 'Construction des rues'; await new Promise(r => setTimeout(r, 30));
-    prepare(D); prepareTown(D); prepareVille(D); buildGround(); buildRoads(); buildDecks(); $('msg').textContent = 'Construction des immeubles'; await new Promise(r => setTimeout(r, 30)); buildBuildings(); await new Promise(r => setTimeout(r, 30)); front = buildFelix({ scene, D, mesh, walls }).front; buildMary({ scene, D, mesh }); buildLandmarks({ scene, D, mesh, ways }); buildLina({ scene, D, mesh }); ville = buildVille({ scene, D, mesh, walls, small, nearest, solidAt: (x, z) => !!solidAt(x, z), afar: (o, x, z, d) => afar.push([o, x, z, d]) }); for (const p of ville.people) peds.still.push(p); $('msg').textContent = 'Préparation des voitures'; await new Promise(r => setTimeout(r, 30)); buildThings(); buildPlaces(); mainNet();
+    prepare(D); prepareTown(D); prepareVille(D); buildGround(); buildRoads(); buildDecks(); $('msg').textContent = 'Construction des immeubles'; await new Promise(r => setTimeout(r, 30)); buildBuildings(); await new Promise(r => setTimeout(r, 30)); front = buildFelix({ scene, D, mesh, walls }).front; buildMary({ scene, D, mesh }); buildLandmarks({ scene, D, mesh, ways }); buildLina({ scene, D, mesh }); buildValley({ scene, D, mesh, walls }); ville = buildVille({ scene, D, mesh, walls, small, nearest, solidAt: (x, z) => !!solidAt(x, z), afar: (o, x, z, d) => afar.push([o, x, z, d]) }); for (const p of ville.people) peds.still.push(p); $('msg').textContent = 'Préparation des voitures'; await new Promise(r => setTimeout(r, 30)); buildThings(); buildPlaces(); mainNet();
     for (const S of SHOPS) { const [x, z] = front.at((S.a + S.b) / 2, .7), t = { mart: ['EzyMart', 'convenience_store'], bws: ['BWS', 'bottle_shop'], sushi: ['LR Sushi', 'restaurant'], barber: ['Bogarts on Felix', 'barber'] }[S.k]; if (t) places.push({ n: t[0], c: t[1], x, z, shop: 1 }); }
     const wg = new Grid(40); for (const o of D.w) { for (const r of [o.p]) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let i = 0; i < r.length; i += 2) { a = min(a, r[i]); c = max(c, r[i]); b = min(b, r[i + 1]); d = max(d, r[i + 1]); } wg.add(a, b, c, d, o); } } wet = (x, z) => [...wg.at(x, z)].some(o => inPoly(o, x, z)) && !D.p.some(o => inPoly(o, x, z));
     street = liveIn({ scene, ways, along, nearest, solidAt, wet, deckAt, signs, stops: PL.stops, furniture: D.f, front, lampMat: lamps, plain, carMat: cars.m.material, carGeo: flow.shapes, doors, peds, walls, small });
@@ -635,13 +636,11 @@ async function main(saved) {
     { const town = startTown({ scene, small, D, me, view, snd, nearest, docks, sky: () => sky, look: () => look, wet: (x, z) => wet(x, z), solidAt: (x, z) => !!solidAt(x, z), afar: (o, x, z, d) => afar.push([o, x, z, d]) }); hooks.push(dt => { if (!window.city.room) town(dt, T); }); window.city.town = town; } window.city.small = small;
     { const many = window.city.many = new Many(scene, sun); for (const o of [...scene.children]) if (o.isInstancedMesh && (!o.frustumCulled || o.userData.many) && o.geometry.attributes.position.count / 3 * o.instanceMatrix.count > 6000) many.add(o); }      // drawn where they can be seen, simpler from far away
     Object.assign(window.city, { finish, scene, renderer, tip, nearest, height: roadY, hooks, room: null });      // for online.js
+    blackBox(window.city, canvas);
     import('./ath.js').then(m => m.start(window.city)).catch(e => console.error('ath.js', e));      // what the screen shows, and when
-    import('./garage.js').then(m => m.start(window.city)).then(() => startRue(window.city)).then(() => import('./talal.js')).then(m => m.start(window.city)).then(() => import('./police.js')).then(m => m.start(window.city)).catch(e => console.error(e)).then(() => import('./money.js')).then(m => m.start(window.city)).catch(e => console.error(e)).then(() => import('./online.js')).then(m => m.start(window.city)).catch(e => console.info('Monde partagé indisponible', e));      // stays solo when there is no server
+    import('./garage.js').then(m => m.start(window.city)).then(() => startRue(window.city)).then(() => import('./talal.js')).then(m => m.start(window.city)).then(() => import('./police.js')).then(m => m.start(window.city)).catch(e => console.error(e)).then(() => import('./money.js')).then(m => m.start(window.city)).catch(e => console.error(e)).then(() => import('./online.js')).then(m => m.start(window.city)).catch(e => console.info('Monde partagé indisponible', e)).then(() => window.city.warmed = warm(paint));      // stays solo when there is no server
     import('./inside.js').then(m => m.start(window.city)).catch(e => console.error('inside.js', e));      // shops, casino and petrol: places you can walk into
     tel = window.city.tel = new Phone({ D, ways, me, view, garage, route, onPath, places, nearest, go, enterCar, leaveCar, setCam, play, snd, fleet: () => window.city.fleet, pilot: () => route.path && !route.auto && toggleAuto(), online: () => window.city.online, heading: () => drive.h, speed: () => abs(drive.v) }); play.w.phoneOut = () => tel.open && !me.car;
-    watch(() => window.city?.jobs?.now?.S ? 'mission' : window.city?.police?.heat > 0 ? 'police' : play.mode === 'gun' ? 'arme' : me.car ? 'voiture' : window.city?.room ? 'salle' : 'pied');
-    // what the first shot and the first patrol need is prepared now, a little at a time, and not in the middle of the action
-    window.city.warm = async () => { for (const o of [...play.warm(), ...(window.city.police?.warm() ?? []), scene]) { const t = renderer.getRenderTarget(); let p; renderer.setRenderTarget(finish.t?.full ?? null); try { p = renderer.compileAsync(o, cam, scene); } finally { renderer.setRenderTarget(t); } await p; await new Promise(r => setTimeout(r, 120)); } }; if (!window.__still) setTimeout(() => window.city.warm().catch(e => console.info('warm', e)), 5000);
     if (!window.__still) requestAnimationFrame(frame); $('load').classList.add('off'); setTimeout(() => $('load').remove(), 700);
   } catch (e) { console.error(e); $('msg').textContent = "Le quartier n'a pas pu se charger"; window.again?.(); }
 }
