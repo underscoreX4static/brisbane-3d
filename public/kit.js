@@ -11,8 +11,9 @@ export const hash = n => { const s = sin(n * 127.1 + 11.7) * 43758.5453; return 
 /* ---------- the lie of the land: metres above Felix Street, on a 5 m grid ---------- */
 let R = null;
 export const setRelief = d => { R = d; };
+let shape = null; export const setShape = f => { shape = f; };      // a finer relief of its own somewhere (streets.js)
 export function groundY(x, z) {
-  if (!R) return 0; const n = R.dm.length / R.cols, u = clamp((x - R.x0) / R.step, 0, R.cols - 1.001), v = clamp((z - R.z0) / R.step, 0, n - 1.001), i = floor(u), j = floor(v), a = u - i, b = v - j, k = j * R.cols + i, d = R.dm;
+  if (!R) return 0; if (shape) { const y = shape(x, z); if (y !== null) return y; } const n = R.dm.length / R.cols, u = clamp((x - R.x0) / R.step, 0, R.cols - 1.001), v = clamp((z - R.z0) / R.step, 0, n - 1.001), i = floor(u), j = floor(v), a = u - i, b = v - j, k = j * R.cols + i, d = R.dm;
   return ((d[k] * (1 - a) + d[k + 1] * a) * (1 - b) + (d[k + R.cols] * (1 - a) + d[k + R.cols + 1] * a) * b) / 10;
 }
 
@@ -76,7 +77,7 @@ export class Grid {                       // spatial hash of segments
 export const project = (x, z, s) => { const dx = s[2] - s[0], dz = s[3] - s[1], l = dx * dx + dz * dz, t = l ? clamp(((x - s[0]) * dx + (z - s[1]) * dz) / l, 0, 1) : 0; const px = s[0] + dx * t, pz = s[1] + dz * t; return { t, x: px, z: pz, d: hypot(x - px, z - pz) }; };
 
 /* ---------- light, sky and shared shader code ---------- */
-export const U = { uTime: { value: 0 }, uNight: { value: 0 }, uSun: { value: new V3(0, 1, 0) }, uSunC: { value: col('#fff') }, uTop: { value: col('#3b78b5') }, uHor: { value: col('#cfe2ea') }, uWalk: { value: 0 }, uCut: { value: new THREE.Vector4(0, 0, 0, 0) }, uBase: { value: 0 },
+export const U = { uTime: { value: 0 }, uNight: { value: 0 }, uSun: { value: new V3(0, 1, 0) }, uSunC: { value: col('#fff') }, uTop: { value: col('#3b78b5') }, uHor: { value: col('#cfe2ea') }, uWalk: { value: 0 }, uCut: { value: new THREE.Vector4(0, 0, 0, 0) }, uBase: { value: 0 }, uSight: { value: new THREE.Vector4() }, uSightY: { value: new V3() },
   uLit: { value: null }, uLitB: { value: new THREE.Vector4(0, 0, 1, 1) }, uLitOn: { value: 0 }, uNear: { value: new V3(0, 0, 0) }, uEnv: { value: null }, uEnvOn: { value: 0 }, uFog: { value: .00085 }, uCloud: { value: col('#fff') },
   uWet: { value: 0 }, uRain: { value: 0 }, uPool: { value: null }, uTall: { value: null }, uScr: { value: null }, uScrOn: { value: 0 }, uVP: { value: new THREE.Matrix4() }, uExp: { value: 1 }, uVol: { value: 0 },
   tAsph: { value: null }, tPave: { value: null }, tBrick: { value: null }, tStone: { value: null }, tConc: { value: null }, tGrass: { value: null } };
@@ -122,7 +123,7 @@ THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars
 // glossy things mirror the pictures taken around the player rather than a painted ring of towers
 const LIVE = THREE.ShaderChunk.envmap_physical_pars_fragment.replace('vec4 envMapColor = textureCubeUV( envMap, envMapRotation * reflectVec, roughness );', 'if(uLitOn>.5&&uEnvOn>.5)return textureLod(uEnv,vec3(-reflectVec.x,reflectVec.y,reflectVec.z),sqrt(roughness)*5.2).rgb*envMapIntensity;\n$&');
 const LOW = `
- float lim=mix(900.,uBase+8.+max(0.,distance(aC.xy,uCut.xy)-aC.z)*uCut.z,uCut.w),hi=transformed.y; transformed.y=min(hi,lim+hi*.002);
+ float lim=mix(900.,uBase+8.+max(0.,distance(aC.xy,uCut.xy)-aC.z)*uCut.z,uCut.w),hi=transformed.y; if(uSightY.z>0.){vec2 sd=uSight.zw-uSight.xy,sp=aC.xy-uSight.xy;float sl=length(sd),st=(dot(sp,sd)/sl+aC.z)/sl;if(st>.05&&st<1.05&&abs(sp.x*sd.y-sp.y*sd.x)/sl<uSightY.z*st+aC.z*.8)lim=min(lim,mix(uSightY.x,uSightY.y,st)-1.);} transformed.y=min(hi,lim+hi*.002);
 `;
 export function patch(mat, { vs = '', vb = '', pre = '', nb = '', round = false, fs = '', color = '', emit = '', key }) {
   mat.onBeforeCompile = s => {
@@ -136,7 +137,7 @@ export function patch(mat, { vs = '', vb = '', pre = '', nb = '', round = false,
 }
 export const lam = o => new THREE.MeshLambertMaterial({ vertexColors: true, ...o });
 export const facade = patch(lam(), {
-  key: 'facade', vs: 'attribute vec2 aU;attribute vec4 aS;attribute vec3 aC;uniform vec4 uCut;uniform float uBase;varying vec2 vU;varying vec4 vS;varying vec3 vN;\n', pre: LOW, vb: 'vU=vec2(aU.x,aU.y-(hi-transformed.y));vS=aS;vN=normal;\n',
+  key: 'facade', vs: 'attribute vec2 aU;attribute vec4 aS;attribute vec3 aC;uniform vec4 uCut,uSight;uniform vec3 uSightY;uniform float uBase;varying vec2 vU;varying vec4 vS;varying vec3 vN;\n', pre: LOW, vb: 'vU=vec2(aU.x,aU.y-(hi-transformed.y));vS=aS;vN=normal;\n',
   fs: 'varying vec2 vU;varying vec4 vS;varying vec3 vN;uniform sampler2D tBrick,tStone,tConc;\n',
   color: `
   float st=vS.x,sd=vS.y,H=vS.z,gr=vS.w; vec2 u=vU; vec3 wall=diffuseColor.rgb;
@@ -214,7 +215,7 @@ export const facade = patch(lam(), {
   `,
 });
 export const facadeShadow = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
-facadeShadow.onBeforeCompile = s => { Object.assign(s.uniforms, U); s.vertexShader = 'attribute vec3 aC;uniform vec4 uCut;uniform float uBase;\n' + s.vertexShader.replace('#include <project_vertex>', LOW + '#include <project_vertex>'); };
+facadeShadow.onBeforeCompile = s => { Object.assign(s.uniforms, U); s.vertexShader = 'attribute vec3 aC;uniform vec4 uCut,uSight;uniform vec3 uSightY;uniform float uBase;\n' + s.vertexShader.replace('#include <project_vertex>', LOW + '#include <project_vertex>'); };
 export const ground = patch(lam(), {
   key: 'ground', vs: 'attribute float aK;varying float vK;\n', vb: 'vK=aK;\n', fs: 'varying float vK;uniform sampler2D tAsph,tPave,tGrass,tConc;\n',
   color: `
@@ -266,7 +267,7 @@ export const leaves = patch(lam({ map: leafTexture(), alphaTest: .38, side: THRE
 
 
 /* physically based materials for the hand-made street and the cars */
-export const LOWV = 'attribute vec3 aC;uniform vec4 uCut;uniform float uBase;\n';
+export const LOWV = 'attribute vec3 aC;uniform vec4 uCut,uSight;uniform vec3 uSightY;uniform float uBase;\n';
 export const reflective = [];
 export function pbr(o, k = {}) {
   const m = new (o.clearcoat ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial)({ vertexColors: true, ...o }); reflective.push(m);
