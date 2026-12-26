@@ -1,7 +1,7 @@
 // Brisbane à pied : a walkable 3D quarter built from open map data (city.json).
 // Units are metres, x = east, z = south, origin = Felix Street.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
-import { squares, MAP, onMap, V3, col, clamp, PAVE, WATER, EYE, CAR, NOWALK, hash, Geo, pts, area, inside, inPoly, Grid, project, U, LOOK, GLSL, patch, lam, facade, facadeShadow, ground, river, plain, lamps, leaves, reflective, pbr, setRelief, groundY } from './kit.js';
+import { squares, MAP, onMap, V3, col, clamp, PAVE, WATER, EYE, CAR, NOWALK, hash, Geo, pts, area, inside, inPoly, Grid, project, U, LOOK, GLSL, patch, lam, facade, facadeShadow, ground, river, plain, lamps, leaves, wear, reflective, pbr, TRAFFIC, setRelief, groundY } from './kit.js';
 import { buildFelix, HAND, SHOPS } from './felix.js';
 import { buildMary, prepare, MARY, find as findMary } from './mary.js';
 import { buildLandmarks, FACADE, STORY, night, dot } from './landmarks.js';
@@ -14,7 +14,10 @@ import { Assist } from './assist.js';
 import { Phone } from './phone.js';
 import { makeHero, crowdPoses, Cine } from './hero.js';
 import { Crowd } from './people.js';
-import { bakePools, Glare, makeRain, Finish } from './mood.js';
+import { bakePools, Glare, makeRain } from './mood.js';
+import { Finish } from './post.js';
+import { bakeLawn, makeGrass } from './grass.js';
+import { prepareTown, species, figRoots, startTown } from './brisbane.js';
 import { furnish, liveIn } from './street.js';
 import { Play } from './play.js';
 import { buildSigns } from './signs.js';
@@ -53,7 +56,7 @@ const envScene = new THREE.Scene(), pm = new THREE.PMREMGenerator(renderer); let
 function setEnv(L) { const k = 1 - L.night * .88; envScene.children.slice(1).forEach(m => { m.userData.c ??= m.material.color.clone(); m.material.color.copy(m.userData.c).multiplyScalar(k); }); const rt = pm.fromScene(envScene, .015, 1, 600); envRT?.dispose(); envRT = rt; for (const m of reflective) { m.envMap = rt.texture; m.needsUpdate = true; } }
 let look = 'jour', glare, rain, finish;
 function setLook(k) {
-  look = k; const L = LOOK[k]; U.uNight.value = L.night; U.uTop.value.set(L.top); U.uHor.value.set(L.hor); U.uSunC.value.set(L.sun); U.uCloud.value.set(L.cloud); U.uFog.value = L.fog; U.uWet.value = L.wet || 0; U.uRain.value = L.rain || 0; rain.visible = !!L.rain; bakeLight(renderer); if (probe) probe.at.x = 1e9; U.uSun.value.set(...L.dir).normalize();
+  look = k; const L = LOOK[k]; U.uNight.value = L.night; U.uTop.value.set(L.top); U.uHor.value.set(L.hor); U.uSunC.value.set(L.sun); U.uCloud.value.set(L.cloud); U.uFog.value = L.fog; U.uWet.value = L.wet || 0; U.uRain.value = L.rain || 0; U.uVol.value = L.vol || 0; if (finish) finish.k = 1; rain.visible = !!L.rain; bakeLight(renderer); if (probe) probe.at.x = 1e9; U.uSun.value.set(...L.dir).normalize();
   sun.color.set(L.sun); sun.intensity = L.si; amb.color.set(L.ac || L.hor); amb.groundColor.set(L.ground); amb.intensity = L.amb; scene.fog.color.set(L.hor); renderer.toneMappingExposure = L.exp; shadowAt.x = 1e9; setEnv(L); for (const [o, a] of night) { o.visible = L.night > .2; o.material.opacity = a * L.night; }
   $('sky').lastElementChild.textContent = { jour: 'Soir', soir: 'Nuit', nuit: 'Pluie', pluie: 'Jour' }[k];
 }
@@ -69,7 +72,7 @@ const mesh = (g, m, cast = true, get = true) => { const o = new THREE.Mesh(g, m)
 
 const afar = [], thin = () => { const k = view.k > .1 ? 1 + view.dist / 160 : 1; for (const [o, x, z, d] of afar) o.visible = hypot(x - me.x, z - me.z) < d * k; };      // [thing, x, z, how far it is worth drawing]
 const walls = new Grid(12), decks = new Grid(16), wayGrid = new Grid(24), nodes = new Map(), ways = [], places = [], streets = [];
-let D;
+let D; const lawns = [];
 
 function buildGround() {
   const K = { aK: 1 }, g = new Geo(K), x = k => ({ aK: [k] }), asphalt = col('#5c5e61'), pave = col('#b9b1a5');
@@ -84,14 +87,16 @@ function buildGround() {
   for (const o of D.p || []) { g.poly(o.p, o.h, PAVE, col('#a58b6c'), x(3)); side([...o.p, o.p[0], o.p[1]], -.5, PAVE, col('#6d5a45'), 9); }
   mesh(g.drape(.08, 7).build(), ground, false).layers.enable(1);
   const gc = { garden: '#6f9a4a', grass: '#86ad55', park: '#7fa850', wood: '#5d8342', pitch: '#79b055', playground: '#c9a877', flowerbed: '#a9925a', scrub: '#7c9150', dog_park: '#8fae5c' }, order = ['park', 'dog_park', 'grass', 'wood', 'scrub', 'garden', 'pitch', 'playground', 'flowerbed'];
-  order.forEach((c, i) => { const v = new Geo(K); for (const o of D.v) if (o.c === c) v.poly(o.p, o.h, PAVE + .08 + .006 * i, col(gc[c]), x(2)); if (v.p.length) { const m = ground.clone(); m.onBeforeCompile = ground.onBeforeCompile; m.customProgramCacheKey = ground.customProgramCacheKey; m.polygonOffset = true; m.polygonOffsetFactor = -i - 1; m.polygonOffsetUnits = -4 * (i + 1); mesh(v.drape(.05, 6).build(), m, false); } });
+  order.forEach((c, i) => { const v = new Geo(K); for (const o of D.v) if (o.c === c) v.poly(o.p, o.h, PAVE + .08 + .006 * i, col(gc[c]), x(2)); if (v.p.length) { const m = ground.clone(); m.onBeforeCompile = ground.onBeforeCompile; m.customProgramCacheKey = ground.customProgramCacheKey; m.polygonOffset = true; m.polygonOffsetFactor = -i - 1; m.polygonOffsetUnits = -4 * (i + 1); const q = mesh(v.drape(.05, 6).build(), m, false); if (!/playground|flowerbed/.test(c)) lawns.push(q); } });
   const w = new Geo(); for (const o of D.w) w.poly(o.p, o.h, WATER, col('#fff')); mesh(w.build(), river, false, false);
 }
 
 function strip(g, p, w, y, c, off = 0) {     // flat ribbon along a 2D line
   for (let i = 0; i + 3 < p.length; i += 2) { const [a, b, d, e] = p.slice(i, i + 4), l = hypot(d - a, e - b); if (l < .05) continue; const nx = (e - b) / l, nz = -(d - a) / l, A = off - w / 2, B = off + w / 2; g.quad([a + nx * A, y, b + nz * A], [d + nx * A, y, e + nz * A], [d + nx * B, y, e + nz * B], [a + nx * B, y, b + nz * B], [0, 1, 0], c); }
 }
+const band2 = (g, p, w, y, c, off, k) => { const [a, b, d, e] = p, l = hypot(d - a, e - b); if (l < .05) return; const nx = (e - b) / l, nz = -(d - a) / l, A = off - w / 2, B = off + w / 2, L = { aT: [-1, k] }, R = { aT: [1, k] }; g.quad([a + nx * A, y, b + nz * A], [d + nx * A, y, e + nz * A], [d + nx * B, y, e + nz * B], [a + nx * B, y, b + nz * B], [0, 1, 0], c, [L, L, R, R]); };
 function buildRoads() {
+  const worn = new Geo({ aT: 2 }), tyre = col('#141517'), gut = col('#a7a39a'), yellow = col('#d9a92e');
   const paint = new Geo(), white = col('#ece9e0'), path = new Geo({ aK: 1 }), named = new Map();
   const seg = o => { const p = [], y = []; if (o.c === 'motorway' && !o.n) o.w = 7.4; if (o.t === 'd' && o.c === 'service') o.w = 6; if (carDeck(o)) { for (let i = 0; i < o.p.length; i += 3) { if (i) { const [a, b, c, d, e, f] = o.p.slice(i - 3, i + 3), n = Math.ceil(hypot(d - a, e - b) / 5); for (let k = 1; k < n; k++) { p.push(a + (d - a) * k / n, b + (e - b) * k / n); y.push(c + (f - c) * k / n); } } p.push(o.p[i], o.p[i + 1]); y.push(o.p[i + 2]); } } else if (o.t === 'd') for (let i = 0; i < o.p.length; i += 3) { p.push(o.p[i], o.p[i + 1]); y.push(o.p[i + 2]); } else { p.push(...o.p); for (let i = 0; i < p.length; i += 2) y.push(groundY(p[i], p[i + 1]) + PAVE); } return [p, y]; };
   for (const o of [...D.r, ...D.d]) {
@@ -102,10 +107,16 @@ function buildRoads() {
     if (o.t === 'd') continue;
     if (CAR.has(o.c) && len > 14 && !o.o && o.c !== 'living_street') for (let s = 7; s < len - 9; s += 6) { const a = along(w, s), b = along(w, s + 2.5); strip(paint, [a.x, a.z, b.x, b.z], .13, .015, white); }
     if (CAR.has(o.c) && o.o && len > 24 && o.w > 8) for (const f of [-o.w / 6, o.w / 6]) for (let s = 9; s < len - 11; s += 6) { const a = along(w, s), b = along(w, s + 2.5); strip(paint, [a.x, a.z, b.x, b.z], .13, .015, white, f); }
+    if (CAR.has(o.c) && len > 26 && o.c !== 'living_street') {                // two wheel tracks and an oily middle in each lane, a gutter and a yellow line along the kerb
+      const lanes = max(2, round(o.w / 3.5)), lw = o.w / lanes, park = o.w >= 11.8; const run = (w0, off, k, c, a = 6, b = 6, col2) => { for (let s = a; s < len - b - .1; s += 9) { const A = along(w, s), B = along(w, min(len - b, s + 9)); band2(worn, [A.x, A.z, B.x, B.z], w0, .012, c, off, k); } };
+      for (let i = 0; i < lanes; i++) { if (park && (i === 0 || i === lanes - 1)) continue; const m = -o.w / 2 + lw * (i + .5); for (const e of [-.78, .78]) run(.62, m + e, 0, tyre, 0, 0); run(.7, m, 1, tyre, 3, 3); }
+      for (const e of [-1, 1]) { run(.42, e * (o.w / 2 - .19), 2, gut, 9, 9); if (o.w < 11.8 || hash(o.id ?? w.id) < .3) for (let s = 11; s < len - 14; s += 9) { const A = along(w, s), B = along(w, min(len - 11, s + 9)); strip(paint, [A.x, A.z, B.x, B.z], .11, .015, yellow, e * (o.w / 2 - .56)); } }
+    }
     if (o.x === 2) { strip(paint, p, .22, .015, white, 1.7); strip(paint, p, .22, .015, white, -1.7); }
     if (o.x === 1) for (let s = .8; s < len - .6; s += 1.1) { const a = along(w, s), b = along(w, s + .55); strip(paint, [a.x, a.z, b.x, b.z], 3, .015, white); }
     if (o.n && (CAR.has(o.c) || o.c === 'pedestrian') && len > 22) (named.get(o.n) || named.set(o.n, []).get(o.n)).push(w);
   }
+  { const m = mesh(worn.drape(.03).build(), wear, false); m.renderOrder = 1; }
   const pm = lam({ polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8 }); for (let i = 1; i < paint.p.length; i += 3) paint.p[i] += .03; mesh(paint.drape(.03).build(), patch(pm, { key: 'plain' }), false);
   // street names painted on the carriageway
   for (const [n, ws] of named) {
@@ -209,21 +220,21 @@ const inst = (g, m, n, cast = true) => { const o = new THREE.InstancedMesh(g.bui
 const cyl = (r0, r1, h, y, n = 6) => new THREE.CylinderGeometry(r1, r0, h, n).translate(0, y, 0);
 function buildThings() {
   const bark = col('#6f6456'), PV = new V3(), uvs = [[0, 0], [1, 0], [1, 1], [0, 1]];
-  const kinds = [0, 1, 2, 3, 4].map(k => {        // every tree is modelled 1 m tall: a woody part and a cloud of leafy cards
+  const kinds = [0, 1, 2, 3, 4, 5, 6].map(k => { if (k === 2 || k > 4) return species(k, small);        // every tree is modelled 1 m tall: a woody part and a cloud of leafy cards
     const g = new Geo(), f = new Geo({ uv: 2 });
     if (k === 2) { g.add(cyl(.022, .016, .86, .43, 9), bark); for (let i = 0; i < 26; i++) { const b = i * 2.4, up = .75 - 1.25 * (i / 26), n = 5; for (let j = 0; j < n; j++) { const P = (t, w) => { const l = .34 * t, y = .87 + up * l - .75 * l * t * .8, r = l * .95; return [cos(b) * r - sin(b) * w, y - abs(w) * .5, sin(b) * r + cos(b) * w]; }, w0 = .035 * sin(PI * (j / n * .9 + .1)), w1 = .035 * sin(PI * ((j + 1) / n * .9 + .1)), c = col(i % 2 ? '#5d8740' : '#77994c'); g.quad(P(j / n, -w0), P((j + 1) / n, -w1), P((j + 1) / n, 0), P(j / n, 0), [0, 1, 0], c); g.quad(P(j / n, 0), P((j + 1) / n, 0), P((j + 1) / n, w1), P(j / n, w0), [0, 1, 0], c); } } return [g, null]; }
     const big = k === 1, w = big ? 1.35 : 1, cs = [['#6f9450', '#86a862', '#5b7f42'], ['#4c7040', '#5d8049', '#3c5c33'], 0, ['#9a87cc', '#ae9cdd', '#8a76bd'], ['#5f8a45', '#74a052', '#4f7739']][k], H = k === 4 ? [[.02, .86, .02, .17], [.30, .70, .06, .17], [-.28, .72, -.12, .17], [-.10, .66, .30, .17], [.10, .69, -.31, .16], [.24, .82, -.18, .16], [-.22, .84, .16, .16], [.20, .76, .26, .16], [-.36, .62, .12, .13], [-.12, .78, -.28, .15], [.10, .64, .10, .13], [-.08, .66, -.10, .13]] : [[.02, .80, .01, .19], [.23, .66, .09, .16], [-.22, .69, -.10, .17], [-.05, .61, .24, .15], [.08, .65, -.24, .15], [.14, .77, -.08, .15], [-.13, .78, .10, .15]];
     if (k === 4) { const pale = col('#b5ab97'), lim = (a, b, r0, r1) => { const A = new V3(...a), B = new V3(...b), q = new THREE.CylinderGeometry(r1, r0, A.distanceTo(B), 7); q.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(UP, B.clone().sub(A).normalize())); g.add(q.translate(...A.add(B).multiplyScalar(.5).toArray()), pale); }; lim([0, 0, 0], [.012, .27, .006], .017, .013); H.forEach(([x, y, z], i) => { const m = [x * .32 + .012, .40 + .03 * (i % 3), z * .32]; if (i < 5) lim([.012, .26, .006], m, .0088, .0055); else if (i > 9) return; else m.splice(0, 3, H[i - 5][0] * .32 + .012, .40 + .03 * ((i - 5) % 3), H[i - 5][2] * .32); lim(m, [x * .7, y - .08, z * .7], .0048, .0018); }); }
     else g.add(cyl(big ? .055 : .03, big ? .03 : .018, .5, .25, 9), bark); if (k !== 4) for (const [x, y, z] of H.slice(1)) { const A = new V3(0, .38, 0), Bv = new V3(x * w * .8, y, z * w * .8), q = new THREE.CylinderGeometry(.007, .015, A.distanceTo(Bv), 6); q.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new V3(0, 1, 0), Bv.clone().sub(A).normalize())); q.translate(...A.add(Bv).multiplyScalar(.5).toArray()); g.add(q, bark); }
     H.forEach(([cx, cy, cz, R], h) => { const n = (small ? 9 : 12) - (k === 4 ? 5 : 0); for (let i = 0; i < n; i++) { const y = 1 - 2 * (i + .5) / n, a = i * 2.4 + h, q = Math.sqrt(1 - y * y), N = [q * cos(a), y * .9 + .25, q * sin(a)], rr = R * (.72 + .3 * hash(i + h * 31)), C = [cx * w + N[0] * rr * w, cy + y * rr * .8, cz * w + N[2] * rr * w], s = R * (.66 + .3 * hash(i * 5 + h * 17)) * w, e = new THREE.Euler(hash(i + h) * 6.3, hash(i * 3 + h) * 6.3, hash(i * 7 + h) * 6.3), v = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([p, t]) => { PV.set(p * s, t * s, 0).applyEuler(e); return [C[0] + PV.x, C[1] + PV.y, C[2] + PV.z]; }), c = col(cs[(i + h) % 3]).multiplyScalar(.72 + .38 * (y * .5 + .5)); for (const j of [0, 1, 2, 0, 2, 3]) f.v(v[j], N, c, { uv: uvs[j] }); } });
-    return [g, f];
+    if (big) figRoots(g); return [g, f];
   });
   const cardShadow = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: leaves.map, alphaTest: .4, side: THREE.DoubleSide });
   const cellsT = new Map(); D.t.forEach((t, i) => { const k = t.k + ',' + floor(t.p[0] / 260) + ',' + floor(t.p[1] / 260); (cellsT.get(k) || cellsT.set(k, []).get(k)).push([t, i]); });
   const built = kinds.map(a => a.map(g => g && g.build()));
   for (const [key, T] of cellsT) built[+key[0]].forEach((g, j) => { if (!g) return; const m = new THREE.InstancedMesh(g, j ? leaves : plain, T.length); m.castShadow = m.receiveShadow = true; { const [, u, w] = key.split(','); afar.push([m, u * 260 + 130, w * 260 + 130, j ? 1150 : 480]); } if (j) m.customDepthMaterial = cardShadow; T.forEach(([t, i], n) => { place(m, n, t.p[0], groundY(...t.p) + PAVE, t.p[1], hash(i) * 6.3, t.y * (t.k === 1 ? .95 : 1)); if (j) m.setColorAt(n, col('#fff').multiplyScalar(.82 + .32 * hash(i + 9))); }); m.computeBoundingSphere(); scene.add(m); });
   furnish(scene, D.f, lamps, nearest);
-  const carMat = pbr({ roughness: .32, metalness: .25, envMapIntensity: 1 }), taxi = trafficSedan('s4'); taxi.box(0, 1.53, -.55, .62, .14, .2, col('#e4662c')); taxi.box(.94, .80, -.2, .012, .24, 1.5, col('#e4552a')); taxi.box(-.94, .80, -.2, .012, .24, 1.5, col('#e4552a')); const tm = inst(taxi, carMat, 2); [30, 36.5].forEach((s, i) => { const [x, z] = front.at(s, 11.7); place(tm, i, x, .02, z, atan2(-front.n[1], front.n[0]) + PI); });
+  const carMat = pbr({ roughness: .24, metalness: .25, envMapIntensity: 1.05 }, TRAFFIC), taxi = trafficSedan('s4'); taxi.box(0, 1.53, -.55, .62, .14, .2, col('#e4662c')); taxi.box(.94, .80, -.2, .012, .24, 1.5, col('#e4552a')); taxi.box(-.94, .80, -.2, .012, .24, 1.5, col('#e4552a')); const tm = inst(taxi, carMat, 2); [30, 36.5].forEach((s, i) => { const [x, z] = front.at(s, 11.7); place(tm, i, x, .02, z, atan2(-front.n[1], front.n[0]) + PI); });
   flow = new Traffic({ cars, peds, ways, nodes, me, view, drive: () => drive, along, groundY, roadY, nearest, inst, mat: carMat, small, snd, D, U, CAR, PAVE, scene });
   // a soft dark patch where things touch the ground
   blobs = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-PI / 2), new THREE.MeshBasicMaterial({ map: dot(), color: '#000', transparent: true, opacity: .5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -24 }), 220); blobs.frustumCulled = false; blobs.renderOrder = 2; scene.add(blobs);
@@ -486,7 +497,7 @@ function fillList() {
 }
 function setSky(v) { view.sky = v; $('mode').setAttribute('aria-pressed', v); $('mode').lastElementChild.textContent = v ? (me.car ? 'Au volant' : 'Dans la rue') : 'Vue du ciel'; if (!v) me.pitch = me.cam === 'yeux' ? .03 : -.08; if (v) tip(phone ? 'Glisse pour tourner, pince pour zoomer, touche un endroit pour y aller' : 'Glisse pour tourner, molette pour zoomer, clique un endroit pour y aller'); }
 // player settings, kept on the device
-const set = { sens: 1, dist: 1, suivi: false, gazauto: false, btn: false, vol: 1, fps: false }, steerBtn = { v: 0 }; try { Object.assign(set, JSON.parse(localStorage.getItem('reglages') || '{}')); } catch { }
+const set = { sens: 1, dist: 1, suivi: false, gazauto: false, btn: false, vol: 1, fps: false, graph: 1 }, steerBtn = { v: 0 }; try { Object.assign(set, JSON.parse(localStorage.getItem('reglages') || '{}')); } catch { }
 function applySet() { document.body.classList.toggle('btnsteer', set.btn); $('fps').hidden = !set.fps; snd.volume(me.mute ? 0 : set.vol); try { localStorage.setItem('reglages', JSON.stringify(set)); } catch { } }
 function wireSettings() {
   const box = $('settings'); $('opts').onclick = () => { box.showModal(); document.body.classList.remove('menu'); }; $('shut').onclick = () => box.close(); box.onclick = e => { if (e.target === box) box.close(); };
@@ -532,21 +543,21 @@ function wire() {
   for (const ev of ['gesturestart', 'contextmenu']) addEventListener(ev, e => e.preventDefault()); addEventListener('resize', size); size();
 }
 // sharpness follows the device: start crisp, ease off if frames get long
-let ratio = min(devicePixelRatio || 1, phone ? 1.7 : 1.75), acc = 0, cnt = 0, raised = 0; const RMAX = ratio;
+let lite = false, ratio = min(devicePixelRatio || 1, phone ? 1.7 : 1.75), acc = 0, cnt = 0, raised = 0; const RMAX = ratio;
 function size() { renderer.setPixelRatio(ratio); renderer.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }
-function pace(ms) { if (ms > 200) return; if (set.fps && tick % 30 === 0) $('fps').textContent = `${round(1000 / max(1, ms))} images/s`; acc += ms; if (++cnt < 50) return; const a = acc / cnt; acc = cnt = 0; slow = a > 20; if (a > 21 && ratio > .85) { ratio = max(.85, ratio * .88); size(); } else if (a < 13.5 && ratio < RMAX && raised < 3) { raised++; ratio = min(RMAX, ratio * 1.1); size(); } }
+function pace(ms) { if (ms > 200) return; if (set.fps && tick % 30 === 0) $('fps').textContent = `${round(1000 / max(1, ms))} images/s`; acc += ms; if (++cnt < 50) return; const a = acc / cnt; acc = cnt = 0; slow = a > 20; if (a > 21 && !lite && set.graph !== 2) { lite = true; return; } if (a > 21 && ratio > .85) { ratio = max(.85, ratio * .88); size(); } else if (a < 13.5 && ratio < RMAX && raised < 3) { raised++; ratio = min(RMAX, ratio * 1.1); size(); } }
 
 /* ---------- loop ---------- */
 let T = 0, last = 0, tick = 0, even = .016; const hooks = [];      // hooks: online.js runs after each frame's update; city.room replaces the street with an indoor scene
 // everything baked lives on the graphics card only: made at start-up, and again if the system took the card away (phone asleep, app in the background)
-function bake() { bakeMaterials(renderer, small); bakeHeights(renderer, scene, o => o === dome || o === avatar || o === beacon || o.material?.transparent || Object.values(garage).includes(o), small); bakePools(renderer, street.pools); finish.reset(); }
+function bake() { bakeMaterials(renderer, small); bakeHeights(renderer, scene, o => o === dome || o === avatar || o === beacon || o.material?.transparent || Object.values(garage).includes(o), small); bakePools(renderer, street.pools); bakeLawn(renderer, lawns, small); finish.reset(); }
 canvas.addEventListener('webglcontextrestored', () => { if (!window.city) return; bake(); probe = new Probe(renderer, scene, small); U.uEnvOn.value = 0; setLook(look); });
 // refresh what glass and water mirror, one face per frame, when the player has moved on
 function mirrorCity() { if (probe.face < 0 && hypot(me.x - probe.at.x, me.z - probe.at.z) > (me.car ? 45 : 22)) { probe.start(me.x, me.y + 14, me.z); if (!U.uEnvOn.value) probe.all(me.x, me.y + 14, me.z); } else if (tick % 2) probe.step(); }
 function update(dt) { const n = rush(); DT = dt; for (let i = 0; i < n; i++) { T += dt; walk(dt); traffic(dt, T); if (i && tick % 4 === 0) hud(); } U.uTime.value = T; if (tick % 2 === 0) touch(); camera(T); play.update(dt); tyres.update(dt, me.car && !route.auto ? drive : null, me.car && drive.input.hand && drive.input.gas > .3 && abs(drive.v) < 1.5); hear(dt); tel?.update(tick); moveSun(); mirrorCity(); if (tick % 8 === 0) { thin(); street.update(cam, view.k > .1); glare.choose(cam.position); } glare.begin(); if (glare.on) { for (const o of cars.a) if (o.x != null) glare.car(o.x, o.y, o.z, PI / 2 - o.a, cam.position, o.brk > 0); if (me.car && !garage[me.car].S.moto) glare.car(drive.x, drive.y, drive.z, drive.h, cam.position, drive.input.brake > 0); } glare.end(); if (tick % 20 === 0) $('drive').lastElementChild.textContent = me.car ? 'Descendre' : nearCar() ? 'Monter' : 'Conduire'; if (U.uNight.value > .2 && me.car) { beamL.intensity = 160 * U.uNight.value; beamL.position.set(drive.x + sin(drive.h) * 2.4, drive.y + .8, drive.z + cos(drive.h) * 2.4); beamL.target.position.set(drive.x + sin(drive.h) * 14, drive.y - .3, drive.z + cos(drive.h) * 14); beamL.target.updateMatrixWorld(); } else beamL.intensity = 0; if (beacon.visible) beacon.children[0].position.y = 7 + sin(T * 2.4) * .5, beacon.scale.setScalar(max(1, view.dist * view.k / 70)); if (tick++ % 12 === 0) { chooseLabels(); hud(); } moveLabels(); for (const f of hooks) f(dt, T); }
 function frame(t) { const raw = min(.06, (t - last) / 1000 || 0), dt = even = abs(raw - even) < .006 ? even + (raw - even) * .15 : raw; pace(t - last); last = t; const room = window.city.room; if (room) { room.update(dt); for (const f of hooks) f(dt, T); } else update(dt); paint(); requestAnimationFrame(frame); }
-function paint() { const room = window.city.room; U.uLitOn.value = room ? 0 : 1; if (room) renderer.render(room.scene, room.cam); else finish.draw(scene, cam, plainly()); }
-const plainly = () => slow && ratio <= .86;      // a device that cannot keep up does without bloom and mirrored streets
+function paint() { const room = window.city.room; U.uLitOn.value = room ? 0 : 1; finish.level = quality(); finish.fast = me.car && me.cam !== 'cine' && !view.sky ? min(1, abs(drive.v) / 22) * .6 : 0; finish.draw(room ? room.scene : scene, room ? room.cam : cam, plainly(), !!room); }
+const plainly = () => set.graph === 0 || set.graph !== 2 && slow && ratio <= .86, quality = () => set.graph === 2 ? 2 : lite ? 1 : 2;      // a device that cannot keep up first loses the light in the air, then sharpness, then the rest
 let studioScene;
 function studio(k, ang = .57, h = 1.9) {        // one car on a plain ground, for the picker and for checking the models
   const sc = studioScene ??= new THREE.Scene(), c = new THREE.PerspectiveCamera(garage[k].S.moto ? 15 : 26, 1.75, .1, 50), g = garage[k], p = g.position.clone(), y = g.rotation.y, sh = renderer.shadowMap.enabled, lit = U.uLitOn.value; U.uLitOn.value = 0;
@@ -562,11 +573,11 @@ function portrait(look, w = 300, h = 380) {      // head and shoulders of a char
 async function main(saved) {
   try {
     [D] = await Promise.all([load(), document.fonts?.load('700 52px Figtree').catch(() => 0)]); $('msg').textContent = 'Construction des rues'; await new Promise(r => setTimeout(r, 30));
-    prepare(D); buildGround(); buildRoads(); buildDecks(); $('msg').textContent = 'Construction des immeubles'; await new Promise(r => setTimeout(r, 30)); buildBuildings(); await new Promise(r => setTimeout(r, 30)); front = buildFelix({ scene, D, mesh, walls }).front; buildMary({ scene, D, mesh }); buildLandmarks({ scene, D, mesh, ways }); $('msg').textContent = 'Préparation des voitures'; await new Promise(r => setTimeout(r, 30)); buildThings(); buildPlaces(); mainNet();
+    prepare(D); prepareTown(D); buildGround(); buildRoads(); buildDecks(); $('msg').textContent = 'Construction des immeubles'; await new Promise(r => setTimeout(r, 30)); buildBuildings(); await new Promise(r => setTimeout(r, 30)); front = buildFelix({ scene, D, mesh, walls }).front; buildMary({ scene, D, mesh }); buildLandmarks({ scene, D, mesh, ways }); $('msg').textContent = 'Préparation des voitures'; await new Promise(r => setTimeout(r, 30)); buildThings(); buildPlaces(); mainNet();
     for (const S of SHOPS) { const [x, z] = front.at((S.a + S.b) / 2, .7), t = { mart: ['EzyMart', 'convenience_store'], bws: ['BWS', 'bottle_shop'], sushi: ['LR Sushi', 'restaurant'], barber: ['Bogarts on Felix', 'barber'] }[S.k]; if (t) places.push({ n: t[0], c: t[1], x, z, shop: 1 }); }
     const wg = new Grid(40); for (const o of D.w) { for (const r of [o.p]) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let i = 0; i < r.length; i += 2) { a = min(a, r[i]); c = max(c, r[i]); b = min(b, r[i + 1]); d = max(d, r[i + 1]); } wg.add(a, b, c, d, o); } } wet = (x, z) => [...wg.at(x, z)].some(o => inPoly(o, x, z)) && !D.p.some(o => inPoly(o, x, z));
     street = liveIn({ scene, ways, along, nearest, solidAt, wet, deckAt, signs, stops: PL.stops, furniture: D.f, front, lampMat: lamps, plain, carMat: cars.m.material, carGeo: flow.shapes, doors, peds, walls, small });
-    glare = new Glare(scene); glare.fixed = street.lights; rain = makeRain(scene, small ? 900 : 1600); finish = new Finish(renderer);
+    glare = new Glare(scene); glare.fixed = street.lights; makeGrass(scene, small); rain = makeRain(scene, small ? 900 : 1600); finish = new Finish(renderer, small);
     avatar = makeHero(); scene.add(avatar); tyres = new Tyres(scene, U); play = new Play({ flee: (x, z) => flow.scare(x, z), scene, cam, me, avatar, cars, peds, walls, garage: () => garage, onRoad: (x, z) => !!nearestRoad(x, z), facade, groundY, solidAt: (x, z) => solidAt(x, z), wet: (x, z) => wet(x, z), clear: (a, b, c, d) => ray(a, b, c, d) === 1, floor: (x, z, y) => deckAt(x, z, y) ?? groundY(x, z) + (nearestRoad(x, z) ? .02 : PAVE), tip, jump, phone, sound: snd, look: (dx, dy) => { me.yaw -= dx * .0040; me.pitch = clamp(me.pitch - dy * .0032, -1.2, 1.35); }, online: () => window.city?.online }); cine = new Cine((x, y, z, a, b, c) => ray(x, z, a, c) > .985 && (!solidAt(x, z) || y > 60) || y > groundY(x, z) + 14 && !solidAt(x, z) && ray(x, z, a, c) > .8, groundY);
     beacon = new THREE.Group(); const pin = new Geo().add(new THREE.ConeGeometry(1.1, 2.6, 20).rotateX(PI).translate(0, -1.5, 0), col('#e8432e')).add(new THREE.SphereGeometry(1.45, 20, 14).translate(0, .5, 0), col('#e8432e')).add(new THREE.SphereGeometry(.62, 14, 10).translate(0, .5, 1.1), col('#fff')).add(new THREE.SphereGeometry(.62, 14, 10).translate(0, .5, -1.1), col('#fff')); beacon.add(new THREE.Mesh(pin.build(), lam())); beacon.visible = false; scene.add(beacon);
     garage = makeCars(); helper = new Assist({ drive: () => drive, wayGrid, nodes, groundY, ahead: () => ahead(), onRoute: (x, z) => { const p = route.path; if (!p || route.roam) return false; for (let i = 1; i < p.length; i++) { if (p[i].s < route.at - 5) continue; if (p[i - 1].s > route.at + 260) break; if (project(x, z, [p[i - 1].x, p[i - 1].z, p[i].x, p[i].z]).d < 2.5) return true; } return false; } }); drive = new Drive({ walls, rails, solid: (x, z) => !!solidAt(x, z), ok: (x, z, y) => { const h = deckAt(x, z, y); if (h === null && !onMap(x, z)) return false; return !(h === null && (y - groundY(x, z) > 1.2 || wet(x, z))); }, alt: (x, z, y) => y - groundY(x, z), height: roadY, others: bumpOthers });
@@ -577,7 +588,8 @@ async function main(saved) {
     setLook(LOOK[saved?.look] ? saved.look : 'jour'); portraits(); garage.moto.rotation.z = garage.moto.S.stand; wire(); window.claude?.hot?.snapshot?.(() => ({ me: { x: me.x, y: me.y, z: me.z, yaw: me.yaw }, look, sky: view.sky, dist: view.dist }));
     tip(phone ? innerWidth < innerHeight ? 'Tourne ton téléphone, c’est plus confortable en paysage' : 'Pouce gauche pour marcher, pouce droit pour regarder' : 'ZQSD pour marcher, majuscule pour courir, espace pour sauter, C pour la caméra, F pour la balade auto, E pour conduire', 8000);
     window.city = { walls, homes, portrait, setFast, look: () => look, shown: () => { shadowAt.x = 1e9; cut.t = 0; foot.d = 1; }, flow, tyres, peds, street, glare, set, helper, snd, rails, unstick, play, signs, drag, groundY, setCam, toggleAuto, wander, jump, cam, avatar, cine, studio, enterCar, leaveCar, drive, garage, pedal, keys, stick, front, cars, chase, me, view, route, places, ways, update, go, setSky, setLook, setAuto, tryMove, plan, solidAt: (x, z) => !!solidAt(x, z), wet: (x, z) => wet(x, z), render: paint, info: renderer.info };
-    Object.assign(window.city, { scene, renderer, tip, nearest, height: roadY, hooks, room: null });      // for online.js
+    { const town = startTown({ scene, small, D, me, view, snd, nearest, look: () => look, wet: (x, z) => wet(x, z), solidAt: (x, z) => !!solidAt(x, z), afar: (o, x, z, d) => afar.push([o, x, z, d]) }); hooks.push(dt => { if (!window.city.room) town(dt, T); }); window.city.town = town; }
+    Object.assign(window.city, { finish, scene, renderer, tip, nearest, height: roadY, hooks, room: null });      // for online.js
     import('./garage.js').then(m => m.start(window.city)).then(() => import('./money.js')).then(m => m.start(window.city)).catch(e => console.error(e)).then(() => import('./online.js')).then(m => m.start(window.city)).catch(e => console.info('Monde partagé indisponible', e));      // stays solo when there is no server
     import('./inside.js').then(m => m.start(window.city)).catch(e => console.error('inside.js', e));      // shops, casino and petrol: places you can walk into
     tel = window.city.tel = new Phone({ D, ways, me, view, garage, route, onPath, places, nearest, go, enterCar, leaveCar, setCam, play, snd, fleet: () => window.city.fleet, pilot: () => route.path && !route.auto && toggleAuto(), online: () => window.city.online, heading: () => drive.h, speed: () => abs(drive.v) }); play.w.phoneOut = () => tel.open && !me.car;

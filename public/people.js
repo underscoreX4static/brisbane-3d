@@ -1,13 +1,13 @@
 // Human bodies made by code: one continuous skin per person, bent by the joints of hero.js. The player gets the fine version, passers-by a lighter one drawn all at once.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
-import { col, hash, pbr, patch, lam, U } from './kit.js';
+import { col, hash, pbr, patch, lam, U, CLOTHES, SKIN } from './kit.js';
 const { sin, cos, PI, max, min, abs, exp, pow, floor, sign } = Math, gs = (d, s) => exp(-(d * d) / (s * s)), ss = (a, b, x) => { const t = max(0, min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 // joints, in the order used by the skin
 export const BONES = ['hips', 'spine', 'chest', 'head', 'sh-1', 'el-1', 'hp-1', 'kn-1', 'an-1', 'sh1', 'el1', 'hp1', 'kn1', 'an1'];
 const B = (n, s) => BONES.indexOf(s ? n + s : n);
 export const MAT = { skin: 0, hair: 1, top: 2, bottom: 3, shoe: 4, fixed: 5, sleeve: 6, shin: 7 };
 // parts only some people wear
-export const OPT = { long: 1, bag: 2, skirt: 4, short: 8 };
+export const OPT = { long: 1, bag: 2, skirt: 4, short: 8, hat: 64 };
 
 class Body {
   constructor() { this.p = []; this.c = []; this.b = []; this.m = []; this.i = []; }
@@ -78,14 +78,14 @@ export function human(fine = false, fem = 0, far = false) {
     if (!far) finger(.044, .848, .066 * g, .0105 * g, .35, .42);
   }
   head(b, fine, fem, far);
-  // for some: backpack, skirt
+  // for some: backpack, skirt, a wide hat against the sun
+  b.tube([[1.745, .118], [1.752, .160], [1.744, .165], [1.757, .100], [1.80, .092], [1.835, .078], [1.842, .03]].map(([y, r]) => slice(fine ? 24 : far ? 8 : 14, 0, y, -.004, r * .88, r)).map((r, i) => r), () => [B('head')], MAT.fixed, (x, y) => y > 1.755 && y < 1.785 ? [.10, .06, .035] : [.42, .31, .18], OPT.hat);
   b.tube(spread([[1.02, -.155, .10, .030], [1.05, -.172, .128, .052], [1.18, -.178, .135, .062], [1.32, -.166, .122, .052], [1.385, -.145, .085, .028]], k).map(([y, z, a, c]) => slice(fine ? 20 : 10, 0, y, z, a, c, 3)), () => [chest], MAT.fixed, (x, y) => { const v = y > 1.17 && y < 1.19 ? .6 : 1; return [.055 * v, .06 * v, .075 * v]; }, OPT.bag);
   for (const s of [-1, 1]) b.tube([[1.40, -.125], [1.448, -.05], [1.445, .03], [1.38, .098], [1.27, .118], [1.15, .098], [1.08, .03], [1.07, -.10]].map(([y, z]) => [[-.016, 0], [.016, 0], [.016, .010], [-.016, .010]].map(([x, d]) => [s * (.098 - .012 * f) + x + s * (y < 1.12 ? .05 : 0), y + (z > -.06 && z < .05 && y > 1.4 ? d : 0), z + (z > .05 ? d : 0)])), trunk, MAT.fixed, () => [.05, .055, .07], OPT.bag);
   b.tube(spread([[1.01, 0, .120, .080], [.96, -.004, .160, .112], [.86, -.006, .196, .136], [.70, 0, .214, .156], [.54, .004, .226, .172]], fine ? 3 : 2).map(([y, z, a, c]) => slice(fine ? 30 : 18, 0, y, z, a, c, 2.1, (q, C, S) => { const t = ss(.98, .56, q[1]), w = 1 + .055 * t * sin(Math.atan2(S, C) * 9); return [q[0] * w, q[1], q[2] * w]; })), (x, y) => [hips, B('hp', x < 0 ? -1 : 1), .62 * ss(1.0, .62, y) * ss(-.03, .09, abs(x))], MAT.bottom, (x, y, z) => .84 + .16 * sin(Math.atan2(z, x) * 9), OPT.skirt);
   return b;
 }
 export const SKINS = ['#d9a583', '#c98f6c', '#e3b797', '#a66f4c', '#8a5a3c', '#5d3a27', '#d3a27c', '#c79a74'], HAIRS = ['#1b1512', '#2a1f18', '#3d2a1d', '#5a3d26', '#8d6a43', '#b99763', '#6a6560', '#141210', '#4a2417'];
-const CLOTH = 'float wq=max(fwidth(vW.x)+fwidth(vW.z),fwidth(vW.y)); diffuseColor.rgb*=1.+(ns(vec2(vW.x+vW.z,vW.y)*420.)-.5)*.10*smoothstep(.004,.0008,wq);';
 
 /* ---------- the player: colours baked in, bent by real joints ---------- */
 const fineBody = {};      // 2 and 3: look.plain, the lighter body for people who fill a room
@@ -97,7 +97,7 @@ export function dressed(bones, look) {
   const base = new THREE.BufferGeometry(); base.setAttribute('position', b.g.attributes.position); base.setAttribute('normal', b.g.attributes.normal); base.setAttribute('color', new THREE.BufferAttribute(C, 3)); base.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); base.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4));
   const cl = [], sk = []; for (let k = 0; k < b.q.i.length; k += 3) { const a = b.q.i[k], o = b.q.m[a * 2 + 1]; if (o && !(o & has)) continue; (bare(a) ? sk : cl).push(a, b.q.i[k + 1], b.q.i[k + 2]); }
   base.setIndex([...cl, ...sk]); base.addGroup(0, cl.length, 0); base.addGroup(cl.length, sk.length, 1); base.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, .9, 0), 1.6);
-  heroMat.cloth ??= pbr({ roughness: .88, envMapIntensity: .5 }, { key: 'cloth', color: CLOTH }); heroMat.skin ??= pbr({ roughness: .52, envMapIntensity: .55 }, { key: 'skin' });
+  heroMat.cloth ??= pbr({ roughness: .88, envMapIntensity: .5 }, CLOTHES); heroMat.skin ??= pbr({ roughness: .52, envMapIntensity: .55 }, SKIN);
   const o = new THREE.SkinnedMesh(base, [heroMat.cloth, heroMat.skin]); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; return o;
 }
 
@@ -108,7 +108,7 @@ export function bakeWalk(rig) {        // rig(kind, 0..1) poses the skeleton and
   for (const [k, n] of [['walk', F.walk], ['run', F.run], ['idle', F.idle], ['sit', 1]]) for (let i = 0; i < n; i++, r++) rig(k, i / n).forEach((m, b) => { const e = m.elements; for (let q = 0; q < 3; q++) d.set([e[q], e[q + 4], e[q + 8], e[q + 12]], (r * BONES.length * 3 + b * 3 + q) * 4); });
   const t = new THREE.DataTexture(d, BONES.length * 3, ROWS, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true; return t;
 }
-const PV = `attribute vec4 aB;attribute float aO;attribute vec4 iA;attribute vec3 iTop,iBot,iSkin,iHair;uniform sampler2D tPose;varying vec3 vP,vSk;varying float vEd;
+const PV = `attribute vec4 aB;attribute float aO;attribute vec4 iA;attribute vec3 iTop,iBot,iSkin,iHair;uniform sampler2D tPose;varying vec3 vP,vSk;varying float vEd,vHv;
 mat4 bone(float b){int r=int(iA.x),x=int(b)*3;vec4 a=texelFetch(tPose,ivec2(x,r),0),c=texelFetch(tPose,ivec2(x+1,r),0),d=texelFetch(tPose,ivec2(x+2,r),0);return transpose(mat4(a,c,d,vec4(0.,0.,0.,1.)));}
 bool worn(){int o=int(aO);return o==0||(o&int(iA.z))!=0;}
 `, PM = 'mat4 bn=bone(aB.x)*(1.-aB.z)+bone(aB.y)*aB.z;';
@@ -119,7 +119,7 @@ export class Crowd {
       for (const k in base.attributes) g.setAttribute(k, base.attributes[k]); g.setIndex(base.index); g.setAttribute('aB', new THREE.BufferAttribute(aB, 4)); g.setAttribute('aO', new THREE.BufferAttribute(aO, 1));
       const I = (k, s) => { const a = new THREE.InstancedBufferAttribute(new Float32Array(n * s), s); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, a); return a; }, at = { iA: I('iA', 4), iTop: I('iTop', 3), iBot: I('iBot', 3), iSkin: I('iSkin', 3), iHair: I('iHair', 3) };
       const mat = patch(lam(), { key: 'crowd', vs: PV, nb: PM + 'objectNormal=mat3(bn)*objectNormal;\n', pre: `transformed=worn()?(bn*vec4(transformed,1.)).xyz:vec3(0.,-9.,0.);vP=position;
- {int m=int(aB.w),f=int(iA.z);vEd=m==0?9.:m==6&&(f&8)!=0?1.215:m==7&&(f&4)!=0?9.:m==7&&(f&16)!=0?.52:0.;vSk=color*iSkin;vec3 k=m==0?iSkin:m==1?iHair:m==2||m==6?iTop:m==3||m==7?iBot:m==4?mix(vec3(.62,.60,.56),vec3(.05,.045,.04),step(.5,fract(iA.w*7.3))):vec3(1.);vColor.rgb=color*k;}\n`, fs: 'varying vec3 vP,vSk;varying float vEd;\n', color: 'if(vP.y<vEd)diffuseColor.rgb=vSk*(1.-.35*smoothstep(.03,.0,vEd-vP.y));else diffuseColor.rgb*=.80+.34*ns(vP.xy*vec2(17.,11.)+vP.z*9.);' });
+ {int m=int(aB.w),f=int(iA.z);vEd=m==0?9.:m==6&&(f&8)!=0?1.215:m==7&&(f&4)!=0?9.:m==7&&(f&16)!=0?.52:0.;vSk=color*iSkin;vHv=(f&32)!=0&&m==2?1.:0.;vec3 k=m==0?iSkin:m==1?iHair:m==2||m==6?iTop:m==3||m==7?iBot:m==4?mix(vec3(.62,.60,.56),vec3(.05,.045,.04),step(.5,fract(iA.w*7.3))):vec3(1.);vColor.rgb=color*k;}\n`, fs: 'varying vec3 vP,vSk;varying float vEd,vHv;\n', color: 'if(vHv>.5){float rb=step(abs(vP.y-1.03),.026)+step(abs(vP.y-1.21),.026)+step(abs(abs(vP.x)-.085),.022)*step(1.21,vP.y);if(rb>.5){diffuseColor.rgb=vec3(.62,.64,.64);glow+=vec3(.20)*uNight;}else if(vP.y<.99)diffuseColor.rgb=vec3(.02,.03,.07);}if(vP.y<vEd)diffuseColor.rgb=vSk*(1.-.35*smoothstep(.03,.0,vEd-vP.y));else diffuseColor.rgb*=.80+.34*ns(vP.xy*vec2(17.,11.)+vP.z*9.);' });
       const pb = mat.onBeforeCompile; mat.onBeforeCompile = s => { pb(s); s.uniforms.tPose = { value: tex }; };
       const dm = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); dm.onBeforeCompile = s => { s.uniforms.tPose = { value: tex }; s.vertexShader = PV + s.vertexShader.replace('#include <project_vertex>', PM + 'transformed=worn()?(bn*vec4(transformed,1.)).xyz:vec3(0.,-9.,0.);\n#include <project_vertex>'); };
       const m = new THREE.InstancedMesh(g, mat, n); m.customDepthMaterial = dm; m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.count = 0; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(m); return { m, at };
@@ -130,6 +130,8 @@ export class Crowd {
     const h = k => hash(i * 7.13 + k * 3.7), pick = (a, k) => a[floor(h(k) * a.length)], fem = h(1) < .5 ? 1 : 0, work = h(2) < .38, sk = pick(SKINS, 3);
     const top = work ? pick(['#e8e8e6', '#cfd9e4', '#23262c', '#2b3650', '#e3dfd6', '#4b4f57'], 4) : pick(['#7d8a92', '#a8473c', '#2f4a63', '#d9d4c8', '#54633f', '#1f2023', '#c9a54e', '#7a5a6e', '#e9e7e1', '#3e6b74', '#b9b3a6'], 4), bot = work ? pick(['#1f232b', '#2c2f36', '#3b3a38', '#8c8169'], 5) : pick(['#3a4a63', '#2a3448', '#5d7391', '#1c1d20', '#8a7c62', '#4b4a45'], 5);
     const skirt = fem && h(6) < .28, f = (fem && h(7) < .72 ? OPT.long : 0) | (h(8) < .30 ? OPT.bag : 0) | (skirt ? OPT.skirt : 0) | (h(9) < (work ? .15 : .72) ? OPT.short : 0) | (!skirt && !work && h(10) < .42 ? 16 : 0);
+    if (h(20) < .11) return { fem, f: OPT.short | (h(21) < .7 ? 16 : 0) | 32 | (h(22) < .4 ? OPT.hat : 0), size: (fem ? .915 : .985) + (h(11) - .5) * .11, wide: 1 + .16 * h(12), seed: .1, top: col(h(23) < .6 ? '#d9e021' : '#f07a1c'), bot: col('#1b2436'), skin: col(sk), hair: col(pick(HAIRS, 14)) };      // off to or from a building site
+    if (!work && h(24) < .16) return { fem, f: f & ~OPT.long | OPT.hat, size: (fem ? .915 : .985) + (h(11) - .5) * .11, wide: .94 + .16 * h(12), seed: h(13), top: col(top), bot: col(bot), skin: col(sk), hair: col(pick(HAIRS, 14)) };
     return { fem, f, size: (fem ? .915 : .985) + (h(11) - .5) * .11, wide: .94 + .16 * h(12), seed: h(13), top: col(top), bot: col(bot), skin: (c => c.lerp(new THREE.Color().setScalar(c.r * .3 + c.g * .6 + c.b * .1), .14))(col(sk)), hair: col(pick(HAIRS, 14)) };
   }
   begin() { for (const s of this.sets) s.m.count = 0; }
