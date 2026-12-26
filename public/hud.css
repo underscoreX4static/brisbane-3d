@@ -71,7 +71,7 @@ body.inroom.inwalk:not(.parkdrive):not(.attable) #stick{display:block!important;
 #lives{position:fixed;inset:0;overflow:hidden;pointer-events:none}#lives span{position:absolute;left:0;top:0}#lives [hidden]{display:none}#lives i{display:block;width:64px;height:7px;border-radius:4px;background:#14191ecc;overflow:hidden;box-shadow:0 0 0 1.5px #14191ecc}#lives b{display:block;height:100%;background:#ff5a43;transition:width .12s}
 #ouch{position:fixed;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 120px 30px #b3101c}#ouch.on{animation:ouch .45s}@keyframes ouch{0%{opacity:.75}to{opacity:0}}
 #ko{position:fixed;inset:0;z-index:6;background:#000;display:grid;place-items:center;animation:dark .9s}#ko[hidden]{display:none}#ko p{color:#fff;font-size:64px;font-weight:800;margin:0}@keyframes dark{0%{opacity:0}to{opacity:1}}
-.inroom :is(#vie,#lives,#ouch),.cine #vie,.car :is(#vie,#lives),.tel #vie{display:none}
+.inroom :is(#vie,#lives,#ouch),.cine #vie,.car #lives,.tel #vie{display:none}.car #vie{bottom:auto;top:calc(134px + var(--safe-t))}
 @media(max-width:759px) and (min-height:521px){#vie{bottom:auto;top:calc(120px + var(--safe-t));left:66px;transform:none;padding:6px 12px}#vie i{width:88px}}
 /* a paid ride */
 #route #uber{background:#fffdf9;color:var(--ink)}#route #uber[hidden]{display:none}.auto #uber{display:none!important}
