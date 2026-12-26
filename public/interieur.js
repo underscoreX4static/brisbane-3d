@@ -1,6 +1,7 @@
 // Indoors: a room you walk in, with the same thumbs and the same body as outside. Used by the clubs, the hideouts and the car park.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { col, clamp, Geo, pbr, U } from './kit.js';
+import { release } from './leger.js';
 const { sin, cos, PI, min, max, abs, hypot, exp, atan2 } = Math, $ = id => document.getElementById(id);
 export const el = (t, p = {}, ...kids) => { const e = Object.assign(document.createElement(t), p); e.append(...kids); return e; };
 export const board = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
@@ -40,10 +41,10 @@ export class Room {
   // the light of the room itself, seen in everything that shines
   mirror() { const pm = new THREE.PMREMGenerator(this.city.renderer), lit = U.uLitOn.value; U.uLitOn.value = 0; this.env?.dispose(); this.env = pm.fromScene(this.scene, .03, .1, 40); U.uLitOn.value = lit; this.scene.environment = this.env.texture; this.scene.environmentIntensity = this.opt.env ?? .7; pm.dispose(); }
   enter() {
-    const c = this.city; if (c.me.car) c.leaveCar(true); c.fleet?.ride(false); if (c.play.mode) c.play.set(null); c.room = this; document.body.append(this.ui); document.body.classList.add('inroom'); $('ctx') && ($('ctx').hidden = true); this.view = null; this.panel.hidden = true; addEventListener('keydown', this.keys, true); const [x, z, h] = this.opt.start; this.walker.start(x, z, h); this.onEnter?.(); this.fade(); return this;
+    const c = this.city; if (c.me.car) c.leaveCar(true); c.fleet?.ride(false); if (c.play.mode) c.play.set(null); c.room = this; document.body.append(this.ui); document.body.classList.add('inroom'); $('ctx') && ($('ctx').hidden = true); this.view = null; this.panel.hidden = true; addEventListener('keydown', this.keys, true); const [x, z, h] = this.opt.start; this.walker.start(x, z, h); this.onEnter?.(); c.rest?.(); if (this.dim) { this.dim = false; if (!this.env) this.mirror(); } this.fade(); return this;
   }
   fade() { const f = el('div', { id: 'fade' }); document.body.append(f); requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('off'))); setTimeout(() => f.remove(), 700); }
-  leave() { this.onLeave?.(); this.walker.stop(); this.ui.remove(); document.body.classList.remove('inroom', 'atable'); removeEventListener('keydown', this.keys, true); this.city.room = null; this.city.shown?.(); this.fade(); }
+  leave() { this.onLeave?.(); this.walker.stop(); this.ui.remove(); document.body.classList.remove('inroom', 'atable'); removeEventListener('keydown', this.keys, true); this.city.room = null; release(this.scene, this.city.avatar); this.loose?.(); if (this.env) { this.env.dispose(); this.env = null; this.scene.environment = null; this.dim = true; } this.city.shown?.(); this.fade(); }      // sent again if one comes back
   // a fixed view instead of the walk: from, to and field of view; call with null to walk again
   look(v) { this.view = v; document.body.classList.toggle('atable', !!v); document.body.classList.toggle('inwalk', !v); if (v) { this.from = this.cam.position.clone(); this.to = this.from.clone().add(new THREE.Vector3(0, 0, -1).applyQuaternion(this.cam.quaternion)); this.fov = this.cam.fov; this.k = 0; } else this.panel.hidden = true; }
   update(dt) {

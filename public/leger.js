@@ -26,3 +26,13 @@ export const SMALL = side < 600 || touch && side < 1100;
 export const FINE = !touch || !SMALL ? 1 : side < 600 ? .6 : .75;
 // how sharp the picture may be: two million points at most on a phone or a tablet
 export const sharpest = (w, h, max) => SMALL ? min(max, Math.sqrt(2e6 / (w * h))) : max;
+
+/* ---------- places one leaves ----------
+   Gives back to the graphics card what a room or a table holds there. Its shapes and pictures stay in memory, so they are sent again by themselves if one comes back.
+   Left alone: what is under one of `keep` (the player's body), what can no longer be sent (see slim and once), and pictures made by the card itself. */
+const lost = g => { for (const k in g.attributes) { const a = g.attributes[k]; if (!(a.isInterleavedBufferAttribute ? a.data : a).array) return true; } return !!g.index && !g.index.array; };
+export function release(scene, ...keep) {
+  const T = new Set(), G = new Set(), take = t => { if (t?.isTexture && !t.isRenderTargetTexture && !(t.image?.getContext && !t.image.width)) T.add(t); };
+  const see = o => { if (keep.includes(o)) return; if (o.geometry && !lost(o.geometry)) G.add(o.geometry); if (o.isInstancedMesh || o.isBatchedMesh) o.dispose(); if (o.isLight && o.shadow?.map) { o.shadow.map.dispose(); o.shadow.map = null; o.shadow.mapPass?.dispose(); o.shadow.mapPass = null; } if (o.isSkinnedMesh) o.skeleton.dispose(); for (const m of [].concat(o.material ?? [])) { for (const k in m) take(m[k]); for (const k in m.uniforms ?? {}) take(m.uniforms[k].value); } for (const c of o.children) see(c); };
+  see(scene); take(scene.background); for (const g of G) g.dispose(); for (const t of T) t.dispose();
+}

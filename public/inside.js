@@ -2,6 +2,7 @@
 // this file holds the walking, the camera, the action button, the shop panel, the bag, and the doors in the street.
 // The rooms themselves are in ezymart.js and star.js, petrol in fuel.js.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+import { release } from './leger.js';
 import { toon, inked } from './bd.js';
 import { col, clamp, project, U } from './kit.js';
 const { sin, cos, atan2, hypot, min, max, abs, PI, exp, random, ceil } = Math, V3 = THREE.Vector3;
@@ -63,12 +64,13 @@ export class Room {
 
   open(door) {
     const { city, p } = this, { me, avatar, renderer } = city; if (city.room) return; this.door = door; if (city.route.auto) city.setAuto(false); city.play.set(null); city.tel?.open && city.tel.close?.();
-    this.was = { yaw: me.yaw, exposure: renderer.toneMappingExposure }; this.dress?.(door); if (!this.env) this.mirror(this.heart, this.shine);
+    this.was = { yaw: me.yaw, exposure: renderer.toneMappingExposure }; this.dress?.(door); city.rest?.(); if (!this.env) this.mirror(this.heart, this.shine);
     this.scene.add(avatar); avatar.scale.setScalar(1); avatar.visible = true; Object.assign(p, { x: this.enter[0], z: this.enter[1], vx: 0, vz: 0, sp: 0, face: 0 }); me.yaw = 0; me.pitch = -.06; me.vx = me.vz = me.sp = me.jy = me.vy = 0; this.seat = null; this.d = this.reach; this.dark = null;
     renderer.toneMappingExposure = this.exposure; renderer.shadowMap.needsUpdate = true; document.body.classList.add('inroom', 'walkin', 'shop'); ui.out.hidden = false; ui.act.hidden = true; now = this; city.room = this; this.update(0); this.opened?.();
   }
   close() {
     const { city, was, door } = this, { me, avatar, scene, renderer } = city; ui.panel.close(); city.room = now = null; ui.act.hidden = ui.out.hidden = true; document.body.classList.remove('inroom', 'walkin', 'shop'); scene.add(avatar); renderer.toneMappingExposure = was.exposure;
+    release(this.scene, avatar); this.env?.dispose(); this.env = null; this.scene.environment = null; this.shot?.dispose(); city.shown?.();
     if (door) { me.x = door.x + door.nx * .5; me.z = door.z + door.nz * .5; me.yaw = me.face = atan2(-door.nx, -door.nz); me.y = me.ty = city.height(me.x, me.z, me.y); } me.pitch = me.cam === 'yeux' ? 0 : -.08; me.vx = me.vz = me.sp = 0; renderer.shadowMap.needsUpdate = true;
   }
   // sit down: the camera goes to `eye` looking at `look`; returns the way to get up. With `up`, `say` and `act` on the seat, the room keeps its buttons: get up, and one action
@@ -103,12 +105,16 @@ let tick = 0, now = null;
 export function sitDown(h, seat = .5) { const J = h.J, hips = h.hips ?? h.children[0]; hips.position.set(0, seat + .09, 0); hips.rotation.set(-.04, 0, 0); for (const s of [-1, 1]) { const j = J[s]; j.hp.rotation.set(-1.45, 0, s * .12); j.kn.rotation.x = seat > .6 ? 1.15 : 1.42; j.an.rotation.x = .05; j.sh.rotation.set(-.62, 0, s * -.05); j.el.rotation.set(-.95, 0, -s * .35); } }
 // people who only fill the room: bodies frozen in a pose and merged, with a slow sway added on the graphics card
 export function crowd(list) {
-  const g = { p: [], n: [], c: [], s: [] }, v = new V3(), q = new V3(), nm = new THREE.Matrix3(); list.forEach((h, i) => { h.updateMatrixWorld(true); h.traverse(o => {
-    if (!o.isMesh || o.userData.ink) return; const a = o.geometry.attributes, I = o.geometry.index?.array, N = a.position.count, at = new Float32Array(N * 3), no = new Float32Array(N * 3), skin = o.isSkinnedMesh; nm.getNormalMatrix(o.matrixWorld);
+  // shared points stay shared, and every number has its place from the start: a full casino is a few MB
+  const L = [], v = new V3(), q = new V3(), nm = new THREE.Matrix3(); let n = 0, M = 0; list.forEach((h, i) => { h.updateMatrixWorld(true); h.traverse(o => { if (!o.isMesh || o.userData.ink) return; const N = o.geometry.attributes.position.count; L.push([o, i, n, N]); n += N; M += o.geometry.index?.count ?? N; }); });
+  const P = new Float32Array(n * 3), B = new Int8Array(n * 4), C = new Float32Array(n * 3), W = new Float32Array(n), J = n > 65535 ? new Uint32Array(M) : new Uint16Array(M); let w = 0;
+  for (const [o, i, at, N] of L) {
+    const a = o.geometry.attributes, I = o.geometry.index?.array, skin = o.isSkinnedMesh; nm.getNormalMatrix(o.matrixWorld);
     // bodies bend with their skeleton: the pose has to be worked out here, since the merged copy has no bones
-    for (let k = 0; k < N; k++) { v.fromBufferAttribute(a.position, k); q.fromBufferAttribute(a.normal, k); if (skin) { q.multiplyScalar(.01).add(v); o.applyBoneTransform(k, v); o.applyBoneTransform(k, q); q.applyMatrix4(o.matrixWorld); v.applyMatrix4(o.matrixWorld); q.sub(v); } else { v.applyMatrix4(o.matrixWorld); q.applyMatrix3(nm); } q.normalize(); v.toArray(at, k * 3); q.toArray(no, k * 3); }
-    for (let m = 0, M = I?.length ?? N; m < M; m++) { const k = I ? I[m] : m; g.p.push(at[k * 3], at[k * 3 + 1], at[k * 3 + 2]); g.n.push(no[k * 3], no[k * 3 + 1], no[k * 3 + 2]); g.c.push(a.color.getX(k), a.color.getY(k), a.color.getZ(k)); g.s.push(i * 1.7); } }); });
-  const G = new THREE.BufferGeometry(); for (const [k, a, s] of [['position', g.p, 3], ['normal', g.n, 3], ['color', g.c, 3], ['sway', g.s, 1]]) G.setAttribute(k, new THREE.Float32BufferAttribute(a, s)); const m = toon(), time = { value: 0 };
+    for (let k = 0; k < N; k++) { v.fromBufferAttribute(a.position, k); q.fromBufferAttribute(a.normal, k); if (skin) { q.multiplyScalar(.01).add(v); o.applyBoneTransform(k, v); o.applyBoneTransform(k, q); q.applyMatrix4(o.matrixWorld); v.applyMatrix4(o.matrixWorld); q.sub(v); } else { v.applyMatrix4(o.matrixWorld); q.applyMatrix3(nm); } q.normalize(); const e = at + k; v.toArray(P, e * 3); B[e * 4] = q.x * 127; B[e * 4 + 1] = q.y * 127; B[e * 4 + 2] = q.z * 127; C[e * 3] = a.color.getX(k); C[e * 3 + 1] = a.color.getY(k); C[e * 3 + 2] = a.color.getZ(k); W[e] = i * 1.7; }
+    for (let m = 0, E = I?.length ?? N; m < E; m++) J[w++] = at + (I ? I[m] : m); o.geometry.dispose(); if (skin) o.skeleton.dispose();
+  }
+  const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(P, 3)); G.setAttribute('normal', new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(B, 4), 3, 0, true)); G.setAttribute('color', new THREE.BufferAttribute(C, 3)); G.setAttribute('sway', new THREE.BufferAttribute(W, 1)); G.setIndex(new THREE.BufferAttribute(J, 1)); const m = toon(), time = { value: 0 };
   m.onBeforeCompile = s => { s.uniforms.uT = time; s.vertexShader = 'attribute float sway;uniform float uT;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat sk=max(0.,position.y-.5);transformed.x+=sin(uT*.8+sway)*.022*sk;transformed.z+=sin(uT*.57+sway*2.3)*.026*sk;transformed.y+=sin(uT*1.5+sway)*.003*sk;'); }; inked(m);
   const o = new THREE.Mesh(G, m); o.castShadow = o.receiveShadow = true; o.time = time; return o;
 }
@@ -143,8 +149,10 @@ export const bag = {
 /* ---------- the street seen through the shop window: one picture, taken from the door ---------- */
 export function outside(city, door, w = 1024, h = 512, fov = 50) {
   const r = city.renderer, rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 }), c = new THREE.PerspectiveCamera(fov, w / h, .4, 4200), lit = U.uLitOn.value; const y = city.height(door.x, door.z, city.me.y) + (door.up ?? 1.5); c.position.set(door.x, y, door.z); c.lookAt(door.x + door.nx, y, door.z + door.nz); c.updateMatrixWorld();
-  const seen = city.avatar.visible; city.avatar.visible = false; U.uLitOn.value = 1; r.setRenderTarget(rt); r.clear(); r.render(city.scene, c); r.setRenderTarget(null); U.uLitOn.value = lit; city.avatar.visible = seen; return rt;
+  const seen = city.avatar.visible; city.avatar.visible = false; U.uLitOn.value = 1; r.setRenderTarget(rt); r.clear(); r.render(city.scene, c); r.setRenderTarget(null); U.uLitOn.value = lit; city.avatar.visible = seen; return plain(r, rt);
 }
+// the finished picture alone: the working copy with its smooth edges weighs six times more
+let copy = null; export function plain(r, rt) { copy ??= (() => { const m = new THREE.ShaderMaterial({ uniforms: { t: { value: null } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: 'uniform sampler2D t;varying vec2 u;void main(){gl_FragColor=texture2D(t,u);}', depthTest: false, depthWrite: false, toneMapped: false }), s = new THREE.Scene(), q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m); q.frustumCulled = false; s.add(q); return { m, s, c: new THREE.Camera() }; })(); const o = new THREE.WebGLRenderTarget(rt.width, rt.height, { type: rt.texture.type, depthBuffer: false }), nu = r.shadowMap.needsUpdate; r.shadowMap.needsUpdate = false; copy.m.uniforms.t.value = rt.texture; r.setRenderTarget(o); r.render(copy.s, copy.c); r.setRenderTarget(null); copy.m.uniforms.t.value = null; r.shadowMap.needsUpdate = nu; rt.dispose(); return o; }
 
 /* ---------- doors ---------- */
 let town = null; const doors = [];

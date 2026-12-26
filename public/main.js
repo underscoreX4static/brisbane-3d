@@ -34,7 +34,7 @@ import { Play } from './play.js';
 import { buildSigns } from './signs.js';
 import { bakeMaterials, bakeHeights, bakeLight, skyMaterial, Probe } from './surface.js';
 import { buildCarDecks, carDeck, HIGH } from './decks.js';
-import { slim, freed, SMALL, sharpest } from './leger.js';
+import { slim, freed, SMALL, sharpest, release } from './leger.js';
 import { Many } from './loin.js';
 
 const $ = id => document.getElementById(id), { hypot, sin, cos, atan2, min, max, abs, PI, floor, round, random, exp } = Math;
@@ -650,7 +650,7 @@ async function main(saved) {
     bake(); for (const l of [sun, amb]) l.layers.enable(1); probe = new Probe(renderer, scene, small);
     if (set.heure) pass(0, Date.now()); else setLook(LOOK[saved?.look] ? saved.look : 'jour'); portraits(); garage.moto.rotation.z = garage.moto.S.stand; wire(); window.claude?.hot?.snapshot?.(() => ({ me: { x: me.x, y: me.y, z: me.z, yaw: me.yaw }, look, sky: view.sky, dist: view.dist }));
     tip(phone ? innerWidth < innerHeight ? 'Tourne ton téléphone, c’est plus confortable en paysage' : 'Pouce gauche pour marcher, pouce droit pour regarder' : 'ZQSD pour marcher, majuscule pour courir, E pour agir, P pour le téléphone. F1 : toutes les touches', 8000);
-    window.city = { sharp, walls, homes, portrait, setFast, look: () => look, shown: () => { shadowAt.x = 1e9; cut.t = 0; foot.d = 1; }, flow, tyres, peds, street, glare, set, helper, snd, rails, unstick, play, signs, drag, groundY, setCam, toggleAuto, wander, jump, cam, avatar, cine, studio, enterCar, leaveCar, nearCar, journal, drive, garage, pedal, keys, stick, front, cars, chase, me, view, route, places, ways, update, go, setSky, setLook, setAuto, tryMove, plan, solidAt: (x, z) => !!solidAt(x, z), wet: (x, z) => wet(x, z), render: paint, info: renderer.info, pass, sky: () => sky, ville, docks, tryPush: tryMove };
+    window.city = { sharp, walls, homes, portrait, setFast, look: () => look, rest: () => { release(scene, avatar); shadowAt.x = 1e9; }, shown: () => { shadowAt.x = 1e9; cut.t = 0; foot.d = 1; }, flow, tyres, peds, street, glare, set, helper, snd, rails, unstick, play, signs, drag, groundY, setCam, toggleAuto, wander, jump, cam, avatar, cine, studio, enterCar, leaveCar, nearCar, journal, drive, garage, pedal, keys, stick, front, cars, chase, me, view, route, places, ways, update, go, setSky, setLook, setAuto, tryMove, plan, solidAt: (x, z) => !!solidAt(x, z), wet: (x, z) => wet(x, z), render: paint, info: renderer.info, pass, sky: () => sky, ville, docks, tryPush: tryMove };
     { const town = startTown({ scene, small, D, me, view, snd, nearest, docks, sky: () => sky, look: () => look, wet: (x, z) => wet(x, z), solidAt: (x, z) => !!solidAt(x, z), afar: (o, x, z, d) => afar.push([o, x, z, d]) }); hooks.push(dt => { if (!window.city.room) town(dt, T); }); window.city.town = town; window.city.beach = beach; if (beach) hooks.push(startSwim(window.city, me)); } window.city.small = small;
     { const many = window.city.many = new Many(scene, sun, lands); for (const o of [...scene.children]) if (o.isInstancedMesh && (!o.frustumCulled || o.userData.many) && (o.userData.many || o.geometry.attributes.position.count / 3 * o.instanceMatrix.count > 6000)) many.add(o); }      // drawn where they can be seen, simpler from far away
     Object.assign(window.city, { finish, scene, renderer, tip, nearest, height: roadY, hooks, room: null });      // for online.js
