@@ -5,7 +5,24 @@ import json,math,random
 import cv2,numpy as np
 A=.844; C,S=math.cos(A),math.sin(A)                 # u runs along Wickham Street to the north-east, v across it towards the river
 xz=lambda u,v:(u*C+v*S,-u*S+v*C); uv=lambda x,z:(x*C-z*S,x*S+z*C)
-P=json.load(open('public/places.json'))['places']; OLD=json.load(open('public/city.json'))
+PL=json.load(open('public/places.json')); P=PL['places']
+# Bars checked against their published street address (December 2026). Numbers are turned into metres between neighbours that the council's licences place for sure.
+# name, kind, address, u, v, side of the street, width of the front
+SIDE={'SE':A,'NW':A-math.pi,'SW':A-math.pi/2,'NE':A+math.pi/2}
+BARS=[('Honky Tonks','bar','204 Wickham Street',1228.5,-705,'SE',8),('La La Land Brisbane','club','230 Wickham Street',1287.5,-705,'SE',7),
+ ('Cloudland','club','641 Ann Street',1294.5,-511,'NW',11),('Birdees','bar','608 Ann Street',1152,-540,'SE',8),('Su Casa Nightclub & Rooftop','club','648 Ann Street',1265.7,-531.5,'SE',11.2),
+ ("Pig 'N' Whistle",'pub','312-318 Brunswick Street',1327.7,-581,'SW',7),('Black Bear Lodge','bar','322 Brunswick Street, upstairs',1327.7,-562,'SW',5),("Ric's Bar",'bar','321 Brunswick Street',1308.2,-585.5,'NE',5.7),("Retro's",'club','321 Brunswick Street',1308.2,-579.5,'NE',5.7),
+ ('Greaser','bar','259A Brunswick Street',1308.2,-729,'NE',8),
+ ('Jolly Roger Bar','bar','187 Wickham Street',1273.4,-685,'NW',8.7),('El Ritmo Gin Bar','bar','153 Wickham Street',1173.2,-685,'NW',6.8),('Hey Chica','bar','Brunswick Street Mall',1308.2,-602,'NE',5.7),
+ ("O'Skulligans",'pub','38 Warner Street',1405,-659,'NE',9),('Sky and Lotus Brisbane','club','corner of Wickham and Brunswick streets',1303.5,-705,'SE',7)]
+GONE={'Proud Henry','Sabotage Social'}      # the first is the former name of El Ritmo, the second has closed
+P[:]=[q for q in P if q['n'] not in GONE or q['z']>-1000]
+for n,k,ad,u,v,sd,w in BARS:
+    o=next((q for q in P if q['n']==n and q['z']<-1000),None)
+    if o is None: o={'n':n}; P.append(o)
+    x,z=xz(u,v); new=dict(k=k,x=round(x,1),z=round(z,1),r=3,src='adresse',a=round(SIDE[sd],3),w=w); o.pop('in',None); o.update(new)
+json.dump(PL,open('public/places.json','w'),separators=(',',':'),ensure_ascii=False)
+OLD=json.load(open('public/city.json'))
 X0,Z0,X1,Z1=-60,-1560,660,-1030; K=4; WW,HH=(X1-X0)*K,(Z1-Z0)*K; rnd=random.Random(7); recs=[]; r1=lambda n:round(n,1); r2=lambda n:round(n,2)
 inR=lambda x,z,m=0:X0+m<x<X1-m and Z0+m<z<Z1-m
 px=lambda x,z:(int(round((x-X0)*K*16)),int(round((z-Z0)*K*16)))      # 1/16 pixel
@@ -43,7 +60,7 @@ WK,AN,SP=-695,-521,-860; GO,GI,DU,BR,WA=1006,1136,1221.2,1317.8,1414.8
 for n,u in (('go',GO),('gi',GI),('du',DU),('br',BR),('wa',WA)):
     node('w'+n,u,WK); node('a'+n,u,AN)
 for n,u in (('go',GO),('br',BR)): node('s'+n,u,SP)
-node('ak',1165,AN); node('bm',BR,-468); node('lane0',GI,-776); node('lane1',1284,-776); node('wend',1452,WK); node('aend',1452,AN); node('bend',BR,-425)
+node('ak',1165,AN); node('lane0',GI,-776); node('lane1',1284,-776); node('wend',1452,WK); node('aend',1540,AN); node('mb',BR,-427); node('bend',BR,-335)
 roads=[]
 def road(c,n,*ks,o=0,mid=(),w=None):
     ps=[N[ks[0]][1],*mid,N[ks[1]][1]]; g=[xz(*q) for q in ps]; W_=w or W[c]; roads.append((c,n,W_,g))
@@ -52,8 +69,8 @@ road('primary','Wickham Street','turbot','wgo',o=1,mid=((912,-622),(945,-655),(9
 for a,b in (('wgo','wgi'),('wgi','wdu'),('wdu','wbr'),('wbr','wwa'),('wwa','wend')): road('primary','Wickham Street',a,b,o=b!='wend')
 for a,b in (('aend','awa'),('awa','abr'),('abr','adu'),('adu','ak'),('ak','agi'),('agi','ago'),('ago','ann0')): road('primary','Ann Street',a,b,o=a!='aend')
 road('residential','Gotha Street','sgo','wgo'); road('residential','Gotha Street','wgo','ago'); road('tertiary','Gipps Street','wgi','agi'); road('unclassified','Gipps Street','lane0','wgi')
-road('secondary','Warner Street','wwa','awa',w=10.5); road('secondary','Brunswick Street','sbr','wbr'); road('secondary','Brunswick Street','abr','bm'); road('residential','Brunswick Street','bm','bend')
-road('tertiary','St Pauls Terrace','sgo','sbr'); road('secondary','McLachlan Street','mcl','bm',o=1,mid=((1240,-443),(1290,-460)),w=10.5)
+road('secondary','Warner Street','wwa','awa',w=10.5); road('secondary','Brunswick Street','sbr','wbr'); road('secondary','Brunswick Street','abr','mb'); road('secondary','Brunswick Street','mb','bend')
+road('tertiary','St Pauls Terrace','sgo','sbr'); road('secondary','McLachlan Street','mcl','mb',o=1,w=10.5)
 road('secondary','Kemp Place','ak','kemp',o=1,w=9); road('secondary','Kemp Place','kempin','agi',o=1,w=9); road('service','','lane0','lane1')
 road('pedestrian','Chinatown Mall','wdu','adu'); road('pedestrian','Brunswick Street Mall','wbr','abr')
 for u,v0,v1 in ((1213.5,WK,AN),(1229,WK,AN),(1311,WK,AN),(1324.5,WK,AN)):
@@ -88,7 +105,7 @@ old=new()
 for o in OLD:
     if o['t']=='b' and min(o['p'][1::2])<-1000: fill(old,list(zip(o['p'][::2],o['p'][1::2])))
 UV=lambda *q:[xz(*p) for p in q]; rect=lambda a,b,c,d:UV((a,b),(c,b),(c,d),(a,d))
-block=fill(new(),rect(860,-900,1475,-420)); far_=grow(tar,2.5)|grow(old,1); green=255-(block|far_); put('v',green,c='grass')
+block=fill(new(),rect(860,-900,1475,-420))|fill(new(),rect(1200,-560,1560,-320)); far_=grow(tar,2.5)|grow(old,1); green=255-(block|far_); put('v',green,c='grass')
 put('v',fill(new(),UV((905,-600),(990,-672),(990,-535),(905,-535)))&~grow(tar,4)&~grow(old,1),c='park')
 tar2=grow(tar,1.2)
 # ---------- buildings: one lot per front, joined side by side like the real terraces
@@ -133,6 +150,10 @@ for a,b in ((1184,1308),(1327.6,1405),(1424.5,1452)): side(0,-511,a,b,NW,26,8,14
 for at,ang,d in ((1308.2,NE,-22),(1327.7,SW,22)): side(1,at,-660,-556,ang,d,7.5,11); side(1,at,-846,-731,ang,d,8,14)
 for at,ang,d in ((1210,NE,-20),(1232.7,SW,20)): side(1,at,-660,-556,ang,d,7,11)
 for at,ang,d in ((1405,NE,-20),(1424.5,SW,20),(1126,NE,-20),(1147,SW,18)): side(1,at,-660,-564,ang,d,8,14)
+side(1,1147,-762,-733,SW,20,7,9)      # Soapbox, on Gipps Street
+side(0,-437,1207,1308,SE,-23,8,13); side(0,-416,1332,1395,NW,20,8,12)      # McLachlan Street
+side(1,1308.2,-484,-438,NE,-20,8,12); side(1,1327.7,-484,-398,SW,20,7.5,11)      # Brunswick Street below Ann Street
+side(0,-534,1470,1534,SE,-22,8,12); side(0,-508,1462,1534,NW,20,8,12)      # Ann Street towards the GPO
 side(0,-852,1014,1308,NW,24,8,15); side(1,1014,-828,-731,SW,24,8,16)
 # the MET, drawn by met.js, in the place of the plain shops that stood there
 MET=(1377.7,-747.5,1419.7,-705)
@@ -140,7 +161,7 @@ for r in [r for r in recs if r['t']=='b' and 'fait' not in r]:
     q=[uv(*r['p'][i:i+2]) for i in range(0,8,2)]; mu,mv=sum(p[0] for p in q)/4,sum(p[1] for p in q)/4
     if MET[0]-1<mu<MET[2]+1 and MET[1]<mv<MET[3]: recs.remove(r)
 done=[d for d in done if not(MET[0]-1<(d[0]+d[2])/2<MET[2]+1 and MET[1]<(d[1]+d[3])/2<MET[3])]+[MET]
-recs.append({'t':'b','y':16.5,'s':12,'c':'nightclub','fait':1,'n':'The MET','p':flat([xz(*q) for q in ((MET[0],MET[1]),(MET[2],MET[1]),(MET[2],MET[3]),(MET[0],MET[3]))],r2)})
+recs.append({'t':'b','y':10.6,'s':12,'c':'nightclub','fait':1,'n':'The MET','p':flat([xz(*q) for q in ((MET[0],MET[1]),(MET[2],MET[1]),(MET[2],MET[3]),(MET[0],MET[3]))],r2)})
 # ---------- trees, lamps, benches
 def thing(t,u,v,**k):
     x,z=xz(u,v)

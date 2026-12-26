@@ -92,10 +92,18 @@ const afar = [], thin = () => { const k = view.k > .1 ? 1 + view.dist / 160 : 1;
 const walls = new Grid(12), decks = new Grid(16), wayGrid = new Grid(24), nodes = new Map(), ways = [], places = [], streets = [];
 let D; const lawns = [];
 
+// what lies flat on the land, twice: as it is, and with the slopes a little simpler, seen from where that is less than a pixel (loin.js picks).
+// low: how far the simple one sits under the real ground, so that paint, wear and kerbs stay above it
+const lands = [];
+function lay(L, mat, layer, low) {
+  const near = new Map(), far = new Map(), all = []; for (const [g, tol, fine] of L) { g.drape(tol, fine, 90, near); g.drape(.25, 16, 90, far, 520); }
+  const one = (g, y) => { const m = mesh(g.build(), mat, false); m.position.y = y; m.updateMatrix(); m.matrixAutoUpdate = false; if (layer) m.layers.enable(layer); all.push(m); return m; }, cells = new Map();
+  for (const [k, g] of far) { const m = one(g, -low); m.visible = false; m.geometry.computeBoundingBox(); cells.set(k, { far: m, near: [], box: m.geometry.boundingBox, err: .2 + low }); } for (const [k, g] of near) { const [i, j] = k.split(',').map(v => Math.floor(v / 2)); cells.get(i + ',' + j).near.push(one(g, 0)); }
+  lands.push(...cells.values()); return all;
+}
 function buildGround() {
   const K = { aK: 1 }, g = new Geo(K), x = k => ({ aK: [k] }), asphalt = col('#5c5e61'), pave = col('#b9b1a5');
-  const tar = new Geo(K); for (const o of D.a) tar.poly(o.p, o.h, 0, asphalt, x(0)); mesh(tar.drape(.035, 4).build(), ground, false).layers.enable(1);
-  for (const o of D.g) g.poly(o.p, o.h, PAVE, pave, x(1));
+  const tar = new Geo(K); for (const o of D.a) tar.poly(o.p, o.h, 0, asphalt, x(0));   for (const o of D.g) g.poly(o.p, o.h, PAVE, pave, x(1));
   const F = 4000, X = MAP.x1, Xw = MAP.x0, N = NORD.z, S = MAP.z1, out = col('#9aa58f');
   const far = new Geo(K); for (const r of [[-F, -F, F, MAP.z0], [-F, MAP.z0, NORD.x0, N], [NORD.x1, MAP.z0, F, N], [-F, S, F, F], [-F, N, Xw, S], [X, N, F, S]]) far.poly([r[0], r[1], r[2], r[1], r[2], r[3], r[0], r[3]], null, 0, out, x(9)); mesh(far.drape(2, 60, 500).build(), ground, false).layers.enable(1);
   const kc = col('#d3cdc2');
@@ -103,7 +111,7 @@ function buildGround() {
   for (const o of D.k) side(o.p, 0, PAVE, kc, 9);
   for (const o of D.w) for (const r of [o.p, ...(o.h || [])]) side([...r, r[0], r[1]], -5, PAVE, col('#8f887c'), 9);
   for (const o of D.p || []) { g.poly(o.p, o.h, PAVE, col('#a58b6c'), x(3)); side([...o.p, o.p[0], o.p[1]], -.5, PAVE, col('#6d5a45'), 9); }
-  mesh(g.drape(.08, 7).build(), ground, false).layers.enable(1);
+  lay([[tar, .035, 4], [g, .08, 7]], ground, 1, .25);
   const gc = { garden: '#6f9a4a', grass: '#86ad55', park: '#7fa850', wood: '#5d8342', pitch: '#79b055', playground: '#c9a877', flowerbed: '#a9925a', scrub: '#7c9150', dog_park: '#8fae5c' }, order = ['park', 'dog_park', 'grass', 'wood', 'scrub', 'garden', 'pitch', 'playground', 'flowerbed'];
   order.forEach((c, i) => { const v = new Geo(K); for (const o of D.v) if (o.c === c) v.poly(o.p, o.h, PAVE + .08 + .006 * i, col(gc[c]), x(2)); if (v.p.length) { const m = ground.clone(); m.onBeforeCompile = ground.onBeforeCompile; m.customProgramCacheKey = ground.customProgramCacheKey; m.polygonOffset = true; m.polygonOffsetFactor = -i - 1; m.polygonOffsetUnits = -4 * (i + 1); const q = mesh(v.drape(.05, 6).build(), m, false); if (!/playground|flowerbed/.test(c)) lawns.push(q); } });
   const w = new Geo(); for (const o of D.w) w.poly(o.p, o.h, WATER, col('#fff')); mesh(w.build(), river, false, false);
@@ -134,7 +142,7 @@ function buildRoads() {
     if (o.x === 1) for (let s = .8; s < len - .6; s += 1.1) { const a = along(w, s), b = along(w, s + .55); strip(paint, [a.x, a.z, b.x, b.z], 3, .015, white); }
     if (o.n && (CAR.has(o.c) || o.c === 'pedestrian') && len > 22) (named.get(o.n) || named.set(o.n, []).get(o.n)).push(w);
   }
-  { const m = mesh(worn.drape(.03).build(), wear, false); m.renderOrder = 1; }
+  lay([[worn, .03, 5]], wear, 0, 0).forEach(m => m.renderOrder = 1);
   const pm = lam({ polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8 }); for (let i = 1; i < paint.p.length; i += 3) paint.p[i] += .03; mesh(paint.drape(.03).build(), patch(pm, { key: 'plain' }), false);
   // street names painted on the carriageway
   for (const [n, ws] of named) {
@@ -642,12 +650,12 @@ async function main(saved) {
     tip(phone ? innerWidth < innerHeight ? 'Tourne ton téléphone, c’est plus confortable en paysage' : 'Pouce gauche pour marcher, pouce droit pour regarder' : 'ZQSD pour marcher, majuscule pour courir, E pour agir, P pour le téléphone. F1 : toutes les touches', 8000);
     window.city = { sharp, walls, homes, portrait, setFast, look: () => look, shown: () => { shadowAt.x = 1e9; cut.t = 0; foot.d = 1; }, flow, tyres, peds, street, glare, set, helper, snd, rails, unstick, play, signs, drag, groundY, setCam, toggleAuto, wander, jump, cam, avatar, cine, studio, enterCar, leaveCar, nearCar, journal, drive, garage, pedal, keys, stick, front, cars, chase, me, view, route, places, ways, update, go, setSky, setLook, setAuto, tryMove, plan, solidAt: (x, z) => !!solidAt(x, z), wet: (x, z) => wet(x, z), render: paint, info: renderer.info, pass, sky: () => sky, ville, docks, tryPush: tryMove };
     { const town = startTown({ scene, small, D, me, view, snd, nearest, docks, sky: () => sky, look: () => look, wet: (x, z) => wet(x, z), solidAt: (x, z) => !!solidAt(x, z), afar: (o, x, z, d) => afar.push([o, x, z, d]) }); hooks.push(dt => { if (!window.city.room) town(dt, T); }); window.city.town = town; window.city.beach = beach; if (beach) hooks.push(startSwim(window.city, me)); } window.city.small = small;
-    { const many = window.city.many = new Many(scene, sun); for (const o of [...scene.children]) if (o.isInstancedMesh && (!o.frustumCulled || o.userData.many) && o.geometry.attributes.position.count / 3 * o.instanceMatrix.count > 6000) many.add(o); }      // drawn where they can be seen, simpler from far away
+    { const many = window.city.many = new Many(scene, sun, lands); for (const o of [...scene.children]) if (o.isInstancedMesh && (!o.frustumCulled || o.userData.many) && o.geometry.attributes.position.count / 3 * o.instanceMatrix.count > 6000) many.add(o); }      // drawn where they can be seen, simpler from far away
     Object.assign(window.city, { finish, scene, renderer, tip, nearest, height: roadY, hooks, room: null });      // for online.js
     blackBox(window.city, canvas);
     window.city.search = t => found(t).map(({ p, d }) => ({ p, d, s: about(p) })); import('./raccourci.js').then(m => m.start(window.city)).catch(e => console.error('raccourci.js', e));      // vehicles and GPS, one touch away
     import('./ath.js').then(m => m.start(window.city)).catch(e => console.error('ath.js', e));      // what the screen shows, and when
-    import('./garage.js').then(m => m.start(window.city)).then(() => startRue(window.city)).then(() => import('./talal.js')).then(m => m.start(window.city)).then(() => import('./police.js')).then(m => m.start(window.city)).catch(e => console.error(e)).then(() => import('./money.js')).then(m => m.start(window.city)).catch(e => console.error(e)).then(() => import('./online.js')).then(m => m.start(window.city)).catch(e => console.info('Monde partagé indisponible', e)).then(() => window.city.warmed = warm(paint));      // stays solo when there is no server
+    import('./garage.js').then(m => m.start(window.city)).then(() => startRue(window.city)).then(() => import('./nuit.js')).then(m => m.start(window.city)).catch(e => console.error('nuit.js', e)).then(() => import('./talal.js')).then(m => m.start(window.city)).then(() => import('./police.js')).then(m => m.start(window.city)).catch(e => console.error(e)).then(() => import('./money.js')).then(m => m.start(window.city)).catch(e => console.error(e)).then(() => import('./online.js')).then(m => m.start(window.city)).catch(e => console.info('Monde partagé indisponible', e)).then(() => window.city.warmed = warm(paint));      // stays solo when there is no server
     import('./inside.js').then(m => m.start(window.city)).catch(e => console.error('inside.js', e));      // shops, casino and petrol: places you can walk into
     tel = window.city.tel = new Phone({ D, ways, me, view, garage, route, onPath, places, nearest, go, enterCar, leaveCar, setCam, play, snd, fleet: () => window.city.fleet, pilot: () => route.path && !route.auto && toggleAuto(), online: () => window.city.online, heading: () => drive.h, speed: () => abs(drive.v) }); play.w.phoneOut = () => tel.open && !me.car;
     if (!window.__still) requestAnimationFrame(frame); $('load').classList.add('off'); setTimeout(() => $('load').remove(), 700);
