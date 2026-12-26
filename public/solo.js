@@ -4,6 +4,7 @@ import { HOSPITAL, dopeFine, around, bill, deal, fine, gain, hasMoney, inHall, i
 import { work } from './travail.js';
 import { begin, close, live, pass, rest } from './vie.js';
 import { wheels } from './roues.js';
+import { KEYS, number, settle } from './telephone.js';
 import { caught, net, run } from './four.js';
 import { dope } from './drogue.js';
 import { race } from './epreuves.js';
@@ -18,13 +19,13 @@ export function soloSocket(world, courses = []) {
     constructor() { this.readyState = 0; this.all = memory ??= { players: {}, taken: {}, ...read() }; setTimeout(() => { this.readyState = 1; this.onopen?.(); }, 0); }
     tell(m) { setTimeout(() => this.readyState === 1 && this.onmessage?.({ data: JSON.stringify(m) }), 0); }
     save() { try { localStorage.setItem(KEY, JSON.stringify(this.all)); } catch { /* private browsing: lasts for this visit */ } }
-    mine() { const d = this.d; this.tell({ t: 'me', name: d.name, who: d.who, role: d.who === 'chauffeur' ? 'pilote' : 'joueur', look: d.look, hide: d.hide, guest: [], keys: d.keys, inv: d.inv, ibis: d.ibis, lent: {}, loan: null }); }
+    mine() { const d = this.d; this.tell({ t: 'me', name: d.name, who: d.who, role: d.who === 'chauffeur' ? 'pilote' : 'joueur', look: d.look, hide: d.hide, guest: [], keys: d.keys, inv: d.inv, sms: [], ibis: d.ibis, lent: {}, loan: null }); }
     close(code = 1000) { if (this.readyState > 1) return; this.readyState = 3; if (this.d) { this.table?.leave(this.k); this.save(); } setTimeout(() => this.onclose?.({ code }), 0); }
     send(raw) {
       if (raw === 'ping') return this.tell('pong'); const m = JSON.parse(raw), now = Date.now();
-      if (m.t === 'join') { let k = m.token; if (k ? !this.all.players[k] : !text(m.name, 16)) return this.tell({ t: 'no', why: k ? 'token' : 'name' }); const made = !k; if (made) { k = 'solo-' + rnd(1e9).toString(36) + rnd(1e9).toString(36); this.all.players[k] = { name: text(m.name, 16), who: PERSOS[m.who] ? m.who : 'chauffeur', look: wear(m.look), hide: [], keys: [], inv: { jetons: START }, ibis: [], pos: null }; } this.k = k; this.d = this.all.players[k]; if (this.d.stake) { this.d.inv.jetons += this.d.stake; this.d.stake = 0; } const saved = openAccount(this.d.inv); begin(this.d.inv); this.aged = now; for (const i in this.all.taken) if (this.all.taken[i] < now) delete this.all.taken[i]; this.save(); this.tell({ t: 'welcome', id: k, token: made ? k : undefined, pos: this.d.pos, players: [], saved: saved || undefined, taken: Object.entries(this.all.taken).map(([i, t]) => [i, t - now]) }); return this.mine(); }
+      if (m.t === 'join') { let k = m.token; if (k ? !this.all.players[k] : !text(m.name, 16)) return this.tell({ t: 'no', why: k ? 'token' : 'name' }); const made = !k; if (made) { k = 'solo-' + rnd(1e9).toString(36) + rnd(1e9).toString(36); this.all.players[k] = { name: text(m.name, 16), who: PERSOS[m.who] ? m.who : 'chauffeur', look: wear(m.look), hide: [], keys: [], inv: { jetons: START }, ibis: [], pos: null }; } this.k = k; this.d = this.all.players[k]; if (this.d.stake) { this.d.inv.jetons += this.d.stake; this.d.stake = 0; } const saved = openAccount(this.d.inv); begin(this.d.inv); settle(this.d.inv); number(this.d.inv.vie, () => false); this.aged = now; for (const i in this.all.taken) if (this.all.taken[i] < now) delete this.all.taken[i]; this.save(); this.tell({ t: 'welcome', id: k, token: made ? k : undefined, pos: this.d.pos, players: [], saved: saved || undefined, taken: Object.entries(this.all.taken).map(([i, t]) => [i, t - now]) }); return this.mine(); }
       const d = this.d; if (!d) return; const at = d.pos && [d.pos[0], d.pos[2]]; { const r = pass(d.inv, d.who, world.places, now - (this.aged ?? now)), ev = run(d.inv, at, world.places, now - (this.aged ?? now), now); this.aged = now; if (ev) { this.save(); this.mine(); this.tell({ t: 'rezo', ev }); } if (r) { this.save(); this.tell({ t: 'facture', ...r }); this.mine(); } }
-      if (m.t === 'vie') { const r = live(d.inv, d.who, m, close(world.places, at), world.places, at, now); if (r.ok) this.save(); return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }
+      if (m.t === 'vie') { const r = live(d.inv, d.who, m, close(world.places, at), world.places, at, now); if (r.ok && KEYS.has(m.do)) number(d.inv.vie, () => false); if (r.ok) this.save(); return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }
       // money and tables, answered like the server does
       if (m.t === 'pay' || m.t === 'add') { const n = m.n, ok = Number.isInteger(n) && n > 0 && n <= 1e6 && (m.t === 'add' ? !!globalThis.__essai : n <= hasMoney(d.inv)); if (ok) { if (m.t === 'add') d.inv.jetons = Math.min(RICH, d.inv.jetons + n); else spend(d.inv, n); this.save(); } return this.tell({ t: 'cash', r: m.r, ok, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'ko') { rest(d.inv, 50); const n = bill(d.inv, HOSPITAL); this.save(); return this.tell({ t: 'cash', r: m.r, ok: true, n: 0, bill: n, m: d.inv.jetons, inv: d.inv }); }
@@ -32,6 +33,7 @@ export function soloSocket(world, courses = []) {
       if (m.t === 'rezo') { const L = close(world.places, at), r = net(d.inv, m, at, L.map(p => p.id), L.map(p => p.k), now); if (r.ok) this.save(); return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'dope') { const r = dope(d.inv, m, at, now); if (r.ok) this.save(); return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'roues') { const r = wheels(d.inv, m, around(world.places, at), now); if (r.ok) this.save(); return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }
+      if (m.t === 'tel') return this.tell({ t: 'cash', r: m.r, ok: false, why: m.do === 'lu' ? 'none' : 'perdu', m: d.inv.jetons, inv: d.inv });
       if (m.t === 'gang') return this.tell({ t: 'gang', no: 'solo' });
       if (m.t === 'rob') { const rob = true, n = pockets(); d.inv.jetons = Math.max(0, Math.min(RICH, d.inv.jetons + (rob ? n : -n))); const g = rob ? inPocket() : null; gain(d.inv, g); this.save(); return this.tell({ t: 'cash', r: m.r, ok: true, n, g, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'deal') { const r = deal(d.inv, m, around(world.places, at)); if (r.ok) this.save(); return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }

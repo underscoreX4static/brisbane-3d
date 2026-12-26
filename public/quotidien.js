@@ -9,24 +9,24 @@ const days = ms => { const d = ceil(ms / DAY); return `${d} jour${d > 1 ? 's' : 
 
 export function start(city, online, world) {
   const { me, tip } = city, inv = () => online.me?.inv ?? {}, V = () => inv().vie, who = () => online.me?.who, name = id => world.places.find(p => p.id === id)?.n ?? id;
-  const ask = async m => { const r = await online.call({ t: 'vie', ...m }) ?? { ok: false, why: 'net' }; if (!r.ok) tip(WHY[r.why] ?? 'Impossible', 3500); return r; }, later = f => () => { setTimeout(f); return true; };
+  const ask = async m => { const r = await online.call({ t: 'vie', ...m }) ?? { ok: false, why: 'net' }; if (!r.ok) tip((r.why === 'phone' && city.lignes?.why()) || WHY[r.why] || 'Impossible', 3500); return r; }, later = f => () => { setTimeout(f); return true; };
   const again = f => { const y = document.querySelector('#counter ul')?.scrollTop ?? 0; f(); const l = document.querySelector('#counter ul'); if (l) l.scrollTop = y; }, good = () => city.snd.play('good', .7);
 
   /* ---------- papers ---------- */
-  const papers = () => { const v = V(); return [...(!v.sim ? [{ n: 'Carte SIM', s: `Puis ${PRICE.tel} $ tous les 7 jours`, price: PRICE.sim, pic: '#1f7a8c', ic: 'S', act: async () => { if ((await ask({ do: 'sim' })).ok) { good(); tip('Tu as un numéro australien', 3000); } return true; } }] : [])]; };
+  const papers = () => city.lignes?.rows() ?? [];
   const status = v => !v.compte ? 'Ouvre un compte dans une banque' : v.tfn === null ? 'Demande ton numéro fiscal dans « Ma vie »' : v.tfn > v.t ? 'Ton numéro fiscal arrive bientôt' : expired(v) ? 'Ton visa est fini' : '', lack = (v, j) => status(v) || (NEED[j] && !holds(v, NEED[j]) ? `Il te manque ${PAPERS[NEED[j]].n === 'ABN' ? 'l’ABN' : PAPERS[NEED[j]].n === 'RSA' ? 'le RSA' : 'la White Card'}, à faire sur ton téléphone` : '');
 
   /* ---------- the hostel ---------- */
   const bedHere = s => bed(V())?.id === s.id;
   function desk(s) {
     const v = V(), b = bed(v), take = (k, n) => async () => { const r = await ask({ do: 'lit', k, n }); if (r.ok) { good(); tip(`${BED[k].n} : ${n > 1 ? `${n} nuits` : 'une nuit'}, ${usd(r.n)}`, 3000); again(() => desk(s)); } };
-    panel(s.n, b?.id === s.id ? `Tu as un lit ici pour encore ${days(b.fin - v.t)}. On ne garde rien pour toi : tes affaires restent dans ton sac.` : '« Bienvenue ! Il te faut un lit ? » Ici, tu dors et tu trouves du boulot, mais tu ne peux rien stocker.', [...Object.entries(BED).flatMap(([k, q]) => [1, 7].map(n => ({ n: `${q.n}, ${n > 1 ? '7 nuits' : '1 nuit'}`, s: k === 'dortoir' ? 'Six par chambre' : 'Seul, au calme', price: q.p * n, pic: k === 'dortoir' ? '#2f7d86' : '#a8541f', ic: String(n), act: take(k, n) }))), ...papers(), ...(city.ombre?.recruit() ?? [])]);
+    panel(s.n, b?.id === s.id ? `Tu as un lit ici pour encore ${days(b.fin - v.t)}. On ne garde rien pour toi : tes affaires restent dans ton sac.` : '« Bienvenue ! Il te faut un lit ? » Ici, tu dors et tu trouves du boulot, mais tu ne peux rien stocker.', [...(V().sim && phone(V()) ? [] : papers()), ...Object.entries(BED).flatMap(([k, q]) => [1, 7].map(n => ({ n: `${q.n}, ${n > 1 ? '7 nuits' : '1 nuit'}`, s: k === 'dortoir' ? 'Six par chambre' : 'Seul, au calme', price: q.p * n, pic: k === 'dortoir' ? '#2f7d86' : '#a8541f', ic: String(n), act: take(k, n) }))), ...(V().sim && phone(V()) ? papers() : []), ...(city.ombre?.recruit() ?? [])]);
   }
   async function sleep(r) { const q = await ask({ do: 'dormir' }); if (!q.ok) return; city.play.fight.life = 100; r?.fade?.(); city.energy?.paint(); tip('Bien dormi. Énergie au maximum.', 3500); }
   function noodles() { bag.take({ n: 'Pâtes au beurre', t: 'eat', c: '#e3c376', e: 40 }); }
   const spots = k => world.places.filter(p => p.k === k).sort((a, b) => hypot(a.p[0] - me.x, a.p[1] - me.z) - hypot(b.p[0] - me.x, b.p[1] - me.z)), lead = p => () => { closePanel(); city.room?.leave?.(); setTimeout(() => city.go({ x: p.p[0], z: p.p[1], n: p.n, lieu: p.id }), 60); return true; };
   function ads() {
-    const v = V(), c = spots('cafe')[0], h = spots('chantier')[0], b = spots('bus')[0]; if (!phone(v) && !city.room) return tip(WHY.phone, 4000);
+    const v = V(), c = spots('cafe')[0], h = spots('chantier')[0], b = spots('bus')[0]; if (!phone(v) && !city.room) return tip(city.lignes?.why() ?? WHY.phone, 5000);
     panel('Petites annonces', legal(v) ? 'Avec le bon papier (ABN, RSA ou White Card), tu es payé en entier, sur ton compte.' : `${status(v)}. En attendant, c’est du travail au noir : 40 % de moins, en cash.`, [{ n: JOBS.plonge.n, s: c.n, tag: usd(JOBS.plonge.p), pic: '#7a4a2c', ic: 'P', act: lead(c) }, { n: 'Livreur', s: `Départ : ${c.n}`, tag: '15 à 30 $', pic: '#2f7d4f', ic: 'L', act: lead(c) }, { n: JOBS.chantier.n, s: h.n, tag: usd(JOBS.chantier.p), pic: '#c98a12', ic: 'C', act: lead(h) }, { n: `Fermes : tes ${FARM} jours`, s: b.n, tag: `${usd(160)} par jour`, pic: '#8d2f1f', ic: 'F', act: lead(b) }, ...world.places.filter(p => p.louer && !homes(v, who()).includes(p.id)).map(p => ({ n: p.n, s: `${SIZE[p.taille].n} à louer`, tag: `${usd(SIZE[p.taille].p)} les 7 jours`, pic: '#24425a', ic: 'H', act: lead(p) }))]);
   }
 
@@ -82,7 +82,7 @@ export function start(city, online, world) {
   // every paper, asked for from the phone
   function papersPage(ph) {
     const v = V(), out = [], R = (...a) => out.push(ph.row(...a)), re = () => setTimeout(() => ph.show('papiers', true), 450), min_ = ms => `Arrive dans ${ceil(ms / 60e3)} min`;
-    R('Carte SIM', v.sim ? phone(v) ? 'Active' : 'Coupée : paie ton abonnement' : 'La seule chose à acheter sur place : hostel ou Chez Mickey', !v.sim && ['Y aller', ph.leave(lead(spots('hostel')[0])), 1]); R('Compte en banque', v.compte ? 'Ouvert' : 'Gratuit, sans te déplacer', !v.compte && ['Ouvrir', async () => { if ((await ask({ do: 'compte' })).ok) { good(); tip('Ton compte est ouvert', 3000); } re(); }, 1]);
+    R('Carte SIM', v.sim ? phone(v) ? 'Active' : 'Coupée : paie ta facture dans « Ma vie »' : 'À acheter sur place : EzyMart, 7-Eleven, hostel ou Chez Mickey', v.sim ? ['Mes numéros', () => ph.show('numeros')] : ['Y aller', ph.leave(() => city.lignes.lead()), 1]); R('Compte en banque', v.compte ? 'Ouvert' : 'Gratuit, sans te déplacer', !v.compte && ['Ouvrir', async () => { if ((await ask({ do: 'compte' })).ok) { good(); tip('Ton compte est ouvert', 3000); } re(); }, 1]);
     R('TFN', v.tfn === null ? 'Numéro fiscal, pour être payé en entier' : v.tfn > v.t ? min_(v.tfn - v.t) : 'En règle', v.tfn === null && ['Demander', async () => { if ((await ask({ do: 'tfn' })).ok) { good(); tip('Demande envoyée. Il arrive dans 6 minutes.', 4000); } re(); }, 1]);
     for (const [k, P] of Object.entries(PAPERS)) { const at = v.papiers?.[k]; R(P.n, at === undefined ? `${P.s}. ${P.p ? usd(P.p) : 'Gratuit'}` : at > v.t ? min_(at - v.t) : 'En règle', at === undefined && [P.ask ? 'Passer' : 'Demander', P.ask ? ph.leave(() => exam(k)) : async () => { if ((await ask({ do: 'papier', k })).ok) { good(); tip(`Demande envoyée. Ton ${P.n} arrive dans 3 minutes.`, 4000); } re(); }, 1]); }
     out.push(Object.assign(document.createElement('p'), { className: 'say', textContent: 'Uber et livraisons : ABN. Cafés et bars : RSA. Chantiers : White Card. Sans le bon papier, c’est au noir, 40 % de moins, et Uber ne t’accepte pas.' })); return out;

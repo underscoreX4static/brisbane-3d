@@ -3,8 +3,9 @@
 import { DOSES, GOODS, doses, dopey, spend } from './trade.js';
 import { DOPE, day, street } from './drogue.js';
 import { dice } from './rules.js';
+import { pro } from './telephone.js';
 const MIN = 60e3, DAY = 24 * MIN, luck = () => dice(1e6) / 1e6;
-// the second phone is yours from the start: 30 people in it, three calls at once, and a third of them gone if the police read it
+// the second phone, bought in a shop with its own SIM card (telephone.js), holds the clients: without it, or once its line is cut, nobody calls. 30 people in it, three calls at once, and a third of them gone if the police read it
 export const LINE = { max: 30, calls: 3, lost: .33 };
 export const OPEN = 2500, CROWD = 60, EACH = 6 * MIN, STOCK = 120, SELLERS = 4, LOOKOUTS = 3, HIRE = 200, WAGE = 120, SHARE = .2, SLOW = 45e3, HUSH = 5 * MIN, ALERT = 75e3, LATE = 7 * MIN;
 // x, z, heading of whoever stands with his back to the wall; g: where the lookouts stand
@@ -18,7 +19,7 @@ const NAMES = ['Callum', 'Tess', 'Brodie', 'Mia R.', 'Lachlan', 'Zoe', 'Ravi', '
 const book = inv => inv.rezo ??= { cl: [], v: 0, cmd: [], next: 2 * MIN, k: 0, four: null };
 export const told = r => r?.cl.filter(c => c.o).length ?? 0, count = s => Object.values(s ?? {}).reduce((a, b) => a + b, 0), quiet = (f, t) => f.off > t;
 // somebody who has just bought may ask for your number
-export function meet(inv, g) { const r = book(inv); r.v++; if (r.cl.length >= LINE.max || luck() > .3) return null; const free = NAMES.filter(n => !r.cl.some(c => c.n === n)); if (!free.length) return null; const n = free[dice(free.length)]; r.cl.push({ n, g, f: 2 }); return n; }
+export function meet(inv, g) { const r = book(inv); r.v++; if (!pro(inv) || r.cl.length >= LINE.max || luck() > .3) return null; const free = NAMES.filter(n => !r.cl.some(c => c.n === n)); if (!free.length) return null; const n = free[dice(free.length)]; r.cl.push({ n, g, f: 2 }); return n; }
 // arrested: the phone talks
 export function caught(inv) { const r = inv.rezo; if (!r) return 0; const n = Math.round(r.cl.length * LINE.lost); for (let i = 0; i < n; i++) r.cl.splice(dice(r.cl.length), 1); r.cmd = []; return n; }
 // how long between two sales: the sellers can only go so fast, and nobody comes to a den nobody has heard of
@@ -27,7 +28,7 @@ export const rate = f => f.vd && f.hab ? Math.max(SLOW / f.vd, EACH / f.hab) : I
 export function run(inv, at, places, ms, now) {
   const r = inv.rezo; if (!r) return null; const t = r.k = (r.k ?? 0) + Math.min(ms, MIN), ev = [], idle = r.cl.filter(c => !c.o);
   for (const c of r.cmd.filter(c => c.fin < t)) { r.cmd.splice(r.cmd.indexOf(c), 1); const q = r.cl.find(q => q.n === c.n); if (q && --q.f <= 0) r.cl.splice(r.cl.indexOf(q), 1); ev.push({ k: 'rate', n: c.n, out: !!q && q.f <= 0 }); }
-  if (idle.length && r.cmd.length < LINE.calls && t >= r.next && at) {
+  if (pro(inv) && idle.length && r.cmd.length < LINE.calls && t >= r.next && at) {
     r.next = t + (1.5 + luck() * 2.5) * MIN * Math.max(.5, 1 - r.cl.length / 60); const P = places.filter(p => ['banque', 'hostel', 'cafe', 'loc', 'mode', 'ezymart', 'chantier', 'bus', 'salon', 'depot'].includes(p.k)).map(p => ({ p, d: Math.hypot(p.p[0] - at[0], p.p[1] - at[1]) })).filter(q => q.d > 90 && q.d < 900), free = idle.filter(c => !r.cmd.some(q => q.n === c.n));
     if (P.length && free.length) { const p = P[dice(P.length)].p, c = free[dice(free.length)], k = 1 + dice(c.g === 'coke' ? 3 : 5), q = { id: (r.id = (r.id ?? 0) + 1), n: c.n, g: c.g, k, at: p.id, fin: t + LATE, p: Math.round(street(inv, c.g, p.p, now) * (DOPE[c.g].fixe ? 1 : 1.25)) * k }; r.cmd.push(q); ev.push({ k: 'appel', n: q.n, g: q.g, q: q.k, at: q.at, p: q.p }); }
   }
@@ -49,7 +50,7 @@ export function net(inv, m, at, near, kinds, now) {
   if (m.do === 'ouvrir') { if (f) return no('have'); if (!Object.hasOwn(SPOTS, String(m.id))) return no('none'); const S = SPOTS[m.id]; if (!at || Math.hypot(S.x - at[0], S.z - at[1]) > 9) return no('far'); if ((inv.jetons ?? 0) < OPEN) return no('cash'); spend(inv, OPEN); r.four = { id: m.id, st: {}, caisse: 0, vd: 1, gt: 0, hab: 0, acc: 0, look: t + DAY / 2, hot: 0, off: 0, raid: 0, n0: r.opened = (r.opened ?? 0) + 1 }; return { ok: true, n: OPEN }; }
   if (!f) return no('none');
   // one message to everybody in the second phone: the more they like you, the surer they come. Whoever comes to the den no longer calls
-  if (m.do === 'message') { const L = r.cl.filter(c => !c.o && !(c.m === f.n0)); if (!L.length) return no(r.cl.length ? 'told' : 'nobody'); let n = 0; for (const c of L) { c.m = f.n0; if (luck() < .4 + .12 * c.f && f.hab < CROWD) { c.o = 1; f.hab++; n++; } } r.cmd = r.cmd.filter(c => !r.cl.find(q => q.n === c.n)?.o); f.hot = Math.min(1, f.hot + .05); return { ok: true, n, sent: L.length }; }
+  if (m.do === 'message') { if (!pro(inv)) return no('ligne'); const L = r.cl.filter(c => !c.o && !(c.m === f.n0)); if (!L.length) return no(r.cl.length ? 'told' : 'nobody'); let n = 0; for (const c of L) { c.m = f.n0; if (luck() < .4 + .12 * c.f && f.hab < CROWD) { c.o = 1; f.hab++; n++; } } r.cmd = r.cmd.filter(c => !r.cl.find(q => q.n === c.n)?.o); f.hot = Math.min(1, f.hot + .05); return { ok: true, n, sent: L.length }; }
   // telling somebody in the street where it is
   if (m.do === 'rabattre') { if (now - (r.rab ?? 0) < 3000) return no('slow'); r.rab = now; if (f.hab >= CROWD) return no('crowd'); if (luck() > .65) return { ok: true, non: true, talk: luck() < .06 }; f.hab++; return { ok: true }; }
   // from far away, by phone: only telling everybody to go home for a while

@@ -93,3 +93,6 @@ dialog:not(#persos) :is(li button,form button){background:none;color:inherit}dia
 .app[data-k=boulots] i{background:#a34a78}.app[data-k=vie] i{background:#2f6f93}.app[data-k=reseau] i{background:#5b3f7a}.app[data-k=banque] i{background:#3f8a4b}.app[data-k=sac] i{background:#8d5a1f}.app[data-k=carte] i{background:#1f7a8c}
 @media(max-height:520px){.apps{grid-template-columns:repeat(3,1fr);gap:10px 6px}.app i{width:50px;height:50px;margin-bottom:3px}.app i svg{width:26px;height:26px}#where{bottom:176px}}
 @media(max-height:520px){body #agir #ctx{max-width:calc(100vw - 384px*max(1,var(--t)));padding:0 20px}.car #agir{bottom:calc(98px + var(--safe-b))}}
+
+/* text messages */
+.bulles{display:flex;flex-direction:column;gap:6px;padding:10px 0}.bulles p{align-self:flex-start;max-width:78%;margin:0;padding:8px 13px;border-radius:17px;background:#ffffff1c;font-size:15.5px;line-height:1.3;overflow-wrap:anywhere}.bulles .moi{align-self:flex-end;background:#2f6f93}.bulles .say{align-self:center;background:none}#phone .ajout input{min-width:0}

@@ -2,6 +2,7 @@
 // Everything a player owns here is in inv.vie. Time (vie.t) is the time spent in town, in ms: nothing runs while you are away.
 import { DOSES, GOODS, bill, dopey, doses, spend, hasMoney } from './trade.js';
 import { PERSOS, owns } from './persos.js';
+import { KEYS, RANG, bill as lineBill, phones, tels, works } from './telephone.js';
 export const DAY = 24 * 60e3, WEEK = 7 * DAY, GRACE = 3 * DAY, YEAR = 365 * DAY, FARM = 88, SHIFTDAYS = 2, VISA = 650;
 // energy, out of 100. A job uses 25 for each point of tire. Food and drinks give back MEAL at most in one day of play, or until one sleeps: only a bed gives it all
 export const FULL = 100, MEAL = 60, EFFORT = 25;
@@ -27,7 +28,7 @@ export function begin(inv) {      // called when a character comes to town; peop
 }
 export const expired = v => v.t >= v.fin, legal = v => !!v.compte && v.tfn !== null && v.tfn <= v.t && !expired(v), ready = (v, job) => legal(v) && (!NEED[job] || holds(v, NEED[job])), late = (v, k) => v.du[k] && v.du[k].t + GRACE < v.t;
 export const homes = (v, who) => [...(PERSOS[who]?.planques ?? []).filter(k => !v.rendu.includes(k)), ...v.loue.filter(k => !PERSOS[who]?.planques.includes(k))];
-export const shut = (v, id) => !!late(v, 'loyer:' + id), phone = v => !!v.sim && !late(v, 'tel');
+export const shut = (v, id) => !!late(v, 'loyer:' + id), phone = v => tels(v).some(t => works(v, t.i));
 export const bed = v => v.lit && v.lit.fin > v.t ? v.lit : null;
 // cars: the first ones sleep at the hideouts, one each; the others each need a paid space; those without a space stay locked up
 export function cars(inv, who) {
@@ -36,7 +37,7 @@ export function cars(inv, who) {
 export const usable = (inv, who, k) => { const v = inv.vie; if (!v || !FLEET.includes(k) || !owns(who, k, inv)) return true; const c = cars(inv, who); return c.home.includes(k) || c.paid.includes(k) && !late(v, 'parking'); };
 export function bills(inv, who, places) {
   const v = inv.vie, H = homes(v, who), c = cars(inv, who), out = H.map(id => { const p = places.find(p => p.id === id); return { k: 'loyer:' + id, n: `Loyer, ${p?.n ?? id}`, p: SIZE[p?.taille ?? 1].p }; });
-  if (v.sim) out.push({ k: 'tel', n: 'Abonnement téléphone', p: PRICE.tel }); if (H.length) out.push({ k: 'elec', n: 'Électricité et internet', p: PRICE.elec * H.length }); if (c.paid.length) out.push({ k: 'parking', n: `Parking, ${c.paid.length} place${c.paid.length > 1 ? 's' : ''}`, p: PRICE.parking * c.paid.length }); const m = c.home.length + c.paid.length; if (m) out.push({ k: 'assur', n: `Assurance, ${m} véhicule${m > 1 ? 's' : ''}`, p: PRICE.assur * m }); return out;
+  for (const t of tels(v)) if (t.sim) out.push({ k: lineBill(t.i), n: t.i === 1 ? 'Abonnement téléphone' : `Abonnement, ${RANG[t.i].toLowerCase()}`, p: PRICE.tel }); if (H.length) out.push({ k: 'elec', n: 'Électricité et internet', p: PRICE.elec * H.length }); if (c.paid.length) out.push({ k: 'parking', n: `Parking, ${c.paid.length} place${c.paid.length > 1 ? 's' : ''}`, p: PRICE.parking * c.paid.length }); const m = c.home.length + c.paid.length; if (m) out.push({ k: 'assur', n: `Assurance, ${m} véhicule${m > 1 ? 's' : ''}`, p: PRICE.assur * m }); return out;
 }
 // time goes by; every seventh day the bills leave the account by themselves. A bill that is still waiting is not sent twice: a debt never grows
 export function pass(inv, who, places, ms) {
@@ -49,7 +50,7 @@ export function live(inv, who, m, near, places, at, now) {
   const v = inv.vie, by = k => near.some(p => p.k === k), no = why => ({ why }), one = id => near.find(p => p.id === id); if (!v) return no('none');
   if (m.do === 'tick') { const was = energy(v), u = +m.u; if (u > 0) tire(v, Math.min(FULL, u)); return { ok: true, keep: Math.floor(was / 5) !== Math.floor(energy(v) / 5) }; }
   if (m.do === 'manger') { const n = Math.max(0, Math.min(+m.e || 0, 50, meal(v), FULL - energy(v))), d = Math.floor(v.t / DAY); v.mange = { d, n: MEAL - meal(v) + n }; v.en = energy(v) + n; delete v.fat; return { ok: true, n, reste: meal(v) }; }
-  if (m.do === 'sim') { if (v.sim) return no('have'); if (!by('hostel') && !by('mickey') && !by('ezymart')) return no('far'); if (!spend(inv, PRICE.sim)) return no('money'); v.sim = 1; return { ok: true, n: PRICE.sim }; }
+  if (KEYS.has(m.do)) return phones(inv, m, near, at);      // phones, SIM cards, contacts: telephone.js
   if (m.do === 'compte') { if (v.compte) return no('have'); if (!by('banque') && !phone(v)) return no('far'); v.compte = 1; return { ok: true }; }
   if (m.do === 'tfn') { if (v.tfn !== null) return no('have'); if (!phone(v)) return no('phone'); v.tfn = v.t + DAY / 4; return { ok: true }; }
   if (m.do === 'papier') { const k = String(m.k), P = Object.hasOwn(PAPERS, k) && PAPERS[k]; if (!P) return no('none'); if (v.papiers?.[k] !== undefined) return no('have'); if (!phone(v)) return no('phone'); if (k === 'abn' && (v.tfn === null || v.tfn > v.t)) return no('tfn'); if (P.ask) { const good = P.ask.filter((q, i) => m.a?.[i] === q.r).length; if (!spend(inv, P.p)) return no('money'); if (good < 3) return { ok: true, rate: true, good }; } (v.papiers ??= {})[k] = v.t + P.wait; return { ok: true, n: P.p }; }

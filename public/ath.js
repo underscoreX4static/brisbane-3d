@@ -45,7 +45,7 @@ export function start(city) {
   function step() {
     const v = V(); if (!v || !v.du || !set.etapes || !city.online?.me) return null; const debts = Object.keys(v.du).length, e = city.energy?.now ?? 100, who = city.online.who?.() ?? city.online.me.who, first = !store.get('etapes');
     if (debts) return { t: `Paie tes factures (${debts})`, go: page('vie') }; if (e < 15) return { t: 'Mange un peu, ou va dormir', go: page('vie') }; if (!first) return null;
-    if (!v.sim) return { t: 'Achète une carte SIM', go: lead('mickey') }; if (!v.compte) return { t: 'Ouvre un compte en banque', go: page('papiers') }; if (v.tfn === null) return { t: 'Demande ton TFN', go: page('papiers') };
+    if (!v.sim) return { t: 'Achète une carte SIM', go: () => city.lignes?.lead() }; if (!v.compte) return { t: 'Ouvre un compte en banque', go: page('papiers') }; if (v.tfn === null) return { t: 'Demande ton TFN', go: page('papiers') };
     if (!bed(v) && !homes(v, who).length) return { t: 'Trouve un lit pour la nuit', go: page('vie') }; if (!Object.keys(v.papiers ?? {}).length) return { t: 'Passe un papier pour travailler', go: page('papiers') };
     if (!store.get('paie')) return { t: 'Fais ton premier boulot', go: page('boulots') }; store.set('etapes', 1); tip('Tu sais te débrouiller. La ville est à toi.', 6000); return null;
   }
@@ -124,7 +124,7 @@ export function start(city) {
     const L = max(0, round(F.life)), E = round(city.energy?.now ?? 100), k = `${L}|${E}`; if (bars.dataset.k !== k) { bars.dataset.k = k; life.style.width = `${L}%`; energy.style.width = `${E}%`; life.parentNode.classList.toggle('bas', L < 35); energy.parentNode.classList.toggle('bas', E < 15); bars.setAttribute('aria-label', `Vie : ${L} sur 100. Énergie : ${E} sur 100. Toucher pour voir ton argent`); }
     if (mode === 'gun') text(ammo, $('score').textContent.replace(' / ', '\n')); const m = city.money, b = m ? `${m.balance}|${m.bank}` : null; if (b !== bal) { if (bal !== null && had) money(); bal = b; if (city.online?.me) had = 1; } C.toggle('argent', performance.now() < until || !!$('counter')?.open);
     const s = $('where').textContent, t = performance.now(); if (s !== street) { street = s; since = t; } else if (s !== said && t - since > 1600) { said = s; $('where').classList.add('vu'); since = t; } else if (s === said && t - since > 3200) $('where').classList.remove('vu');
-    const v = V(), alert = !!(v && Object.keys(v.du).length || city.reseau?.state?.cmd?.length || city.reseau?.state?.four?.raid || city.online?.phone?.()?.asked && !city.online.phone().gang); $('tel').classList.toggle('neuf', alert);
+    const v = V(), alert = !!(city.lignes?.unread() || v && Object.keys(v.du).length || city.reseau?.state?.cmd?.length || city.reseau?.state?.four?.raid || city.online?.phone?.()?.asked && !city.online.phone().gang); $('tel').classList.toggle('neuf', alert);
     objective(); learn(); const e = $('tip'), o = $('tip2'); if (!o.classList.contains('off')) { const r = e.classList.contains('off') ? null : e.getBoundingClientRect(); o.style.top = r ? `${round(r.bottom + 6)}px` : ''; }
   });
   // a first pay, whatever the job: the server answered to the end of a shift, a ride or a delivery
