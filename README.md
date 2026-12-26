@@ -61,7 +61,7 @@ Tests : `node tests/pace.mjs` (qualité automatique), `node tests/loin.cjs` (obj
 | `public/car-griffe.bin` | La Gaspish GT3, dessinée par `tools/griffe.mjs` (`THREE_DIR=<dossier de three> node tools/griffe.mjs`) |
 | `public/car-*.bin` | Modèles allégés par `tools/cars.mjs`, auteurs dans `public/credits.html` |
 | `public/felix.js` | Felix Street refaite à la main |
-| `public/met.js`, `public/danse.js` | The MET, 256 Wickham Street : façade, salle française, grande salle techno, salle latino, dernier bar, toilettes et balcon fumeur, une musique par salle (plan inventé d’après une description et une photo). `danse.js` : les pas de danse. Test : `node tests/met.cjs` |
+| `public/met.js`, `public/danse.js` | The MET, 256 Wickham Street : façade, salle française, grande salle techno, salle latino, dernier bar, toilettes et balcon fumeur, une musique par salle (façade et grande salle d’après des photos, sans logo copié ; le reste du plan est inventé). `danse.js` : les pas de danse. Test : `node tests/met.cjs` |
 | `public/lina.js` | Lina Rooftop : l’immeuble, l’ascenseur, le restaurant, la piscine, la musique |
 | `public/streets.js`, `public/streets.json` | Streets Beach, Boat Pool et Aquativity à South Bank : terrain creusé, eau, plage, baigneurs, nage. `waterAt(x, z)` donne la hauteur de l’eau. Le fichier de données est fabriqué par `python3 pipeline/streets.py`, qui fait aussi la place dans `city.json` : à relancer après `build.py` et `relief.py` |
 | `public/landmarks.js` | Riparian Plaza, ponts, chantier du Waterfront |
@@ -98,7 +98,7 @@ Tests : `node tests/pace.mjs` (qualité automatique), `node tests/loin.cjs` (obj
 | `public/jerry.js` | Jerry, le pote au jerrycan : on l’appelle depuis « Potes », il vient faire le plein sur place (prix de la pompe + déplacement) |
 | `public/world.json` | Emplacements du loot, des ibis et des lieux, fabriqués par `node tools/world.cjs` |
 | `server/index.js` | Monde partagé : WebSocket et sauvegarde (Durable Object) |
-| `public/loin.js` | Objets répétés (circulation, voitures garées, pergola, trottinettes) : seules les copies visibles sont dessinées, avec moins de triangles au loin quand l'écart est d'environ un pixel. Un nouvel objet répété et lourd s'ajoute avec `city.many.add(mesh)` |
+| `public/loin.js` | Objets répétés (circulation, voitures garées, pergola, trottinettes) : seules les copies visibles sont dessinées, avec moins de triangles au loin quand l'écart est d'environ un pixel. Un nouvel objet répété et lourd s'ajoute avec `city.many.add(mesh)`. Choisit aussi, par carreau de 520 m, entre le vrai sol et un sol aux pentes un peu plus simples (`lay()` dans `main.js`) |
 | `public/pace.js` | Qualité automatique : netteté et effets selon l'appareil. Reconnaît un téléphone bloqué à 30 images/s (économie d'énergie) et garde alors toute la qualité |
 | `public/kit.js` | Matières, façades, lumière |
 | `public/city.json` | Rues, bâtiments et lieux de la zone |

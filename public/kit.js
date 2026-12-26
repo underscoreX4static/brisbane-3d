@@ -42,14 +42,15 @@ export class Geo {
     return this;
   }
   // lay everything on the ground: triangles are halved until the land bends less than tol under every edge
-  drape(tol = .05, fine = 5, most = 90) {
-    const src = this, out = new Geo(this.size), keys = Object.keys(this.x), at = i => ({ p: src.p.slice(i * 3, i * 3 + 3), n: src.n.slice(i * 3, i * 3 + 3), c: src.c.slice(i * 3, i * 3 + 3), x: keys.map(k => src.x[k].slice(i * src.size[k], (i + 1) * src.size[k])) });
+  // into: a Map to fill square by square (S metres); a triangle goes with the piece it is cut from, so that two finenesses of one square cover the very same ground
+  drape(tol = .05, fine = 5, most = 90, into = null, S = 260) {
+    let out = new Geo(this.size); const src = this, keys = Object.keys(this.x), at = i => ({ p: src.p.slice(i * 3, i * 3 + 3), n: src.n.slice(i * 3, i * 3 + 3), c: src.c.slice(i * 3, i * 3 + 3), x: keys.map(k => src.x[k].slice(i * src.size[k], (i + 1) * src.size[k])) });
     const mix = (a, b) => a.map((v, i) => (v + b[i]) / 2), mid = (a, b) => ({ p: mix(a.p, b.p), n: a.n, c: a.c, x: a.x.map((v, i) => mix(v, b.x[i])) });
     const len = (a, b) => Math.hypot(a.p[0] - b.p[0], a.p[2] - b.p[2]);
     const bend = (a, b) => { const l = Math.hypot(a.p[0] - b.p[0], a.p[2] - b.p[2]); if (l < fine) return 0; if (l > most) return l; const A = groundY(a.p[0], a.p[2]), B = groundY(b.p[0], b.p[2]); for (const t of l < 12 ? [.5] : [.2, .35, .5, .65, .8]) if (abs(groundY(a.p[0] + (b.p[0] - a.p[0]) * t, a.p[2] + (b.p[2] - a.p[2]) * t) - A - (B - A) * t) > tol) return l; return 0; };
     const put = q => { const y = groundY(q.p[0], q.p[2]); out.p.push(q.p[0], q.p[1] + y, q.p[2]); if (q.n[1] > .9) { const e = 2.5, u = groundY(q.p[0] - e, q.p[2]) - groundY(q.p[0] + e, q.p[2]), w = groundY(q.p[0], q.p[2] - e) - groundY(q.p[0], q.p[2] + e), l = Math.hypot(u, 2 * e, w); out.n.push(u / l, 2 * e / l, w / l); } else out.n.push(...q.n); out.c.push(...q.c); keys.forEach((k, i) => out.x[k].push(...q.x[i])); };
-    for (let i = 0; i < src.p.length / 3; i += 3) { const st = [[at(i), at(i + 1), at(i + 2)]]; while (st.length) { const [a, b, c] = st.pop(), u = len(a, b), v = len(b, c), w = len(c, a), m = Math.max(u, v, w); if (m < fine || !(bend(a, b) || bend(b, c) || bend(c, a))) { put(a); put(b); put(c); continue; } if (m === u) { const q = mid(a, b); st.push([a, q, c], [q, b, c]); } else if (m === v) { const q = mid(b, c); st.push([a, b, q], [a, q, c]); } else { const q = mid(c, a); st.push([a, b, q], [q, b, c]); } } }
-    return out;
+    for (let i = 0; i < src.p.length / 3; i += 3) { const st = [[at(i), at(i + 1), at(i + 2)]]; while (st.length) { const [a, b, c, home] = st.pop(), u = len(a, b), v = len(b, c), w = len(c, a), m = Math.max(u, v, w), sq = home ?? (into && m <= most ? Math.floor((a.p[0] + b.p[0] + c.p[0]) / 3 / S) + ',' + Math.floor((a.p[2] + b.p[2] + c.p[2]) / 3 / S) : undefined); if (sq) out = into.get(sq) || into.set(sq, new Geo(this.size)).get(sq); if (m < fine || !(bend(a, b) || bend(b, c) || bend(c, a))) { put(a); put(b); put(c); continue; } if (m === u) { const q = mid(a, b); st.push([a, q, c, sq], [q, b, c, sq]); } else if (m === v) { const q = mid(b, c); st.push([a, b, q, sq], [a, q, c, sq]); } else { const q = mid(c, a); st.push([a, b, q, sq], [q, b, c, sq]); } } }
+    return into ?? out;
   }
   build() {
     const g = new THREE.BufferGeometry(), f = (a, s) => new THREE.Float32BufferAttribute(a, s);
