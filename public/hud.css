@@ -73,3 +73,11 @@ body.inroom.inwalk:not(.parkdrive):not(.attable) #stick{display:block!important;
 #ko{position:fixed;inset:0;z-index:6;background:#000;display:grid;place-items:center;animation:dark .9s}#ko[hidden]{display:none}#ko p{color:#fff;font-size:64px;font-weight:800;margin:0}@keyframes dark{0%{opacity:0}to{opacity:1}}
 .inroom :is(#vie,#lives,#ouch),.cine #vie,.car :is(#vie,#lives),.tel #vie{display:none}
 @media(max-width:759px) and (min-height:521px){#vie{bottom:auto;top:calc(120px + var(--safe-t));left:66px;transform:none;padding:6px 12px}#vie i{width:88px}}
+/* a paid ride */
+#route #uber{background:#fffdf9;color:var(--ink)}#route #uber[hidden]{display:none}.auto #uber{display:none!important}
+#ride{position:fixed;inset:0;z-index:6;background:#0b0d10;color:#fff;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;padding:24px;animation:dark .45s;transition:opacity .4s}#ride.off{opacity:0}#ride p{margin:0;font-size:17px;font-weight:600;opacity:.8}#ride strong{font-size:clamp(24px,5vw,40px);line-height:1.15}#ride i{width:min(260px,60vw);height:4px;border-radius:2px;background:#ffffff2b;overflow:hidden;margin-top:16px}#ride b{display:block;height:100%;background:#fff;animation:along 2.2s ease-in-out forwards}@keyframes along{0%{width:0}to{width:100%}}
+@media(max-width:480px){#route button{padding:0 11px!important}#route div{min-width:0}#route #auto{font-size:14px}}
+#route:has(#uber:not([hidden])){flex-wrap:wrap;row-gap:6px;padding:10px 10px 10px 16px}#route:has(#uber:not([hidden]))>div{flex:1 1 100%}#route:has(#uber:not([hidden]))>button:not(#stop){flex:1;justify-content:center}.auto #route{flex-wrap:nowrap!important}.auto #route>div{flex:1!important}
+@media(max-height:520px){#route,.car #route{top:calc(66px + var(--safe-t));bottom:auto;left:0;right:0;margin:0 auto;max-width:330px}#route strong{font-size:15px}}
+@media(max-width:759px) and (min-height:521px){body:has(#route:not([hidden])) #ctx{bottom:calc(312px + var(--safe-b))}}
+@media(min-width:760px) and (min-height:521px){body:not(.car):has(#route:not([hidden])) #ctx{bottom:calc(172px + var(--safe-b))}}

@@ -47,7 +47,7 @@ addEventListener('error', e => { if (/^(SCRIPT|LINK)$/.test(e.target?.tagName) &
 <div id="stick" aria-hidden="true"><i></i></div>
 <section id="route" hidden>
   <div><strong id="turn"></strong><span id="eta"></span></div>
-  <button id="auto" aria-pressed="false">Pilote auto</button><button id="stop" aria-label="Arrêter l'itinéraire"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button id="auto" aria-pressed="false">Pilote auto</button><button id="uber" hidden></button><button id="stop" aria-label="Arrêter l'itinéraire"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </section>
 <button id="fast" aria-pressed="false" aria-label="Vitesse du trajet automatique">×1</button>
 <p id="tip"></p>
