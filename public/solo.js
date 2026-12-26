@@ -3,6 +3,7 @@ import { RICH, START, play, pockets } from './rules.js';
 import { HOSPITAL, dopeFine, around, bill, deal, fine, gain, hasMoney, inHall, inPocket, inParcel, openAccount, pieces, spend } from './trade.js';
 import { work } from './travail.js';
 import { begin, close, live, pass, rest } from './vie.js';
+import { wheels } from './roues.js';
 import { dope } from './drogue.js';
 import { race } from './epreuves.js';
 import { PERSOS, till } from './persos.js';
@@ -26,8 +27,9 @@ export function soloSocket(world, courses = []) {
       // money and tables, answered like the server does
       if (m.t === 'pay' || m.t === 'add') { const n = m.n, ok = Number.isInteger(n) && n > 0 && n <= 1e6 && (m.t === 'add' ? !!globalThis.__essai : n <= hasMoney(d.inv)); if (ok) { if (m.t === 'add') d.inv.jetons = Math.min(RICH, d.inv.jetons + n); else spend(d.inv, n); this.save(); } return this.tell({ t: 'cash', r: m.r, ok, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'ko') { rest(d.inv, 50); const n = bill(d.inv, HOSPITAL); this.save(); return this.tell({ t: 'cash', r: m.r, ok: true, n: 0, bill: n, m: d.inv.jetons, inv: d.inv }); }
-      if (m.t === 'flics') { const k = pieces(d.inv.sac), n = m.do === 'bust' ? bill(d.inv, fine(m.level, m.calm === true) + dopeFine(d.inv.sac)) : bill(d.inv, dopeFine(d.inv.sac)); d.inv.sac = {}; this.save(); return this.tell({ t: 'cash', r: m.r, ok: true, n, k, m: d.inv.jetons, inv: d.inv }); }
+      if (m.t === 'flics') { const k = pieces(d.inv.sac), n = m.do === 'bust' ? bill(d.inv, fine(m.level, m.calm === true) + dopeFine(d.inv.sac)) : bill(d.inv, dopeFine(d.inv.sac)); d.inv.sac = {}; if (m.do === 'bust') d.inv.vol = null; this.save(); return this.tell({ t: 'cash', r: m.r, ok: true, n, k, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'dope') { const r = dope(d.inv, m, at, now); if (r.ok) this.save(); return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }
+      if (m.t === 'roues') { const r = wheels(d.inv, m, around(world.places, at), now); if (r.ok) this.save(); return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'gang') return this.tell({ t: 'gang', no: 'solo' });
       if (m.t === 'rob') { const rob = true, n = pockets(); d.inv.jetons = Math.max(0, Math.min(RICH, d.inv.jetons + (rob ? n : -n))); const g = rob ? inPocket() : null; gain(d.inv, g); this.save(); return this.tell({ t: 'cash', r: m.r, ok: true, n, g, m: d.inv.jetons, inv: d.inv }); }
       if (m.t === 'deal') { const r = deal(d.inv, m, around(world.places, at)); if (r.ok) this.save(); return this.tell({ t: 'cash', r: m.r, ok: !!r.ok, ...r, m: d.inv.jetons, inv: d.inv }); }

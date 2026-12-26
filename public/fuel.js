@@ -5,7 +5,7 @@ import { col, Geo, pbr, PAVE } from './kit.js';
 import { el, panel, pay, picture, write } from './inside.js';
 const { sin, cos, abs, min, max, hypot, ceil, PI } = Math, PRICE = 2, PER_M = .0033, SPEED = 14;      // dollars a litre, litres a metre (a full tank is about 15 km), litres a second at the pump
 const SITES = [{ n: 'Croc Fuel, Mary Street', x: -284, z: 157, a: Math.atan2(.659, .752) }, { n: 'Croc Fuel, Main Street', x: 511, z: -30, a: PI / 2 }];      // a: the way the station faces, towards the road
-const tank = k => k === 'moto' ? 17 : 50;
+const tank = k => /^(moto|lmoto|lscooter)/.test(k) ? 17 : 50;
 
 function station(city, S) {
   const { x, z, a } = S, g = new Geo(), lit = new Geo(), deck = new Geo(), at = (s, o) => [x + cos(a) * s + sin(a) * o, z - sin(a) * s + cos(a) * o], y = city.groundY(x, z) + PAVE, green = col('#0f6b3c'), white = col('#f4f5f2'), grey = col('#b9bdbf'), dark = col('#24282b'), lime = col('#b9e234');
@@ -34,6 +34,7 @@ export function start(city) {
   city.hooks.push(dt => {
     if (city.fleet && !joined) { joined = true; city.fleet.near.push(() => !flow && close() && left(me.car) < tank(me.car) - 1 ? ['Mettre de l’essence', fill] : null); }
     const k = me.car, d = city.drive; if (!k || city.room) { if (!k) flow = null; return; }
+    gauge.hidden = !!d.car?.S.mute; if (gauge.hidden) { d.power = 1; return; }      // a bicycle
     if (flow) { if (flow.k !== k || hypot(me.x - flow.x, me.z - flow.z) > 3) { flow = null; tip('Tu es parti avant la fin du plein', 3000); save(); } else { const n = min(flow.left, SPEED * dt); fuel[k] = min(tank(k), left(k) + n); flow.left -= n; if (flow.left <= .001) { flow = null; save(); city.snd.play('good', .6); tip('C’est bon, bonne route', 2500); } } }
     else fuel[k] = max(0, left(k) - abs(d.v) * dt * PER_M * (k === 'moto' ? .5 : 1)); const q = left(k) / tank(k); d.power = q > 0 ? 1 : .08;
     if (q <= 0 && city.route.auto) city.setAuto(false); const w = q <= 0 ? 'vide' : q < .12 ? 'bas' : ''; if (w !== warned) { warned = w; if (w) { const s = SITES.reduce((a, b) => hypot(a.x - me.x, a.z - me.z) < hypot(b.x - me.x, b.z - me.z) ? a : b); tip(w === 'vide' ? `Panne d’essence. Ta voiture avance encore tout doucement, va chez ${s.n}.` : `Tu es sur la réserve. Cherche « ${s.n} » pour faire le plein.`, 6000); } }

@@ -85,6 +85,6 @@ export function liveIn(w) {
   }
   flat(pot(), pots, PAVE, plain, true); flat(shrub(), pots, PAVE, leaves, true);
   const cc = ['#e8e8e4', '#e6e6e2', '#c4c9cc', '#8d9498', '#5b646b', '#23282c', '#1b1d20', '#7f1f1c', '#2f4f74', '#46543f'].map(col), Cs = carGeo.map(g => new Near(scene, g, carMat, small ? 9 : 13, small ? 110 : 150)), Q = new THREE.Quaternion(), E = new THREE.Euler(), one = new THREE.Vector3(1, 1, 1); for (const C of Cs) C.m.setColorAt(0, cc[0]);
-  for (const p of parked) { const a = groundY(p.x + sin(p.h) * 1.3, p.z + cos(p.h) * 1.3), b = groundY(p.x - sin(p.h) * 1.3, p.z - cos(p.h) * 1.3); Cs[floor(p.c * 97) % Cs.length].add(p.x, p.z, 0, 0, cc[floor(p.c * cc.length)]).M.compose(new THREE.Vector3(p.x, (a + b) / 2 + .02, p.z), Q.setFromEuler(E.set(-atan2(a - b, 2.6), p.h, 0, 'YXZ')), one); }
+  for (const p of parked) { const a = groundY(p.x + sin(p.h) * 1.3, p.z + cos(p.h) * 1.3), b = groundY(p.x - sin(p.h) * 1.3, p.z - cos(p.h) * 1.3); (p.it = Cs[floor(p.c * 97) % Cs.length].add(p.x, p.z, 0, 0, cc[floor(p.c * cc.length)])).M.compose(new THREE.Vector3(p.x, (a + b) / 2 + .02, p.z), Q.setFromEuler(E.set(-atan2(a - b, 2.6), p.h, 0, 'YXZ')), one); }
   return { parked, still, pools, lights, update(cam, sky) { const e = cam.matrixWorld.elements, l = hypot(e[8], e[10]) || 1; for (const n of all) n.update(cam.position, -e[8] / l, -e[10] / l, sky); } };
 }

@@ -2,7 +2,7 @@
 import { dice } from './rules.js';
 // n: name, p: what Mo pays for it, k: elec, luxe or divers, i: the letter shown on it
 export const GOODS = {
-  gnole: { n: 'Alcool frelaté', p: 16, k: 'drogue' }, weed: { n: 'Weed', p: 22, k: 'drogue' }, meth: { n: 'Meth', p: 85, k: 'drogue' }, coke: { n: 'Cocaïne', p: 210, k: 'drogue' },
+  dh: { n: 'Double Happiness', p: 15, k: 'drogue', am: 10 }, gnole: { n: 'Alcool frelaté', p: 16, k: 'drogue' }, weed: { n: 'Weed', p: 22, k: 'drogue' }, meth: { n: 'Meth', p: 85, k: 'drogue' }, coke: { n: 'Cocaïne', p: 210, k: 'drogue' },
   vape: { n: 'Vape', p: 20, k: 'divers' }, livre: { n: 'Livre', p: 12, k: 'divers' }, tshirt: { n: 'T-shirt neuf', p: 35, k: 'divers' }, parfum: { n: 'Parfum', p: 90, k: 'luxe' }, baskets: { n: 'Baskets neuves', p: 170, k: 'divers' }, ecout: { n: 'Écouteurs', p: 70, k: 'elec' }, tel: { n: 'Téléphone', p: 120, k: 'elec' }, telpro: { n: 'Téléphone dernier cri', p: 450, k: 'elec' }, tablette: { n: 'Tablette', p: 300, k: 'elec' },
   console: { n: 'Console de jeux', p: 420, k: 'elec' }, mac: { n: 'MacBook', p: 950, k: 'elec' }, drone: { n: 'Drone', p: 700, k: 'elec' }, montre: { n: 'Montre', p: 200, k: 'luxe' }, chaine: { n: 'Chaîne en or', p: 600, k: 'luxe' }, sac: { n: 'Sac de créateur', p: 850, k: 'luxe' }, montreor: { n: 'Montre de luxe', p: 3500, k: 'luxe' }, lingot: { n: 'Lingot d’or', p: 9000, k: 'luxe' },
 };
@@ -60,7 +60,7 @@ export function bill(inv, n) { const c = Math.min(inv.jetons ?? 0, n), b = Math.
 export function strip(inv) { const q = { n: inv.jetons ?? 0, sac: { ...(inv.sac ?? {}) } }; inv.jetons = 0; inv.sac = {}; return q; }
 export function collect(inv, q) { inv.jetons = Math.min(1e9, (inv.jetons ?? 0) + q.n); for (const [g, n] of Object.entries(q.sac ?? {})) if (Object.hasOwn(GOODS, g) && n > 0) (inv.sac ??= {})[g] = Math.min(999, (inv.sac[g] ?? 0) + n); }
 // drugs: no shop takes them (drogue.js sells them), nobody carries more than DOSES, and the police add to the fine for each one
-export const DOSES = 40, dopey = g => GOODS[g]?.k === 'drogue', doses = sac => Object.entries(sac ?? {}).reduce((s, [g, n]) => s + (dopey(g) ? n : 0), 0), dopeFine = sac => Math.min(3000, doses(sac) * 40);
+export const DOSES = 40, dopey = g => GOODS[g]?.k === 'drogue', doses = sac => Object.entries(sac ?? {}).reduce((s, [g, n]) => s + (dopey(g) ? n : 0), 0), dopeFine = sac => Math.min(3000, Object.entries(sac ?? {}).reduce((s, [g, n]) => s + (dopey(g) ? n * (GOODS[g].am ?? 40) : 0), 0));      // am: the fine for one, when it is not 40
 export const pieces = sac => Object.values(sac ?? {}).reduce((s, n) => s + n, 0);
 // the police: a fine by level, and they keep what was stolen. Giving yourself up halves it
 export const fine = (level, calm) => Math.round((100 + 200 * Math.max(1, Math.min(5, level | 0))) * (calm ? .5 : 1));
