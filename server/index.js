@@ -20,6 +20,7 @@ import { garage, shown } from '../public/tuning.js';
 import { filon, pulse, raced } from '../public/filons.js';
 import { give } from './dons.js';
 import { holds, spare } from './cles.js';
+import * as dev from './dev.js';
 import { v as VERSION } from '../dist/version.json';
 
 const MAX_ONLINE = 24, MAX_PLAYERS = 500, MAX_HIDEOUTS = 3, NEAR = 6, PICK = 6, RESPAWN = 10 * 60e3, DROPLIFE = 5 * 60e3;
@@ -42,6 +43,7 @@ export default {
     const url = new URL(req.url);
     if (url.pathname === '/api/health') return Response.json({ online: true });
     if (url.pathname === '/api/cast') return Response.json(await env.WORLD.getByName('brisbane').cast(url.searchParams.get('code')), { headers: { 'Cache-Control': 'no-store' } });
+    if (url.pathname === '/api/dev' && req.method === 'POST') { const m = await req.json().catch(() => null), r = typeof m?.code === 'string' && m.code.length < 100 && dev.master(env, await digest(m.code)) ? await env.WORLD.getByName('brisbane').dev(m.id, m.car) : null; return Response.json(r ?? {}, { status: r ? 200 : 403, headers: { 'Cache-Control': 'no-store' } }); }
     if (url.pathname === '/api/live') {
       if (req.headers.get('Upgrade') !== 'websocket') return new Response('WebSocket attendu', { status: 426 });
       const from = req.headers.get('Origin'); if (!from || new URL(from).host !== url.host) return new Response('Origine refusée', { status: 403 });
@@ -59,7 +61,7 @@ export class World extends DurableObject {
     this.sql.exec('CREATE TABLE IF NOT EXISTS gangs (id TEXT PRIMARY KEY, name TEXT UNIQUE, data TEXT)');      // data: { c: colour, boss, m: [player ids] }
     this.sql.exec('CREATE TABLE IF NOT EXISTS taken (id TEXT PRIMARY KEY, until INTEGER)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS lignes (num TEXT PRIMARY KEY, id TEXT)');      // which player a phone number belongs to
-    try { give(this.sql); } catch (e) { console.error('dons.js', e); } spare(this.sql);      // before anybody is loaded
+    try { give(this.sql); } catch (e) { console.error('dons.js', e); } spare(this.sql); dev.setup(this.sql);      // before anybody is loaded
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
     for (const ws of ctx.getWebSockets()) { const a = ws.deserializeAttachment(), kept = a && this.load(a.id); if (kept) this.live.set(a.id, { ws, id: a.id, p: a.p, st: a.st, r: a.r, tab: null, at: 0, seen: Date.now(), ...kept }); }
     // only an idle table goes to sleep with the world: whoever sat there finds the same seat again
@@ -160,7 +162,7 @@ export class World extends DurableObject {
   async join(ws, m) {
     this.sweep();
     let row, token; const tok = typeof m.token === 'string' && m.token.length < 100 ? await digest(m.token) : null;
-    if (tok) { row = holds(this.sql, tok); if (!row) return this.send(ws, { t: 'no', why: 'token' }); }
+    if (tok) { row = holds(this.sql, tok) ?? dev.pass(this.sql, this.env, tok); if (!row) return this.send(ws, { t: 'no', why: 'token' }); }
     else {
       const name = text(m.name, 16); if (!name) return this.send(ws, { t: 'no', why: 'name' });
       if (this.env.INVITE && m.code !== this.env.INVITE) return this.send(ws, { t: 'no', why: 'code' });
@@ -200,6 +202,14 @@ export class World extends DurableObject {
   holder(who) { if (PERSOS[who]?.libre) return null; for (const o of this.live.values()) if (o.data.who === who) return o.id; return null; }
   claim(who, me) { const h = this.holder(who); return !h || h === me; }
   cast(code) { this.sweep(); let names = {}; if (this.env.INVITE && code === this.env.INVITE) try { names = JSON.parse(this.env.CAST ?? '{}'); } catch { /* badly written secret */ } return Object.fromEntries(CAST.map(k => { const h = this.holder(k); return [k, { by: h, on: this.live.has(h), pris: this.kept(k) || undefined, n: text(names[k], 16) || undefined }]; })); }
+  // dev mode (dev.js), the code is already checked: every character, or a pass for one of them. Nobody is thrown out of the game
+  async dev(id, car) {
+    this.sweep(); if (id === undefined) return { L: dev.list(this.sql, i => this.live.has(i)) };
+    if (typeof id !== 'string' || !this.load(id)) return { why: 'token' };
+    if (car) { const o = this.live.get(id); if (!o) return { why: 'net' }; if (!o.data.inv.autos?.includes(dev.CAR)) { (o.data.inv.autos ??= []).push(dev.CAR); this.save(o); this.tellMine(o); } return { ok: true }; }
+    if (this.live.has(id)) return { why: 'taken' };
+    const token = 'dev-' + secret(20); dev.give(this.sql, await digest(token), id); return { token };
+  }
   become(o, who) {
     if (!CAST.includes(who) || o.data.who === who || o.data.who && !this.env.ESSAI) return; if (this.kept(who)) return this.send(o.ws, { t: 'cant', why: 'taken' }); if (!this.claim(who, o.id)) { this.send(o.ws, { t: 'cast', c: this.cast(this.env.INVITE) }); return this.send(o.ws, { t: 'cant', why: 'taken' }); }
     if (o.data.loan) this.back(o, o.data.loan.car); for (const k of Object.keys(o.data.lent ?? {})) this.back(o, k);
