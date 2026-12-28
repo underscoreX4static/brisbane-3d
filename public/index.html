@@ -13,7 +13,7 @@ addEventListener('error', e => { if (/^(SCRIPT|LINK)$/.test(e.target?.tagName) &
 (function () {
   var K = 'brisbane.charge', ua = navigator.userAgent, old = null, now = { at: Date.now(), n: 1, step: 'ouverture' };
   try { old = JSON.parse(localStorage.getItem(K)); } catch (e) { }
-  var died = window.__charge = old && !old.ok && !old.fin && Date.now() - old.at < 864e5 ? old : null; if (died) now.n = (died.n || 1) + 1;
+  var died = window.__charge = old && !old.ok && (!old.fin || old.gl) && Date.now() - old.at < 864e5 ? old : null; if (died) now.n = (died.n || 1) + 1;
   function save() { now.t = Date.now(); try { localStorage.setItem(K, JSON.stringify(now)); } catch (e) { } }
   function msg() { return document.getElementById('msg'); }
   // iPhone and iPad: 16.3 in "OS 16_3 like Mac OS X", or in "Version/16.3" on an iPad that says it is a Mac
@@ -23,6 +23,19 @@ addEventListener('error', e => { if (/^(SCRIPT|LINK)$/.test(e.target?.tagName) &
     var p = document.createElement('p'); p.id = 'pourquoi'; p.style.cssText = 'font-size:13px;line-height:1.4;opacity:.85;max-width:34em;margin:8px auto;user-select:text;-webkit-user-select:text';
     p.textContent = 'Arrêté à : ' + now.step + (ios ? '. Version ' + ios : '') + '. ' + now.err; box.parentNode.insertBefore(p, box.nextSibling);
   }
+  function button() { var b = document.createElement('button'); b.textContent = 'Réessayer'; b.style.cssText = 'margin:4px 0 10px;padding:10px 18px;border-radius:8px;border:0;background:#fff;color:#14191e;font:inherit;font-weight:600'; b.onclick = function () { location.reload(); }; var p = document.getElementById('pourquoi'); if (p && !p.nextSibling.onclick) p.parentNode.insertBefore(b, p.nextSibling); }
+  // the graphics chip gave up while the city was being built: two more tries, lighter each time, then it says so instead of starting again for ever. true: taken care of
+  window.coupe = function () {
+    if (now.ok) return false; if (now.gl) return true;
+    now.gl = (died && died.gl || 0) + 1; save();
+    if (now.gl < 3) setTimeout(function () { location.reload(); }, 1500); else { tell('La puce graphique a lâché ' + now.gl + ' fois de suite.'); button(); }
+    return true;
+  };
+  // nothing has moved for 30 seconds: say where, the film alone would go round for ever
+  var last = '', since = Date.now(); setInterval(function () {
+    var box = msg(); if (now.ok || !box || document.hidden) { since = Date.now(); return; }
+    if (box.textContent !== last) { last = box.textContent; since = Date.now(); } else if (Date.now() - since > 30000 && !now.err && !now.gl) { tell('Plus rien ne bouge depuis 30 secondes. Réseau faible, ou bloqueur de contenu ?'); button(); }
+  }, 1000);
   window.arret = function (e) { tell(e && e.message || e); };
   window.arrive = function () { now.ok = 1; now.step = 'en jeu'; save(); };
   window.addEventListener('error', function (e) { if (now.ok || !e.message) return; tell(e.message + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : '')); if (/SyntaxError/.test(e.message) && msg()) msg().textContent = ios ? 'Cette version de Safari ne sait pas lire le jeu. Mets l\u2019iPhone ou l\u2019iPad à jour.' : 'Ce navigateur ne sait pas lire le jeu. Mets-le à jour.'; });
