@@ -25,6 +25,8 @@ const phone = { viewport: { width: 428, height: 746 }, isMobile: true, hasTouch:
   await p.reload(); await p.waitForSelector('#load p >> text=Dernier essai');
   assert.match(await p.textContent('#load'), /arrêté à : Construction des immeubles.*Essai n° 2/);
   console.log('ok the next start says where the last one died');
+  await p.unroute('**/main.js'); await p.evaluate(() => { sessionStorage.removeItem('once'); localStorage.removeItem('brisbane.charge'); }); await p.addInitScript(() => { window.__still = window.__essai = true; }); await p.reload({ waitUntil: 'commit' }); await p.waitForFunction(() => window.city?.groundY, null, { timeout: 120000 });
+  assert.equal(await p.evaluate(async () => (await import(new URL('leger.js', document.baseURI))).shared.on), true); console.log('ok after a start that died, the city is lighter');
 
   // the graphics chip gives up at every try: three tries, then a message, never a page that reloads for ever
   { const c = await b.newContext(phone); p = await c.newPage(); let loads = 0; p.on('framenavigated', () => loads++); await local(p);
@@ -34,6 +36,13 @@ const phone = { viewport: { width: 428, height: 746 }, isMobile: true, hasTouch:
   // a font that never comes does not hold the game back, a library that never comes is told
   { const c = await b.newContext(phone); p = await c.newPage(); await local(p); await p.route('https://cdn.jsdelivr.net/**', () => { });
     await p.goto(url, { waitUntil: 'commit' }); await p.waitForSelector('#pourquoi', { timeout: 45000 }); assert.match(await p.textContent('#pourquoi'), /30 secondes/); await c.close(); console.log('ok a start that hangs says so'); }
+  // a file of the game lost on the way: asked for again, and the game starts by itself. Google's sheet that never comes holds nothing back
+  { const c = await b.newContext(phone); p = await c.newPage(); await local(p); let n = 0; await p.route('**/signs.js', r => { if (n++) r.continue(); }); await p.route('https://fonts.googleapis.com/**', () => { });
+    await p.addInitScript(() => { window.__still = window.__essai = true; const f = () => { for (const s of ['signs.js', 'kit.js']) document.head?.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: s })); }; document.addEventListener('readystatechange', () => document.readyState === 'interactive' && f()); });
+    await p.goto(url, { waitUntil: 'commit' }); await p.waitForFunction(() => window.city?.groundY, null, { timeout: 120000 }); assert.ok(n > 1); await c.close(); console.log('ok a lost file is asked for again, and the game starts by itself'); }
+  // it never comes: which one is said
+  { const c = await b.newContext(phone); p = await c.newPage(); await local(p); await p.route('**/signs.js', () => { }); await p.addInitScript(() => document.addEventListener('readystatechange', () => document.readyState === 'interactive' && document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: 'signs.js' }))));
+    await p.goto(url, { waitUntil: 'commit' }); await p.waitForSelector('#pourquoi', { timeout: 60000 }); assert.match(await p.textContent('#pourquoi'), /signs\.js/); await c.close(); console.log('ok a file that never comes is named'); }
   await b.close();
 
   b = await chromium.launch({ args: [...gl, '--js-flags=--max-old-space-size=300'] }); p = await b.newPage(phone); const bad = [];

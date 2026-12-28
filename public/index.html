@@ -31,26 +31,48 @@ addEventListener('error', e => { if (/^(SCRIPT|LINK)$/.test(e.target?.tagName) &
     if (now.gl < 3) setTimeout(function () { location.reload(); }, 1500); else { tell('La puce graphique a lâché ' + now.gl + ' fois de suite.'); button(); }
     return true;
   };
+  // the game starts only when every one of its files is there, and a browser never asks twice for one that got lost on the way (a VPN, a weak network).
+  // After 12 seconds: ask again for those that are missing, then start again with them. Twice at most
+  function missing() {
+    var L = document.querySelectorAll('link[rel=modulepreload],link[rel=stylesheet],script[type=module][src]'), have = {}, out = [], i, E = performance.getEntriesByType('resource');
+    for (i = 0; i < E.length; i++) have[E[i].name] = 1;
+    for (i = 0; i < L.length; i++) { var u = L[i].href || L[i].src; if (!have[u] && L[i].media !== 'print' && u.indexOf(location.origin) === 0) out.push(u); }
+    return out;
+  }
+  window.manque = missing;
+  function name(u) { return u.split('/').pop().split('?')[0]; }
+  function again() { try { return +sessionStorage.getItem('brisbane.relance') || 0; } catch (e) { return 9; } }
+  var wanted = null;      // what rescue() asked for again and did not get
+  function rescue() {
+    if (now.ok || now.err || now.gl || window.__debut || again() > 1) return;
+    var L = missing(), left = L.length; wanted = L.slice(); now.lost = L.slice(0, 5).map(name).join(', '); save(); if (!left || !window.fetch) return;
+    var box = msg(); if (box) box.textContent = 'Connexion lente, on redemande ' + (left > 1 ? left + ' fichiers' : 'un fichier');
+    L.forEach(function (u) { var t = window.AbortController && new AbortController(); if (t) setTimeout(function () { t.abort(); }, 15000);
+      fetch(u, { cache: 'reload', signal: t ? t.signal : undefined }).then(function (r) { return r.ok ? r.blob() : Promise.reject(); }).then(function () { wanted.splice(wanted.indexOf(u), 1); if (!--left && !window.__debut && !now.ok) { try { sessionStorage.setItem('brisbane.relance', again() + 1); } catch (e) { } location.reload(); } }, function () { }); });
+  }
+  setTimeout(rescue, 12000);
+  function lost() { if (window.__debut) return 'Les données de la ville n’arrivent pas.'; var L = wanted || missing(); return L.length ? 'Il manque ' + L.length + ' fichier' + (L.length > 1 ? 's' : '') + ' du jeu : ' + L.slice(0, 3).map(name).join(', ') + '.' : 'Tous les fichiers sont là.'; }
   // nothing has moved for 30 seconds: say where, the film alone would go round for ever
   var last = '', since = Date.now(); setInterval(function () {
     var box = msg(); if (now.ok || !box || document.hidden) { since = Date.now(); return; }
-    if (box.textContent !== last) { last = box.textContent; since = Date.now(); } else if (Date.now() - since > 30000 && !now.err && !now.gl) { tell('Plus rien ne bouge depuis 30 secondes. Réseau faible, ou bloqueur de contenu ?'); button(); }
+    if (box.textContent !== last) { last = box.textContent; since = Date.now(); } else if (Date.now() - since > 30000 && !now.err && !now.gl) { tell('Plus rien ne bouge depuis 30 secondes. ' + lost() + ' Coupe le VPN ou le bloqueur, ou change de réseau.'); button(); }
   }, 1000);
   window.arret = function (e) { tell(e && e.message || e); };
-  window.arrive = function () { now.ok = 1; now.step = 'en jeu'; save(); };
+  window.arrive = function () { try { sessionStorage.removeItem('brisbane.relance'); } catch (e) { } now.ok = 1; now.step = 'en jeu'; save(); };
   window.addEventListener('error', function (e) { if (now.ok || !e.message) return; tell(e.message + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : '')); if (/SyntaxError/.test(e.message) && msg()) msg().textContent = ios ? 'Cette version de Safari ne sait pas lire le jeu. Mets l\u2019iPhone ou l\u2019iPad à jour.' : 'Ce navigateur ne sait pas lire le jeu. Mets-le à jour.'; });
   window.addEventListener('pagehide', function () { now.fin = 1; save(); }); window.addEventListener('pageshow', function () { now.fin = 0; save(); });
   document.addEventListener('visibilitychange', function () { now.fin = document.hidden ? 1 : 0; save(); });
-  document.addEventListener('DOMContentLoaded', function () {
-    var box = msg(); if (!box) return;
+  // interactive: the page is read. DOMContentLoaded only comes once every file of the game is there
+  document.addEventListener('readystatechange', function () {
+    var box = msg(); if (!box || document.readyState !== 'interactive') return;
     if (died) { var p = document.createElement('p'); p.style.cssText = 'font-size:13px;opacity:.8;margin:8px auto'; p.textContent = 'Dernier essai arrêté à : ' + died.step + (ios ? ' (version ' + ios + ')' : '') + '. Essai n° ' + now.n + ', en plus léger.'; box.parentNode.insertBefore(p, box.nextSibling); }
-    new MutationObserver(function () { var s = box.textContent.replace(/, [\d,]+ Mo.*/, ''); if (s && s !== now.step && !now.err) { now.step = s; save(); } }).observe(box, { childList: true, characterData: true, subtree: true });
+    new MutationObserver(function () { var s = box.textContent.replace(/, [\d,]+ Mo.*/, ''); if (s && s !== now.step && !now.err && !/^Connexion/.test(s)) { now.step = s; save(); } }).observe(box, { childList: true, characterData: true, subtree: true });
   });
   save();
 })();
 </script>
 <link rel="manifest" href="jeu.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Brisbane"><meta name="theme-color" content="#14191e">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><!-- print: the game does not wait for it -->
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="hud.css"><link rel="stylesheet" href="ath.css"></head><body>
 <canvas id="view" aria-label="Vue 3D de la ville"></canvas>
 <div id="labels"></div>
