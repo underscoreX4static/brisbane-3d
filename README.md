@@ -83,7 +83,7 @@ Tests : `node tests/spawn.cjs` (on apparaît là où on était, une seule fois),
 | `public/suite.js` | Après un rechargement, on retrouve la livraison, Uber, la voiture, l’arme et la destination (la mission : `reprise.js`). Tablettes et reprise : `node tests/ipad.cjs` |
 | `public/boite.js` | Boîte noire : une erreur ne fige plus le jeu, le dernier plantage se lit dans Téléphone > Réglages, et ce que demandent les premiers tirs est préparé au chargement. Test : `node tests/tir.cjs` |
 | `public/telephone.js`, `public/lignes.js` | Téléphones et numéros : jusqu’à quatre par joueur, cartes SIM dans les EzyMart, 7-Eleven, hostels et chez Mickey, contacts, messages entre joueurs. Règles (partagées avec le serveur) et écrans. Tests : `node tests/telephone.mjs [adresse]`, `node tests/telephone.cjs` |
-| `public/four.js`, `public/reseau.js` | Deuxième téléphone, clients réguliers, four avec vendeurs et guetteurs. Règles et écrans |
+| `public/four.js`, `public/reseau.js` | Deuxième téléphone, clients réguliers, four avec vendeurs, guetteurs et rabatteurs. Règles et écrans. Test : `node tests/four.cjs` |
 | `public/drogue.js`, `public/marche.js` | Marché noir : grossiste qui change de coin, revente aux passants, amendes. Règles et écrans |
 | `public/roues.js`, `public/volant.js` | Location de véhicules, vol de voitures, casse. Une clé comme `lveloc3` ou `vx3c1` dit : loué ou volé, modèle, couleur |
 | `public/hostel.js`, `public/boulot.js`, `public/chantier.js` | L’intérieur des hostels, les mini-jeux de travail. Le chantier en a quatre, tirés au sort sans répétition : le mur, la charpente, la dalle, la poutre |
