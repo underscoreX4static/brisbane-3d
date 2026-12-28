@@ -66,7 +66,7 @@ function ordered(g, list) {
 }
 
 export class Details {
-  constructor(sun) { this.L = []; this.seen = new WeakSet(); this.sun = sun; this.on = true; }
+  constructor(sun) { this.thin = THIN; this.L = []; this.seen = new WeakSet(); this.sun = sun; this.on = true; }
   // only what is built once and never moves
   fits(o) {
     const g = o.geometry, m = o.material;
@@ -104,6 +104,6 @@ export class Details {
   // before each picture: what is thinner than a pixel, for this camera, is left out
   look(cam, high) {
     const px = this.on && cam.isPerspectiveCamera ? 2 * tan(cam.fov * Math.PI / 360) / cam.zoom / high * THIN : 0, at = this.at ??= new THREE.Vector3(); at.setFromMatrixPosition(cam.matrixWorld);
-    for (const q of this.L) { const n = px ? this.count(q, q.box.distanceToPoint(at) * px) : q.all; if (n !== q.now) q.g.setDrawRange(0, q.now = n); }
+    for (const q of this.L) { const n = min(q.have ?? q.all, px ? this.count(q, q.box.distanceToPoint(at) * px) : q.all); if (n !== q.now) q.g.setDrawRange(0, q.now = n); }
   }
 }

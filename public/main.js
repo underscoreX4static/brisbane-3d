@@ -38,6 +38,7 @@ import { buildCarDecks, carDeck, HIGH } from './decks.js';
 import { slim, settle, freed, SMALL, sharpest, release } from './leger.js';
 import { Many } from './loin.js';
 import { Details } from './details.js';
+import { Squares } from './carres.js';
 
 const $ = id => document.getElementById(id), { hypot, sin, cos, atan2, min, max, abs, PI, floor, round, random, exp } = Math;
 /* ---------- data ---------- */
@@ -650,7 +651,10 @@ const here = {
   last() { try { const p = JSON.parse(localStorage.getItem('brisbane.ici')); return Array.isArray(p) && p.length === 3 && p.every(Number.isFinite) ? p : null; } catch { return null; } },
   note() { const c = window.city; if (!c.online?.me?.who || c.room) return; const p = me.car ? [drive.x, drive.z, drive.h + PI] : [me.x, me.z, me.yaw]; try { localStorage.setItem('brisbane.ici', JSON.stringify(p.map(v => round(v * 100) / 100))); } catch { /* private browsing */ } },
 };
-const details = new Details(sun), stored = () => { details.take(scene, later, touchable); settle(renderer, scene, later, touchable); return new Promise(r => setTimeout(r, 30)); };
+const details = new Details(sun), squares_ = new Squares(renderer, window.__carres ?? undefined);
+// what may leave and come back is written to the disk before its points are given to the graphics card (carres.js)
+const keepAll = () => { for (const q of details.L) squares_.keep(q.g, q); for (const l of lands) for (const m of l.near) squares_.keep(m.geometry); return squares_.save(); };
+const stored = async () => { details.take(scene, later, touchable); slim(scene, later, touchable); await keepAll(); settle(renderer, scene, later, touchable); return new Promise(r => setTimeout(r, 30)); };
 async function main(saved) {
   try {
     [D] = await Promise.all([load(), loadPeople(), Promise.race([document.fonts?.load('700 52px Figtree').catch(() => 0), new Promise(r => setTimeout(r, 4000))])]); $('msg').textContent = 'Construction des rues'; await new Promise(r => setTimeout(r, 30));
@@ -671,13 +675,14 @@ async function main(saved) {
     for (const [k, s] of [['mx5', 11], ['gr', 24.2], ['moto', 7.4]]) { const c = garage[k], [x, z] = front.at(s, 11.55); c.position.set(x, .02, z); c.rotation.y = atan2(-.664, -.748); scene.add(c); homes[k] = { p: c.position.clone(), r: c.rotation.clone() }; }
     { const [x, z] = front.at(17.5, 14.6), [tx, tz] = front.at(7, 2); me.x = x; me.z = z; me.yaw = atan2(-(tx - x), -(tz - z)); } if (saved?.me) { Object.assign(me, saved.me); view.dist = saved.dist; if (saved.sky) setSky(true); } else { const p = here.last(); if (p && onMap(p[0], p[1]) && !solidAt(p[0], p[1]) && !wet(p[0], p[1])) { me.x = p[0]; me.z = p[1]; me.yaw = p[2]; me.y = groundY(me.x, me.z); } } if (above() < 0) me.y = groundY(me.x, me.z) + PAVE;
     { const big = []; scene.updateMatrixWorld(); scene.traverse(o => { if (o.isMesh && !o.isInstancedMesh && !o.isSkinnedMesh && o.parent === scene && !Array.isArray(o.material) && o.material.type !== 'ShaderMaterial' && o.geometry.attributes.position?.count > 60000 && o.position.lengthSq() === 0 && !o.geometry.groups.length) { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); if (o.geometry.boundingSphere.radius > 700) big.push(o); } }); big.forEach(o => squares(o)); }
-    { const alone = o => o === avatar || o === beacon || Object.values(garage).includes(o); details.take(scene, alone, touchable); slim(scene, alone, touchable); }
+    { const alone = o => o === avatar || o === beacon || Object.values(garage).includes(o); details.take(scene, alone, touchable); slim(scene, alone, touchable); await keepAll(); }
     bake(); for (const l of [sun, amb]) l.layers.enable(1); probe = new Probe(renderer, scene, small);
     if (set.heure) pass(0, Date.now()); else setLook(LOOK[saved?.look] ? saved.look : 'jour'); portraits(); garage.moto.rotation.z = garage.moto.S.stand; wire(); window.claude?.hot?.snapshot?.(() => ({ me: { x: me.x, y: me.y, z: me.z, yaw: me.yaw }, look, sky: view.sky, dist: view.dist }));
     tip(phone ? innerWidth < innerHeight ? 'Tourne ton téléphone, c’est plus confortable en paysage' : 'Pouce gauche pour marcher, pouce droit pour regarder' : 'ZQSD pour marcher, majuscule pour courir, E pour agir, P pour le téléphone. F1 : toutes les touches', 8000);
     window.city = { sharp, walls, homes, portrait, setFast, look: () => look, rest: () => { release(scene, avatar); shadowAt.x = 1e9; }, shown: () => { shadowAt.x = 1e9; cut.t = 0; foot.d = 1; }, flow, tyres, peds, street, glare, set, helper, snd, rails, unstick, play, signs, drag, groundY, setCam, toggleAuto, wander, jump, cam, avatar, cine, studio, enterCar, leaveCar, nearCar, journal, drive, garage, pedal, keys, stick, front, cars, chase, me, view, route, places, ways, update, go, setSky, setLook, setAuto, tryMove, plan, solidAt: (x, z) => !!solidAt(x, z), wet: (x, z) => wet(x, z), render: paint, info: renderer.info, pass, sky: () => sky, ville, docks, tryPush: tryMove };
     { const town = startTown({ scene, small, D, me, view, snd, nearest, docks, sky: () => sky, look: () => look, wet: (x, z) => wet(x, z), solidAt: (x, z) => !!solidAt(x, z), afar: (o, x, z, d) => afar.push([o, x, z, d]) }); hooks.push(dt => { if (!window.city.room) town(dt, T); }); window.city.town = town; window.city.beach = beach; if (beach) hooks.push(startSwim(window.city, me)); } window.city.small = small;
     { const many = window.city.many = new Many(scene, sun, lands, details); for (const o of [...scene.children]) if (o.isInstancedMesh && (!o.frustumCulled || o.userData.many) && (o.userData.many || o.geometry.attributes.position.count / 3 * o.instanceMatrix.count > 6000)) many.add(o); }      // drawn where they can be seen, simpler from far away
+    window.city.carres = squares_; squares_.start(details, window.city.many); window.city.many.squares = squares_;
     window.city.wharf = window.star_; delete window.star_;
     Object.assign(window.city, { finish, scene, renderer, tip, nearest, height: roadY, hooks, room: null });      // for online.js
     blackBox(window.city, canvas);
