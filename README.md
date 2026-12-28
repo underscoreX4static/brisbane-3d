@@ -22,7 +22,7 @@ Chaque joueur a un perso, retrouvé grâce à une clé gardée dans son navigate
 npx serve public
 ```
 
-En local, `public/` est le site tel quel, three.js vient de jsDelivr. À la mise en ligne, `tools/build.mjs` le sert avec le jeu : certains VPN coupent jsDelivr.
+En local, `public/` est le site tel quel, three.js vient de jsDelivr. À la mise en ligne, `tools/build.mjs` réunit tous les scripts en un seul fichier, three.js compris, et met les styles dans la page : un fichier perdu en route bloquait tout. Un `import()` doit donc nommer son fichier en toutes lettres.
 
 ## Les persos et leurs lieux
 
@@ -73,7 +73,7 @@ Tests : `node tests/spawn.cjs` (on apparaît là où on était, une seule fois),
 | `public/beta.js` | La Beta RR 300 2 temps en supermotard, chez Hertz aussi |
 | `public/interieur.js`, `public/cercle.js`, `public/planque.js` | Marcher à l'intérieur, cercles de jeu, planques et miroir |
 | `public/lieux.js`, `tools/lieux.cjs` | Les portes en ville |
-| `public/vie.js`, `public/quotidien.js` | Vie quotidienne : loyers, factures, lits, boulots, ferme, visa, coffre, places de voiture. Règles (partagées avec le serveur) et écrans |
+| `public/vie.js`, `public/quotidien.js` | Vie quotidienne : loyers, factures, lits, boulots, ferme, visa, coffre, places de voiture. Règles (partagées avec le serveur) et écrans. Une ferme = une ligne dans `FARMS` (durée, récoltes, paie) ; ses jours sont pris sur le visa, les factures attendent |
 | `public/mode.js`, `public/boutique.js` | Boutiques et concessionnaires : prix et règles (partagés avec le serveur), intérieurs, essayage |
 | `public/ombre.js`, `public/combines.js` | Prêteur et fausses fiches de paie : règles (partagées avec le serveur) et écrans |
 | `public/energie.js` | Énergie : ce qui fatigue, la jauge, commander à manger devant les vrais restos et cafés (montants dans `vie.js`) |

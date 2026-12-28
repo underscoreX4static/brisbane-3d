@@ -2,7 +2,7 @@
 // Shared by the game, the server and solo.js: the server decides where, how much, and whether it was done. Everything is in inv.filons:
 // met {who: 1}, rep {who: 0-100}, o {who: { t, L: [offers] }}, a [what one is doing], n {lead: times done}, flash and visit (what came by text message), next, id.
 // Time is vie.t, the time spent in town: nothing runs out while you are away.
-import { DAY, EFFORT, FARM, bed, energy, expired, ready, tire } from './vie.js';
+import { DAY, EFFORT, bed, energy, expired, ready, stay, tire } from './vie.js';
 import { gain, spend } from './trade.js';
 import { works, tels } from './telephone.js';
 import { RACES, ids as COURSES } from './epreuves.js';
@@ -24,7 +24,7 @@ export const KIND = { emploi: ['💼', 'Emploi'], logement: ['🏠', 'Logement']
 export const FILONS = {
   resto: { who: 'jack', ic: 'emploi', n: 'Un service en restauration', s: 'Un resto cherche quelqu’un pour ce soir', pay: [170, 230], job: 'plonge', ev: ['presse'] },
   mur: { who: 'jack', ic: 'emploi', n: 'Une journée de chantier', s: 'Monter un mur, payé à la journée', pay: [240, 310], job: 'chantier', ev: ['presse'] },
-  ferme: { who: 'jack', ic: 'emploi', n: 'Un contrat à la ferme', s: 'Quatre jours de récolte, signés pour tes 88 jours', pay: [640, 760], job: 'ferme', ev: [] },
+  ferme: { who: 'jack', ic: 'emploi', n: 'Un contrat à la ferme', s: 'Quatre jours de récolte, signés pour ton visa', pay: [640, 760], job: 'ferme', ev: [] },
   coloc: { who: 'maya', ic: 'logement', n: 'Une chambre à prix d’ami', s: 'Sept nuits en chambre privée, à moitié prix', pay: [0, 0], ev: [] },
   meubles: { who: 'maya', ic: 'valeur', n: 'Des meubles sur le trottoir', s: 'Gratuits. À toi de les revendre', pay: [0, 0], ev: ['rival', 'presse'] },
   demenage: { who: 'maya', ic: 'colis', n: 'Un déménagement', s: 'Des cartons, une voiture, deux adresses', pay: [280, 400], cash: 1, ev: ['presse'] },
@@ -133,7 +133,7 @@ function step(inv, who_, F, f, s, j, m, places, now) {
 }
 function finish(inv, F, f, now) {
   const v = inv.vie, Q = FILONS[f.k], note = f.note ?? 1, out = { fini: f.k }; F.a = F.a.filter(q => q !== f); F.n[f.k] = (F.n[f.k] ?? 0) + 1;
-  if (f.pay) { const ok = !Q.job || ready(v, Q.job), n = round(f.pay * (.5 + .5 * note) * (ok ? 1 : .6)), to = Q.job && ok ? 'banque' : 'jetons'; inv[to] = min(CAP, (inv[to] ?? 0) + n); out.n = n; out.noir = !ok; out.sur = to; if (f.k === 'ferme' && ok) { v.jours = min(FARM, v.jours + 4); out.jours = v.jours; } }
+  if (f.pay) { const ok = !Q.job || ready(v, Q.job), n = round(f.pay * (.5 + .5 * note) * (ok ? 1 : .6)), to = Q.job && ok ? 'banque' : 'jetons'; inv[to] = min(CAP, (inv[to] ?? 0) + n); out.n = n; out.noir = !ok; out.sur = to; if (f.k === 'ferme') { stay(v, 4, ok); if (ok) out.jours = v.jours; } }
   out.rep = trust(inv, Q.who, round((f.or ? 10 : f.k === 'medecin' || f.k === 'coloc' ? 5 : 7) * (note < .35 ? 0 : 1) + (night(now) === GENS[Q.who].at ? 1 : 0))); out.who = Q.who; return out;
 }
 // a street race just ended (epreuves.js)

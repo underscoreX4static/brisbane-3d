@@ -55,6 +55,7 @@ async function load() {
 let doors = [];
 
 /* ---------- scene ---------- */
+window.__debut = 1;      // every file is there (index.html)
 const canvas = $('view'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 const phone = matchMedia('(pointer:coarse)').matches;
 const small = SMALL, SHADOW = prudent ? 1024 : small ? 1536 : 2048; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
