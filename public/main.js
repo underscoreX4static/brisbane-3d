@@ -231,7 +231,8 @@ function buildBuildings() {
         const j = (i + 2) % r.length, a = r[i], b = r[i + 1], d = r[j], e = r[j + 1], l = hypot(d - a, e - b); if (l < .05) continue;
         const n = [(e - b) / l * sgn, 0, -(d - a) / l * sgn], y0 = base || 0, X = (s, y) => ({ aU: [s, y], aS: sg, aC });
         if (!base && !roof && o.lo < G - .02) g.quad([a, o.lo - .3, b], [d, o.lo - .3, e], [d, G, e], [a, G, b], n, col('#8b867c'), [rs, rs, rs, rs]); g.quad([a, y0 + G, b], [d, y0 + G, e], [d, H + G, e], [a, H + G, b], n, c, [X(u, y0), X(u + l, y0), X(u + l, H), X(u, H)]); u += l;
-        const seg = { s: [a, b, d, e], y: H + G, g: G, f: roof ? null : { s: sg, c, u: u - l, y: G } }; if (base < 2.4 && !roof) walls.add(a, b, d, e, seg);
+        const seg = { s: [a, b, d, e], y: H + G, g: G, f: roof ? null : { s: sg, c, u: u - l, y: G } }; if (o.po) seg.haut = 1; if ((base < 2.4 || o.po) && !roof) walls.add(a, b, d, e, seg);      // haut: a tower standing on its podium, no door and no sign there
+       
         if (pitched) { const h = min(4, min(cx - bx, cz - bz) * .3), t = [mx, H + h + G, mz], N = new V3(d - a, 0, e - b).cross(new V3(mx - a, h, mz - b)).normalize(); if (N.y < 0) N.negate(); g.tri([a, H + G, b], [d, H + G, e], t, N.toArray(), col('#8d5a49'), [rs, rs, rs]); }
         if (gr && !hi && l > 6 && hash(o.s + i) < .62 ) {       // street awnings
           const px = (a + d) / 2 + n[0] * 2.8, pz = (b + e) / 2 + n[2] * 2.8;
@@ -241,7 +242,7 @@ function buildBuildings() {
     });
     if (!pitched) g.poly(o.p, o.h, H + G, rc, rs);
     if (roof && base > 2 && base < 9) { let q = null; for (let i = 0; i < o.p.length; i += 2) if (!q || hypot(o.p[i] - q[0], o.p[i + 1] - q[1]) > 6) { q = [o.p[i], o.p[i + 1]]; awn.box(q[0] + (mx - q[0]) * .04, base / 2 + G, q[1] + (mz - q[1]) * .04, .18, base, .18, col('#d9d6ce')); } }
-    if (!roof && base < 1 && H > 16 && (cx - bx) * (cz - bz) > 260 && inPoly(o, mx, mz)) { const w = (cx - bx) * .3, d = (cz - bz) * .3, ds = [[1, 0], [-1, 0], [0, 1], [0, -1]]; if ([[-1, -1], [1, -1], [1, 1], [-1, 1]].every(([p, q]) => inPoly(o, mx + p * w / 2, mz + q * d / 2))) { const h = 2 + sd * 3, y = H + G + h; for (const [i, j] of ds) { const q = i ? [[mx + i * w / 2, mz - d / 2], [mx + i * w / 2, mz + d / 2]] : [[mx - w / 2, mz + j * d / 2], [mx + w / 2, mz + j * d / 2]]; g.quad([q[0][0], H + G, q[0][1]], [q[1][0], H + G, q[1][1]], [q[1][0], y, q[1][1]], [q[0][0], y, q[0][1]], [i, 0, j], col('#6f7274'), [rs, rs, rs, rs]); } g.poly([mx - w / 2, mz - d / 2, mx + w / 2, mz - d / 2, mx + w / 2, mz + d / 2, mx - w / 2, mz + d / 2], null, y, rc, rs); } }
+    if (!roof && (base < 1 || o.po) && H > 16 && (cx - bx) * (cz - bz) > 260 && inPoly(o, mx, mz)) { const w = (cx - bx) * .3, d = (cz - bz) * .3, ds = [[1, 0], [-1, 0], [0, 1], [0, -1]]; if ([[-1, -1], [1, -1], [1, 1], [-1, 1]].every(([p, q]) => inPoly(o, mx + p * w / 2, mz + q * d / 2))) { const h = 2 + sd * 3, y = H + G + h; for (const [i, j] of ds) { const q = i ? [[mx + i * w / 2, mz - d / 2], [mx + i * w / 2, mz + d / 2]] : [[mx - w / 2, mz + j * d / 2], [mx + w / 2, mz + j * d / 2]]; g.quad([q[0][0], H + G, q[0][1]], [q[1][0], H + G, q[1][1]], [q[1][0], y, q[1][1]], [q[0][0], y, q[0][1]], [i, 0, j], col('#6f7274'), [rs, rs, rs, rs]); } g.poly([mx - w / 2, mz - d / 2, mx + w / 2, mz - d / 2, mx + w / 2, mz + d / 2, mx - w / 2, mz + d / 2], null, y, rc, rs); } }
     if (o.n) places.push({ n: o.n, c: 'building', x: mx, z: mz, top: H + G, r: aC[2], big: H > 40 });
   }
   for (const g of cells.values()) { const m = mesh(g.build(), facade); m.customDepthMaterial = facadeShadow; m.layers.enable(1); } mesh(awn.build(), plain);
