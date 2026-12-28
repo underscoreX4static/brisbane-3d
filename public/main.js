@@ -37,6 +37,7 @@ import { bakeMaterials, bakeHeights, bakeLight, skyMaterial, Probe } from './sur
 import { buildCarDecks, carDeck, HIGH } from './decks.js';
 import { slim, settle, freed, SMALL, sharpest, release } from './leger.js';
 import { Many } from './loin.js';
+import { Details } from './details.js';
 
 const $ = id => document.getElementById(id), { hypot, sin, cos, atan2, min, max, abs, PI, floor, round, random, exp } = Math;
 /* ---------- data ---------- */
@@ -81,8 +82,13 @@ function apply(L, k, all) {
 // the hour goes by: colours follow all the time, the heavy part only when the sun has moved enough to be seen
 function pass(dt, now) { if (!set.heure) return; if ((soft -= dt) > 0 && now === undefined) return; soft = .5; const c = clock(set.heure, now), L = skyAt(c); heavy += .5; const moved = litAt.angleTo(P1.set(...L.dir).normalize()), all = now !== undefined || heavy > 6 && (moved > .07 || heavy > 90); if (all) heavy = 0; apply(L, L.name, all); const b = $('heure'); if (b) b.textContent = hhmm(c.h); }
 const shadowAt = new V3(1e9, 0, 0); let probe = null;
+// how many pictures share the same shadows: more when the player stands still, or when the device is slow; fewer when only 30 pictures a second are asked for
+const shadowEvery = () => {
+  const n = me.car ? 3 : hypot(me.vx, me.vz) < .2 ? 6 : 4;
+  return (set.cadence === 30 ? round(n / 2) + 1 : n) + (sharp.slow ? 2 : 0);
+};
 function moveSun() {
-  const r = view.sky ? clamp(view.dist * 1.3, 120, 480) : me.car ? 75 : 70, live = !view.sky && tick % (sharp.slow ? 5 : me.car ? 2 : 3) === 0;
+  const r = view.sky ? clamp(view.dist * 1.3, 120, 480) : me.car ? 75 : 70, live = !view.sky && tick % shadowEvery() === 0;
   if (hypot(me.x - shadowAt.x, me.z - shadowAt.z) < r * .12 && abs(shadowAt.y - r) < r * .1) { if (live) renderer.shadowMap.needsUpdate = true; return; }
   const k = view.sky ? 0 : r * .3, px = me.x - sin(me.yaw) * k, pz = me.z - cos(me.yaw) * k;      // look a little ahead
   shadowAt.set(me.x, r, me.z); const c = sun.shadow.camera; c.left = c.bottom = -r; c.right = c.top = r; c.near = 10; c.far = 1500; c.updateProjectionMatrix();
@@ -644,7 +650,7 @@ const here = {
   last() { try { const p = JSON.parse(localStorage.getItem('brisbane.ici')); return Array.isArray(p) && p.length === 3 && p.every(Number.isFinite) ? p : null; } catch { return null; } },
   note() { const c = window.city; if (!c.online?.me?.who || c.room) return; const p = me.car ? [drive.x, drive.z, drive.h + PI] : [me.x, me.z, me.yaw]; try { localStorage.setItem('brisbane.ici', JSON.stringify(p.map(v => round(v * 100) / 100))); } catch { /* private browsing */ } },
 };
-const stored = () => { settle(renderer, scene, later, touchable); return new Promise(r => setTimeout(r, 30)); };
+const details = new Details(sun), stored = () => { details.take(scene, later, touchable); settle(renderer, scene, later, touchable); return new Promise(r => setTimeout(r, 30)); };
 async function main(saved) {
   try {
     [D] = await Promise.all([load(), loadPeople(), Promise.race([document.fonts?.load('700 52px Figtree').catch(() => 0), new Promise(r => setTimeout(r, 4000))])]); $('msg').textContent = 'Construction des rues'; await new Promise(r => setTimeout(r, 30));
@@ -664,14 +670,14 @@ async function main(saved) {
     garage = makeCars(); helper = new Assist({ drive: () => drive, wayGrid, nodes, groundY, ahead: () => ahead(), onRoute: (x, z) => { const p = route.path; if (!p || route.roam) return false; for (let i = 1; i < p.length; i++) { if (p[i].s < route.at - 5) continue; if (p[i - 1].s > route.at + 260) break; if (project(x, z, [p[i - 1].x, p[i - 1].z, p[i].x, p[i].z]).d < 2.5) return true; } return false; } }); drive = new Drive({ walls, rails, solid: (x, z) => !!solidAt(x, z), ok: (x, z, y) => { const h = deckAt(x, z, y); if (h === null && !onMap(x, z)) return false; return !(h === null && (y - groundY(x, z) > 1.2 || wet(x, z))); }, alt: (x, z, y) => y - groundY(x, z), height: roadY, others: bumpOthers });
     for (const [k, s] of [['mx5', 11], ['gr', 24.2], ['moto', 7.4]]) { const c = garage[k], [x, z] = front.at(s, 11.55); c.position.set(x, .02, z); c.rotation.y = atan2(-.664, -.748); scene.add(c); homes[k] = { p: c.position.clone(), r: c.rotation.clone() }; }
     { const [x, z] = front.at(17.5, 14.6), [tx, tz] = front.at(7, 2); me.x = x; me.z = z; me.yaw = atan2(-(tx - x), -(tz - z)); } if (saved?.me) { Object.assign(me, saved.me); view.dist = saved.dist; if (saved.sky) setSky(true); } else { const p = here.last(); if (p && onMap(p[0], p[1]) && !solidAt(p[0], p[1]) && !wet(p[0], p[1])) { me.x = p[0]; me.z = p[1]; me.yaw = p[2]; me.y = groundY(me.x, me.z); } } if (above() < 0) me.y = groundY(me.x, me.z) + PAVE;
-    { const big = []; scene.updateMatrixWorld(); scene.traverse(o => { if (o.isMesh && !o.isInstancedMesh && !o.isSkinnedMesh && o.parent === scene && !Array.isArray(o.material) && o.material.type !== 'ShaderMaterial' && o.geometry.attributes.position.count > 60000 && o.position.lengthSq() === 0 && !o.geometry.groups.length) { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); if (o.geometry.boundingSphere.radius > 700) big.push(o); } }); big.forEach(o => squares(o)); }
-    slim(scene, o => o === avatar || o === beacon || Object.values(garage).includes(o), touchable);
+    { const big = []; scene.updateMatrixWorld(); scene.traverse(o => { if (o.isMesh && !o.isInstancedMesh && !o.isSkinnedMesh && o.parent === scene && !Array.isArray(o.material) && o.material.type !== 'ShaderMaterial' && o.geometry.attributes.position?.count > 60000 && o.position.lengthSq() === 0 && !o.geometry.groups.length) { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); if (o.geometry.boundingSphere.radius > 700) big.push(o); } }); big.forEach(o => squares(o)); }
+    { const alone = o => o === avatar || o === beacon || Object.values(garage).includes(o); details.take(scene, alone, touchable); slim(scene, alone, touchable); }
     bake(); for (const l of [sun, amb]) l.layers.enable(1); probe = new Probe(renderer, scene, small);
     if (set.heure) pass(0, Date.now()); else setLook(LOOK[saved?.look] ? saved.look : 'jour'); portraits(); garage.moto.rotation.z = garage.moto.S.stand; wire(); window.claude?.hot?.snapshot?.(() => ({ me: { x: me.x, y: me.y, z: me.z, yaw: me.yaw }, look, sky: view.sky, dist: view.dist }));
     tip(phone ? innerWidth < innerHeight ? 'Tourne ton téléphone, c’est plus confortable en paysage' : 'Pouce gauche pour marcher, pouce droit pour regarder' : 'ZQSD pour marcher, majuscule pour courir, E pour agir, P pour le téléphone. F1 : toutes les touches', 8000);
     window.city = { sharp, walls, homes, portrait, setFast, look: () => look, rest: () => { release(scene, avatar); shadowAt.x = 1e9; }, shown: () => { shadowAt.x = 1e9; cut.t = 0; foot.d = 1; }, flow, tyres, peds, street, glare, set, helper, snd, rails, unstick, play, signs, drag, groundY, setCam, toggleAuto, wander, jump, cam, avatar, cine, studio, enterCar, leaveCar, nearCar, journal, drive, garage, pedal, keys, stick, front, cars, chase, me, view, route, places, ways, update, go, setSky, setLook, setAuto, tryMove, plan, solidAt: (x, z) => !!solidAt(x, z), wet: (x, z) => wet(x, z), render: paint, info: renderer.info, pass, sky: () => sky, ville, docks, tryPush: tryMove };
     { const town = startTown({ scene, small, D, me, view, snd, nearest, docks, sky: () => sky, look: () => look, wet: (x, z) => wet(x, z), solidAt: (x, z) => !!solidAt(x, z), afar: (o, x, z, d) => afar.push([o, x, z, d]) }); hooks.push(dt => { if (!window.city.room) town(dt, T); }); window.city.town = town; window.city.beach = beach; if (beach) hooks.push(startSwim(window.city, me)); } window.city.small = small;
-    { const many = window.city.many = new Many(scene, sun, lands); for (const o of [...scene.children]) if (o.isInstancedMesh && (!o.frustumCulled || o.userData.many) && (o.userData.many || o.geometry.attributes.position.count / 3 * o.instanceMatrix.count > 6000)) many.add(o); }      // drawn where they can be seen, simpler from far away
+    { const many = window.city.many = new Many(scene, sun, lands, details); for (const o of [...scene.children]) if (o.isInstancedMesh && (!o.frustumCulled || o.userData.many) && (o.userData.many || o.geometry.attributes.position.count / 3 * o.instanceMatrix.count > 6000)) many.add(o); }      // drawn where they can be seen, simpler from far away
     window.city.wharf = window.star_; delete window.star_;
     Object.assign(window.city, { finish, scene, renderer, tip, nearest, height: roadY, hooks, room: null });      // for online.js
     blackBox(window.city, canvas);
