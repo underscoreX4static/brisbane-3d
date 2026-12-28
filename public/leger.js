@@ -3,6 +3,7 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 export const freed = { any: false };          // something can no longer be sent again: if the graphics card is taken away, the page has to reload
 const { round, max, min, hypot } = Math, gone = function () { this.array = null; freed.any = true; };
+export { gone };
 // three numbers per point, in 4 or 8 bytes instead of 12
 const pack = (src, T, k, norm) => { const n = src.length / 3, d = new T(n * 4); for (let i = 0, a = 0, b = 0; i < n; i++, a += 3, b += 4) { d[b] = round(src[a] * k); d[b + 1] = round(src[a + 1] * k); d[b + 2] = round(src[a + 2] * k); } return new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(d, 4), 3, 0, norm); };
 const within = (a, lo, hi) => { for (let i = 0; i < a.length; i++) if (!(a[i] >= lo && a[i] <= hi)) return false; return true; };

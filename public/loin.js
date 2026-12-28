@@ -33,7 +33,7 @@ const shapes = new WeakMap(), farShapes = (g, unit = 1) => { let L = shapes.get(
 export class Many {
   // lands: squares of ground { near: [meshes], far: mesh, box, err: metres between the two }
   constructor(scene, sun, lands = [], details = null) {
-    this.lands = lands; this.details = details; this.reach = 1; this.L = []; this.scene = scene; this.sun = sun; this.F = new THREE.Frustum(); this.S = new THREE.Frustum(); this.V = new THREE.Matrix4(); this.C = new THREE.Vector3(); this.B = new THREE.Sphere();
+    this.fine = FINE; this.lands = lands; this.details = details; this.reach = 1; this.L = []; this.scene = scene; this.sun = sun; this.F = new THREE.Frustum(); this.S = new THREE.Frustum(); this.V = new THREE.Matrix4(); this.C = new THREE.Vector3(); this.B = new THREE.Sphere();
     scene.onBeforeRender = (r, s, cam) => { if (cam.layers.mask & 1) this.sort(r, cam); };      // for whichever camera is about to look
   }
   // o.userData: far, shapes made by hand [[metres, geometry]]; unit, see above; max, not drawn beyond that many metres (times this.reach)
@@ -45,9 +45,10 @@ export class Many {
   }
   sort(r, cam) {
     const { F, S, B, C } = this, t = r.getRenderTarget(), high = t ? t.height : r.domElement.height; this.details?.look(cam, high);
-    const px = cam.isPerspectiveCamera ? 2 * tan(cam.fov * Math.PI / 360) / cam.zoom / high : 0, shade = r.shadowMap.enabled && r.shadowMap.needsUpdate && this.sun.castShadow;
+    const px = cam.isPerspectiveCamera ? 2 * tan(cam.fov * Math.PI / 360) / cam.zoom / high : 0, shade = r.shadowMap.enabled && r.shadowMap.needsUpdate && this.sun.castShadow; this.squares?.look(cam.getWorldPosition(this.C), px);
     F.setFromProjectionMatrix(this.V.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); C.setFromMatrixPosition(cam.matrixWorld); if (shade) { this.sun.shadow.updateMatrices(this.sun); S.copy(this.sun.shadow.getFrustum()); }
-    for (const q of this.lands) { const far = q.box.distanceToPoint(C) * px * FINE >= q.err; if (q.far.visible !== far) { q.far.visible = far; for (const m of q.near) m.visible = !far; } }
+    for (const q of this.lands) { const far = q.box.distanceToPoint(C) * px * FINE >= q.err || q.away > 0;      // away: carres.js is bringing it back
+      if (q.far.visible !== far) { q.far.visible = far; for (const m of q.near) m.visible = !far; } }
     for (const { o, D } of this.L) {
       for (const m of D) m.count = 0; if (!o.visible) { for (const m of D) m.visible = false; continue; } const a = o.instanceMatrix.array, c = o.instanceColor?.array, s = o.geometry.boundingSphere, top = (o.userData.max ?? 1e9) * this.reach, x = s.center.x, y = s.center.y, z = s.center.z;
       // the copies that throw a shadow come first: the shadows are drawn with those only
