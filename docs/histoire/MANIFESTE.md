@@ -89,6 +89,23 @@ Constat [EN JEU] : chacun des six contacts des clubs n'a que trois filons. Un ha
 
 **Une ligne ou du code ?** Un filon qui reprend un type d'activité existant (livrer, conduire, récupérer, travailler, revendre) est une simple fiche. Un nouveau type d'activité demande du code : à compter comme un vrai chantier.
 
+### La carte suit les rencontres [PROPOSÉ]
+Constat [EN JEU] : un guide pas à pas existe (SIM, banque, Théo, TFN, un lit, Bruno, premier boulot). Il s'arrête à la première paie, sur « La ville est à toi », et ensuite plus rien ne dit où aller.
+
+| Sur la carte | Quand |
+|---|---|
+| **Le visage de la personne**, à sa place exacte | On l'a rencontrée et elle a du nouveau pour nous |
+| **Un « ? » dans une zone floue** | Quelqu'un nous en a parlé, on ne l'a pas encore trouvée |
+| **Rien** | On ne la connaît pas, personne ne nous en a parlé |
+
+1. **Une rencontre en ouvre une autre.** Chaque mission finie cite au moins une personne ou un lieu à découvrir.
+2. **Trois repères d'histoire au plus à la fois**, dont un seul « suivi », avec le trajet. Les autres restent dans le téléphone.
+3. **Jamais zéro.** Si un joueur n'a plus de repère, une rumeur arrive par message.
+4. **La carte ne gâche pas les secrets.** Les halls avec des colis n'y sont jamais montrés [VALIDÉ].
+5. **Ça vient des fiches.** Chaque personnage a `lieu`, `horaires`, `connait` (qui il présente) et `demande` (la confiance qu'il faut). La carte lit ces lignes, elle n'a pas sa propre liste.
+
+**Les premières minutes :** Théo (papiers), puis Bruno (premier boulot), puis Bruno parle de Jack au Prohibition : « ? » sur la carte. On trouve Jack, son visage apparaît, et il parle de Maya.
+
 ## 7. Qui ouvre quoi
 
 | Personne | Ouvre | État |
