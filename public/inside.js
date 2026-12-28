@@ -176,6 +176,6 @@ export async function start(city) {
     if (k++ % 6) return; at = null; if (!me.car && !city.view.sky) { let m = 1; for (const d of doors) { if (d.y !== undefined && abs(d.y - me.y) > 2) continue; const q = hypot(d.x - me.x, d.z - me.z) / d.r; if (q < m) { m = q; at = d; } } } if (city.fleet) { if (!shared) { shared = true; city.fleet.near.push(() => at && !me.ride ? [at.label, () => go(at)] : null); } act.hidden = true; return; } act.hidden = !at; if (at && act.textContent !== at.label) act.textContent = at.label;
   });
   const api = { Room, door, doors, rooms, bag, go, panel };
-  city.inside = api; for (const f of ['./ezymart.js', './star.js', './fuel.js']) import(f).then(m => m.start(city)).catch(e => console.error(f, e));
+  city.inside = api; for (const m of [import('./ezymart.js'), import('./star.js'), import('./fuel.js')]) m.then(m => m.start(city)).catch(e => console.error('inside.js', e));      // named in full: tools/build.mjs joins every file into one
 }
 export const rooms = [];
