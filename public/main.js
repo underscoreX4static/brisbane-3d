@@ -1,5 +1,6 @@
 // Brisbane à pied : a walkable 3D quarter built from open map data (city.json).
 // Units are metres, x = east, z = south, origin = Felix Street.
+import { still } from './zoom.js';
 import { oops, prudent, start as blackBox, warm } from './boite.js';
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { squares, MAP, NORD, onMap, V3, col, clamp, PAVE, WATER, EYE, CAR, NOWALK, hash, Geo, pts, area, inside, inPoly, Grid, project, U, LOOK, GLSL, patch, lam, facade, facadeShadow, ground, river, plain, lamps, leaves, wear, reflective, pbr, TRAFFIC, setRelief, groundY } from './kit.js';
@@ -55,6 +56,7 @@ async function load() {
 let doors = [];
 
 /* ---------- scene ---------- */
+window.__debut = 1;      // every file is there (index.html)
 const canvas = $('view'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 const phone = matchMedia('(pointer:coarse)').matches;
 const small = SMALL, SHADOW = prudent ? 1024 : small ? 1536 : 2048; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
@@ -610,7 +612,7 @@ function wire() {
   const up = e => { if (e.pointerId === grab.id) return free(); if (!drag.p.delete(e.pointerId)) return; drag.on = drag.p.size > 0; drag.end = T; if (e.type === 'pointerup' && e.pointerType === 'mouse' && play.mode === 'gun' && drag.moved < 5) { play.shoot(); return; } if (e.type === 'pointerup' && drag.moved < 8 && view.sky) { P3.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2, .5).unproject(cam).sub(cam.position); const t = (me.y - cam.position.y) / P3.y; if (t > 0) { const x = cam.position.x + P3.x * t, z = cam.position.z + P3.z * t, w = nearest(x, z, 60, w => w.n); if (nearest(x, z, 200, w => w.net)) go({ x, z, n: w ? w.w.n : 'Point choisi' }); } } }; canvas.onpointerup = up; canvas.onpointercancel = up;
   canvas.addEventListener('wheel', e => { e.preventDefault(); if (!view.sky) { if (e.deltaY > 0 && !me.car) { view.dist = 40; setSky(true); } } else view.dist = clamp(view.dist * Math.exp(e.deltaY * .0012), 22, 700); }, { passive: false });
   $('more').onclick = () => { const o = document.body.classList.toggle('menu'); $('more').setAttribute('aria-expanded', o); }; for (const id of ['mode', 'sky']) $(id).addEventListener('click', () => document.body.classList.remove('menu'));
-  for (const ev of ['gesturestart', 'contextmenu']) addEventListener(ev, e => e.preventDefault()); addEventListener('resize', size); size();
+  still(); addEventListener('contextmenu', e => e.preventDefault()); addEventListener('resize', size); size();
 }
 // sharpness follows the device: start crisp, ease off if frames get long
 const sharp = new Pace(sharpest(innerWidth, innerHeight, min(devicePixelRatio || 1, phone ? 1.7 : 1.75)) * [1, .85, .7][prudent]);
