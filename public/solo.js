@@ -18,7 +18,7 @@ const KEY = 'brisbane.solo.2', RESPAWN = 10 * 60e3, rnd = n => { const a = new U
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }; let memory = null;
 export function soloSocket(world, courses = []) {
   return class {
-    constructor() { this.readyState = 0; this.all = memory ??= { players: {}, taken: {}, ...read() }; setTimeout(() => { this.readyState = 1; this.onopen?.(); }, 0); }
+    constructor() { this.readyState = 0; this.all = memory ??= { players: {}, taken: {}, ...read() }; setTimeout(() => { this.readyState = 1; this.onopen?.(); }, 0); addEventListener('pagehide', () => { if (this.d) this.save(); }); }
     tell(m) { setTimeout(() => this.readyState === 1 && this.onmessage?.({ data: JSON.stringify(m) }), 0); }
     save() { try { localStorage.setItem(KEY, JSON.stringify(this.all)); } catch { /* private browsing: lasts for this visit */ } }
     mine() { const d = this.d; this.tell({ t: 'me', name: d.name, who: d.who, role: d.who === 'chauffeur' ? 'pilote' : 'joueur', look: d.look, hide: d.hide, guest: [], keys: d.keys, inv: d.inv, sms: d.sms ?? [], ibis: d.ibis, lent: {}, loan: null }); }
