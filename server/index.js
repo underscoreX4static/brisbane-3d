@@ -42,7 +42,7 @@ export default {
     const url = new URL(req.url);
     if (url.pathname === '/api/health') return Response.json({ online: true });
     if (url.pathname === '/api/cast') return Response.json(await env.WORLD.getByName('brisbane').cast(url.searchParams.get('code')), { headers: { 'Cache-Control': 'no-store' } });
-    if (url.pathname === '/api/dev' && req.method === 'POST') { const m = await req.json().catch(() => null), r = typeof m?.code === 'string' && m.code.length < 100 && dev.master(env, await digest(m.code)) ? await env.WORLD.getByName('brisbane').dev(m.id) : null; return Response.json(r ?? {}, { status: r ? 200 : 403, headers: { 'Cache-Control': 'no-store' } }); }
+    if (url.pathname === '/api/dev' && req.method === 'POST') { const m = await req.json().catch(() => null), r = typeof m?.code === 'string' && m.code.length < 100 && dev.master(env, await digest(m.code)) ? await env.WORLD.getByName('brisbane').dev(m.id, m.car) : null; return Response.json(r ?? {}, { status: r ? 200 : 403, headers: { 'Cache-Control': 'no-store' } }); }
     if (url.pathname === '/api/live') {
       if (req.headers.get('Upgrade') !== 'websocket') return new Response('WebSocket attendu', { status: 426 });
       const from = req.headers.get('Origin'); if (!from || new URL(from).host !== url.host) return new Response('Origine refusée', { status: 403 });
@@ -201,9 +201,11 @@ export class World extends DurableObject {
   claim(who, me) { const h = this.holder(who); return !h || h === me; }
   cast(code) { this.sweep(); let names = {}; if (this.env.INVITE && code === this.env.INVITE) try { names = JSON.parse(this.env.CAST ?? '{}'); } catch { /* badly written secret */ } return Object.fromEntries(CAST.map(k => { const h = this.holder(k); return [k, { by: h, on: this.live.has(h), pris: this.kept(k) || undefined, n: text(names[k], 16) || undefined }]; })); }
   // dev mode (dev.js), the code is already checked: every character, or a pass for one of them. Nobody is thrown out of the game
-  async dev(id) {
+  async dev(id, car) {
     this.sweep(); if (id === undefined) return { L: dev.list(this.sql, i => this.live.has(i)) };
-    if (typeof id !== 'string' || !this.load(id)) return { why: 'token' }; if (this.live.has(id)) return { why: 'taken' };
+    if (typeof id !== 'string' || !this.load(id)) return { why: 'token' };
+    if (car) { const o = this.live.get(id); if (!o) return { why: 'net' }; if (!o.data.inv.autos?.includes(dev.CAR)) { (o.data.inv.autos ??= []).push(dev.CAR); this.save(o); this.tellMine(o); } return { ok: true }; }
+    if (this.live.has(id)) return { why: 'taken' };
     const token = 'dev-' + secret(20); dev.give(this.sql, await digest(token), id); return { token };
   }
   become(o, who) {

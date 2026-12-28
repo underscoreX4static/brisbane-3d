@@ -249,7 +249,8 @@ export async function start(city) {
   const making = (o = {}) => { const edit = !!o.look; pickBox.replaceChildren(creator({ el, button, portrait: city.portrait }, { title: edit ? 'Ton look' : 'Bienvenue à Brisbane', go: edit ? 'Garder ce look' : 'C’est parti', done: (n, look) => { if (edit) { say({ t: 'look', name: n, look }); return pickBox.close(); } play_('invite', { name: n, look }); }, back: edit || offered().length > 1 ? () => edit ? pickBox.close() : choose() : null, ...o }), pickErr, ...(edit || devCode ? [] : already())); if (!pickBox.open) { pickBox.showModal(); pickBox.focus(); } };
   // dev mode (server/dev.js), opened once with #dev=<code>, closed with #dev= : every character of the city. A pass (dev-…) is never written over the keys of this device
   let devCode = null; try { devCode = solo ? null : localStorage.getItem('brisbane.dev'); } catch { /* private browsing */ }
-  const devAsk = id => fetch('/api/dev', { method: 'POST', body: JSON.stringify({ code: devCode, id }) }).then(r => r.status === 403 ? { why: 'code' } : r.json()).catch(() => ({ why: 'net' }));
+  const devAsk = (id, car) => fetch('/api/dev', { method: 'POST', body: JSON.stringify({ code: devCode, id, car }) }).then(r => r.status === 403 ? { why: 'code' } : r.json()).catch(() => ({ why: 'net' }));
+  online.triche = () => devCode && id && mine && !own('triche') ? async () => { const r = await devAsk(id, 1); tip(r.ok ? 'La Triche est à toi. Prends-la dans Téléphone > Voitures.' : DEVNO[r.why] ?? DEVNO.net, 5000); return !!r.ok; } : null;
   const DEVNO = { code: 'Le code du mode dev n’est plus bon.', net: 'Le serveur ne répond pas. Réessaie.', taken: 'Ce perso est en ville en ce moment.', token: 'Ce perso n’existe plus.' };
   // a game started elsewhere: the private link of a character, or the one of the dev mode, pasted here (a game installed on the home screen cannot open a link)
   function pasted() {
