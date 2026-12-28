@@ -3,8 +3,8 @@ import { pool } from './impacts.js';
 const NOW = 'brisbane.boite', LAST = 'brisbane.panne', get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private browsing */ } };
 let s = null, city = null;
 // after a crash the picture is a little lighter for a day, and more so after a second one: 0, 1 or 2
-const before = get(NOW), bad = !!before && (before.gl || !before.fin && !before.bg), CARE = 'brisbane.prudent', care = get(CARE), level = care && care.t > Date.now() ? care.n : 0;
-export const prudent = bad ? Math.min(2, level + 1) : level; if (bad) { put(CARE, { n: prudent, t: Date.now() + 864e5 }); put(LAST, before); before.fin = 1; put(NOW, before); }
+const before = get(NOW), stopped = !!globalThis.__charge && !globalThis.__charge.err, bad = stopped || !!before && (before.gl || !before.fin && !before.bg), CARE = 'brisbane.prudent', care = get(CARE), level = care && care.t > Date.now() ? care.n : 0;
+export const prudent = bad ? Math.min(2, level + 1) : level; if (bad) { put(CARE, { n: prudent, t: Date.now() + 864e5 }); if (stopped) put(LAST, { at: globalThis.__charge.at, t: globalThis.__charge.t, step: globalThis.__charge.step }); else { put(LAST, before); before.fin = 1; put(NOW, before); } }
 const save = () => { if (s) put(NOW, s); };
 // something went wrong in one picture: remembered, and the game goes on
 export function oops(e) { const m = String(e?.stack ?? e).replace(/https?:\/\/[^\s)]*\//g, '').split('\n').slice(0, 3).join(' | ').slice(0, 260); console.error(e); if (!s) return; s.n = (s.n ?? 0) + 1; if (s.err !== m) { s.err = m; save(); } }
@@ -17,6 +17,7 @@ export function start(c, canvas) {
 // the last time it stopped by itself: [title, details]
 export function panne() {
   const q = get(LAST); if (!q) return null; const d = new Date(q.t ?? q.at), h = `${d.getDate()}/${d.getMonth() + 1} à ${d.getHours()} h ${String(d.getMinutes()).padStart(2, '0')}`;
+  if (q.step) return [`Dernier plantage : ${h}`, `Le jeu s’est arrêté pendant le chargement, à : ${q.step}.`];
   return [`Dernier plantage : ${h}`, `${q.gl ? 'La puce graphique a lâché' : 'Le téléphone a coupé le jeu'} après ${Math.round(((q.t ?? q.at) - q.at) / 60e3)} min.${q.arme ? ` Arme : ${q.arme}, dernier tir ${q.tir} s avant.` : ''} Code ${[q.geo, q.tex, q.prog, q.net, q.pol, q.gens, q.joueurs, q.auto || '-'].join('/')}.${q.err ? ` Erreur (${q.n}) : ${q.err}` : ''}`];
 }
 export function warm(draw) {
