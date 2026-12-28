@@ -4,7 +4,7 @@
 //   the small pieces of buildings, which far away are already not drawn (details.js: biggest pieces first, so the start of a shape is enough).
 // While the city is built, their points are written once to the disk of the device (IndexedDB). Nothing is ever worked out again.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
-import { SMALL, gone } from './leger.js';
+import { gone } from './leger.js';
 const { max } = Math, MB = 1e6;
 const LIGHT = .1;          // MB: below this, a shape is not worth the trip
 const EVERY = 12;          // pictures between two looks around
@@ -17,7 +17,8 @@ const open = async () => {
 };
 
 export class Squares {
-  constructor(renderer, on = SMALL) {
+  // off by default since 29 December: a device started again and again while loading. window.__carres = true turns it on, for the tests
+  constructor(renderer, on = false) {
     this.renderer = renderer; this.on = on && !!globalThis.indexedDB; this.T = new Map(); this.tick = 0; this.busy = false; this.ready = false; this.jobs = [];
     this.stats = { kept: 0, away: 0, back: 0, left: 0, worst: 0, late: 0 };
     if (this.on) this.db = open().catch(e => { console.warn('carres.js', e); this.on = false; return null; });
