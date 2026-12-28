@@ -8,6 +8,36 @@ export { gone };
 const pack = (src, T, k, norm) => { const n = src.length / 3, d = new T(n * 4); for (let i = 0, a = 0, b = 0; i < n; i++, a += 3, b += 4) { d[b] = round(src[a] * k); d[b + 1] = round(src[a + 1] * k); d[b + 2] = round(src[a + 2] * k); } return new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(d, 4), 3, 0, norm); };
 const within = (a, lo, hi) => { for (let i = 0; i < a.length; i++) if (!(a[i] >= lo && a[i] <= hi)) return false; return true; };
 const plainFloats = a => a && !a.isInterleavedBufferAttribute && a.array instanceof Float32Array && a.itemSize === 3 && a.usage === THREE.StaticDrawUsage;
+// Two triangles side by side share corners, and every corner was worked out once for each of them. Here every different point is kept once, and the triangles
+// say which ones they use (an index). To the last bit the same points, in the same order: the same picture, and details.js may still stop anywhere.
+// Tried on one device before everybody has it: ?points=1 in the address
+export const shared = { on: globalThis.__points ?? /[?&]points=1/.test(globalThis.location?.search ?? ''), before: 0, after: 0, ms: 0 };
+export function share(g) {
+  if (g.index || g.groups.length || g.morphAttributes.position) return false;
+  const t0 = performance.now(), n = g.attributes.position.count, rows = [];
+  for (const name in g.attributes) {
+    const a = g.attributes[name], array = a.isInterleavedBufferAttribute ? a.data.array : a.array, step = a.isInterleavedBufferAttribute ? a.data.stride : a.itemSize, words = step * array.BYTES_PER_ELEMENT / 4;
+    if (words % 1 || array.byteOffset % 4 || array.length !== n * step) return false;
+    rows.push({ name, a, array, step, words, bits: new Uint32Array(array.buffer, array.byteOffset, n * words) });
+  }
+  let size = 1024; while (size < n * 1.5) size *= 2;
+  const table = new Int32Array(size).fill(-1), from = new Int32Array(n), index = new Uint32Array(n); let kept = 0;
+  for (let i = 0; i < n; i++) {
+    let h = 0; for (const { bits, words } of rows) for (let j = i * words, e = j + words; j < e; j++) { h = Math.imul(h ^ bits[j], 0x9E3779B1); h ^= h >>> 15; }
+    for (h &= size - 1; ; h = (h + 1) & (size - 1)) {
+      const k = table[h]; if (k < 0) { table[h] = kept; from[kept] = i; index[i] = kept++; break; }
+      const o = from[k]; let same = true;
+      for (const { bits, words } of rows) { for (let j = 0; j < words; j++) if (bits[o * words + j] !== bits[i * words + j]) { same = false; break; } if (!same) break; }
+      if (same) { index[i] = k; break; }
+    }
+  }
+  shared.before += n; if (kept > n * .8) { shared.after += n; shared.ms += performance.now() - t0; return false; }
+  for (const { name, a, array, step } of rows) {
+    const out = new array.constructor(kept * step); for (let i = 0; i < kept; i++) { const o = from[i] * step, q = i * step; for (let j = 0; j < step; j++) out[q + j] = array[o + j]; }
+    g.setAttribute(name, a.isInterleavedBufferAttribute ? new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(out, step), a.itemSize, a.offset, a.normalized) : new THREE.BufferAttribute(out, a.itemSize, a.normalized));
+  }
+  g.setIndex(new THREE.BufferAttribute(kept < 65536 ? new Uint16Array(index) : index, 1)); shared.after += kept; shared.ms += performance.now() - t0; return true;
+}
 // touched(o): bullets look for the surface of this one, its points stay readable. skip(o): leave it, and all it holds, alone
 export function slim(scene, skip, touched) {
   const uses = new Map(), see = o => { if (skip(o)) return; if (o.isMesh && o.geometry) { const u = uses.get(o.geometry) ?? { fixed: true, keep: false }; if (o.isInstancedMesh || o.isSkinnedMesh || o.geometry.isInstancedBufferGeometry) u.fixed = false; if (touched(o)) u.keep = true; uses.set(o.geometry, u); } for (const c of o.children) see(c); }; see(scene);
@@ -15,6 +45,7 @@ export function slim(scene, skip, touched) {
     const A = g.attributes, n = A.position?.count ?? 0; if (!u.fixed || n < 600 || !plainFloats(A.position) || !plainFloats(A.normal) || !plainFloats(A.color) || g.morphAttributes.position) continue;
     if (!g.boundingSphere) g.computeBoundingSphere();
     if (within(A.normal.array, -1.001, 1.001)) g.setAttribute('normal', pack(A.normal.array, Int8Array, 126.9, true)); if (within(A.color.array, 0, 1)) g.setAttribute('color', pack(A.color.array, Uint16Array, 65535, true)); if (plainFloats(A.aC) && within(A.aC.array, -32000, 32000)) g.setAttribute('aC', pack(A.aC.array, Int16Array, 1, false));
+    if (shared.on && !u.keep) share(g);
     if (u.keep || window.__garde) continue; for (const k in g.attributes) { const a = g.attributes[k]; (a.isInterleavedBufferAttribute ? a.data : a).onUpload(gone); } g.index?.onUpload(gone);
   }
 }
