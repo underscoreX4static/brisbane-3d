@@ -37,6 +37,8 @@ export function begin(inv) {      // called when a character comes to town; peop
   if (inv.vie) return false; const old = (inv.banque ?? 0) !== 0 || inv.jetons !== 1000 || !!inv.sac || !!inv.armes; inv.vie = { t: 0, due: WEEK, fin: YEAR, an: 1, jours: 0, sim: old ? 1 : 0, compte: old ? 1 : 0, tfn: old ? 0 : null, du: {}, loue: [], rendu: [], coffre: {}, depot: [], ordre: [], lit: null, en: FULL, job: null, ...(old ? {} : { pistes: {} }) }; return true;
 }
 export const expired = v => v.t >= v.fin, legal = v => !!v.compte && v.tfn !== null && v.tfn <= v.t && !expired(v), ready = (v, job) => legal(v) && (!NEED[job] || holds(v, NEED[job])), late = (v, k) => v.du[k] && v.du[k].t + GRACE < v.t;
+// the cash in all the safes together
+export const stashed = v => Object.values(v?.coffre ?? {}).reduce((s, c) => s + (c.n ?? 0), 0);
 export const homes = (v, who) => [...(PERSOS[who]?.planques ?? []).filter(k => !v.rendu.includes(k)), ...v.loue.filter(k => !PERSOS[who]?.planques.includes(k))];
 export const shut = (v, id) => !!late(v, 'loyer:' + id), phone = v => tels(v).some(t => works(v, t.i));
 export const bed = v => v.lit && v.lit.fin > v.t ? v.lit : null;
