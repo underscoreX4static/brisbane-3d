@@ -2,7 +2,7 @@
 
 Base : `799f29f`. Mesures sur un serveur sans carte graphique (744 × 1000), sauf mention contraire. Les temps de la carte graphique se mesurent sur l'appareil.
 
-**Qui fait quoi dans A.** L'instance de l'utilisateur prend les matières (A04) et l'essai de la map par carrés (A03). Tout le reste de A est libre pour Gaspard : A01, A02, A05, A06, A07, A08. Fichiers à ne pas modifier en même temps sans prévenir : `leger.js`, `essai.js`, `loin.js`, et `main.js` pour ce qui touche au chargement de la ville.
+**Qui fait quoi dans A.** Gaspard a commencé A : détails lointains (A03) et ombres (A05), sur `main` depuis le 28 décembre à 23 h 15 (`bafb93d`, `details.js`). L'instance de l'utilisateur ne prend que les matières (A04) et l'essai de la map par carrés (A03, à caler avec Gaspard avant tout code). Le reste de A est à Gaspard.
 
 | Tâche | État | Résultat |
 |---|---|---|
