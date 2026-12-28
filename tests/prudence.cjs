@@ -17,5 +17,6 @@ const { chromium } = require('playwright'), assert = require('assert/strict'), {
   assert.equal((await play({ at: T, fin: 1 }, null)).prudent, 0); assert.equal((await play({ at: T, gl: 1, fin: 1 }, null)).prudent, 1); assert.equal((await play({ at: T }, care(1))).prudent, 2); console.log('ok lighter after a real crash');
   assert.equal((await play(null, null, [], { at: T, t: T, step: 'x' })).prudent, 1); assert.equal((await play(null, null, [], { at: T, t: T, step: 'x', gl: 1, fond: 1 })).prudent, 0); console.log('ok same thing while loading');
   assert.deepEqual(await play({ at: T, fin: 1, vu: 200 }, care(2)), { prudent: 1, gl: 0, care: 1 }); assert.deepEqual(await play({ at: T, fin: 1, vu: 300 }, care(1)), { prudent: 0, gl: 0, care: 0 }); assert.equal((await play({ at: T, fin: 1, vu: 50 }, care(2))).prudent, 2); assert.equal((await play({ at: T, vu: 300 }, care(1))).prudent, 2); console.log('ok ten quiet minutes give a step back, a crash does not');
+  assert.equal((await play({ at: T - 6e5, t: T - 12e4 }, null)).prudent, 0); assert.equal((await play({ at: T - 6e5, t: T - 5e3 }, null)).prudent, 1); assert.equal((await play({ at: T - 9e5, t: T - 12e4, vu: 300 }, care(1))).prudent, 1); console.log('ok app swept away, opened again later: not a crash');
   await b.close(); close();
 })().catch(e => { console.error(e); process.exit(1); });
