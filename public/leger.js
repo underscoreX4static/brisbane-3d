@@ -10,7 +10,7 @@ const within = (a, lo, hi) => { for (let i = 0; i < a.length; i++) if (!(a[i] >=
 const plainFloats = a => a && !a.isInterleavedBufferAttribute && a.array instanceof Float32Array && a.itemSize === 3 && a.usage === THREE.StaticDrawUsage;
 // Two triangles side by side share corners, and every corner was worked out once for each of them. Here every different point is kept once, and the triangles
 // say which ones they use (an index). To the last bit the same points, in the same order: the same picture, and details.js may still stop anywhere.
-// Tried on one device before everybody has it: ?points=1 in the address. Also after a start that died (index.html): 100 MB less may be enough
+// Phones and tablets have it: 110 MB less on the graphics chip, which gave up in the middle of a game on an iPad. ?points=0 in the address goes without, ?points=1 asks for it on a computer
 export const shared = { on: globalThis.__points ?? (/[?&]points=1/.test(globalThis.location?.search ?? '') || !/[?&]points=0/.test(globalThis.location?.search ?? '') && (!!globalThis.__charge || !!globalThis.matchMedia?.('(pointer:coarse)').matches)), before: 0, after: 0, ms: 0 };
 export function share(g) {
   if (g.index || g.groups.length || g.morphAttributes.position) return false;
