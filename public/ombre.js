@@ -1,6 +1,6 @@
 // The back room: a lender with interest, and false payslips, first bought from somebody one knows, then made by oneself. Invented figures and people, nothing here explains how such things are done. Shared by the game, the server and solo.js.
 import { bill } from './trade.js';
-import { DAY, FARM, WEEK } from './vie.js';
+import { DAY, WEEK, need } from './vie.js';
 // what one may borrow: the next sum opens once as many loans have been paid back. RATE: added when borrowing, then again every seven days late, never past twice the loan
 export const LOANS = [1000, 3000, 8000, 20000], RATE = .2, CAP = 2;
 export const SLIP = { days: 10, p: 700, trust: 4, fine: 1500, caught: .1 };
@@ -18,7 +18,7 @@ export function shade(inv, m, near) {
   if (m.do === 'rendre') { if (!at('preteur')) return no('far'); const d = owed(inv, t); if (!d) return no('none'); const n = m.n === '*' ? Math.min(d, inv.jetons ?? 0) : m.n; if (!Number.isInteger(n) || n < 1 || n > d) return no('money'); if (!cash(inv, n)) return no('money'); inv.pret.paid += n; const left = owed(inv, t); if (!left) inv.pret = { n: 0, fois: Math.min(LOANS.length - 1, (inv.pret.fois ?? 0) + 1) }; return { ok: true, n, left }; }
   // his friends found you: they empty your pockets, up to what you owe
   if (m.do === 'saisie') { if (!late(inv, t)) return no('none'); const n = Math.min(owed(inv, t), inv.jetons ?? 0); if (n < 1) return { ok: true, n: 0 }; inv.jetons -= n; inv.pret.paid += n; if (!owed(inv, t)) inv.pret = { n: 0, fois: inv.pret.fois ?? 0 }; return { ok: true, n }; }
-  if (m.do === 'fiche') { if (!at('papiers')) return no('far'); if (v.jours >= FARM) return no('full'); if (!cash(inv, SLIP.p)) return no('money'); const f = o(); f.ami++; if (luck() < SLIP.caught) { const n = bill(inv, SLIP.fine); return { ok: true, pris: 1, n }; } const k = Math.min(SLIP.days, FARM - v.jours); v.jours += k; v.faux = (v.faux ?? 0) + k; return { ok: true, n: SLIP.p, k, jours: v.jours }; }
+  if (m.do === 'fiche') { if (!at('papiers')) return no('far'); if (v.jours >= need(v)) return no('full'); if (!cash(inv, SLIP.p)) return no('money'); const f = o(); f.ami++; if (luck() < SLIP.caught) { const n = bill(inv, SLIP.fine); return { ok: true, pris: 1, n }; } const k = Math.min(SLIP.days, need(v) - v.jours); v.jours += k; v.faux = (v.faux ?? 0) + k; return { ok: true, n: SLIP.p, k, jours: v.jours }; }
   if (m.do === 'atelier') { if (!at('papiers')) return no('far'); const f = o(), S = SHOP[f.niv + 1]; if (!S) return no('have'); if (!f.niv && f.ami < SLIP.trust) return no('ami'); if (f.niv && f.clients < SHOP[f.niv].max) return no('clients'); if (!cash(inv, S.p)) return no('money'); if (f.niv) plus(inv, waiting(inv, t)); f.niv++; f.t = t; return { ok: true, n: S.p, niv: f.niv }; }
   // word of mouth: each hostel once a day of play
   if (m.do === 'client') { const p = near.find(p => p.k === 'hostel'), f = inv.faux; if (!p) return no('far'); if (!f?.niv) return no('none'); if (f.clients >= SHOP[f.niv].max) return no('max'); if (t - (f.vus[p.id] ?? -DAY) < DAY) return no('vu'); f.vus[p.id] = t; const w = waiting(inv, t); plus(inv, w); f.t = t; const k = Math.min(SHOP[f.niv].max - f.clients, 1 + Math.floor(luck() * 3)); f.clients += k; return { ok: true, k, clients: f.clients, n: w }; }
