@@ -16,6 +16,7 @@ import { fait, lot } from '../public/carriere.js';
 import { PERSOS, has, owns, restyle, till } from '../public/persos.js';
 import { Table21, tableAt } from '../public/table21.js';
 import { shop, wear } from '../public/mode.js';
+import { garage, shown } from '../public/tuning.js';
 import { filon, pulse, raced } from '../public/filons.js';
 import { give } from './dons.js';
 import { holds, spare } from './cles.js';
@@ -68,7 +69,7 @@ export class World extends DurableObject {
   save(o) { o.data.pos = o.p?.slice(0, 4) ?? o.data.pos; this.sql.exec('UPDATE players SET name = ?, data = ?, seen = ? WHERE id = ?', o.name, JSON.stringify(o.data), Date.now(), o.id); }
   send(ws, m) { try { ws.send(JSON.stringify(m)); } catch { /* the socket is closing */ } }
   all(m, but) { const s = JSON.stringify(m); for (const o of this.live.values()) if (o.id !== but) try { o.ws.send(s); } catch { /* closing */ } }
-  card(o) { return { id: o.id, name: o.name, role: o.data.role, who: o.data.who ?? null, look: o.data.look, p: o.p, st: o.st ?? null, r: o.r ?? null, gang: this.badge(o.data.gang) }; }
+  card(o) { return { id: o.id, name: o.name, role: o.data.role, who: o.data.who ?? null, look: o.data.look, p: o.p, st: o.st ?? null, r: o.r ?? null, gang: this.badge(o.data.gang), tune: shown(o.data.inv) }; }
   /* Gangs: a name, a colour, friends. Their bullets and fists do nothing to each other. */
   band(id) { const r = id && this.sql.exec('SELECT * FROM gangs WHERE id = ?', id).toArray()[0]; return r ? { id: r.id, n: r.name, ...JSON.parse(r.data) } : null; }
   badge(id) { const g = this.band(id); return g && { id: g.id, n: g.n, c: g.c }; }
@@ -128,6 +129,7 @@ export class World extends DurableObject {
     if (m.t === 'filon') { const at = o.p && [o.p[0], o.p[2]], r = filon(o.data.inv, o.data.who, m, close(world.places, at).map(p => p.id), world.places, at, now); if (r.ok || r.rep) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'gang') return this.gang(o, m, now);
     if (m.t === 'course') { const r = race(o.data, m, now, courses.find(c => c.id === m.id)?.len); if (r.ok && m.do === 'end') r.filon = raced(o.data.inv, m.id, m.rank, now) ?? undefined; if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
+    if (m.t === 'garage') { const at = o.p && [o.p[0], o.p[2]], r = garage(o.data.inv, o.data.who, m, close(world.places, at)); if (r.ok) { this.save(o); if (m.do === 'peindre') this.all({ t: 'tune', i: id, v: shown(o.data.inv) }, id); } return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'shop') { const at = o.p && [o.p[0], o.p[2]], r = shop(o.data.inv, o.data.who, m, close(world.places, at)); if (r.ok) { this.save(o); if (m.do === 'auto' || m.do === 'reprise') this.tellMine(o); } return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'ombre') { const at = o.p && [o.p[0], o.p[2]], r = shade(o.data.inv, m, close(world.places, at)); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }
     if (m.t === 'job') { const at = o.p && [o.p[0], o.p[2]], r = work(o.data, m, now, at, around(world.places, at)); if (r.ok) this.save(o); return this.send(ws, { t: 'cash', r: m.r, ok: !!r.ok, ...r, m: this.money(o), inv: o.data.inv }); }

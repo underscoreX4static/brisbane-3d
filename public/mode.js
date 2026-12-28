@@ -22,7 +22,7 @@ export function shop(inv, who, m, near) {
   if (m.do === 'habit') { const s = SHOPS[at('mode')]; if (!s) return no('far'); if (!s.L.includes(id)) return no('none'); if (inv.garde?.includes(id)) return no('have'); if (!spend(inv, CLOTHES[id].p)) return no('money'); (inv.garde ??= []).push(id); return { ok: true, n: CLOTHES[id].p }; }
   if (m.do === 'auto') { const s = DEALERS[at('auto')]; if (!s) return no('far'); if (!Object.hasOwn(s.L, id)) return no('none'); if (owns(who, id, inv)) return no('have'); if (!spend(inv, s.L[id])) return no('money'); (inv.autos ??= []).push(id); return { ok: true, n: s.L[id] }; }
   // a dealer takes back the cars one has bought, never those a character came with
-  if (m.do === 'reprise') { const s = DEALERS[at('auto')]; if (!s) return no('far'); if (!Object.hasOwn(s.L, id) || !inv.autos?.includes(id)) return no('none'); inv.autos = inv.autos.filter(k => k !== id); const n = Math.round(s.L[id] * s.back); inv.banque = Math.min(1e9, (inv.banque ?? 0) + n); return { ok: true, n }; }
+  if (m.do === 'reprise') { const s = DEALERS[at('auto')]; if (!s) return no('far'); if (!Object.hasOwn(s.L, id) || !inv.autos?.includes(id)) return no('none'); inv.autos = inv.autos.filter(k => k !== id); if (inv.tune) delete inv.tune[id]; const n = Math.round(s.L[id] * s.back); inv.banque = Math.min(1e9, (inv.banque ?? 0) + n); return { ok: true, n }; }
   if (m.do === 'salon') { if (!near.some(p => p.k === 'salon')) return no('far'); if (!spend(inv, SALON)) return no('money'); rest(inv); return { ok: true, n: SALON }; }
   return no('none');
 }
