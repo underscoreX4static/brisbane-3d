@@ -1,7 +1,8 @@
 // "Tester mon appareil": draws the street the player is looking at again and again, each time without one thing, and tells where the time of a picture goes on this very device.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+import { facade, ground } from './kit.js';
 const el = (t, p = {}, ...kids) => { const e = Object.assign(document.createElement(t), p); e.append(...kids); return e; }, rest = ms => new Promise(r => setTimeout(r, ms)), mid = a => [...a].sort((x, y) => x - y)[a.length >> 1];
-const LINES = [['pixels', 'Nombre de pixels (moitié moins)'], ['lissage', 'Lissage des bords'], ['matieres', 'Matières : sol, façades, lumière'], ['effets', 'Effets d’image'], ['ombres', 'Ombres refaites'], ['objets', 'Formes et objets de la ville'], ['jeu', 'Calculs du jeu']];
+const LINES = [['pixels', 'Nombre de pixels (moitié moins)'], ['lissage', 'Lissage des bords'], ['matieres', 'Matières : sol, façades, lumière'], ['sol', '– dont le sol'], ['facades', '– dont les façades'], ['fixes', '– dont ce qui ne dépend pas des pixels'], ['prepa', 'Préparation des matières'], ['effets', 'Effets d’image'], ['ombres', 'Ombres refaites'], ['objets', 'Formes et objets de la ville'], ['jeu', 'Calculs du jeu']];
 let busy = false;
 // ms for one picture, the graphics card having really finished; cpu: the part spent preparing it
 async function measure(city, n = 14) {
@@ -17,20 +18,24 @@ export async function run(city, say = () => { }) {
     await step('pixels', () => { R.setPixelRatio(ratio * Math.SQRT1_2); }, () => { R.setPixelRatio(ratio); });
     await step('lissage', () => { F.careful = 2; F.reset(); }, () => { F.careful = was.careful; F.reset(); });
     await step('matieres', () => { city.scene.overrideMaterial = grey; }, () => { city.scene.overrideMaterial = null; });
+    // which materials, and whether it is the painting or everything that comes before it: a sixteenth of the pixels, with and without materials
+    for (const [k, one] of [['sol', ground], ['facades', facade]]) { const L = []; city.scene.traverse(o => { if (o.isMesh && o.material === one) L.push(o); }); await step(k, () => { for (const o of L) o.material = grey; }, () => { for (const o of L) o.material = one; }); }
+    const tiny = [() => R.setPixelRatio(ratio / 4), () => R.setPixelRatio(ratio)];
+    await step('petit', ...tiny); await step('petitgris', () => { tiny[0](); city.scene.overrideMaterial = grey; }, () => { tiny[1](); city.scene.overrideMaterial = null; });
     await step('effets', () => { city.set.graph = 0; }, () => { city.set.graph = was.graph; });
     { say('ombres'); const f = city.render; city.render = () => { S.needsUpdate = true; f(); }; try { out.ombres = await measure(city); } finally { city.render = f; } }
     { const L = city.scene.children.filter(o => o.visible && !o.isLight); await step('objets', () => { for (const o of L) o.visible = false; city.scene.overrideMaterial = grey; }, () => { for (const o of L) o.visible = true; city.scene.overrideMaterial = null; }); }
     { say('jeu'); const T = []; for (let i = 0; i < 40; i++) { const t = performance.now(); city.update(1 / 60); T.push(performance.now() - t); } out.jeu = T.reduce((a, b) => a + b) / T.length; }
     S.needsUpdate = false; await step('fin', () => { }, () => { });
     const a = out.tout[0], cut = k => Math.max(0, a - out[k][0]);      // what each thing costs: the picture with it, less the picture without
-    out.parts = { pixels: cut('pixels'), lissage: cut('lissage'), matieres: cut('matieres'), effets: cut('effets'), ombres: Math.max(0, out.ombres[0] - a), objets: Math.max(0, out.matieres[0] - out.objets[0]), jeu: out.jeu };
+    out.parts = { pixels: cut('pixels'), lissage: cut('lissage'), matieres: cut('matieres'), sol: cut('sol'), facades: cut('facades'), fixes: Math.max(0, out.petit[0] - out.petitgris[0]), prepa: Math.max(0, out.tout[1] - out.matieres[1]), effets: cut('effets'), ombres: Math.max(0, out.ombres[0] - a), objets: Math.max(0, out.matieres[0] - out.objets[0]), jeu: out.jeu };
     const i = R.info, x = v => v.toFixed(1); i.autoReset = false; i.reset(); S.needsUpdate = false; city.render(); const tri = i.render.triangles, calls = i.render.calls; i.autoReset = true;
-    out.texte = [`Test du ${new Date().toLocaleString('fr')}`, `${navigator.userAgent.replace(/Mozilla\/5\.0 /, '').slice(0, 110)}`, `Écran ${out.ecran} Hz, ${innerWidth}x${innerHeight} @${devicePixelRatio}, dessiné en ${size.x}x${size.y}, graphismes ${was.graph}, prudence ${was.careful}`, `Lieu ${Math.round(city.me.x)},${Math.round(city.me.z)} cap ${city.me.yaw.toFixed(1)} ${city.look()}`, `Image complète ${x(a)} ms, dont préparation ${x(out.tout[1])} ; en fin de test ${x(out.fin[0])}`, ...LINES.map(([k, n]) => `${n} : ${x(out.parts[k])} ms`), `${tri} triangles, ${calls} appels, ${i.programs.length} programmes, ${i.memory.geometries} formes, ${i.memory.textures} textures`].join('\n');
+    out.texte = [`Test du ${new Date().toLocaleString('fr')}`, `${navigator.userAgent.replace(/Mozilla\/5\.0 /, '').slice(0, 110)}`, `Écran ${out.ecran} Hz, ${innerWidth}x${innerHeight} @${devicePixelRatio}, dessiné en ${size.x}x${size.y}, graphismes ${was.graph}, prudence ${was.careful}`, `Lieu ${Math.round(city.me.x)},${Math.round(city.me.z)} cap ${city.me.yaw.toFixed(1)} ${city.look()}`, `Image complète ${x(a)} ms, dont préparation ${x(out.tout[1])} ; en fin de test ${x(out.fin[0])} ; presque sans pixels ${x(out.petit[0])}`, ...LINES.map(([k, n]) => `${n} : ${x(out.parts[k])} ms`), `${tri} triangles, ${calls} appels, ${i.programs.length} programmes, ${i.memory.geometries} formes, ${i.memory.textures} textures`].join('\n');
     return out;
   } finally { S.needsUpdate = true; grey.dispose(); busy = city.essai = false; }
 }
 export function open(city) {
-  const now = el('p', {}, 'Mets-toi dans la rue, là où ça rame. Le test dure environ 20 secondes, l’image va changer d’aspect, c’est normal.'), list = el('dl', { className: 'essai' }), code = el('textarea', { readOnly: true, hidden: true, rows: 6 }), go = el('button', { type: 'button', className: 'go' }, 'Lancer le test'), copy = el('button', { type: 'button', className: 'go', hidden: true }, 'Copier le résultat'), shut = el('button', { type: 'button', className: 'quiet' }, 'Fermer');
+  const now = el('p', {}, 'Mets-toi dans la rue, là où ça rame. Le test dure environ 30 secondes, l’image va changer d’aspect, c’est normal.'), list = el('dl', { className: 'essai' }), code = el('textarea', { readOnly: true, hidden: true, rows: 6 }), go = el('button', { type: 'button', className: 'go' }, 'Lancer le test'), copy = el('button', { type: 'button', className: 'go', hidden: true }, 'Copier le résultat'), shut = el('button', { type: 'button', className: 'quiet' }, 'Fermer');
   const box = el('dialog', { id: 'essai' }, el('h2', {}, 'Tester mon appareil'), now, list, code, el('div', { className: 'row' }, go, copy, shut)); box.setAttribute('aria-label', 'Tester mon appareil'); shut.onclick = () => box.close(); box.onclose = () => box.remove(); box.oncancel = e => busy && e.preventDefault();
   go.onclick = async () => {
     if (city.room) { now.textContent = 'Sors d’abord dans la rue.'; return; } go.disabled = shut.disabled = true; let r = null; try { r = await run(city, k => { now.textContent = `En cours : ${LINES.find(l => l[0] === k)?.[1] ?? 'image complète'}…`; }); } catch (e) { console.error(e); } go.disabled = shut.disabled = false; if (!r) { now.textContent = 'Le test n’a pas pu finir. Relance-le.'; return; }

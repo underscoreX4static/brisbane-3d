@@ -31,6 +31,17 @@ export const sharpest = (w, h, max) => SMALL ? min(max, Math.sqrt(2e6 / (w * h))
    Gives back to the graphics card what a room or a table holds there. Its shapes and pictures stay in memory, so they are sent again by themselves if one comes back.
    Left alone: what is under one of `keep` (the player's body), what can no longer be sent (see slim and once), and pictures made by the card itself. */
 const lost = g => { for (const k in g.attributes) { const a = g.attributes[k]; if (!(a.isInterleavedBufferAttribute ? a.data : a).array) return true; } return !!g.index && !g.index.array; };
+// thousands of things stand still: their place is worked out again only when it has changed. three.js does it for each of them at every picture.
+// Same result to the last digit. Held by another parent: worked out again too. `quiet` counts what was spared, for the test
+export const quiet = { on: true, spared: 0 };
+const place = THREE.Object3D.prototype.updateMatrix;
+THREE.Object3D.prototype.updateMatrix = function () {
+  const p = this.position, q = this.quaternion, s = this.scale, w = this._at;
+  if (!w) this._at = new Float64Array(10);
+  else if (quiet.on && this._by === this.parent && w[0] === p.x && w[1] === p.y && w[2] === p.z && w[3] === q.x && w[4] === q.y && w[5] === q.z && w[6] === q.w && w[7] === s.x && w[8] === s.y && w[9] === s.z) { quiet.spared++; return; }
+  const a = this._at; a[0] = p.x; a[1] = p.y; a[2] = p.z; a[3] = q.x; a[4] = q.y; a[5] = q.z; a[6] = q.w; a[7] = s.x; a[8] = s.y; a[9] = s.z; this._by = this.parent;
+  place.call(this);
+};
 // while the city is being built: what is finished goes to the graphics card at once, so that it is never held twice. One point is drawn, nobody sees it
 export function settle(renderer, scene, skip, touched) {
   slim(scene, skip, touched);
