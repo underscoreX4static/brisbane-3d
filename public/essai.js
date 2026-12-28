@@ -3,12 +3,14 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 import { facade, ground } from './kit.js';
 import { shared } from './leger.js';
 const el = (t, p = {}, ...kids) => { const e = Object.assign(document.createElement(t), p); e.append(...kids); return e; }, rest = ms => new Promise(r => setTimeout(r, ms)), mid = a => [...a].sort((x, y) => x - y)[a.length >> 1];
+// Safari counts whole milliseconds: the middle half, averaged, says more than the one in the middle
+const fair = a => { const s = [...a].sort((x, y) => x - y), k = a.length >> 2, m = s.slice(k, a.length - k); return m.reduce((x, y) => x + y, 0) / m.length; };
 const LINES = [['pixels', 'Nombre de pixels (moitié moins)'], ['lissage', 'Lissage des bords'], ['matieres', 'Matières : sol, façades, lumière'], ['sol', '– dont le sol'], ['facades', '– dont les façades'], ['fixes', '– dont ce qui ne dépend pas des pixels'], ['prepa', 'Préparation des matières'], ['effets', 'Effets d’image'], ['ombres', 'Ombres refaites'], ['objets', 'Formes et objets de la ville'], ['jeu', 'Calculs du jeu']];
 let busy = false;
 // ms for one picture, the graphics card having really finished; cpu: the part spent preparing it
-async function measure(city, n = 14) {
+async function measure(city, n = 20) {
   const G = city.renderer.getContext(), px = new Uint8Array(4), all = [], cpu = []; const one = () => { const t = performance.now(); city.render(); const c = performance.now(); city.renderer.setRenderTarget(null); G.readPixels(0, 0, 1, 1, G.RGBA, G.UNSIGNED_BYTE, px); return [performance.now() - t, c - t]; };
-  for (let i = 0; i < 4; i++) one(); await rest(30); for (let i = 0; i < n; i++) { const [a, c] = one(); all.push(a); cpu.push(c); if (i % 5 === 4) await rest(0); } return [mid(all), mid(cpu)];
+  for (let i = 0; i < 4; i++) one(); await rest(30); for (let i = 0; i < n; i++) { const [a, c] = one(); all.push(a); cpu.push(c); if (i % 5 === 4) await rest(0); } return [fair(all), fair(cpu)];
 }
 export async function run(city, say = () => { }) {
   if (busy || city.room) return null; busy = city.essai = true; const R = city.renderer, F = city.finish, S = R.shadowMap, was = { careful: F.careful, graph: city.set.graph, need: S.needsUpdate }, size = R.getDrawingBufferSize(new THREE.Vector2()), ratio = R.getPixelRatio(), out = {}, grey = new THREE.MeshBasicMaterial({ color: '#8a8d90', side: THREE.DoubleSide });
@@ -36,7 +38,7 @@ export async function run(city, say = () => { }) {
   } finally { S.needsUpdate = true; grey.dispose(); busy = city.essai = false; }
 }
 export function open(city) {
-  const now = el('p', {}, 'Mets-toi dans la rue, là où ça rame. Le test dure environ 30 secondes, l’image va changer d’aspect, c’est normal.'), list = el('dl', { className: 'essai' }), code = el('textarea', { readOnly: true, hidden: true, rows: 6 }), go = el('button', { type: 'button', className: 'go' }, 'Lancer le test'), copy = el('button', { type: 'button', className: 'go', hidden: true }, 'Copier le résultat'), shut = el('button', { type: 'button', className: 'quiet' }, 'Fermer');
+  const now = el('p', {}, 'Mets-toi dans la rue, là où ça rame. Le test dure environ 40 secondes, l’image va changer d’aspect, c’est normal.'), list = el('dl', { className: 'essai' }), code = el('textarea', { readOnly: true, hidden: true, rows: 6 }), go = el('button', { type: 'button', className: 'go' }, 'Lancer le test'), copy = el('button', { type: 'button', className: 'go', hidden: true }, 'Copier le résultat'), shut = el('button', { type: 'button', className: 'quiet' }, 'Fermer');
   const box = el('dialog', { id: 'essai' }, el('h2', {}, 'Tester mon appareil'), now, list, code, el('div', { className: 'row' }, go, copy, shut)); box.setAttribute('aria-label', 'Tester mon appareil'); shut.onclick = () => box.close(); box.onclose = () => box.remove(); box.oncancel = e => busy && e.preventDefault();
   go.onclick = async () => {
     if (city.room) { now.textContent = 'Sors d’abord dans la rue.'; return; } go.disabled = shut.disabled = true; let r = null; try { r = await run(city, k => { now.textContent = `En cours : ${LINES.find(l => l[0] === k)?.[1] ?? 'image complète'}…`; }); } catch (e) { console.error(e); } go.disabled = shut.disabled = false; if (!r) { now.textContent = 'Le test n’a pas pu finir. Relance-le.'; return; }
