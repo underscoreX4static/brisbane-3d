@@ -5,7 +5,7 @@ import { PERSOS, owns } from './persos.js';
 import { KEYS, RANG, bill as lineBill, phones, tels, works } from './telephone.js';
 import { piste } from './pistes.js';
 import { equipe, fait, hausse, salaires } from './carriere.js';
-export const DAY = 24 * 60e3, WEEK = 7 * DAY, GRACE = 3 * DAY, YEAR = 365 * DAY, FARM = 88, SHIFTDAYS = 2, VISA = 650;
+export const DAY = 24 * 60e3, WEEK = 7 * DAY, GRACE = 3 * DAY, YEAR = 365 * DAY, FARM = 88, FARM2 = 179, ANS = 3, VISA = 650;
 // energy, out of 100. A job uses 25 for each point of tire. Food and drinks give back MEAL at most in one day of play, or until one sleeps: only a bed gives it all
 export const FULL = 100, MEAL = 60, EFFORT = 25;
 export const energy = v => v.en ?? Math.max(0, FULL - (v.fat ?? 0) * EFFORT), meal = v => MEAL - (v.mange?.d === Math.floor(v.t / DAY) ? v.mange.n : 0);
@@ -13,8 +13,16 @@ export const rest = (inv, n = FULL) => { const v = inv.vie; if (!v) return; v.en
 export const SIZE = { 1: { n: 'Petite planque', p: 1200, cash: 20000, of: 60 }, 2: { n: 'Planque moyenne', p: 3000, cash: 100000, of: 200 }, 3: { n: 'Grande planque', p: 8000, cash: 1000000, of: 900 } };
 export const BED = { dortoir: { n: 'Lit en dortoir', p: 40 }, chambre: { n: 'Chambre privée', p: 90 } }, PRICE = { sim: 30, tel: 30, elec: 80, parking: 200, assur: 60 };
 export const JOBS = { plonge: { n: 'Plonge et service', at: 'cafe', p: 120, tire: 1, min: 15e3 }, chantier: { n: 'Manœuvre sur le chantier', at: 'chantier', p: 180, tire: 2, min: 15e3 }, livraison: { n: 'Livrer un repas', at: 'cafe', tire: 0, min: 0 } };
-// a boss with papers signs every day; the other one pays more, and one time in three he does not sign
-export const FARMS = { bundaberg: { n: 'Tomates à Bundaberg', p: 160, sign: 1 }, stanthorpe: { n: 'Pommes à Stanthorpe', p: 160, sign: 1 }, louche: { n: 'Patron louche, à Childers', p: 220, sign: .67 } };
+// d: how many days one is away, taken from the visa; tours: how many harvests to play; p: what is left per day. A long stay pays less a day (bed, food) but goes by faster.
+// a boss with papers signs every day; the crooked one pays more, and one time in three he does not sign
+export const FARMS = {
+  coup: { n: 'Coup de main à Bundaberg', d: 2, tours: 1, p: 160, sign: 1, fruit: 'tomate' }, bundaberg: { n: 'Tomates à Bundaberg', d: 7, tours: 1, p: 80, sign: 1, fruit: 'tomate' }, louche: { n: 'Patron louche, à Childers', d: 14, tours: 2, p: 110, sign: .67, fruit: 'tomate' },
+  stanthorpe: { n: 'Pommes à Stanthorpe', d: 30, tours: 3, p: 60, sign: 1, fruit: 'pomme' }, saison: { n: 'La saison des tomates', d: 88, tours: 6, p: 45, sign: 1, fruit: 'tomate' },
+};
+// signed days asked for the next year: 88 during the first, 179 during the second. The third year is the last one: nothing more to do
+export const need = v => v.an >= ANS ? 0 : v.an === 2 ? FARM2 : FARM, left = v => Math.max(0, Math.floor((v.fin - v.t) / DAY));
+// days away from town: the visa runs, but the bed, the rent and the bills wait for you. Only valid papers make them count
+export function stay(v, d, sign) { v.fin = Math.max(v.t, v.fin - d * DAY); if (sign) v.jours = Math.max(v.jours, Math.min(need(v), v.jours + d)); return v.jours; }
 const FLEET = ['mx5', 'gr', 'm4', 'amg', 'sls', 'r8', 'r8evo', 'f458', 'huracan', 'moto', 'a45', 's4', 'x3', 'or1', 'gasp', 'griffe'];      // the Hertz cars live in the Hertz garage
 // papers asked for on the phone. ask: the questions of the short test, r: the right answer; three right out of four is enough
 export const PAPERS = {
@@ -74,15 +82,15 @@ export function live(inv, who, m, near, places, at, now) {
     const J = Object.hasOwn(JOBS, String(m.k)) && JOBS[m.k]; if (!J) return no('none'); if (!by(J.at)) return no('far'); if (energy(v) < J.tire * EFFORT) return no('tired'); v.job = { k: m.k, at: now };
     if (m.k === 'livraison') { const L = places.filter(p => ['banque', 'hopital', 'ezymart', 'hostel', 'police', 'mickey'].includes(p.k)).map(p => ({ p, d: Math.hypot(p.p[0] - at[0], p.p[1] - at[1]) })).filter(q => q.d > 180 && q.d < 1100); if (!L.length) return no('none'); const q = L[Math.floor(luck() * L.length)]; v.job.to = q.p.id; v.job.p = Math.min(30, Math.max(15, Math.round(12 + q.d / 50))); v.job.ms = 60e3 + q.d * 420; v.job.min = q.d / 45 * 1e3; } return { ok: true, job: v.job };
   }
-  if (m.do === 'ferme') { const f = Object.hasOwn(FARMS, String(m.k)); if (!f) return no('none'); if (!by('bus')) return no('far'); v.job = { k: 'ferme', f: m.k, at: now }; return { ok: true, job: v.job }; }
+  if (m.do === 'ferme') { const f = Object.hasOwn(FARMS, String(m.k)); if (!f) return no('none'); if (!by('bus')) return no('far'); if (!expired(v) && left(v) < FARMS[m.k].d) return no('court'); v.job = { k: 'ferme', f: m.k, i: 0, at: now }; return { ok: true, job: v.job }; }
   if (m.do === 'fini') {
     const j = v.job, s = Math.max(0, Math.min(1, +m.s || 0)); v.job = null; if (!j) return no('none'); const el = now - j.at, ok = ready(v, j.k);
     if (j.k === 'livraison') { if (!one(j.to)) { v.job = j; return no('far'); } if (el < j.min) return no('fast'); const n = Math.round(j.p * (el > j.ms ? .5 : 1)); return pay(inv, v, n, ok, { late: el > j.ms }, j.k); }
     if (el < (j.k === 'ferme' ? 20e3 : JOBS[j.k].min) || el > 15 * 60e3) return no('fast');
-    if (j.k === 'ferme') { const F = FARMS[j.f], sign = ok && luck() < F.sign; if (sign) v.jours = Math.min(FARM, v.jours + SHIFTDAYS); return pay(inv, v, Math.round(F.p * SHIFTDAYS * (.5 + .5 * s)), ok, { sign, jours: v.jours }, 'ferme'); }
+    if (j.k === 'ferme') { const F = FARMS[j.f], i = j.i ?? 0, d = Math.round(F.d * (i + 1) / F.tours) - Math.round(F.d * i / F.tours), sign = ok && luck() < F.sign, reste = F.tours - i - 1; stay(v, d, sign); if (reste) v.job = { ...j, i: i + 1, at: now }; return pay(inv, v, Math.round(F.p * d * (.5 + .5 * s)), ok, { sign, d, reste, jours: v.jours }, 'ferme'); }
     tire(v, JOBS[j.k].tire * EFFORT); return pay(inv, v, Math.round(JOBS[j.k].p * (.5 + .5 * s)), ok, {}, j.k);
   }
-  if (m.do === 'visa') { if (v.jours < FARM) return no('jours'); if (!phone(v)) return no('phone'); if (!spend(inv, VISA)) return no('money'); if (v.faux && luck() < v.faux / FARM * .4) { v.jours = Math.max(0, v.jours - v.faux); v.faux = 0; return { ok: true, refus: 1, n: VISA + bill(inv, 2000), jours: v.jours }; } v.jours = v.faux = 0; v.an++; v.fin = Math.max(v.t, v.fin) + YEAR; return { ok: true, n: VISA }; }
+  if (m.do === 'visa') { if (v.an >= ANS) return no('dernier'); if (v.jours < need(v)) return no('jours'); if (!phone(v)) return no('phone'); if (!spend(inv, VISA)) return no('money'); if (v.faux && luck() < v.faux / need(v) * .4) { v.jours = Math.max(0, v.jours - v.faux); v.faux = 0; return { ok: true, refus: 1, n: VISA + bill(inv, 2000), jours: v.jours }; } v.jours = v.faux = 0; v.an++; v.fin = Math.max(v.t, v.fin) + YEAR; return { ok: true, n: VISA }; }
   return no('none');
 }
 // with papers it goes on the account; without, less, in cash
