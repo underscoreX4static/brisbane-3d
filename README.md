@@ -90,6 +90,7 @@ Tests : `node tests/spawn.cjs` (on apparaît là où on était, une seule fois),
 | `public/pistes.js`, `public/contacts.js` | Comment on trouve du travail : rien dans le téléphone au début, puis des personnages (Théo et Bruno au Tequila, Sami, Nadia, Enzo, Zack, Lenny) et des affiches ouvrent chaque boulot. Règles (partagées avec le serveur), personnages et affiches. Test : `node tests/pistes.cjs` |
 | `public/persos.js`, `public/solo.js` | À qui est quoi, monde sans serveur |
 | `public/ath.js`, `public/ath.css` | L'écran de jeu : objectif, vie et énergie, bouton des armes, premiers conseils, prochaine étape, clavier, souris, manette, aide à la visée |
+| `public/ecran.js` | Plein écran : le bouton sous le téléphone, et sur iPhone la marche à suivre vers l'écran d'accueil (`node tests/ecran.cjs`) |
 | `public/fight.js` | Bagarre : coups, vie, passants qui fuient ou répondent, poches |
 | `public/table21.js`, `public/blackjack.js` | Table de blackjack partagée : règles côté serveur, vue depuis la chaise |
 | `public/rules.js`, `public/tables.js`, `public/roulette.js` | Règles des jeux, tables vues de la chaise |
