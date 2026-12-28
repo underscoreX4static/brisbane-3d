@@ -2,6 +2,7 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { Geo, col, pbr } from './kit.js';
 import { CARS, loadCar } from './collection.js';
+import { dressing } from './habillage.js';
 const { hypot, sin, cos, PI, min, exp } = Math, $ = id => document.getElementById(id);
 const FIRST = { mx5: { name: 'Mazda MX-5', sub: 'Cabriolet, légère et joueuse' }, gr: { name: 'Toyota GR Corolla', sub: 'Trois cylindres turbo, quatre roues motrices' }, moto: { name: 'Moto', sub: 'Penche dans les virages, très rapide' } }, ALL = { ...FIRST, ...CARS };
 
@@ -16,6 +17,7 @@ export function start(city) {
     // the same car again for somebody else, sharing its geometry
     copy(src) { const c = src.clone(true); c.shell = c.children[src.children.indexOf(src.body)]; c.rims = src.wheels.map(w => c.children[src.children.indexOf(w)]); c.S = src.S; for (const o of [...c.shell.children]) if (o.userData.hero) c.shell.remove(o); scene.add(c); return c; },
   };
+  dressing(fleet);
   const box = $('garage').querySelector('div'); for (const k in CARS) { const b = document.createElement('button'), i = new Image(); b.dataset.car = k; i.alt = ''; i.loading = 'lazy'; i.src = new URL(`car-${k}.jpg`, import.meta.url); b.append(i, Object.assign(document.createElement('b'), { textContent: CARS[k].name }), Object.assign(document.createElement('small'), { textContent: CARS[k].sub })); b.onclick = () => { $('garage').close(); city.enterCar(k); }; box.append(b); }
 
   /* ---------- in and out of the car park ---------- */

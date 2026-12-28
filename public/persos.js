@@ -7,7 +7,7 @@ export const PERSOS = {
   // everybody else who has the link: as many as they like at the same time, each with their own name and face. libre: not kept for one person
   invite: { n: 'Invité', titre: 'Le backpacker', sub: 'Tu débarques à Brisbane avec ton sac, 1 000 $ et tout à construire', cars: [], planques: [], libre: 1, look: { jacket: '#2f5d8c', jean: '#3d4d63', hair: '#4a3021', peau: '#c98f6c', coupe: 1, barbe: 0, haut: 0, bas: 0, pieds: 0, carrure: .5 } },
 };
-const LISTED = Object.values(PERSOS).flatMap(p => Array.isArray(p.cars) ? p.cars : []).concat('or1');
+const LISTED = Object.values(PERSOS).flatMap(p => Array.isArray(p.cars) ? p.cars : []).concat('or1', 'triche');
 // does this character own this car? '*' is everything nobody else has
 export const owns = (who, car, inv) => { const c = PERSOS[who]?.cars; return !!inv?.autos?.includes(car) || (c === '*' ? !LISTED.includes(car) && !/^[vl][a-z0-9]+c\d$/.test(car) : !!c?.includes(car)); };
 // Gas has long hair in a bun, a goatee and a moustache: those who played him before get it once, then change it as they like

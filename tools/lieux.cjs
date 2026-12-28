@@ -2,7 +2,7 @@
 // Run it again after the map changes: node tools/lieux.cjs
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), { serve, local } = require('../tests/serve.cjs');
 const F = path.join(__dirname, '../public/world.json');
-const WISH = [
+const ONLY = process.argv[2], WISH = [
   { id: 'parking', n: 'Parking souterrain', k: 'parking', for: 'chauffeur', at: [-62, 8], r: 60, car: 1 },
   { id: 'hertz', n: 'Hertz Charlotte Street', k: 'hertz', for: 'chauffeur', at: [-384, 131], r: 45, car: 1 },      // 55 Charlotte Street: no such number in the data, so between 45 and 89, on their side
   { id: 'c1', n: 'Cercle du Fleuve', k: 'cercle', for: 'serveur', at: [-45, -150], r: 60 }, { id: 'c2', n: 'Cercle Charlotte', k: 'cercle', for: 'serveur', at: [-215, -10], r: 50 }, { id: 'c3', n: 'Cercle du Botanique', k: 'cercle', for: 'serveur', at: [-140, 315], r: 60 },
@@ -27,13 +27,16 @@ const WISH = [
   ...[['tequila', 'Tequila Sunrise', -987, -301], ['roamer', 'Roamer', -1044, -362], ['nomads', 'Nomads Brisbane', -468, -372], ['quarters', 'Brisbane Quarters', -519, -706], ['breeze', 'Breeze Lodge', 541, 1030], ['gonow', 'Gonow Family', -1506, 1234], ['chill', 'Chill Backpackers', -1545, -455]].map(([id, n, x, z]) => ({ id, n, k: 'hostel', for: '*', at: [x, z], r: 45, hand: 1 })),
   { id: 'loc1', n: 'Studio de Spring Hill', k: 'planque', style: 'brique', haut: 16, taille: 1, louer: 1, for: [], at: [-560, -560], r: 90 }, { id: 'loc2', n: 'Loft de South Bank', k: 'planque', style: 'loft', haut: 34, taille: 2, louer: 1, for: [], at: [-760, 900], r: 120 }, { id: 'loc3', n: 'Penthouse du Centre', k: 'planque', style: 'tour', haut: 150, taille: 3, louer: 1, for: [], at: [-330, 40], r: 90 },
   { id: 'loc-a', n: 'Location du Centre', k: 'loc', for: '*', at: [-250, 60], r: 110, big: 1 }, { id: 'loc-b', n: 'Location de Roma Street', k: 'loc', for: '*', at: [-960, -350], r: 120, big: 1 }, { id: 'loc-c', n: 'Location de South Bank', k: 'loc', for: '*', at: [-700, 1000], r: 130, big: 1 }, { id: 'casse', n: 'La casse', k: 'casse', for: '*', at: [-900, 1150], r: 160, car: 1 },
+  // workshops: respray, tuning, and no more stars. Added on their own, so that no other door moved: node tools/lieux.cjs garage
+  { id: 'garage-a', n: 'Garage du Centre', k: 'garage', for: '*', at: [-300, 120], r: 170, car: 1 }, { id: 'garage-b', n: 'Garage de Spring Hill', k: 'garage', for: '*', at: [-640, -480], r: 200, car: 1 }, { id: 'garage-c', n: 'Garage de South Bank', k: 'garage', for: '*', at: [-720, 1090], r: 200, car: 1 },
   { id: 'cafe1', n: 'Café du Centre', k: 'cafe', for: '*', at: [-330, -160], r: 90, big: 1 }, { id: 'cafe2', n: 'Café de Roma Street', k: 'cafe', for: '*', at: [-900, -330], r: 110, big: 1 }, { id: 'chantier1', n: 'Chantier de Mary Street', k: 'chantier', for: '*', at: [-160, 90], r: 100, big: 1 }, { id: 'bus1', n: 'Car pour les fermes', k: 'bus', for: '*', at: [-1070, -300], r: 130, big: 1 },
 ];
+const OLD = ONLY ? (W => [...W.places, ...W.halls].filter(q => q.k !== ONLY))(JSON.parse(fs.readFileSync(F))) : [];
 (async () => {
   const { url, close } = await serve(), b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage(); p.on('pageerror', e => console.log(e.message)); p.on('console', m => /SANS PORTE/.test(m.text()) && console.log(m.text()));
   await p.addInitScript(() => { window.__still = true; }); await local(p); await p.goto(url); await p.waitForFunction(() => window.city, null, { timeout: 180000 });
-  const out = await p.evaluate(WISH => {
-    const c = window.city, r1 = v => Math.round(v * 10) / 10, r3 = v => Math.round(v * 1000) / 1000, done = [];
+  const out = await p.evaluate(({ WISH, done, old }) => {
+    const c = window.city, r1 = v => Math.round(v * 10) / 10, r3 = v => Math.round(v * 1000) / 1000;
     for (const { at, r, car, big, hand, ...w } of WISH) {
       let best = null; for (const g of c.walls.at(at[0], at[1], r)) { const [ax, az, bx, bz] = g.s, l = Math.hypot(bx - ax, bz - az), need = car ? 6 : big ? 4.8 : 2.6; if (l < need || g.hand && !hand && w.id !== 'felix' || hand && !g.hand || g.y < c.groundY(ax, az) + (hand ? 2 : 4)) continue;
         for (let t = need / 2; t <= l - need / 2; t += .7) for (const s of [1, -1]) {
@@ -45,8 +48,9 @@ const WISH = [
           const d = Math.hypot(x - at[0], z - at[1]) + (road?.d ?? 0) * .3; if (!best || d < best.d) best = { d, x, z, a: Math.atan2(nx, nz), p: [r1(X), r1(Z)] };
         } } if (!best) { console.log('SANS PORTE', w.id); done.push({ ...w, rate: 1, p: at }); continue; } done.push({ ...w, p: best.p, door: [r3(best.x), r3(best.z), r3(best.a)] });
     }
+    if (old) return done.slice(old);
     const E = c.places.filter(q => /^ezymart$/i.test(q.n) && q.shop).sort((a, b) => Math.hypot(a.x, a.z) - Math.hypot(b.x, b.z)), L = []; for (const e of E) if (!L.some(q => Math.hypot(q.x - e.x, q.z - e.z) < 60) && L.length < 2) L.push(e); const south = E.find(e => Math.hypot(e.x + 667.6, e.z - 1144.6) < 40) ?? E.at(-1); L.push(south);      // the third one is across the river
     L.forEach((e, i) => done.push({ id: 'e' + (i + 1), n: `EzyMart ${i + 1}`, k: 'ezymart', for: 'epicier', p: [r1(e.x), r1(e.z)] })); return done;
-  }, WISH);
-  const W = JSON.parse(fs.readFileSync(F)); W.places = out.filter(q => q.k !== 'hall'); W.halls = out.filter(q => q.k === 'hall').map(({ id, p, door }) => ({ id, p, door })); fs.writeFileSync(F, JSON.stringify(W)); console.log(out); await b.close(); close();
+  }, { WISH: ONLY ? WISH.filter(q => q.k === ONLY) : WISH, done: ONLY ? OLD : [], old: ONLY ? OLD.length : 0 });
+  const W = JSON.parse(fs.readFileSync(F)); if (ONLY) { W.places = [...W.places.filter(q => q.k !== ONLY), ...out]; fs.writeFileSync(F, JSON.stringify(W)); console.log(out); await b.close(); return close(); } W.places = out.filter(q => q.k !== 'hall'); W.halls = out.filter(q => q.k === 'hall').map(({ id, p, door }) => ({ id, p, door })); fs.writeFileSync(F, JSON.stringify(W)); console.log(out); await b.close(); close();
 })().catch(e => { console.error(e); process.exit(1); });
