@@ -24,13 +24,24 @@ const phone = { viewport: { width: 428, height: 746 }, isMobile: true, hasTouch:
   await p.addInitScript(() => { if (!sessionStorage.once) { sessionStorage.once = 1; localStorage.setItem('brisbane.charge', JSON.stringify({ at: Date.now() - 9000, t: Date.now(), n: 1, step: 'Construction des immeubles' })); } });
   await p.reload(); await p.waitForSelector('#load p >> text=Dernier essai');
   assert.match(await p.textContent('#load'), /arrêté à : Construction des immeubles.*Essai n° 2/);
-  console.log('ok the next start says where the last one died'); await b.close();
+  console.log('ok the next start says where the last one died');
+
+  // the graphics chip gives up at every try: three tries, then a message, never a page that reloads for ever
+  { const c = await b.newContext(phone); p = await c.newPage(); let loads = 0; p.on('framenavigated', () => loads++); await local(p);
+    await p.addInitScript(() => { window.__essai = true; const o = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { const g = o.call(this, t, ...a); if (/webgl/.test(t) && this.id === 'view' && !window.cut) { window.cut = g.getExtension('WEBGL_lose_context'); setTimeout(() => window.cut.loseContext(), 50); } return g; }; });
+    await p.goto(url); await p.waitForFunction(() => /3 fois de suite/.test(document.getElementById('pourquoi')?.textContent), null, { timeout: 90000 });
+    const n = loads; await p.waitForTimeout(8000); assert.equal(n, 3); assert.equal(loads, 3); assert.ok(await p.isVisible('#carton button')); await c.close(); console.log('ok the graphics chip gives up: three tries, then a message'); }
+  // a font that never comes does not hold the game back, a library that never comes is told
+  { const c = await b.newContext(phone); p = await c.newPage(); await local(p); await p.route('https://cdn.jsdelivr.net/**', () => { });
+    await p.goto(url, { waitUntil: 'commit' }); await p.waitForSelector('#pourquoi', { timeout: 45000 }); assert.match(await p.textContent('#pourquoi'), /30 secondes/); await c.close(); console.log('ok a start that hangs says so'); }
+  await b.close();
 
   b = await chromium.launch({ args: [...gl, '--js-flags=--max-old-space-size=300'] }); p = await b.newPage(phone); const bad = [];
   p.on('pageerror', e => bad.push(e.stack)); await local(p);
+  await p.route('https://fonts.googleapis.com/**', r => r.fulfill({ contentType: 'text/css', body: '@font-face{font-family:Figtree;font-weight:500 700;src:url(https://fonts.gstatic.com/f.woff2)}' })); await p.route('https://fonts.gstatic.com/**', () => { });
   await p.addInitScript(() => { window.__still = window.__essai = true; });
-  await p.goto(url); await p.waitForFunction(() => window.city?.online && window.city.ath, null, { timeout: 150000 });
+  await p.goto(url, { waitUntil: 'commit' }); await p.waitForFunction(() => window.city?.online && window.city.ath, null, { timeout: 150000 });
   const kept = await p.evaluate(() => JSON.parse(localStorage.getItem('brisbane.charge')));
   assert.equal(kept.ok, 1); assert.deepEqual(bad, []);
-  console.log('ok the city is built with 300 MB'); await b.close(); close();
+  console.log('ok the city is built with 300 MB, and without waiting for a font that never comes'); await b.close(); close();
 })().catch(e => { console.error(e.message ?? e); process.exit(1); });
