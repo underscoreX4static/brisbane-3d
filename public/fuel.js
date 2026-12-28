@@ -40,6 +40,7 @@ export function start(city) {
     if (city.fleet && !joined) { joined = true; city.fleet.near.push(() => !flow && close() && left(me.car) < tank(me.car) - 1 ? ['Mettre de l’essence', fill] : null); }
     const k = me.car, d = city.drive; if (!k || city.room) { if (!k) flow = null; return; }
     gauge.hidden = !!d.car?.S.mute; if (gauge.hidden) { d.power = 1; return; }      // a bicycle
+    if (city.race?.now) { gauge.hidden = true; flow = null; d.power = 1; return; }      // a race is run on skill: no gauge, nothing burnt, and the tank is as it was at the end
     if (flow) { if (flow.k !== k || hypot(me.x - flow.x, me.z - flow.z) > 3) { flow = null; tip('Tu es parti avant la fin du plein', 3000); save(); } else { const n = min(flow.left, SPEED * dt); fuel[k] = min(tank(k), left(k) + n); flow.left -= n; if (flow.left <= .001) { flow = null; save(); city.snd.play('good', .6); tip('C’est bon, bonne route', 2500); } } }
     else fuel[k] = max(0, left(k) - abs(d.v) * dt * PER_M * (k === 'moto' || k === 'beta' ? .5 : 1)); const q = left(k) / tank(k); d.power = q > 0 ? 1 : .08;
     if (q <= 0 && city.route.auto) city.setAuto(false); const w = q <= 0 ? 'vide' : q < .12 ? 'bas' : ''; if (w !== warned) { warned = w; if (w) { const s = SITES.reduce((a, b) => hypot(a.x - me.x, a.z - me.z) < hypot(b.x - me.x, b.z - me.z) ? a : b); tip(w === 'vide' ? `Panne d’essence. Ta voiture avance encore tout doucement, va chez ${s.n}, ou appelle Jerry dans tes potes : il vient te faire le plein.` : `Tu es sur la réserve. Cherche « ${s.n} » pour faire le plein.`, 6000); } }
