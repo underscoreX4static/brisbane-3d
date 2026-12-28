@@ -8,6 +8,34 @@
 { let bad = false; const again = window.again = () => { if (bad || window.city) return; bad = true; let n = 1; try { n = +sessionStorage.again || 0; sessionStorage.again = n + 1; } catch { } if (!n) return setTimeout(() => location.reload(), 1500); const show = () => { document.getElementById('msg').innerHTML = '<button onclick="location.reload()">Le chargement a échoué. Réessayer</button>'; }; document.readyState === 'loading' ? addEventListener('DOMContentLoaded', show) : show(); };
 addEventListener('error', e => { if (/^(SCRIPT|LINK)$/.test(e.target?.tagName) && !/fonts/.test(e.target.href)) again(); }, true); }
 </script>
+<script>
+// The start, noted step by step, so that a phone where it stops can say where. Old words only: this has to be read by phones that cannot read the game
+(function () {
+  var K = 'brisbane.charge', ua = navigator.userAgent, old = null, now = { at: Date.now(), n: 1, step: 'ouverture' };
+  try { old = JSON.parse(localStorage.getItem(K)); } catch (e) { }
+  var died = window.__charge = old && !old.ok && !old.fin && Date.now() - old.at < 864e5 ? old : null; if (died) now.n = (died.n || 1) + 1;
+  function save() { now.t = Date.now(); try { localStorage.setItem(K, JSON.stringify(now)); } catch (e) { } }
+  function msg() { return document.getElementById('msg'); }
+  // iPhone and iPad: 16.3 in "OS 16_3 like Mac OS X", or in "Version/16.3" on an iPad that says it is a Mac
+  var m = /OS (\d+)_(\d+)/.exec(ua) || /Version\/(\d+)\.(\d+)/.exec(ua), ios = m && /iPhone|iPad|Macintosh/.test(ua) ? m[1] + '.' + m[2] : '';
+  function tell(why) {
+    now.err = String(why).slice(0, 200); save(); var box = msg(); if (!box || document.getElementById('pourquoi')) return;
+    var p = document.createElement('p'); p.id = 'pourquoi'; p.style.cssText = 'font-size:13px;line-height:1.4;opacity:.85;max-width:34em;margin:8px auto;user-select:text;-webkit-user-select:text';
+    p.textContent = 'Arrêté à : ' + now.step + (ios ? '. Version ' + ios : '') + '. ' + now.err; box.parentNode.insertBefore(p, box.nextSibling);
+  }
+  window.arret = function (e) { tell(e && e.message || e); };
+  window.arrive = function () { now.ok = 1; now.step = 'en jeu'; save(); };
+  window.addEventListener('error', function (e) { if (now.ok || !e.message) return; tell(e.message + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : '')); if (/SyntaxError/.test(e.message) && msg()) msg().textContent = ios ? 'Cette version de Safari ne sait pas lire le jeu. Mets l\u2019iPhone ou l\u2019iPad à jour.' : 'Ce navigateur ne sait pas lire le jeu. Mets-le à jour.'; });
+  window.addEventListener('pagehide', function () { now.fin = 1; save(); }); window.addEventListener('pageshow', function () { now.fin = 0; save(); });
+  document.addEventListener('visibilitychange', function () { now.fin = document.hidden ? 1 : 0; save(); });
+  document.addEventListener('DOMContentLoaded', function () {
+    var box = msg(); if (!box) return;
+    if (died) { var p = document.createElement('p'); p.style.cssText = 'font-size:13px;opacity:.8;margin:8px auto'; p.textContent = 'Dernier essai arrêté à : ' + died.step + (ios ? ' (version ' + ios + ')' : '') + '. Essai n° ' + now.n + ', en plus léger.'; box.parentNode.insertBefore(p, box.nextSibling); }
+    new MutationObserver(function () { var s = box.textContent.replace(/, [\d,]+ Mo.*/, ''); if (s && s !== now.step && !now.err) { now.step = s; save(); } }).observe(box, { childList: true, characterData: true, subtree: true });
+  });
+  save();
+})();
+</script>
 <link rel="manifest" href="jeu.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Brisbane"><meta name="theme-color" content="#14191e">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="hud.css"><link rel="stylesheet" href="ath.css"></head><body>

@@ -21,7 +21,24 @@ export function groundY(x, z) {
 /* ---------- geometry helpers ---------- */
 export class Geo {
   constructor(extra = {}) { this.p = []; this.n = []; this.c = []; this.x = {}; this.size = extra; for (const k in extra) this.x[k] = []; }
-  v(p, n, c, x) { this.p.push(...p); this.n.push(...n); this.c.push(c.r, c.g, c.b); for (const k in this.x) this.x[k].push(...x[k]); }
+  // compact: what is already there moves to small numbers of 4 bytes, so that a big shape does not weigh three times its size while it is made.
+  // Only for shapes nobody reads back by index (felix.js, ville.js, and the ground below): the lists then hold the latest points only, never none
+  compact() { this.small = true; return this; }
+  pack() {
+    const f = a => Float32Array.from(a), x = {};
+    for (const k in this.x) { x[k] = f(this.x[k]); this.x[k] = []; }
+    (this.done ??= []).push({ p: f(this.p), n: f(this.n), c: f(this.c), x });
+    this.p = []; this.n = []; this.c = [];
+  }
+  // everything, in one piece
+  whole(get, last) {
+    if (!this.done) return last;
+    let at = last.length; for (const d of this.done) at += get(d).length;
+    const out = new Float32Array(at); at = 0;
+    for (const d of this.done) { out.set(get(d), at); at += get(d).length; }
+    out.set(last, at); return out;
+  }
+  v(p, n, c, x) { if (this.small && this.p.length > 24000) this.pack(); this.p.push(...p); this.n.push(...n); this.c.push(c.r, c.g, c.b); for (const k in this.x) this.x[k].push(...x[k]); }
   tri(a, b, c, n, col, xs = []) {
     const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
     const d = (u[1] * w[2] - u[2] * w[1]) * n[0] + (u[2] * w[0] - u[0] * w[2]) * n[1] + (u[0] * w[1] - u[1] * w[0]) * n[2];
@@ -44,18 +61,19 @@ export class Geo {
   // lay everything on the ground: triangles are halved until the land bends less than tol under every edge
   // into: a Map to fill square by square (S metres); a triangle goes with the piece it is cut from, so that two finenesses of one square cover the very same ground
   drape(tol = .05, fine = 5, most = 90, into = null, S = 260) {
-    let out = new Geo(this.size); const src = this, keys = Object.keys(this.x), at = i => ({ p: src.p.slice(i * 3, i * 3 + 3), n: src.n.slice(i * 3, i * 3 + 3), c: src.c.slice(i * 3, i * 3 + 3), x: keys.map(k => src.x[k].slice(i * src.size[k], (i + 1) * src.size[k])) });
+    let out = new Geo(this.size).compact(); const src = this, keys = Object.keys(this.x), at = i => ({ p: src.p.slice(i * 3, i * 3 + 3), n: src.n.slice(i * 3, i * 3 + 3), c: src.c.slice(i * 3, i * 3 + 3), x: keys.map(k => src.x[k].slice(i * src.size[k], (i + 1) * src.size[k])) });
     const mix = (a, b) => a.map((v, i) => (v + b[i]) / 2), mid = (a, b) => ({ p: mix(a.p, b.p), n: a.n, c: a.c, x: a.x.map((v, i) => mix(v, b.x[i])) });
     const len = (a, b) => Math.hypot(a.p[0] - b.p[0], a.p[2] - b.p[2]);
     const bend = (a, b) => { const l = Math.hypot(a.p[0] - b.p[0], a.p[2] - b.p[2]); if (l < fine) return 0; if (l > most) return l; const A = groundY(a.p[0], a.p[2]), B = groundY(b.p[0], b.p[2]); for (const t of l < 12 ? [.5] : [.2, .35, .5, .65, .8]) if (abs(groundY(a.p[0] + (b.p[0] - a.p[0]) * t, a.p[2] + (b.p[2] - a.p[2]) * t) - A - (B - A) * t) > tol) return l; return 0; };
-    const put = q => { const y = groundY(q.p[0], q.p[2]); out.p.push(q.p[0], q.p[1] + y, q.p[2]); if (q.n[1] > .9) { const e = 2.5, u = groundY(q.p[0] - e, q.p[2]) - groundY(q.p[0] + e, q.p[2]), w = groundY(q.p[0], q.p[2] - e) - groundY(q.p[0], q.p[2] + e), l = Math.hypot(u, 2 * e, w); out.n.push(u / l, 2 * e / l, w / l); } else out.n.push(...q.n); out.c.push(...q.c); keys.forEach((k, i) => out.x[k].push(...q.x[i])); };
-    for (let i = 0; i < src.p.length / 3; i += 3) { const st = [[at(i), at(i + 1), at(i + 2)]]; while (st.length) { const [a, b, c, home] = st.pop(), u = len(a, b), v = len(b, c), w = len(c, a), m = Math.max(u, v, w), sq = home ?? (into && m <= most ? Math.floor((a.p[0] + b.p[0] + c.p[0]) / 3 / S) + ',' + Math.floor((a.p[2] + b.p[2] + c.p[2]) / 3 / S) : undefined); if (sq) out = into.get(sq) || into.set(sq, new Geo(this.size)).get(sq); if (m < fine || !(bend(a, b) || bend(b, c) || bend(c, a))) { put(a); put(b); put(c); continue; } if (m === u) { const q = mid(a, b); st.push([a, q, c, sq], [q, b, c, sq]); } else if (m === v) { const q = mid(b, c); st.push([a, b, q, sq], [a, q, c, sq]); } else { const q = mid(c, a); st.push([a, b, q, sq], [q, b, c, sq]); } } }
+    const put = q => { if (out.p.length > 24000) out.pack(); const y = groundY(q.p[0], q.p[2]); out.p.push(q.p[0], q.p[1] + y, q.p[2]); if (q.n[1] > .9) { const e = 2.5, u = groundY(q.p[0] - e, q.p[2]) - groundY(q.p[0] + e, q.p[2]), w = groundY(q.p[0], q.p[2] - e) - groundY(q.p[0], q.p[2] + e), l = Math.hypot(u, 2 * e, w); out.n.push(u / l, 2 * e / l, w / l); } else out.n.push(...q.n); out.c.push(...q.c); keys.forEach((k, i) => out.x[k].push(...q.x[i])); };
+    for (let i = 0; i < src.p.length / 3; i += 3) { const st = [[at(i), at(i + 1), at(i + 2)]]; while (st.length) { const [a, b, c, home] = st.pop(), u = len(a, b), v = len(b, c), w = len(c, a), m = Math.max(u, v, w), sq = home ?? (into && m <= most ? Math.floor((a.p[0] + b.p[0] + c.p[0]) / 3 / S) + ',' + Math.floor((a.p[2] + b.p[2] + c.p[2]) / 3 / S) : undefined); if (sq) out = into.get(sq) || into.set(sq, new Geo(this.size).compact()).get(sq); if (m < fine || !(bend(a, b) || bend(b, c) || bend(c, a))) { put(a); put(b); put(c); continue; } if (m === u) { const q = mid(a, b); st.push([a, q, c, sq], [q, b, c, sq]); } else if (m === v) { const q = mid(b, c); st.push([a, b, q, sq], [a, q, c, sq]); } else { const q = mid(c, a); st.push([a, b, q, sq], [q, b, c, sq]); } } }
     return into ?? out;
   }
   build() {
     const g = new THREE.BufferGeometry(), f = (a, s) => new THREE.Float32BufferAttribute(a, s);
-    g.setAttribute('position', f(this.p, 3)); g.setAttribute('normal', f(this.n, 3)); g.setAttribute('color', f(this.c, 3));
-    for (const k in this.x) g.setAttribute(k, f(this.x[k], this.size[k]));
+    g.setAttribute('position', f(this.whole(d => d.p, this.p), 3)); g.setAttribute('normal', f(this.whole(d => d.n, this.n), 3)); g.setAttribute('color', f(this.whole(d => d.c, this.c), 3));
+    for (const k in this.x) g.setAttribute(k, f(this.whole(d => d.x[k], this.x[k]), this.size[k]));
+    this.done = null;
     this.p = []; this.n = []; this.c = []; for (const k in this.x) this.x[k] = [];     // built once: the lists are far heavier than the result
     return g;
   }

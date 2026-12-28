@@ -31,6 +31,23 @@ export const sharpest = (w, h, max) => SMALL ? min(max, Math.sqrt(2e6 / (w * h))
    Gives back to the graphics card what a room or a table holds there. Its shapes and pictures stay in memory, so they are sent again by themselves if one comes back.
    Left alone: what is under one of `keep` (the player's body), what can no longer be sent (see slim and once), and pictures made by the card itself. */
 const lost = g => { for (const k in g.attributes) { const a = g.attributes[k]; if (!(a.isInterleavedBufferAttribute ? a.data : a).array) return true; } return !!g.index && !g.index.array; };
+// while the city is being built: what is finished goes to the graphics card at once, so that it is never held twice. One point is drawn, nobody sees it
+export function settle(renderer, scene, skip, touched) {
+  slim(scene, skip, touched);
+  const out = new THREE.WebGLRenderTarget(1, 1), eye = new THREE.Camera(), all = new THREE.Scene(), plain = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }), seen = new Set();
+  const see = o => {
+    if (skip(o) || !o.visible) return;
+    const g = o.geometry;
+    if (o.isMesh && !o.isInstancedMesh && !o.isSkinnedMesh && g?.attributes.position?.count >= 600 && !seen.has(g)) {
+      seen.add(g); const m = new THREE.Mesh(g, plain); m.frustumCulled = false; m.matrixAutoUpdate = false; all.add(m);
+    }
+    for (const c of o.children) see(c);
+  };
+  see(scene);
+  const was = renderer.getRenderTarget(), shadows = renderer.shadowMap.needsUpdate;
+  renderer.shadowMap.needsUpdate = false; renderer.setRenderTarget(out); renderer.render(all, eye);
+  renderer.setRenderTarget(was); renderer.shadowMap.needsUpdate = shadows; out.dispose(); plain.dispose();
+}
 export function release(scene, ...keep) {
   const T = new Set(), G = new Set(), take = t => { if (t?.isTexture && !t.isRenderTargetTexture && !(t.image?.getContext && !t.image.width)) T.add(t); };
   const see = o => { if (keep.includes(o)) return; if (o.geometry && !lost(o.geometry)) G.add(o.geometry); if (o.isInstancedMesh || o.isBatchedMesh) o.dispose(); if (o.isLight && o.shadow?.map) { o.shadow.map.dispose(); o.shadow.map = null; o.shadow.mapPass?.dispose(); o.shadow.mapPass = null; } if (o.isSkinnedMesh) o.skeleton.dispose(); for (const m of [].concat(o.material ?? [])) { for (const k in m) take(m[k]); for (const k in m.uniforms ?? {}) take(m.uniforms[k].value); } for (const c of o.children) see(c); };

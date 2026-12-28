@@ -74,7 +74,7 @@ export const signMat = map => patch(new THREE.MeshLambertMaterial({ map }), { ke
 
 // facade modelling helper: wall(a, b) gives a local frame (s along, y up, o outwards) to place boxes, panes and pictures
 export function maker({ scene, mesh }) {
-  let g; const layers = [], G = new Proxy({}, { get: (_, k) => g[k] }), begin = (cx, cz, r) => { g = Object.fromEntries(Object.keys(M).map(k => { const q = new Geo(K); q.fill = { aC: [cx, cz, r] }; return [k, q]; })); layers.push(g); };
+  let g; const layers = [], G = new Proxy({}, { get: (_, k) => g[k] }), begin = (cx, cz, r) => { g = Object.fromEntries(Object.keys(M).map(k => { const q = new Geo(K).compact(); q.fill = { aC: [cx, cz, r] }; return [k, q]; })); layers.push(g); };
   // a facade plane: s runs along the wall, y up, o outwards
   const wall = (ax, az, bx, bz, ox, oz) => {
     const L = hypot(bx - ax, bz - az), dx = (bx - ax) / L, dz = (bz - az) / L; let nx = dz, nz = -dx; if (nx * ((ax + bx) / 2 - ox) + nz * ((az + bz) / 2 - oz) < 0) { nx = -nx; nz = -nz; }
@@ -89,7 +89,7 @@ export function maker({ scene, mesh }) {
   };
   const edges = (o, f) => { const p = o.p, n = p.length; let mx = 0, mz = 0; for (let i = 0; i < n; i += 2) { mx += p[i] * 2 / n; mz += p[i + 1] * 2 / n; } for (let i = 0; i < n; i += 2) f(wall(p[i], p[i + 1], p[(i + 2) % n], p[(i + 3) % n], mx, mz), i / 2); return [mx, mz]; };
   const cap = (o, y, c, m = 'stone') => g[m].poly(o.p, o.h, y, col(C[c] || c));
-  const flush = () => { for (const q of layers) for (const k in q) if (q[k].p.length) { const m = mesh(q[k].build(), M[k], k !== 'clear' && k !== 'light', true); if (k === 'clear') m.renderOrder = 5; } };
+  const flush = () => { for (const q of layers) for (const k in q) if (q[k].p.length) { const m = mesh(q[k].build(), M[k], k !== 'clear' && k !== 'light', true); if (k === 'clear') m.renderOrder = 5; } layers.length = 0; };
   return { begin, wall, edges, cap, flush, g: G };
 }
 export function buildFelix({ scene, D, mesh, walls }) {
