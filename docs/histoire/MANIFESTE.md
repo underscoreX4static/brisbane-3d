@@ -99,12 +99,42 @@ Constat [EN JEU] : un guide pas à pas existe (SIM, banque, Théo, TFN, un lit, 
 | **Rien** | On ne la connaît pas, personne ne nous en a parlé |
 
 1. **Une rencontre en ouvre une autre.** Chaque mission finie cite au moins une personne ou un lieu à découvrir.
-2. **Trois repères d'histoire au plus à la fois**, dont un seul « suivi », avec le trajet. Les autres restent dans le téléphone.
+2. **Un maximum par type, pas un total** [VALIDÉ, chiffres exacts PROPOSÉS] : 1 affaire louche, 2 boulots, 2 rencontres, 2 lieux à découvrir. Une couleur par type, et on peut masquer un type. Un seul repère « suivi », avec le trajet.
 3. **Jamais zéro.** Si un joueur n'a plus de repère, une rumeur arrive par message.
 4. **La carte ne gâche pas les secrets.** Les halls avec des colis n'y sont jamais montrés [VALIDÉ].
 5. **Ça vient des fiches.** Chaque personnage a `lieu`, `horaires`, `connait` (qui il présente) et `demande` (la confiance qu'il faut). La carte lit ces lignes, elle n'a pas sa propre liste.
 
 **Les premières minutes :** Théo (papiers), puis Bruno (premier boulot), puis Bruno parle de Jack au Prohibition : « ? » sur la carte. On trouve Jack, son visage apparaît, et il parle de Maya.
+
+### Chacun son année [VALIDÉ dans l'idée, détails PROPOSÉS]
+Décision de l'utilisateur, 28 décembre : tout le monde arrive en PVT, chacun vit une aventure différente. **L'histoire n'a pas de fin, mais elle arrive à une finalité**, celle de ses choix.
+
+**On ne choisit pas un camp dans un menu.** Le jeu regarde ce qu'on fait. Cinq compteurs montent tout seuls :
+
+| Compteur | Monte quand | Ouvre |
+|---|---|---|
+| Travail | On bosse, on est à l'heure | Promotions, sponsor |
+| Réseau | On sort, on parle, on rend service | Bons plans avant les autres |
+| Anglais | On parle aux gens, on travaille avec eux | Boulots mieux payés, clubs, patrons |
+| Rue | On vend, on vole, on se bat | Grossistes, gros coups |
+| Risque | On se fait voir, on se fait prendre | Contrôles, descentes, portes fermées |
+
+**Les vies qui en sortent**, avec des mélanges possibles :
+
+| Vie | Ce qui y mène | Ce qui la complique |
+|---|---|---|
+| La galère | Peu d'anglais, peu de sorties, petits boulots | Le loyer. Mais des potes et les situations les plus drôles |
+| Le malin | Beaucoup de réseau, un bon taf vite trouvé | Il doit des services à tout le monde |
+| Le dealer | La rue d'abord, beaucoup d'argent | Cash à cacher, risque qui monte, visa en danger |
+| Le grillé | La rue, puis la police | Amendes, contacts perdus, boulots fermés. Il remonte autrement |
+| La double vie | Un vrai boulot et la rue | Fatigue, horaires, et un patron qui peut tout apprendre |
+| Le bâtisseur | Travail et réseau, puis sa boîte | Employés, factures, rivaux |
+
+1. **Aucune vie n'est « perdre ».** La galère doit être aussi amusante à raconter que la réussite.
+2. **On peut changer de vie**, mais le passé suit : un casier, une dette, une réputation.
+3. **Un départ un peu différent pour chacun** : le premier contact, le premier coup de chance ou de malchance.
+4. **Un moment de bilan**, puis on continue : court tous les 30 jours de jeu (environ 12 h), grand à la fin de l'année de visa (365 jours, 146 h). « Ton année à Brisbane » : la vie menée, l'argent, les gens, le pire et le meilleur moment. À partager avec ses potes.
+5. **On n'écrit pas une histoire par vie.** Les mêmes personnages réagissent aux compteurs : Karen refuse un « grillé », Vince ne parle qu'à ceux que la rue connaît.
 
 ## 7. Qui ouvre quoi
 
