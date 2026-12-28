@@ -22,7 +22,7 @@ Chaque joueur a un perso, retrouvé grâce à une clé gardée dans son navigate
 npx serve public
 ```
 
-En local, `public/` est le site tel quel, three.js vient de jsDelivr. À la mise en ligne, `tools/build.mjs` le sert avec le jeu : certains VPN coupent jsDelivr.
+En local, `public/` est le site tel quel, three.js vient de jsDelivr. À la mise en ligne, `tools/build.mjs` réunit tous les scripts en un seul fichier, three.js compris, et met les styles dans la page : un fichier perdu en route bloquait tout. Un `import()` doit donc nommer son fichier en toutes lettres.
 
 ## Les persos et leurs lieux
 

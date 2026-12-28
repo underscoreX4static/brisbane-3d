@@ -25,6 +25,8 @@ const phone = { viewport: { width: 428, height: 746 }, isMobile: true, hasTouch:
   await p.reload(); await p.waitForSelector('#load p >> text=Dernier essai');
   assert.match(await p.textContent('#load'), /arrêté à : Construction des immeubles.*Essai n° 2/);
   console.log('ok the next start says where the last one died');
+  await p.unroute('**/main.js'); await p.evaluate(() => { sessionStorage.removeItem('once'); localStorage.removeItem('brisbane.charge'); }); await p.addInitScript(() => { window.__still = window.__essai = true; }); await p.reload({ waitUntil: 'commit' }); await p.waitForFunction(() => window.city?.groundY, null, { timeout: 120000 });
+  assert.equal(await p.evaluate(async () => (await import(new URL('leger.js', document.baseURI))).shared.on), true); console.log('ok after a start that died, the city is lighter');
 
   // the graphics chip gives up at every try: three tries, then a message, never a page that reloads for ever
   { const c = await b.newContext(phone); p = await c.newPage(); let loads = 0; p.on('framenavigated', () => loads++); await local(p);
