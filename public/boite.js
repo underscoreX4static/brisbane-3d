@@ -2,16 +2,19 @@
 import { pool } from './impacts.js';
 const NOW = 'brisbane.boite', LAST = 'brisbane.panne', get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private browsing */ } };
 let s = null, city = null;
-// after a crash the picture is a little lighter for a day, and more so after a second one: 0, 1 or 2
-const before = get(NOW), stopped = !!globalThis.__charge && !globalThis.__charge.err, bad = stopped || !!before && (before.gl || !before.fin && !before.bg), CARE = 'brisbane.prudent', care = get(CARE), level = care && care.t > Date.now() ? care.n : 0;
-export const prudent = bad ? Math.min(2, level + 1) : level; if (bad) { put(CARE, { n: prudent, t: Date.now() + 864e5 }); if (stopped) put(LAST, { at: globalThis.__charge.at, t: globalThis.__charge.t, step: globalThis.__charge.step }); else { put(LAST, before); before.fin = 1; put(NOW, before); } }
+// after a crash the picture is a little lighter for a day, and more so after a second one: 0, 1 or 2. Ten minutes played without trouble take one step back
+const CALM = 200;      // beats of 3 seconds
+const before = get(NOW), stopped = !!globalThis.__charge && !globalThis.__charge.err && !globalThis.__charge.fond, bad = stopped || !!before && (before.gl || !before.fin && !before.bg), CARE = 'brisbane.prudent', care = get(CARE), level = care && care.t > Date.now() ? Math.max(0, care.n - (!bad && before?.vu >= CALM ? 1 : 0)) : 0;
+export const prudent = bad ? Math.min(2, level + 1) : level; if (bad) { put(CARE, { n: prudent, t: Date.now() + 864e5 }); if (stopped) put(LAST, { at: globalThis.__charge.at, t: globalThis.__charge.t, step: globalThis.__charge.step }); else { put(LAST, before); before.fin = 1; before.gl = before.vu = 0; put(NOW, before); } } else if (care && level < care.n) { if (level) put(CARE, { n: level, t: care.t }); else try { localStorage.removeItem(CARE); } catch { /* private browsing */ } before.vu = 0; put(NOW, before); }
 const save = () => { if (s) put(NOW, s); };
 // something went wrong in one picture: remembered, and the game goes on
 export function oops(e) { const m = String(e?.stack ?? e).replace(/https?:\/\/[^\s)]*\//g, '').split('\n').slice(0, 3).join(' | ').slice(0, 260); console.error(e); if (!s) return; s.n = (s.n ?? 0) + 1; if (s.err !== m) { s.err = m; save(); } }
 export function start(c, canvas) {
   city = c; s = { at: Date.now() };
-  const beat = () => { if (document.hidden) return; const P = city.play, i = city.renderer.info; Object.assign(s, { t: Date.now(), arme: P.mode === 'gun' ? P.kind : '', tir: P.shot === undefined ? null : Math.round(P.t - P.shot), geo: i.memory.geometries, tex: i.memory.textures, prog: i.programs.length, net: +city.sharp.ratio.toFixed(2), pol: city.police?.units?.length ?? 0, gens: P.fight.L.length, joueurs: city.online?.players?.size ?? 0, auto: city.me.car ?? '' }); save(); }; setInterval(beat, 3000);
-  canvas.addEventListener('webglcontextlost', () => { s.gl = 1; save(); }); canvas.addEventListener('webglcontextrestored', () => { if (!document.hidden) return; s.gl = 0; save(); });
+  const beat = () => { if (document.hidden) return; const P = city.play, i = city.renderer.info; Object.assign(s, { t: Date.now(), vu: (s.vu ?? 0) + 1, arme: P.mode === 'gun' ? P.kind : '', tir: P.shot === undefined ? null : Math.round(P.t - P.shot), geo: i.memory.geometries, tex: i.memory.textures, prog: i.programs.length, net: +city.sharp.ratio.toFixed(2), pol: city.police?.units?.length ?? 0, gens: P.fight.L.length, joueurs: city.online?.players?.size ?? 0, auto: city.me.car ?? '' }); save(); }; setInterval(beat, 3000);
+  // a phone takes the graphics chip back from a page left in the background, and tells it then or when it returns: that is not a crash
+  let back = -1e9; document.addEventListener('visibilitychange', () => { if (!document.hidden) back = performance.now(); });
+  canvas.addEventListener('webglcontextlost', () => { if (document.hidden || performance.now() - back < 3000) return; s.gl = 1; save(); });
   addEventListener('pagehide', () => { s.fin = 1; save(); }); addEventListener('pageshow', () => { s.fin = 0; save(); }); document.addEventListener('visibilitychange', () => { s.bg = document.hidden ? 1 : 0; save(); }); addEventListener('error', e => e.error && oops(e.error)); addEventListener('unhandledrejection', e => oops(e.reason));
 }
 // the last time it stopped by itself: [title, details]
