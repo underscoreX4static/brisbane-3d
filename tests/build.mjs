@@ -8,4 +8,5 @@ assert.equal(run(), v, 'same files, same version'); assert.deepEqual(readdirSync
 assert.ok(page.indexOf('<base') < page.search(/(href|src)="(?!https?:|\/v\/)/), 'the base comes before any relative address');
 for (const [, f] of page.matchAll(/(?:href|src)="(?!https?:|\/v\/)([^"]+)"/g)) assert.ok(existsSync(new URL(f, at)), f);
 for (const f of readdirSync(at).filter(f => f.endsWith('.js'))) for (const [, g] of readFileSync(new URL(f, at), 'utf8').matchAll(/(?:from |import\(|fetch\()'(\.\/|(?=[a-z]+\.json))([\w.-]+)'/g).map(m => [0, m[2]])) assert.ok(existsSync(new URL(g, at)), `${f} asks for ${g}`);
+if (existsSync(new URL('node_modules/three/', root))) for (const f of readdirSync(at).filter(f => /\.js$/.test(f) && !/^three/.test(f))) assert.ok(!/cdn\.jsdelivr/.test(readFileSync(new URL(f, at), 'utf8')), `${f} still asks another site for three.js`);
 console.log('ok version', v);
