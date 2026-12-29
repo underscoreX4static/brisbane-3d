@@ -122,7 +122,7 @@ Tests : `node tests/spawn.cjs` (on apparaît là où on était, une seule fois),
 | `public/relief.json` | Relief du sol, grille de 5 m |
 | `pipeline/ov.py` | Télécharge les données Overture Maps (`python pipeline/ov.py buildings/building`, etc.) |
 | `pipeline/build.py` | Fabrique `public/city.json` |
-| `pipeline/empiles.py` | Bâtiments superposés dans les données : pose les tours sur leur socle, retire les doubles. À relancer après `build.py`, `relief.py` et `streets.py` (`--dry` pour seulement compter) |
+| `pipeline/empiles.py` | Bâtiments superposés dans les données : pose les tours sur leur socle, retire les doubles, coupe le plus bas au mur du plus haut quand ils se chevauchent. Relancer jusqu’à `{}`. À relancer après `build.py`, `relief.py` et `streets.py` (`--dry` pour seulement compter) |
 | `public/places.json` | Vrais commerces, services et monuments du centre (voir plus bas) |
 | `pipeline/places_fetch.sh`, `places.py`, `places_kinds.py` | Fabriquent `public/places.json` |
 | `pipeline/relief.py` | Pose le relief et corrige les hauteurs avec les mesures laser |

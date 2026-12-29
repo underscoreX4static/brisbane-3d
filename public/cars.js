@@ -24,7 +24,7 @@ const SPEC = {
 };
 const M = {
   paint: c => pbr({ color: c, vertexColors: true, roughness: .34, metalness: .35, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: 1.1, side: THREE.DoubleSide }),
-  dark: pbr({ roughness: .75, side: THREE.DoubleSide }), get shell() { return this.dark; }, get shellGlass() { return this.glass; }, get inside() { return this.dark; }, glass: pbr({ roughness: .04, metalness: .2, envMapIntensity: 1.3 }), chrome: pbr({ roughness: .18, metalness: .95, envMapIntensity: 1.2 }), clear: pbr({ roughness: .03, transparent: true, opacity: .22, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 1.5 }),
+  dark: pbr({ roughness: .75, side: THREE.DoubleSide }), get shell() { return this.dark; }, get shellGlass() { return this.glass; }, get inside() { return this.dark; }, glass: pbr({ roughness: .04, metalness: .2, envMapIntensity: 1.3 }), chrome: pbr({ roughness: .18, metalness: .95, envMapIntensity: 1.2 }), clear: pbr({ roughness: .03, transparent: true, opacity: .22, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, envMapIntensity: 1.5 }),
   head: patch(lam(), { key: 'head', color: 'glow=diffuseColor.rgb*mix(.55,3.,uNight);' }), tail: patch(lam(), { key: 'tail', color: 'glow=diffuseColor.rgb*mix(.35,1.5,uNight);' }),
 };
 function wheel(R, gold) {
