@@ -9,7 +9,8 @@ Jouer en ligne : https://brisbane-3d.drice-mkd.workers.dev
 ```
 npm install
 npm run dev      # le jeu et le monde partagé sur http://localhost:8787
-npm test         # dans un autre terminal : deux joueurs simulés
+npm test         # les règles et le site construit, sans serveur
+npm run test:monde   # dans un autre terminal, serveur allumé et monde neuf : deux joueurs simulés
 ```
 
 Le site et le serveur partagé forment un seul Worker Cloudflare (`wrangler.jsonc`), mis en ligne par `npm run deploy` ou par la liaison GitHub de Cloudflare. Les parties tiennent dans l'offre gratuite. Pour n'accepter que des invités, ajoute un secret `INVITE` au Worker et partage `https://…/#invite=le-code`.
@@ -61,7 +62,7 @@ Tests : `node tests/spawn.cjs` (on apparaît là où on était, une seule fois),
 | `public/car-griffe.bin` | La Gaspish GT3, dessinée par `tools/griffe.mjs` (`THREE_DIR=<dossier de three> node tools/griffe.mjs`) |
 | `public/car-*.bin` | Modèles allégés par `tools/cars.mjs`, auteurs dans `public/credits.html` |
 | `public/maille.js`, `public/maille-*.bin`, `public/meshopt.js` | Les mêmes voitures et les mêmes personnages, compressés avec meshoptimizer par `tools/pre-unity/meshopt.mjs`, avec moins de triangles de loin. En cas de souci, les fichiers `car-*.bin` et `persos-bd.bin` sont lus à la place. `?maille=0` pour s’en passer. **À relancer après `tools/cars.mjs`, `tools/griffe.mjs` ou `tools/persos.py`.** Test : `node tests/perf-a-maille.cjs` |
-| `public/fin.js` | Essai : matières plus fines, avec du relief, autour de Felix Street. Calculées au démarrage. `?textures=0` pour s’en passer |
+| `public/fin.js` | Matières plus fines, avec du relief, autour du joueur dans toute la ville. Calculées au démarrage. `?textures=0` pour s’en passer |
 | `assets-portables/`, `tools/pre-unity/` | Matières et modèles réutilisables dans Unity, et leurs outils. Rien n’y est chargé par le jeu. Rapport : `docs/performance/PRE_UNITY_REPORT.md` |
 | `public/felix.js` | Felix Street refaite à la main |
 | `public/met.js`, `public/danse.js` | The MET, 256 Wickham Street : façade, salle française, grande salle techno, salle latino, dernier bar, toilettes et balcon fumeur, une musique par salle (façade et grande salle d’après des photos, sans logo copié ; le reste du plan est inventé). `danse.js` : les pas de danse. Test : `node tests/met.cjs` |
