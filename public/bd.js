@@ -2,6 +2,7 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { col, patch } from './kit.js';
 import { fullLook } from './look.js';
+import { unpack } from './maille.js';
 // parts only some passers-by wear
 export const OPT = { long: 1, bag: 2, skirt: 4, short: 8, hat: 64, bun: 128, curls: 256, beard: 512 }, SKINS = ['#d9a583', '#c98f6c', '#e3b797', '#a66f4c', '#8a5a3c', '#5d3a27', '#d3a27c', '#c79a74'];
 const { max, min, abs, exp, sign } = Math, ss = (a, b, v) => { const t = max(0, min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -9,7 +10,7 @@ export const BONES = ['hips', 'spine', 'chest', 'head', 'shL', 'elL', 'shR', 'el
 
 let S = null;      // the parts: S.p[name] = [first vertex, how many, first index, how many, [[indices, inked], ...]]
 export async function loadPeople(url = 'persos-bd.bin') {
-  if (S) return; const r = await fetch(url); if (!r.ok) throw Error(url + ' ' + r.status); const b = await r.arrayBuffer(), d = new DataView(b), l = d.getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, l))), n = h.n, P = new Float32Array(n * 3), N = new Float32Array(n * 3), C = new Float32Array(n * 3), K = new Uint8Array(n), B = new Uint8Array(n * 3), W = new Float32Array(n * 3);
+  if (S) return; const light = await unpack('persos'); if (light) { S = light; return; } const r = await fetch(url); if (!r.ok) throw Error(url + ' ' + r.status); const b = await r.arrayBuffer(), d = new DataView(b), l = d.getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, l))), n = h.n, P = new Float32Array(n * 3), N = new Float32Array(n * 3), C = new Float32Array(n * 3), K = new Uint8Array(n), B = new Uint8Array(n * 3), W = new Float32Array(n * 3);
   let o = 4 + l; for (let i = 0; i < n; i++, o += 18) { for (let k = 0; k < 3; k++) { P[i * 3 + k] = d.getInt16(o + k * 2, true) / 32767 * 2; N[i * 3 + k] = d.getInt8(o + 6 + k) / 127; B[i * 3 + k] = d.getUint8(o + 10 + k); C[i * 3 + k] = d.getUint8(o + 13 + k) / 170; } K[i] = d.getUint8(o + 9); const a = d.getUint8(o + 16) / 255, c = d.getUint8(o + 17) / 255; W[i * 3] = a; W[i * 3 + 1] = c; W[i * 3 + 2] = max(0, 1 - a - c); }
   o += (4 - (n * 18) % 4) % 4; S = { p: h.p, P, N, C, K, B, W, I: new Uint16Array(b.slice(o, o + h.i * 2)) };
 }
