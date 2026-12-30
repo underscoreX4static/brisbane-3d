@@ -1,7 +1,7 @@
 // Felix Street, modelled by hand on top of the real footprints.
 // To adjust it: SHOPS (order, widths and signs along no. 26), the colours in C, and one function per building.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
-import { col, PAVE, hash, Geo, inPoly, U, lam, patch, pbr, STONE } from './kit.js';
+import { col, PAVE, hash, Geo, inPoly, U, lam, patch, pbr, STONE, FIN } from './kit.js';
 const { hypot, sin, cos, atan2, min, max, PI, floor, round } = Math;
 
 export const HAND = { riparian: [25, -253, 188], tower: [-25, 0, 133], podium: [-33, -22, 15], ten: [10, 40, 45], naldham: [0, -48, 15], canopy: [6, -20, 4.5], mobo: [-910, 1247, 41.9] };
@@ -61,7 +61,7 @@ function signTex(s, w, h) {
 /* ---------- materials ---------- */
 const K = { aC: 3 }, cut = { cut: 1 };
 export const M = {
-  stone: pbr({ roughness: .86, envMapIntensity: .35 }, { ...cut, key: 'st', color: STONE }),
+  stone: pbr({ roughness: .86, envMapIntensity: .35 }, { ...cut, key: 'st', color: STONE, emit: FIN }),
   brick: pbr({ roughness: .9, envMapIntensity: .25 }, { ...cut, key: 'br', head: 'uniform sampler2D tBrick;\n', color: `vec3 bn=normalize(cross(dFdx(vW),dFdy(vW))); if(abs(bn.y)<.6){vec2 bt=normalize(vec2(-bn.z,bn.x)+1e-5),bu=vec2(dot(vW.xz,bt),vW.y)/vec2(1.92,1.72); vec4 bx=texture2D(tBrick,bu); float bh=texture2D(tBrick,bu+vec2(.006,.010)).a; diffuseColor.rgb*=bx.rgb*2.*(1.+(bx.a-bh)*.9)*(.82+.24*ns(vec2((vW.x+vW.z)*1.3,vW.y*.12))+.10*ns(vW.xz*.5+vW.y*.4));}` }),
   metal: pbr({ roughness: .42, metalness: .55, envMapIntensity: .8 }, { ...cut, key: 'me' }),
   glass: pbr({ roughness: .05, metalness: .15, envMapIntensity: 1.15 }, { ...cut, key: 'gl', color: 'diffuseColor.rgb*=.75+.5*h1(floor(vec2((vW.x+vW.z)*.8,vW.y/3.05)));', emit: 'float lr=h1(floor(vec2((vW.x*.7-vW.z*.7)*.28,vW.y/3.05))+3.);totalEmissiveRadiance+=vec3(1.,.72,.42)*step(.58,lr)*uNight*.75*(.5+lr*.5);' }),

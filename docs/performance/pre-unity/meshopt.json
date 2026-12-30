@@ -1,0 +1,149 @@
+{
+ "outil": "tools/pre-unity/meshopt.mjs",
+ "meshoptimizer": "1.3.0 (MIT)",
+ "fichiers": [
+  {
+   "source": "car-amg.bin",
+   "sourceSha256": "78ba47d48bf69426",
+   "sourceOctets": 494110,
+   "derive": "maille-amg.bin",
+   "deriveSha256": "3c711f7d7516d1cf",
+   "deriveOctets": 384312,
+   "gain": 22.2,
+   "triangles": 39512,
+   "triangles1cm": 22446,
+   "triangles5cm": 8662,
+   "pointsParTriangle": [
+    1.41,
+    1.36
+   ]
+  },
+  {
+   "source": "car-f458.bin",
+   "sourceSha256": "9ef205f37e61bb44",
+   "sourceOctets": 609724,
+   "derive": "maille-f458.bin",
+   "deriveSha256": "a10d07d50680a7d5",
+   "deriveOctets": 516873,
+   "gain": 15.2,
+   "triangles": 62820,
+   "triangles1cm": 46400,
+   "triangles5cm": 18261,
+   "pointsParTriangle": [
+    1.36,
+    1
+   ]
+  },
+  {
+   "source": "car-griffe.bin",
+   "sourceSha256": "36bdbef1125896ed",
+   "sourceOctets": 877146,
+   "derive": "maille-griffe.bin",
+   "deriveSha256": "0644f186d4de4429",
+   "deriveOctets": 435944,
+   "gain": 50.3,
+   "triangles": 90145,
+   "triangles1cm": 45103,
+   "triangles5cm": 18000,
+   "pointsParTriangle": [
+    1.12,
+    1.05
+   ]
+  },
+  {
+   "source": "car-huracan.bin",
+   "sourceSha256": "aecc420bd64c4a23",
+   "sourceOctets": 519920,
+   "derive": "maille-huracan.bin",
+   "deriveSha256": "a7963cecc79c2c99",
+   "deriveOctets": 410612,
+   "gain": 21,
+   "triangles": 39991,
+   "triangles1cm": 22750,
+   "triangles5cm": 8245,
+   "pointsParTriangle": [
+    1.43,
+    1.39
+   ]
+  },
+  {
+   "source": "car-m4.bin",
+   "sourceSha256": "f6d70dda172cc50e",
+   "sourceOctets": 490892,
+   "derive": "maille-m4.bin",
+   "deriveSha256": "cc81ff2466ae7b1c",
+   "deriveOctets": 414107,
+   "gain": 15.6,
+   "triangles": 36846,
+   "triangles1cm": 24895,
+   "triangles5cm": 7434,
+   "pointsParTriangle": [
+    2.22,
+    1.36
+   ]
+  },
+  {
+   "source": "car-r8.bin",
+   "sourceSha256": "78baf5f7f1b68330",
+   "sourceOctets": 386022,
+   "derive": "maille-r8.bin",
+   "deriveSha256": "d37b9063cb1e7197",
+   "deriveOctets": 273930,
+   "gain": 29,
+   "triangles": 34482,
+   "triangles1cm": 17242,
+   "triangles5cm": 6898,
+   "pointsParTriangle": [
+    1.13,
+    1.06
+   ]
+  },
+  {
+   "source": "car-r8evo.bin",
+   "sourceSha256": "0cfe393f935ed9e2",
+   "sourceOctets": 382059,
+   "derive": "maille-r8evo.bin",
+   "deriveSha256": "8aaddf34afc6eb71",
+   "deriveOctets": 327012,
+   "gain": 14.4,
+   "triangles": 39991,
+   "triangles1cm": 35254,
+   "triangles5cm": 8726,
+   "pointsParTriangle": [
+    1.03,
+    1
+   ]
+  },
+  {
+   "source": "car-sls.bin",
+   "sourceSha256": "876179d4dc01d341",
+   "sourceOctets": 482521,
+   "derive": "maille-sls.bin",
+   "deriveSha256": "51c3f25d89179fcc",
+   "deriveOctets": 360946,
+   "gain": 25.2,
+   "triangles": 39620,
+   "triangles1cm": 23657,
+   "triangles5cm": 9168,
+   "pointsParTriangle": [
+    1.23,
+    1.21
+   ]
+  },
+  {
+   "source": "persos-bd.bin",
+   "sourceSha256": "8a1f8dfeb34df762",
+   "sourceOctets": 1392180,
+   "derive": "maille-persos.bin",
+   "deriveSha256": "f0c472f17307a732",
+   "deriveOctets": 753440,
+   "gain": 45.9,
+   "triangles": 91846,
+   "trianglesParNiveau": [
+    36922,
+    16174,
+    8856
+   ]
+  }
+ ]
+}

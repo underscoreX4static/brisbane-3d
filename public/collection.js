@@ -4,6 +4,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 import { pbr, lam, patch, col } from './kit.js';
 import { SEDANS, makeSedan } from './berlines.js';
 import { BETA, makeBeta } from './beta.js';
+import { FarMesh, unpack } from './maille.js';
 const { min, abs, PI } = Math;
 
 // eye: the view over the bonnet, in front of the windscreen; acc, vmax (m/s), grip and red (rev limit) are how it drives; price in game money, 0 for the ones Pilote starts with
@@ -31,6 +32,7 @@ const plate = t => { const c = document.createElement('canvas'); c.width = 256; 
 
 const files = new Map(), read = key => { if (!files.has(key)) { const p = fetchCar(key); p.catch(() => files.delete(key)); files.set(key, p); } return files.get(key); };      // two cars drawn from one file share it
 async function fetchCar(key) {
+  const light = await unpack(key); if (light) return light;      // the packed file, or else the one it was made from
   const r = await fetch(new URL(`car-${key}.bin`, import.meta.url)); if (!r.ok) throw Error(`car-${key} ${r.status}`);
   let b = await r.arrayBuffer(); if (new Uint8Array(b, 0, 2).join() === '31,139') b = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   const n = new DataView(b).getUint32(0, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), at = 4 + n, geo = {};
@@ -59,10 +61,10 @@ export const loadCar = key => { if (!loaded.has(key)) { const p = key === 'beta'
 function build(key, { head, geo }) {
   const D = CARS[key], { hub } = head, root = new THREE.Group(), body = new THREE.Group(), part = {}, m = { ...mats(), paint: paintOf(D.color, D.metal) }; if (D.wheel) m.wheel = pbr({ color: D.wheel, roughness: .4, metalness: .5, side: THREE.DoubleSide }); root.add(body);
   root.S = { L: head.L, hw: min(1, head.W / 2), front: hub.front.z, rear: hub.rear.z, R: hub.rear.R, track: hub.front.x, eye: D.eye, acc: D.acc, vmax: D.vmax, grip: D.grip, red: D.red, seat: D.seat, cock: D.seat };
-  for (const k in geo) if (!k.startsWith('wheel')) { const o = part[k] = new THREE.Mesh(geo[k], m[k]); o.castShadow = k !== 'glass' && k !== 'inside'; o.receiveShadow = k !== 'glass'; if (k === 'glass') o.renderOrder = 6; body.add(o); }
+  for (const k in geo) if (!k.startsWith('wheel')) { const o = part[k] = new FarMesh(geo[k], m[k]); o.castShadow = k !== 'glass' && k !== 'inside'; o.receiveShadow = k !== 'glass'; if (k === 'glass') o.renderOrder = 6; body.add(o); }
   root.cockpit = () => {};                                                   // the view is over the bonnet: nothing to hide
   const t = new THREE.MeshLambertMaterial({ map: plate(D.plate) }); for (const [z, a, y] of [head.plaque ? [head.plaque[1], PI, head.plaque[0]] : [-head.L / 2 - .012, PI, .42]]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(.37, .115), t); p.rotation.y = a; p.position.set(0, y, z); body.add(p); }
   if (head.decals) body.add(letters(head.decals));
-  root.wheels = [['front', 1], ['front', -1], ['rear', 1], ['rear', -1]].map(([k, s]) => { const h = hub[k], g = new THREE.Group(), spin = new THREE.Group(), w = new THREE.Mesh(geo['wheel_' + k], m.wheel); w.scale.x = s; w.castShadow = true; spin.add(w); g.add(spin); g.spin = spin; g.position.set(s * h.x, h.R, h.z); root.add(g); return g; }).sort((a, b) => b.position.z - a.position.z || a.position.x - b.position.x);
+  root.wheels = [['front', 1], ['front', -1], ['rear', 1], ['rear', -1]].map(([k, s]) => { const h = hub[k], g = new THREE.Group(), spin = new THREE.Group(), w = new FarMesh(geo['wheel_' + k], m.wheel); w.scale.x = s; w.castShadow = true; spin.add(w); g.add(spin); g.spin = spin; g.position.set(s * h.x, h.R, h.z); root.add(g); return g; }).sort((a, b) => b.position.z - a.position.z || a.position.x - b.position.x);
   root.body = body; root.paint = m.paint; root.key = key; root.triangles = head.parts.reduce((s, p) => s + p.t * (p.k.startsWith('wheel') ? 2 : 1), 0); return root;
 }
