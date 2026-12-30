@@ -59,6 +59,10 @@ let doors = [];
 /* ---------- scene ---------- */
 window.__debut = 1;      // every file is there (index.html)
 const canvas = $('view'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+// Samsung's Xclipse chips lose whole pieces of a front (columns, windows) when solid things are drawn one material after the other: there, they are drawn as they stand in the scene.
+// Glass, sky and marks on the ground keep their order; other chips change nothing
+const chip = (() => { const gl = renderer.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'); return window.__chip ?? String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); })();
+if (/xclipse/i.test(chip)) renderer.setOpaqueSort((a, b) => a.groupOrder - b.groupOrder || a.renderOrder - b.renderOrder);
 const phone = matchMedia('(pointer:coarse)').matches;
 const small = SMALL, SHADOW = prudent ? 1024 : small ? 1536 : 2048; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
 renderer.toneMapping = THREE.CustomToneMapping;
