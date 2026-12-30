@@ -94,15 +94,15 @@
   "pixels": 1024,
   "fichiers": {
    "baseColor": {
-    "octets": 687883,
-    "sha256": "ea0d3c32bc870a73",
-    "pixels": 1024,
+    "octets": 243497,
+    "sha256": "792b9ec5d368554d",
+    "pixels": 512,
     "espace": "sRGB"
    },
    "normal": {
-    "octets": 156057,
-    "sha256": "791d7a63784b76b2",
-    "pixels": 1024,
+    "octets": 66931,
+    "sha256": "366795980e032892",
+    "pixels": 512,
     "espace": "lineaire"
    },
    "occlusion": {

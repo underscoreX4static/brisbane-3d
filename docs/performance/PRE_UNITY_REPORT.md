@@ -57,11 +57,11 @@ M4, Ferrari et R8 Evo restent sous la cible de 20 % de poids, mais dépassent ce
 Images : `pre-unity/avant-apres-jeu.jpg` (0,000 % de pixels changés, 0,065 % sur la scène des voitures) et `pre-unity/avant-apres-voitures.jpg`.
 
 ## Matières : pourquoi pas dans le jeu
-Essai dans le jeu même (`tools/pre-unity/pilote-matieres.cjs`, images `pre-unity/pilote-matieres.jpg`) : asphalte sur Felix Street de jour et de nuit, bois au Pompette. Chaque matière ajoute 0,4 à 1,6 Mo à télécharger et environ 17 Mo de mémoire graphique en 1024 (calculé, avec mipmaps, trois images). Temps par image : +2 à +4 %. De nuit, l'asphalte perd les reflets mouillés du jeu. Le bois dessiné tranche avec le parquet actuel du Pompette. Elles servent donc à Unity, où nos matières calculées n'existent pas.
-Asphalte, trottoir, béton et grès reprennent le dessin exact du jeu ; bois et métal sont nouveaux. Contrôles automatiques : pas de couture, sens des normales. Asphalte en 512, autres couleurs et normales en 1024, cartes grises en 512.
+Essai dans le jeu même (`tools/pre-unity/pilote-matieres.cjs`, images `pre-unity/pilote-matieres.jpg`) : asphalte sur Felix Street de jour et de nuit, bois au Pompette. Chaque matière ajoute 0,2 à 1,6 Mo à télécharger et environ 17 Mo de mémoire graphique en 1024 (calculé, avec mipmaps, trois images). Temps par image : +2 à +4 %. De nuit, l'asphalte perd les reflets mouillés du jeu. Le bois dessiné tranche avec le parquet actuel du Pompette. Elles servent donc à Unity, où nos matières calculées n'existent pas.
+Asphalte, trottoir, béton et grès reprennent le dessin exact du jeu ; bois et métal sont nouveaux. Contrôles automatiques : pas de couture, sens des normales. Asphalte et béton en 512, autres couleurs et normales en 1024, cartes grises en 512.
 
 ## Poids ajouté
-- Dépôt : 15,0 Mo, rapport et images compris (limite fixée : 15 Mo).
+- Dépôt : 14,2 Mo, rapport et images compris (limite fixée : 15 Mo).
 - Site publié : 3,8 Mo de plus sur l'hébergeur, car les fichiers d'origine restent en secours. Un joueur ne reçoit qu'une des deux versions : il télécharge **moins** qu'avant.
 
 ## Fichiers modifiés

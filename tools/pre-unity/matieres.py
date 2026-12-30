@@ -12,7 +12,7 @@ for k, q in L.items():
     q['couture'], q['normaleVertHaut'], q['normaleRougeDroite'], q['pixels'] = round(float(seam), 2), round(float(up), 2), round(float(side), 2), base.shape[0]; q['fichiers'] = {}
     for n, a in files.items():
         if a.min() == a.max() and n in ('metallic', 'occlusion'): a = a[:4, :4]      # one value all over: four pixels are enough
-        elif n not in ('baseColor', 'normal') or k == 'asphalte': a = np.asarray(Image.fromarray(a).resize((512, 512), Image.BOX))      # soft pictures, and asphalt whose grain is noise (4 MB otherwise): half the size is enough
+        elif n not in ('baseColor', 'normal') or k in ('asphalte', 'beton'): a = np.asarray(Image.fromarray(a).resize((512, 512), Image.BOX))      # soft pictures, and asphalt and concrete whose grain is noise: half the size is enough
         Image.fromarray(a).save(d / f'{k}_{n}.png', optimize=True); b = (d / f'{k}_{n}.png').read_bytes(); q['fichiers'][n] = {'octets': len(b), 'sha256': hashlib.sha256(b).hexdigest()[:16], 'pixels': a.shape[0], 'espace': 'sRGB' if n == 'baseColor' else 'lineaire'}
     print(k, base.shape, 'couture', q['couture'], 'vert', q['normaleVertHaut'], 'rouge', q['normaleRougeDroite'], sum(v['octets'] for v in q['fichiers'].values()) // 1024, 'Ko', 'moyennes', [int(files[n].mean()) for n in ('baseColor', 'roughness', 'occlusion', 'metallic')])
 (out / 'matieres.json').write_text(json.dumps(L, indent=1, ensure_ascii=False))
