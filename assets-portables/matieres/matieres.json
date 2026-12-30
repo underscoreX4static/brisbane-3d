@@ -1,0 +1,254 @@
+{
+ "asphalte": {
+  "metresParCarreau": 4,
+  "reliefEnMetres": 0.0035,
+  "teinte": "#5c5e61",
+  "origine": "dessin de public/surface.js",
+  "couture": 0.92,
+  "normaleVertHaut": 1.0,
+  "normaleRougeDroite": 1.0,
+  "pixels": 1024,
+  "fichiers": {
+   "baseColor": {
+    "octets": 319243,
+    "sha256": "d615b64060998597",
+    "pixels": 512,
+    "espace": "sRGB"
+   },
+   "normal": {
+    "octets": 386584,
+    "sha256": "4af4d696a318868e",
+    "pixels": 512,
+    "espace": "lineaire"
+   },
+   "occlusion": {
+    "octets": 134817,
+    "sha256": "88c0a00f6b93b4c4",
+    "pixels": 512,
+    "espace": "lineaire"
+   },
+   "roughness": {
+    "octets": 125287,
+    "sha256": "ca170f392356503f",
+    "pixels": 512,
+    "espace": "lineaire"
+   },
+   "metallic": {
+    "octets": 68,
+    "sha256": "a234d5ed0a0b5494",
+    "pixels": 4,
+    "espace": "lineaire"
+   }
+  }
+ },
+ "trottoir": {
+  "metresParCarreau": 3.6,
+  "reliefEnMetres": 0.006,
+  "teinte": "#b9b1a5",
+  "origine": "dessin de public/surface.js",
+  "couture": 0.06,
+  "normaleVertHaut": 1.0,
+  "normaleRougeDroite": 1.0,
+  "pixels": 1024,
+  "fichiers": {
+   "baseColor": {
+    "octets": 1188563,
+    "sha256": "5aef3753e7c6bf04",
+    "pixels": 1024,
+    "espace": "sRGB"
+   },
+   "normal": {
+    "octets": 458011,
+    "sha256": "89de9423c8115503",
+    "pixels": 1024,
+    "espace": "lineaire"
+   },
+   "occlusion": {
+    "octets": 6328,
+    "sha256": "d35d6c6005b8cc2f",
+    "pixels": 512,
+    "espace": "lineaire"
+   },
+   "roughness": {
+    "octets": 27359,
+    "sha256": "e2585db3f32c003e",
+    "pixels": 512,
+    "espace": "lineaire"
+   },
+   "metallic": {
+    "octets": 68,
+    "sha256": "a234d5ed0a0b5494",
+    "pixels": 4,
+    "espace": "lineaire"
+   }
+  }
+ },
+ "beton": {
+  "metresParCarreau": 4,
+  "reliefEnMetres": 0.003,
+  "teinte": "#b4b0a8",
+  "origine": "dessin de public/surface.js",
+  "couture": 0.3,
+  "normaleVertHaut": 1.0,
+  "normaleRougeDroite": 1.0,
+  "pixels": 1024,
+  "fichiers": {
+   "baseColor": {
+    "octets": 687883,
+    "sha256": "ea0d3c32bc870a73",
+    "pixels": 1024,
+    "espace": "sRGB"
+   },
+   "normal": {
+    "octets": 156057,
+    "sha256": "791d7a63784b76b2",
+    "pixels": 1024,
+    "espace": "lineaire"
+   },
+   "occlusion": {
+    "octets": 32707,
+    "sha256": "99c2d3afe94adb38",
+    "pixels": 512,
+    "espace": "lineaire"
+   },
+   "roughness": {
+    "octets": 23362,
+    "sha256": "ff7713435d93c065",
+    "pixels": 512,
+    "espace": "lineaire"
+   },
+   "metallic": {
+    "octets": 68,
+    "sha256": "a234d5ed0a0b5494",
+    "pixels": 4,
+    "espace": "lineaire"
+   }
+  }
+ },
+ "gres": {
+  "metresParCarreau": 3.6,
+  "reliefEnMetres": 0.01,
+  "teinte": "#c2a985",
+  "origine": "dessin de public/surface.js",
+  "couture": 0.18,
+  "normaleVertHaut": 1.0,
+  "normaleRougeDroite": 1.0,
+  "pixels": 1024,
+  "fichiers": {
+   "baseColor": {
+    "octets": 670839,
+    "sha256": "5e4bc52e1c421cff",
+    "pixels": 1024,
+    "espace": "sRGB"
+   },
+   "normal": {
+    "octets": 544026,
+    "sha256": "abe0467d783739a6",
+    "pixels": 1024,
+    "espace": "lineaire"
+   },
+   "occlusion": {
+    "octets": 14742,
+    "sha256": "16f35770a7cfc2fe",
+    "pixels": 512,
+    "espace": "lineaire"
+   },
+   "roughness": {
+    "octets": 50313,
+    "sha256": "297393a7ed197988",
+    "pixels": 512,
+    "espace": "lineaire"
+   },
+   "metallic": {
+    "octets": 68,
+    "sha256": "a234d5ed0a0b5494",
+    "pixels": 4,
+    "espace": "lineaire"
+   }
+  }
+ },
+ "bois": {
+  "metresParCarreau": 2,
+  "reliefEnMetres": 0.0015,
+  "teinte": "#a9784c",
+  "origine": "nouveau dessin",
+  "couture": 0.06,
+  "normaleVertHaut": 1.0,
+  "normaleRougeDroite": 1.0,
+  "pixels": 1024,
+  "fichiers": {
+   "baseColor": {
+    "octets": 322449,
+    "sha256": "bbdd02d56a7ce168",
+    "pixels": 1024,
+    "espace": "sRGB"
+   },
+   "normal": {
+    "octets": 122292,
+    "sha256": "d30bcb57e80d8285",
+    "pixels": 1024,
+    "espace": "lineaire"
+   },
+   "occlusion": {
+    "octets": 2584,
+    "sha256": "32e27ca5c3bea543",
+    "pixels": 512,
+    "espace": "lineaire"
+   },
+   "roughness": {
+    "octets": 32036,
+    "sha256": "6694818bce4cc396",
+    "pixels": 512,
+    "espace": "lineaire"
+   },
+   "metallic": {
+    "octets": 68,
+    "sha256": "a234d5ed0a0b5494",
+    "pixels": 4,
+    "espace": "lineaire"
+   }
+  }
+ },
+ "metal": {
+  "metresParCarreau": 1,
+  "reliefEnMetres": 0.00012,
+  "teinte": "#b9bcc0",
+  "origine": "nouveau dessin",
+  "couture": 0.18,
+  "normaleVertHaut": 0.89,
+  "normaleRougeDroite": 0.0,
+  "pixels": 1024,
+  "fichiers": {
+   "baseColor": {
+    "octets": 139884,
+    "sha256": "f4672e5ac879858f",
+    "pixels": 1024,
+    "espace": "sRGB"
+   },
+   "normal": {
+    "octets": 46178,
+    "sha256": "0d86ccb5aabb01d7",
+    "pixels": 1024,
+    "espace": "lineaire"
+   },
+   "occlusion": {
+    "octets": 74,
+    "sha256": "181176811fcfc26f",
+    "pixels": 4,
+    "espace": "lineaire"
+   },
+   "roughness": {
+    "octets": 27891,
+    "sha256": "545e92c417fb9b39",
+    "pixels": 512,
+    "espace": "lineaire"
+   },
+   "metallic": {
+    "octets": 74,
+    "sha256": "181176811fcfc26f",
+    "pixels": 4,
+    "espace": "lineaire"
+   }
+  }
+ }
+}
