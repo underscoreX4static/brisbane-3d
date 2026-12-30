@@ -41,7 +41,7 @@ export function bakeFine(r, small) {
   });
   a.dispose(); b.dispose();
 }
-// where they show: Felix Street, 150 m around. all: around the player wherever he goes, 150 m or 60 on a phone (off in the game, only tried on the test page).
-// A device that has already given up sharpness goes without (zone, called from time to time by main.js)
-let shown = false, all = false; export const textures = (on, everywhere = false) => { shown = !!on; all = everywhere; U.uFin.value.w = +on; if (!all) U.uFin.value.set(6, 0, 150, +on); };
-export const zone = (x, z, small, tired) => { const F = U.uFin.value; F.w = shown && !tired ? 1 : 0; if (all) { F.x = x; F.y = z; F.z = small ? 60 : 150; } };
+// where they show: around the player wherever he goes, 150 m, or 60 on a phone or a tablet away from Felix Street. all = false: Felix Street only, 150 m around it.
+// A device that has already given up sharpness goes without (zone, called for each picture by main.js)
+let shown = false, all = true; export const textures = (on, everywhere = true) => { shown = !!on; all = !!everywhere; U.uFin.value.set(6, 0, 150, +on); };
+export const zone = (x, z, small, tired) => { const F = U.uFin.value; F.w = shown && !tired ? 1 : 0; if (all) { F.x = x; F.y = z; F.z = small ? 60 + 90 * Math.min(1, Math.max(0, 2 - Math.hypot(x - 6, z) / 75)) : 150; } };
