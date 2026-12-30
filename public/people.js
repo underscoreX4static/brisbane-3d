@@ -2,6 +2,7 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { col, hash, patch } from './kit.js';
 import { OPT, SKINS, walker, toon, inked } from './bd.js';
+import { grain } from './maille.js';
 export { OPT };
 const { sin, cos, floor } = Math;
 // joints, in the order used by the skin
@@ -22,15 +23,17 @@ bool worn(){int o=int(aO);return o==0||(o&int(iA.z))!=0;}
 `, PM = 'mat4 bn=bone(aB.x)*(1.-aB.z)+bone(aB.y)*aB.z;';
 export class Crowd {
   constructor(scene, tex, n) {
-    this.n = n; this.sets = [0, 1, 2, 3].map(q => {
-      const { g: base, aB, aO } = walker(q & 1, q > 1), g = new THREE.InstancedBufferGeometry();
+    // each body twice (near, far), then the lighter triangles of the near one when there are some (maille.js)
+    const all = [0, 1, 2, 3].map(q => walker(q & 1, q > 1)), far = all[0].g.userData.far ?? [], list = [...[0, 1, 2, 3].map(q => [q, 0]), ...far.slice(1).flatMap((f, i) => [[0, i + 1], [1, i + 1]])];
+    this.n = n; this.far = far.map(f => f[0]); this.sets = list.map(([q, level]) => {
+      const { g: base, aB, aO } = all[q], g = new THREE.InstancedBufferGeometry(), range = base.userData.far?.[level], dark = base.userData.far?.[Math.max(level, 2)]; if (range) g.setDrawRange(range[1], range[2]);
       for (const k in base.attributes) g.setAttribute(k, base.attributes[k]); g.setIndex(base.index); g.setAttribute('aB', new THREE.BufferAttribute(aB, 4)); g.setAttribute('aO', new THREE.BufferAttribute(aO, 1));
       const I = (k, s) => { const a = new THREE.InstancedBufferAttribute(new Float32Array(n * s), s); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, a); return a; }, at = { iA: I('iA', 4), iTop: I('iTop', 3), iBot: I('iBot', 3), iSkin: I('iSkin', 3), iHair: I('iHair', 3) };
       const mat = patch(toon(), { key: 'crowd', vs: PV, nb: PM + 'objectNormal=mat3(bn)*objectNormal;\n', emit: 'totalEmissiveRadiance+=diffuseColor.rgb*(uHor*.30*(1.-.80*uNight)+uNight*vec3(.055,.055,.070));\n', pre: `{float by=exp(-pow((position.y-1.04)*7.5,2.))*iA.y*step(abs(position.x),.19);transformed.x*=1.+.22*by;transformed.z=transformed.z*(1.+.30*by)+.035*by;}transformed=worn()?(bn*vec4(transformed,1.)).xyz:vec3(0.,-9.,0.);vP=position;
  {int m=int(aB.w),f=int(iA.z);vEd=m==0?9.:m==6&&(f&8)!=0?1.215:m==7&&(f&4)!=0?9.:m==7&&(f&16)!=0?.52:0.;vSk=color*iSkin;vHv=(f&32)!=0&&m==2?1.:0.;vec3 k=m==0?iSkin:m==1?iHair:m==2||m==6?iTop:m==3||m==7?iBot:m==4?mix(vec3(.62,.60,.56),vec3(.05,.045,.04),step(.5,fract(iA.w*7.3))):vec3(1.);vColor.rgb=color*k;}\n`, fs: 'varying vec3 vP,vSk;varying float vEd,vHv;\n', color: 'if(vHv>.5){float rb=step(abs(vP.y-1.03),.026)+step(abs(vP.y-1.21),.026)+step(abs(abs(vP.x)-.085),.022)*step(1.21,vP.y);if(rb>.5){diffuseColor.rgb=vec3(.62,.64,.64);glow+=vec3(.20)*uNight;}else if(vP.y<.99)diffuseColor.rgb=vec3(.02,.03,.07);}if(vP.y<vEd)diffuseColor.rgb=vSk*(1.-.35*smoothstep(.03,.0,vEd-vP.y));' });
       inked(mat); const pb = mat.onBeforeCompile; mat.onBeforeCompile = s => { pb(s); s.uniforms.tPose = { value: tex }; };
       const dm = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); dm.onBeforeCompile = s => { s.uniforms.tPose = { value: tex }; s.vertexShader = PV + s.vertexShader.replace('#include <project_vertex>', PM + 'transformed=worn()?(bn*vec4(transformed,1.)).xyz:vec3(0.,-9.,0.);\n#include <project_vertex>'); };
-      const m = new THREE.InstancedMesh(g, mat, n); m.customDepthMaterial = dm; m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.count = 0; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(m); return { m, at };
+      const m = new THREE.InstancedMesh(g, mat, n); m.customDepthMaterial = dm; if (dark) { m.onBeforeShadow = () => g.setDrawRange(dark[1], dark[2]); m.onAfterShadow = () => g.setDrawRange(range[1], range[2]); } m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.count = 0; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(m); return { m, at };
     });
   }
   // the look of person number i, always the same
@@ -43,12 +46,14 @@ export class Crowd {
     if (!work && h(24) < .16) return { fem, f: f & ~OPT.long | OPT.hat, size: (fem ? .915 : .985) + (h(11) - .5) * .11, wide: .94 + .16 * h(12), seed: h(13), top: col(top), bot: col(bot), skin: col(sk), hair: col(pick(HAIRS, 14)) };
     return { fem, f: extra & OPT.curls ? f & ~OPT.long | extra : f | extra, size: (fem ? .915 : .985) + (h(11) - .5) * .11, wide: .94 + .16 * h(12), seed: h(13), top: col(top), bot: col(bot), skin: (c => c.lerp(new THREE.Color().setScalar(c.r * .3 + c.g * .6 + c.b * .1), .14))(col(sk)), hair: col(pick(HAIRS, 14)) };
   }
-  begin() { for (const s of this.sets) s.m.count = 0; }
+  // cam and h, the height of the picture: with them, those far away get fewer triangles, as long as nothing moves by more than a pixel
+  begin(cam, h) { for (const s of this.sets) s.m.count = 0; this.px = cam && this.far.length ? grain(cam, h) : 0; if (cam) this.eye = cam.position; }
   // kind: walk, run, idle, sit; t: 0..1 through the movement
   put(L, x, y, z, a, kind, t, far = false) {
-    const s = this.sets[L.fem + (far ? 2 : 0)], i = s.m.count; if (i >= this.n) return; s.m.count++;
+    let k = 0; if (this.px) { const e = this.eye, d = (Math.hypot(x - e.x, y + 1 - e.y, z - e.z) - 1) * this.px; for (let j = 1; j < this.far.length; j++) if (this.far[j] <= d) k = j; }
+    const s = this.sets[L.fem + (k > 1 || k && !far ? 2 + k * 2 : far ? 2 : 0)], i = s.m.count; if (i >= this.n) return; s.m.count++;
     const row = AT[kind] + floor(t * F[kind]) % F[kind], c = cos(a) * L.size, q = sin(a) * L.size, w = L.wide, e = s.m.instanceMatrix.array; e.set([c * w, 0, -q * w, 0, 0, L.size, 0, 0, q * w, 0, c * w, 0, x, y, z, 1], i * 16);
     s.at.iA.array.set([row, L.fat ?? (hash(L.seed * 91) < .3 ? .35 + .65 * hash(L.seed * 37) : 0), L.f, L.seed], i * 4); L.top.toArray(s.at.iTop.array, i * 3); L.bot.toArray(s.at.iBot.array, i * 3); L.skin.toArray(s.at.iSkin.array, i * 3); L.hair.toArray(s.at.iHair.array, i * 3);
   }
-  end() { for (const s of this.sets) { s.m.instanceMatrix.needsUpdate = true; for (const k in s.at) s.at[k].needsUpdate = true; } }
+  end() { for (const s of this.sets) { if (!(s.m.visible = s.m.count > 0)) continue; s.m.instanceMatrix.needsUpdate = true; for (const k in s.at) s.at[k].needsUpdate = true; } }
 }

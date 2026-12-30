@@ -135,10 +135,15 @@
    "sourceSha256": "8a1f8dfeb34df762",
    "sourceOctets": 1392180,
    "derive": "maille-persos.bin",
-   "deriveSha256": "b81460670ef4b475",
-   "deriveOctets": 614337,
-   "gain": 55.9,
-   "triangles": 91846
+   "deriveSha256": "f0c472f17307a732",
+   "deriveOctets": 753440,
+   "gain": 45.9,
+   "triangles": 91846,
+   "trianglesParNiveau": [
+    36922,
+    16174,
+    8856
+   ]
   }
  ]
 }

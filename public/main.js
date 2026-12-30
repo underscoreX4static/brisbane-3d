@@ -318,7 +318,7 @@ function traffic(dt, T) {
   // life follows the player: whoever is far behind comes back a few streets ahead, never in plain sight
   const again = (G, i, near, gone) => { const o = G.a[i]; if (!o || o.busy || o.x == null || hypot(o.x - me.x, o.z - me.z) < gone) return; for (let k = 0; k < 10; k++) { const w = G.on[floor(random() * G.on.length)], s = random() * w.len, p = along(w, s), d = hypot(p.x - me.x, p.z - me.z); if (d < near || d > gone * .85 || (d < 120 && seen(p.x, p.z))) continue; Object.assign(o, { w, f: w.o ? 1 : random() < .5 ? 1 : -1, s, a: null, x: null }); return; } };
   if (!view.sky) { again(peds, tick % peds.n, 25, 150); again(peds, (tick * 7 + 3) % peds.n, 25, 150); }
-  peds.crowd.begin(); peds.a.forEach((o, i) => step(o, i, peds, false)); for (const o of peds.still) if (o.x != null && !o.hidden && !o.actor && seen(o.x, o.z)) peds.crowd.put(o.look, o.x, o.y, o.z, o.a, o.sit ? 'sit' : o.kind ?? (hash(o.t * 77) < .30 ? 'phone' : hash(o.t * 77) < .48 ? 'talk' : hash(o.t * 77) < .60 ? 'coffee' : hash(o.t * 77) < .74 ? 'wait' : 'idle'), o.kind === 'stagger' ? o.t % 1 : (T / (o.kind === 'talk' ? 5 : 14) + o.t) % 1, hypot(o.x - cx, o.z - cz) > 26); peds.crowd.end();
+  peds.crowd.begin(cam, renderer.domElement.height); peds.a.forEach((o, i) => step(o, i, peds, false)); for (const o of peds.still) if (o.x != null && !o.hidden && !o.actor && seen(o.x, o.z)) peds.crowd.put(o.look, o.x, o.y, o.z, o.a, o.sit ? 'sit' : o.kind ?? (hash(o.t * 77) < .30 ? 'phone' : hash(o.t * 77) < .48 ? 'talk' : hash(o.t * 77) < .60 ? 'coffee' : hash(o.t * 77) < .74 ? 'wait' : 'idle'), o.kind === 'stagger' ? o.t % 1 : (T / (o.kind === 'talk' ? 5 : 14) + o.t) % 1, hypot(o.x - cx, o.z - cz) > 26); peds.crowd.end();
 }
 
 /* ---------- walking ---------- */

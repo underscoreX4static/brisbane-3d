@@ -26,21 +26,24 @@ function car(head, points, faces) {
   return { head, geo };
 }
 // what bd.js keeps of persos-bd.bin
-function people({ n, p, a, r, f }, points, faces) {
+function people({ n, p, a, r, f, far = [], ff }, points, faces) {
   const A = points(a), Q = new Int16Array(A.buffer), [nn, bb, cc, ww] = r.map(points), I8 = new Int8Array(nn.buffer), P = new Float32Array(n * 3), N = new Float32Array(n * 3), C = new Float32Array(n * 3), K = new Uint8Array(n), B = new Uint8Array(n * 3), W = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) { for (let k = 0; k < 3; k++) { P[i * 3 + k] = Q[i * 4 + k] / 32767 * 2; N[i * 3 + k] = I8[i * 4 + k] / 127; B[i * 3 + k] = bb[i * 4 + k]; C[i * 3 + k] = cc[i * 4 + k] / 170; } K[i] = A[i * 8 + 6]; const u = ww[i * 4] / 255, v = ww[i * 4 + 1] / 255; W[i * 3] = u; W[i * 3 + 1] = v; W[i * 3 + 2] = max(0, 1 - u - v); }
-  return { p, P, N, C, K, B, W, I: Uint16Array.from(faces(f)) };
+  return { p, P, N, C, K, B, W, I: Uint16Array.from(faces(f)), far, F: ff ? Uint16Array.from(faces(ff)) : null };
 }
 
 // A mesh that draws fewer triangles when nobody can tell: only once the points that moved did so by less than a pixel.
 // The choice is made for each picture and each copy, and nothing else of the car changes (collisions, seats and wheels never look at triangles)
 const FINE = 1, EASE = .85, V = new THREE.Vector3(), E = new THREE.Vector3();
-export class FarMesh extends THREE.Mesh {
-  pick(cam, h) {
-    const g = this.geometry, L = g.userData.far; if (!L) return; if (!g.boundingSphere) g.computeBoundingSphere(); const s = g.boundingSphere;
-    const d = max(0, V.copy(s.center).applyMatrix4(this.matrixWorld).distanceTo(E.setFromMatrixPosition(cam.matrixWorld)) - s.radius), px = cam.isPerspectiveCamera ? d * 2 * tan(cam.fov * PI / 360) / cam.zoom / h * FINE : 0;
-    let k = 0; for (let i = 1; i < L.length; i++) if (L[i][0] <= px * (i > (this.lod ?? 0) ? EASE : 1)) k = i; this.lod = k; g.setDrawRange(L[k][1], L[k][2]);
-  }
-  onBeforeRender(r, s, cam) { this.pick(cam, r.getRenderTarget()?.height ?? r.domElement.height); }
-  onBeforeShadow(r, o, cam) { this.pick(cam, r.domElement.height); }
+// how many metres one pixel covers, one metre away
+export const grain = (cam, h) => cam.isPerspectiveCamera ? 2 * tan(cam.fov * PI / 360) / cam.zoom / h * FINE : 0;
+function pick(o, cam, h, least = 0) {
+  const g = o.geometry, L = g.userData.far; if (!L) return; if (!g.boundingSphere) g.computeBoundingSphere(); const s = g.boundingSphere;
+  const px = max(0, V.copy(s.center).applyMatrix4(o.matrixWorld).distanceTo(E.setFromMatrixPosition(cam.matrixWorld)) - s.radius) * grain(cam, h);
+  let k = 0; for (let i = 1; i < L.length; i++) if (L[i][0] <= px * (i > (o.lod ?? 0) ? EASE : 1)) k = i; o.lod = k; for (let i = k + 1; i < L.length; i++) if (L[i][0] <= least) k = i; g.setDrawRange(L[k][1], L[k][2]);
 }
+// a shadow is drawn on a grid: what moves by less than half a square of it cannot be told apart either
+const seenBy = function (r, s, cam) { pick(this, cam, r.getRenderTarget()?.height ?? r.domElement.height); }, shaded = function (r, o, cam, sun) { pick(this, cam, r.domElement.height, sun.isOrthographicCamera ? (sun.right - sun.left) / sun.zoom / (r.getRenderTarget()?.width ?? 1e9) * .4 : 0); };
+export const lighter = o => { if (o.geometry.userData.far) { o.onBeforeRender = seenBy; o.onBeforeShadow = shaded; } return o; };
+export class FarMesh extends THREE.Mesh { }
+FarMesh.prototype.onBeforeRender = seenBy; FarMesh.prototype.onBeforeShadow = shaded;
