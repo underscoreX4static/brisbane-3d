@@ -1,11 +1,11 @@
-// Points shared between triangles: to the last bit the same triangles in the same order, half the points, on phones, not on a computer. node tests/perf-a-points.cjs
+// Points shared between triangles: to the last bit the same triangles in the same order, half the points, on every device. node tests/perf-a-points.cjs
 const { chromium } = require('playwright'), assert = require('assert/strict'), { serve, local } = require('./serve.cjs');
 (async () => {
   const { url, close } = await serve(), b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const load = async (q, touch = true) => { const c = await b.newContext({ viewport: { width: 420, height: 560 }, isMobile: touch, hasTouch: touch }), p = await c.newPage(), bad = []; p.on('pageerror', e => bad.push(e.stack)); p.on('console', m => /GL_INVALID|INVALID_/.test(m.text()) && bad.push(m.text())); await local(p); await p.addInitScript(() => { window.__still = window.__essai = true; });
     await p.goto(url.replace(/[/]$/, '') + '/index.html' + q, { waitUntil: 'commit' }); await p.waitForFunction(() => window.city?.online && window.city.ath, null, { timeout: 180000 }); return { p, bad, end: () => c.close() }; };
   const count = p => p.evaluate(async () => { const { shared } = await import(new URL('leger.js', document.baseURI)); return shared; });
-  const a = await load('', false); assert.equal((await count(a.p)).on, false); assert.deepEqual(a.bad, []); await a.end(); console.log('ok off on a computer');
+  for (const [q, on] of [['', true], ['?points=0', false]]) { const a = await load(q, false); assert.equal((await count(a.p)).on, on); assert.deepEqual(a.bad, []); await a.end(); } console.log('ok on for a computer too, unless ?points=0');
   const { p, bad, end } = await load(''), s = await count(p); assert.ok(s.on && s.after < s.before * .6, JSON.stringify(s)); console.log(`ok ${(s.before / 1e6).toFixed(1)} million points, ${(s.after / 1e6).toFixed(1)} kept, in ${s.ms.toFixed(0)} ms`);
   // shapes made up here, with corners in common, packed as slim() does: undone, they are the same bits
   const wrong = await p.evaluate(async () => {

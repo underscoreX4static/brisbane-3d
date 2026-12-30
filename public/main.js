@@ -58,7 +58,7 @@ let doors = [];
 
 /* ---------- scene ---------- */
 window.__debut = 1;      // every file is there (index.html)
-const canvas = $('view'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+const canvas = $('view'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); renderer.debug.checkShaderErrors = !!(window.__still || window.__essai) || /[?&]test=1/.test(location.search);      // asking the card about each shader makes it wait: only for the tests
 // Samsung's Xclipse chips lose whole pieces of a front (columns, windows) when solid things are drawn one material after the other: there, they are drawn as they stand in the scene.
 // Glass, sky and marks on the ground keep their order; other chips change nothing
 const chip = (() => { const gl = renderer.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'); return window.__chip ?? String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); })();
@@ -77,7 +77,7 @@ const beamL = new THREE.SpotLight('#fff3dc', 0, 70, .52, .6, 1.3); scene.add(bea
 // what glossy surfaces mirror: the sky plus a rough ring of towers
 const envScene = new THREE.Scene(), pm = new THREE.PMREMGenerator(renderer); let envRT = null;
 { const d = new THREE.Mesh(new THREE.SphereGeometry(400, 24, 16), dome.material), g = new THREE.Mesh(new THREE.CircleGeometry(390, 24).rotateX(-PI / 2), new THREE.MeshBasicMaterial({ color: '#77756f' })); g.position.y = -4; envScene.add(d, g); for (let i = 0; i < 26; i++) { const a = i / 26 * 6.283, h = 30 + 110 * hash(i), b = new THREE.Mesh(new THREE.BoxGeometry(26, h, 26), new THREE.MeshBasicMaterial({ color: ['#8c8578', '#4a5a66', '#a59c8b', '#6b7278'][i % 4] })); b.position.set(cos(a) * 150, h / 2 - 4, sin(a) * 150); b.lookAt(0, h / 2 - 4, 0); envScene.add(b); } }
-function setEnv(L) { const k = 1 - L.night * .88; envScene.children.slice(1).forEach(m => { m.userData.c ??= m.material.color.clone(); m.material.color.copy(m.userData.c).multiplyScalar(k); }); const rt = pm.fromScene(envScene, .015, 1, 600); envRT?.dispose(); envRT = rt; for (const m of reflective) { m.envMap = rt.texture; m.needsUpdate = true; } }
+function setEnv(L) { const k = 1 - L.night * .88; envScene.children.slice(1).forEach(m => { m.userData.c ??= m.material.color.clone(); m.material.color.copy(m.userData.c).multiplyScalar(k); }); const rt = pm.fromScene(envScene, .015, 1, 600); envRT?.dispose(); envRT = rt; for (const m of reflective) { if (!m.envMap) m.needsUpdate = true; m.envMap = rt.texture; } }
 let look = 'jour', glare, rain, finish;
 function setLook(k, auto) { if (!auto && window.city && set.heure) { set.heure = 0; applySet(); const e = document.querySelector('[data-set=heure]'); if (e) e.value = 0; } apply(LOOK[k], k, true); }
 let sky = null, heavy = 0, litAt = new V3(), soft = 0;

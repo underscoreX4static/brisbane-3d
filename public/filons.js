@@ -52,7 +52,8 @@ const roll = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); re
 const h = n => { n = Math.imul(n ^ n >>> 15, 2246822507); n = Math.imul(n ^ n >>> 13, 3266489909); return (n ^ n >>> 16) >>> 0; };
 // one of the clubs has its big night, the same for everybody: what is taken there pays more
 export const night = now => Object.keys(CLUBS)[h(floor(now / NIGHT) + 77) % 3];
-const book = inv => { const F = inv.filons ??= {}; F.met ??= {}; F.rep ??= {}; F.o ??= {}; F.a ??= []; F.n ??= {}; F.id ??= 0; return F; }, trust = (inv, who, n) => { const F = book(inv); const was = F.rep[who] ?? 0; F.rep[who] = max(0, min(100, was + n)); return F.rep[who] - was; };
+// a lead or a person taken out of the game since the last visit is dropped from what was saved
+const real = q => !!q && Object.hasOwn(FILONS, q.k), book = inv => { const F = inv.filons ??= {}; F.met ??= {}; F.rep ??= {}; F.o ??= {}; F.a ??= []; F.n ??= {}; F.id ??= 0; if (!F.a.every(real)) F.a = F.a.filter(real); if (F.flash && !real(F.flash.q)) F.flash = null; for (const w in F.o) if (!F.o[w].L.every(real)) F.o[w].L = F.o[w].L.filter(real); return F; }, trust = (inv, who, n) => { const F = book(inv); const was = F.rep[who] ?? 0; F.rep[who] = max(0, min(100, was + n)); return F.rep[who] - was; };
 
 /* ---------- offers ---------- */
 // gold: only for partners. The conditions are drawn now, the addresses when it is accepted
@@ -146,7 +147,7 @@ const TEXTS = {
 };
 // what ran out, and what the phone receives. ev: for the screen, sms: [number, text]
 export function pulse(inv, now) {
-  const F = inv.filons, v = inv.vie; if (!F || !v) return null; const ev = [], sms = []; for (const f of [...F.a ?? []]) if (f.fin < v.t) { F.a = F.a.filter(q => q !== f); ev.push({ rate: f.k, who: FILONS[f.k].who, rep: trust(inv, FILONS[f.k].who, -6) }); }
+  const v = inv.vie; if (!inv.filons || !v) return null; const F = book(inv); const ev = [], sms = []; for (const f of [...F.a ?? []]) if (f.fin < v.t) { F.a = F.a.filter(q => q !== f); ev.push({ rate: f.k, who: FILONS[f.k].who, rep: trust(inv, FILONS[f.k].who, -6) }); }
   if (F.flash && F.flash.fin < v.t) F.flash = null; if (F.visit && F.visit.fin < v.t) F.visit = null; const L = Object.keys(F.met ?? {}).filter(k => GENS[k]);
   if (L.length && v.t >= (F.next ?? 0)) { F.next = v.t + between(7, 13) * MIN; if (line(v)) { const w = L.sort((a, b) => repOf(inv, b) * roll() - repOf(inv, a) * roll())[0], G = GENS[w]; if (!F.visit && (night(now) === G.at && roll() < .5 || roll() < .2)) { F.visit = { who: w, fin: v.t + 18 * MIN }; sms.push([G.num, TEXTS.visit[G.at]]); } else if (!F.flash && F.a.length < MOST) { const k = any(Object.keys(FILONS).filter(k => FILONS[k].who === w && !F.a.some(f => f.k === k))), gold = level(repOf(inv, w)) >= 3 && roll() < .5; if (k) { F.flash = { who: w, q: offer(inv, k, now, gold), fin: v.t + FLASH }; sms.push([G.num, any(gold ? TEXTS.or : FILONS[k].ic === 'emploi' ? TEXTS.job : TEXTS.flash)(FILONS[k].n + '.')]); } } } }
   return ev.length || sms.length ? { ev, sms } : null;

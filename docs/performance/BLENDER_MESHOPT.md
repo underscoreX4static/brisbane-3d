@@ -1,6 +1,6 @@
 # Blender et Meshoptimizer : deuxième étape
 
-Branche `blender-meshopt`, à partir de `essai-textures-felix`. Le rendu de Felix Street dans toute la ville est à part, sur `felix-partout`. Rien n'est en ligne, `main` n'a pas bougé. Suite de `PRE_UNITY_REPORT.md`.
+Branche `blender-meshopt`, à partir de `essai-textures-felix`. Le rendu de Felix Street dans toute la ville est à part, sur `felix-partout`. **Les deux sont dans `main` depuis le 31 décembre 2026 (`db960d9`).** Suite de `PRE_UNITY_REPORT.md`.
 
 ## Ce qui dessinait trop
 `tools/pre-unity/qui.cjs` compte les triangles de chaque objet, image et ombre du soleil séparées.
