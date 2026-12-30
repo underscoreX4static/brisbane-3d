@@ -76,7 +76,9 @@ addEventListener('error', e => { if (/^(SCRIPT|LINK)$/.test(e.target?.tagName) &
   }, 1000);
   window.arret = function (e) { tell(e && e.message || e); };
   // calm: ten seconds of play. Before that, a start that dies is still a start that died
-  window.arrive = function () { setTimeout(function () { now.calm = 1; save(); }, 10000); try { sessionStorage.removeItem('brisbane.relance'); } catch (e) { } now.ok = 1; now.step = 'en jeu'; save(); };
+  // until then the time is written down every second: how long the last one lasted
+  var beat = setInterval(function () { if (!now.calm && !now.fin) save(); }, 1000);
+  window.arrive = function () { setTimeout(function () { now.calm = 1; clearInterval(beat); save(); }, 10000); try { sessionStorage.removeItem('brisbane.relance'); } catch (e) { } now.ok = 1; now.step = 'en jeu'; save(); };
   window.addEventListener('error', function (e) { if (now.ok || !e.message) return; tell(e.message + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : '')); if (/SyntaxError/.test(e.message) && msg()) msg().textContent = ios ? 'Cette version de Safari ne sait pas lire le jeu. Mets l\u2019iPhone ou l\u2019iPad à jour.' : 'Ce navigateur ne sait pas lire le jeu. Mets-le à jour.'; });
   window.addEventListener('pagehide', function () { now.fin = 1; save(); }); window.addEventListener('pageshow', function () { now.fin = 0; save(); });
   document.addEventListener('visibilitychange', function () { now.fin = document.hidden ? 1 : 0; save(); });

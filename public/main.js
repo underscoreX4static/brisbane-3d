@@ -628,7 +628,7 @@ function pace(ms) { if (ms > 200) return; if (set.cadence === 30) sharp.known = 
 /* ---------- loop ---------- */
 let T = 0, last = 0, tick = 0, even = .016; const hooks = [];      // hooks: online.js runs after each frame's update; city.room replaces the street with an indoor scene
 // everything baked lives on the graphics card only: made at start-up, and again if the system took the card away (phone asleep, app in the background)
-function bake() { bakeMaterials(renderer, small); if (!/[?&]textures=0/.test(location.search)) { bakeFine(renderer, small); textures(true); } bakeHeights(renderer, scene, o => o === dome || o === avatar || o === beacon || o.material?.transparent || Object.values(garage).includes(o), small); bakePools(renderer, street.pools); bakeLawn(renderer, lawns, small); finish.reset(); }
+function bake() { bakeMaterials(renderer, small); if (!prudent && !/[?&]textures=0/.test(location.search)) { bakeFine(renderer, small); textures(true); } bakeHeights(renderer, scene, o => o === dome || o === avatar || o === beacon || o.material?.transparent || Object.values(garage).includes(o), small); bakePools(renderer, street.pools); bakeLawn(renderer, lawns, small); finish.reset(); }
 canvas.addEventListener('webglcontextrestored', () => { if (!window.city) return; if (freed.any) return location.reload(); bake(); probe = new Probe(renderer, scene, small); U.uEnvOn.value = 0; if (set.heure) pass(0, Date.now()); else setLook(look); });
 // refresh what glass and water mirror, one face per frame, when the player has moved on
 function mirrorCity() { if (probe.face < 0 && hypot(me.x - probe.at.x, me.z - probe.at.z) > (me.car ? 45 : 22)) { probe.start(me.x, me.y + 14, me.z); if (!U.uEnvOn.value) probe.all(me.x, me.y + 14, me.z); } else if (tick % 2) probe.step(); }
@@ -665,6 +665,20 @@ const keepAll = () => { for (const q of details.L) squares_.keep(q.g, q); for (c
 const stored = async () => { details.take(scene, later, touchable); slim(scene, later, touchable); await keepAll(); settle(renderer, scene, later, touchable); return new Promise(r => setTimeout(r, 30)); };
 // where the start is, for index.html: written down before each big step, and a breath for the phone to write it and to throw away what it no longer needs
 const mark = n => { window.etape?.(n); return new Promise(r => setTimeout(r, 0)); };
+// The very first picture used to send everything in sight to the graphics card at once (about 95 MB of pictures, 35 MB of buffers, fifty materials to prepare), at the moment when
+// what building the town took is not given back yet: there Safari closed the page on an iPhone. Now a few things at a time, a pause after each, all of it behind the film.
+// Things are set aside with their layer, not with `visible`: lights stay, so materials are prepared once, for good. The picture one gets at the end is the same
+async function firstPictures() {
+  const pause = ms => new Promise(r => setTimeout(r, ms)), L = [], box = new THREE.Frustum(), M = new THREE.Matrix4(); await pause(SMALL ? 400 : 30);
+  try {
+    update(1 / 60); cam.updateMatrixWorld(); box.setFromProjectionMatrix(M.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+    const see = o => { if (!o.visible) return; if (o.isMesh || o.isPoints || o.isLine || o.isSprite) L.push([o, o.layers.mask]); for (const c of o.children) see(c); }; see(scene);
+    const sets = new Map(); for (const q of L) { const o = q[0]; if (o.isMesh && o.frustumCulled && !o.isSkinnedMesh && o.geometry.boundingSphere && !box.intersectsObject(o)) continue; const m = Array.isArray(o.material) ? o.material[0] : o.material; if (!sets.has(m)) sets.set(m, []); sets.get(m).push(q); }
+    for (const [o] of L) o.layers.mask = 0; paint();
+    const G = [...sets.values()], step = SMALL ? 4 : 16; for (let i = 0; i < G.length; i += step) { const now = G.slice(i, i + step).flat(); await (i % (step * 5) ? pause(SMALL ? 30 : 0) : mark(`images ${i} sur ${G.length}`)); for (const [o, k] of now) o.layers.mask = k; paint(); for (const [o] of now) o.layers.mask = 0; }
+  } catch (e) { oops(e); } finally { for (const [o, k] of L) o.layers.mask = k; }
+  await mark('image entière'); shadowAt.x = 1e9; update(1 / 60); paint(); await mark('image faite');
+}
 async function main(saved) {
   if (window.__stop) await window.__stop;      // the last two starts died: index.html shows where, and waits for a yes
   try {
@@ -697,14 +711,16 @@ async function main(saved) {
     window.city.wharf = window.star_; delete window.star_;
     Object.assign(window.city, { finish, scene, renderer, tip, nearest, height: roadY, hooks, room: null });      // for online.js
     blackBox(window.city, canvas);
+    // before anything else starts: what is copied from the street meanwhile would stay set aside with it
+    $('msg').textContent = 'Premières images'; await mark('premières images'); if (!window.__still || window.__images) await firstPictures();
     window.city.search = t => found(t).map(({ p, d }) => ({ p, d, s: about(p) })); import('./raccourci.js').then(m => m.start(window.city)).catch(e => console.error('raccourci.js', e));      // vehicles and GPS, one touch away
     import('./ecran.js').then(m => m.start(window.city)).catch(e => console.error('ecran.js', e));      // full screen, or how to get there
     if (/[?&](test|points)=1/.test(location.search)) import('./compare.js').then(m => m.start(window.city)).catch(e => console.error('compare.js', e));      // one button: compares two versions on this device
     import('./ath.js').then(m => m.start(window.city)).catch(e => console.error('ath.js', e));      // what the screen shows, and when
-    import('./garage.js').then(m => m.start(window.city)).then(() => startRue(window.city)).then(() => import('./nuit.js')).then(m => m.start(window.city)).catch(e => console.error('nuit.js', e)).then(() => import('./talal.js')).then(m => m.start(window.city)).then(() => import('./police.js')).then(m => m.start(window.city)).catch(e => console.error(e)).then(() => import('./money.js')).then(m => m.start(window.city)).catch(e => console.error(e)).then(() => import('./online.js')).then(m => m.start(window.city)).catch(e => { console.info('Monde partagé indisponible', e); window.city.ready(); }).then(() => window.city.warmed = warm(paint));      // stays solo when there is no server
+    import('./garage.js').then(m => m.start(window.city)).then(() => startRue(window.city)).then(() => import('./nuit.js')).then(m => m.start(window.city)).catch(e => console.error('nuit.js', e)).then(() => import('./talal.js')).then(m => m.start(window.city)).then(() => { mark('police'); return import('./police.js'); }).then(m => m.start(window.city)).catch(e => console.error(e)).then(() => import('./money.js')).then(m => m.start(window.city)).catch(e => console.error(e)).then(() => { mark('monde partagé'); return import('./online.js'); }).then(m => m.start(window.city)).catch(e => { console.info('Monde partagé indisponible', e); window.city.ready(); }).then(() => { mark('effets'); window.city.warmed = warm(paint); mark('effets prêts'); });      // stays solo when there is no server
     import('./inside.js').then(m => m.start(window.city)).catch(e => console.error('inside.js', e));      // shops, casino and petrol: places you can walk into
     tel = window.city.tel = new Phone({ D, ways, me, view, garage, route, onPath, places, nearest, go, enterCar, leaveCar, setCam, play, snd, fleet: () => window.city.fleet, pilot: () => route.path && !route.auto && toggleAuto(), online: () => window.city.online, heading: () => drive.h, speed: () => abs(drive.v) }); play.w.phoneOut = () => tel.open && !me.car;
-    if (!window.__still) requestAnimationFrame(frame); window.arrive?.(); $('msg').textContent = 'Retour en ville'; mark('premières images');
+    if (!window.__still) requestAnimationFrame(frame); window.arrive?.(); $('msg').textContent = 'Retour en ville'; mark('en ville');
     // the film stays until one stands where one left (online.js calls ready), so that nobody appears in one place and is thrown to another. Never more than 20 seconds
     let shown = false; window.city.ready = () => { if (shown) return; shown = true; $('load')?.classList.add('off'); setTimeout(() => $('load')?.remove(), 700); }; setTimeout(window.city.ready, 20000); setInterval(here.note, 2000); addEventListener('pagehide', here.note);
   } catch (e) { console.error(e); window.arret?.(e); $('msg').textContent = "Le quartier n'a pas pu se charger"; window.again?.(); }
