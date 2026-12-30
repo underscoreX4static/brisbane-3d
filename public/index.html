@@ -30,7 +30,7 @@ addEventListener('error', e => { if (/^(SCRIPT|LINK)$/.test(e.target?.tagName) &
   // the graphics chip gave up while the city was being built: two more tries, lighter each time, then it says so instead of starting again for ever. true: taken care of
   window.coupe = function () {
     if (now.ok) return false; if (now.gl) return true;
-    now.gl = (died && died.gl || 0) + 1; save();
+    now.gl = (died && died.gl || 0) + 1; now.fond = document.hidden ? 1 : 0; save();      // fond: taken away while the page was in the background, not a crash
     if (now.gl < 3) setTimeout(function () { location.reload(); }, 1500); else { tell('La puce graphique a lâché ' + now.gl + ' fois de suite.'); button(); }
     return true;
   };

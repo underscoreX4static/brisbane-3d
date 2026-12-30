@@ -38,7 +38,7 @@ export function buildSigns(w, data) {
   for (const p of [...data.places].sort((a, b) => a.r - b.r)) {
     if (!onMap(p.x, p.z) || names.has(p.n) && hypot(p.x - w.home[0], p.z - w.home[1]) < 60) continue;
     const kind = data.kinds[p.k] || {}, chain = chainOf(p), C = CHAINS[chain], brand = C ? { bg: C[0], fg: C[1] } : data.brands[p.b]; let x = p.x, z = p.z, hit = null;
-    if (p.a !== undefined) for (const g of walls.at(x, z, 3)) { const q = project(x, z, g.s); if (q.d > 3) continue; const l = hypot(g.s[2] - g.s[0], g.s[3] - g.s[1]), al = abs((g.s[2] - g.s[0]) / l * sin(p.a) + (g.s[3] - g.s[1]) / l * cos(p.a)); if (al < .35 && (!hit || q.d < hit.d)) hit = { ...q, g, l }; }
+    if (p.a !== undefined) for (const g of walls.at(x, z, 3)) { if (g.haut) continue; const q = project(x, z, g.s); if (q.d > 3) continue; const l = hypot(g.s[2] - g.s[0], g.s[3] - g.s[1]), al = abs((g.s[2] - g.s[0]) / l * sin(p.a) + (g.s[3] - g.s[1]) / l * cos(p.a)); if (al < .35 && (!hit || q.d < hit.d)) hit = { ...q, g, l }; }
     const it = { n: p.n, c: p.k, label: kind.label, x, z, shop: 1, r: p.r, inn: p.in, b: chain ?? p.b, bg: C?.[0] ?? brand?.bg, fg: C?.[1] ?? brand?.fg }; list.push(it); if (!hit) { if (p.a === undefined && solidAt(x, z)) { const r = nearest(x, z, 60, o => CAR.has(o.c) || o.c === 'pedestrian'); if (r) it.x = r.x + (x - r.x) * .3, it.z = r.z + (z - r.z) * .3; } continue; }
     let a = atan2(-(hit.g.s[3] - hit.g.s[1]), hit.g.s[2] - hit.g.s[0]); if (cos(a - p.a) < 0) a += PI; const nx = sin(a), nz = cos(a), tx = cos(a), tz = -sin(a);
     if (solidAt(hit.x + nx * .5, hit.z + nz * .5)) continue; it.x = hit.x + nx * 1.4; it.z = hit.z + nz * 1.4; if (hit.g.hand && !hit.g.shops) continue;

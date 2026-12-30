@@ -19,7 +19,7 @@ export class Play {
   constructor(w) {                                                           // w: the world, as main.js sees it
     this.w = w; this.mode = null; this.t = 0; this.mags = Object.fromEntries(Object.entries(ARMS).map(([k, a]) => [k, a.mag])); this.kind = 'pistolet'; try { const k = localStorage.getItem('arme'); if (ARMS[k]) this.kind = k; } catch { } this.ammo = this.mags[this.kind]; this.b = { p: new V3(), v: new V3(), on: false, spin: new V3() }; this.best = 0; try { this.best = +localStorage.getItem('jonglage') || 0; } catch { }
     this.ball = ballMesh(); w.scene.add(this.ball); this.act = { kick: 0, leg: -1, recoil: 0 }; this.fx = new Impacts(w.scene); this.rc = new THREE.Raycaster();
-    this.flash = new THREE.Mesh(new THREE.ConeGeometry(.05, .22, 8, 1, true).rotateX(PI / 2).translate(0, .028, .26), new THREE.MeshBasicMaterial({ color: '#ffd68a', transparent: true, opacity: .9, side: THREE.DoubleSide })); this.flash.visible = false; this.menu = menu(this);
+    this.flash = new THREE.Mesh(new THREE.ConeGeometry(.05, .22, 8, 1, true).rotateX(PI / 2).translate(0, .028, .26), new THREE.MeshBasicMaterial({ color: '#ffd68a', transparent: true, opacity: .9, side: THREE.DoubleSide, forceSinglePass: true })); this.flash.visible = false; this.menu = menu(this);
     this.trace = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new V3(), new V3()]), new THREE.LineBasicMaterial({ color: '#ffe9b8', transparent: true, opacity: .8 })); this.trace.visible = false; this.trace.frustumCulled = false; w.scene.add(this.trace); this.wire(); this.fight = new Fight(this);
   }
   get net() { return this.w.online?.(); }
