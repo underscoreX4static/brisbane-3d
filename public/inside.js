@@ -160,7 +160,7 @@ let copy = null; export function plain(r, rt) { copy ??= (() => { const m = new 
 let town = null; const doors = [];
 // the wall nearest to a place, and the side of it that is open air
 function doorOf(city, q) {
-  let b = null; for (const g of city.play.w.walls.at(q.x, q.z, 9)) { const l = hypot(g.s[2] - g.s[0], g.s[3] - g.s[1]); if (l < 1.5) continue; const h = project(q.x, q.z, g.s); if (h.d < 9 && (!b || h.d < b.d)) b = { ...h, g, l }; } if (!b) return null; let nx = (b.g.s[3] - b.g.s[1]) / b.l, nz = -(b.g.s[2] - b.g.s[0]) / b.l; if (city.solidAt(b.x + nx * .7, b.z + nz * .7) && !city.solidAt(b.x - nx * .7, b.z - nz * .7)) { nx = -nx; nz = -nz; } return { x: b.x + nx * 1.3, z: b.z + nz * 1.3, nx, nz };
+  let b = null; for (const g of city.play.w.walls.at(q.x, q.z, 9)) { if (g.haut) continue; const l = hypot(g.s[2] - g.s[0], g.s[3] - g.s[1]); if (l < 1.5) continue; const h = project(q.x, q.z, g.s); if (h.d < 9 && (!b || h.d < b.d)) b = { ...h, g, l }; } if (!b) return null; let nx = (b.g.s[3] - b.g.s[1]) / b.l, nz = -(b.g.s[2] - b.g.s[0]) / b.l; if (city.solidAt(b.x + nx * .7, b.z + nz * .7) && !city.solidAt(b.x - nx * .7, b.z - nz * .7)) { nx = -nx; nz = -nz; } return { x: b.x + nx * 1.3, z: b.z + nz * 1.3, nx, nz };
 }
 export function door(place, label, open, r = 2.6) { const d = doorOf(town, place); if (!d) return null; const o = { ...d, label, open, r, place }; doors.push(o); return o; }
 export async function start(city) {

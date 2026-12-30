@@ -65,7 +65,7 @@ export const M = {
   brick: pbr({ roughness: .9, envMapIntensity: .25 }, { ...cut, key: 'br', head: 'uniform sampler2D tBrick;\n', color: `vec3 bn=normalize(cross(dFdx(vW),dFdy(vW))); if(abs(bn.y)<.6){vec2 bt=normalize(vec2(-bn.z,bn.x)+1e-5),bu=vec2(dot(vW.xz,bt),vW.y)/vec2(1.92,1.72); vec4 bx=texture2D(tBrick,bu); float bh=texture2D(tBrick,bu+vec2(.006,.010)).a; diffuseColor.rgb*=bx.rgb*2.*(1.+(bx.a-bh)*.9)*(.82+.24*ns(vec2((vW.x+vW.z)*1.3,vW.y*.12))+.10*ns(vW.xz*.5+vW.y*.4));}` }),
   metal: pbr({ roughness: .42, metalness: .55, envMapIntensity: .8 }, { ...cut, key: 'me' }),
   glass: pbr({ roughness: .05, metalness: .15, envMapIntensity: 1.15 }, { ...cut, key: 'gl', color: 'diffuseColor.rgb*=.75+.5*h1(floor(vec2((vW.x+vW.z)*.8,vW.y/3.05)));', emit: 'float lr=h1(floor(vec2((vW.x*.7-vW.z*.7)*.28,vW.y/3.05))+3.);totalEmissiveRadiance+=vec3(1.,.72,.42)*step(.58,lr)*uNight*.75*(.5+lr*.5);' }),
-  clear: pbr({ roughness: .03, metalness: 0, transparent: true, opacity: .20, depthWrite: false, envMapIntensity: 1.5, side: THREE.DoubleSide }, { ...cut, key: 'cl' }),
+  clear: pbr({ roughness: .03, metalness: 0, transparent: true, opacity: .20, depthWrite: false, envMapIntensity: 1.5, side: THREE.DoubleSide, forceSinglePass: true }, { ...cut, key: 'cl' }),
   room: patch(lam(), { key: 'room', color: 'glow=diffuseColor.rgb*mix(.30,.62,uNight);' }),
   light: patch(lam(), { key: 'light', color: 'glow=diffuseColor.rgb*mix(.75,1.7,uNight);' }),
 };

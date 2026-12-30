@@ -8,7 +8,7 @@ export class Tyres {
   constructor(scene, U) {
     this.U = U; const g = this.g = new THREE.BufferGeometry(); this.p = new Float32Array(N * 12); this.c = new Float32Array(N * 16); this.age = new Float32Array(N).fill(1e9); this.a = new Float32Array(N * 2); const ix = []; for (let i = 0; i < N; i++) { const k = i * 4; ix.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); }
     g.setIndex(ix); this.P = new THREE.BufferAttribute(this.p, 3).setUsage(THREE.DynamicDrawUsage); this.C = new THREE.BufferAttribute(this.c, 4).setUsage(THREE.DynamicDrawUsage); g.setAttribute('position', this.P); g.setAttribute('color', this.C);
-    this.m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })); this.m.frustumCulled = false; this.m.renderOrder = 1; scene.add(this.m); this.i = 0; this.last = {}; this.puffT = 0; this.live = 0;
+    this.m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })); this.m.frustumCulled = false; this.m.renderOrder = 1; scene.add(this.m); this.i = 0; this.last = {}; this.puffT = 0; this.live = 0;
     const map = cloud(); this.S = [...Array(SMOKE)].map(() => { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map, transparent: true, depthWrite: false, rotation: random() * 6.3 })); o.visible = false; o.renderOrder = 2; scene.add(o); return o; }); this.k = 0;
   }
   mark(w, x, y, z, dx, dz, half, a) {                                        // carries on from this wheel's last mark; (dx,dz) goes across the tyre
