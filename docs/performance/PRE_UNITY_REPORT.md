@@ -60,6 +60,11 @@ Images : `pre-unity/avant-apres-jeu.jpg` (0,000 % de pixels changés, 0,065 % su
 Essai dans le jeu même (`tools/pre-unity/pilote-matieres.cjs`, images `pre-unity/pilote-matieres.jpg`) : asphalte sur Felix Street de jour et de nuit, bois au Pompette. Chaque matière ajoute 0,2 à 1,6 Mo à télécharger et environ 17 Mo de mémoire graphique en 1024 (calculé, avec mipmaps, trois images). Temps par image : +2 à +4 %. De nuit, l'asphalte perd les reflets mouillés du jeu. Le bois dessiné tranche avec le parquet actuel du Pompette. Elles servent donc à Unity, où nos matières calculées n'existent pas.
 Asphalte, trottoir, béton et grès reprennent le dessin exact du jeu ; bois et métal sont nouveaux. Contrôles automatiques : pas de couture, sens des normales. Asphalte et béton en 512, autres couleurs et normales en 1024, cartes grises en 512.
 
+## Essai : textures plus fines sur Felix Street
+Branche `essai-textures-felix`. Autour de Felix Street (150 m), asphalte, pavés, crépi, grès et brique sont redessinés plus finement, avec un vrai relief éclairé par le soleil (`public/fin.js`). Les dessins sont calculés au démarrage, comme ceux de `surface.js` : 0 image à télécharger, les reflets mouillés sont gardés. `?textures=0` les coupe. Ils n'ont pas encore de version Material Maker pour Unity.
+Temps par image, avec puis sans, en alternance, neuf fois (960 × 540, sans carte graphique) : trottoir 607,9 → 619,3 ms, route 561,8 → 581,1, façade 558,2 → 601,4, rue 614,4 → 641,8, soir 734,6 → 739,6, nuit 664,3 → 697,1, immeuble 454,1 → 472,0. Soit +1 à +8 %. Mémoire graphique calculée : environ 28 Mo sur ordinateur, 15 Mo sur téléphone. Non mesuré sur un vrai appareil.
+Images : `pre-unity/felix-jour.jpg`, `pre-unity/felix-nuit.jpg`. Mesure : `node tools/pre-unity/textures.cjs <dossier>`.
+
 ## Poids ajouté
 - Dépôt : 14,5 Mo, rapport et images compris (limite fixée : 15 Mo).
 - Site publié : 3,8 Mo de plus sur l'hébergeur, car les fichiers d'origine restent en secours. Un joueur ne reçoit qu'une des deux versions : il télécharge **moins** qu'avant.
