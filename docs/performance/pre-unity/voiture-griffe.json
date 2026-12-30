@@ -1,0 +1,100 @@
+{
+ "source": "voiture-griffe.glb",
+ "blender": "5.3.1",
+ "entree": {
+  "objets": 45,
+  "triangles": 168922,
+  "dimensions": [
+   2.243,
+   4.846,
+   1.505
+  ],
+  "bas": [
+   -1.121,
+   -2.376,
+   -0.057
+  ],
+  "materiaux": 12,
+  "pivots": {
+   "roue_arriere_droite": [
+    -0.845,
+    1.33,
+    0.355
+   ],
+   "roue_arriere_gauche": [
+    0.845,
+    1.33,
+    0.355
+   ],
+   "roue_avant_droite": [
+    -0.855,
+    -1.43,
+    0.355
+   ],
+   "roue_avant_gauche": [
+    0.855,
+    -1.43,
+    0.355
+   ]
+  }
+ },
+ "nettoyage": {
+  "faces_nulles": 3,
+  "points_seuls": 0,
+  "maillages_corriges": 0
+ },
+ "apres": {
+  "objets": 45,
+  "triangles": 168919,
+  "dimensions": [
+   2.243,
+   4.846,
+   1.505
+  ],
+  "bas": [
+   -1.121,
+   -2.376,
+   -0.057
+  ],
+  "materiaux": 12,
+  "pivots": {
+   "roue_arriere_droite": [
+    -0.845,
+    1.33,
+    0.355
+   ],
+   "roue_arriere_gauche": [
+    0.845,
+    1.33,
+    0.355
+   ],
+   "roue_avant_droite": [
+    -0.855,
+    -1.43,
+    0.355
+   ],
+   "roue_avant_gauche": [
+    0.855,
+    -1.43,
+    0.355
+   ]
+  }
+ },
+ "aller_retour": {
+  "glb": {
+   "triangles": true,
+   "ecart_mm": 0.0,
+   "pivots_mm": 0.0
+  },
+  "fbx": {
+   "triangles": true,
+   "ecart_mm": 0.0,
+   "pivots_mm": 0.0
+  }
+ },
+ "octets": {
+  "blend": 4402577,
+  "glb": 4965688,
+  "fbx": 4425100
+ }
+}

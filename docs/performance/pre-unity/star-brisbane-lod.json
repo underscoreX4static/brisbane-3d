@@ -1,0 +1,58 @@
+{
+ "source": "star-brisbane-lod.glb",
+ "blender": "5.3.1",
+ "entree": {
+  "objets": 127,
+  "triangles": 420939,
+  "dimensions": [
+   232.565,
+   409.828,
+   114.851
+  ],
+  "bas": [
+   -92.432,
+   -333.528,
+   -4.401
+  ],
+  "materiaux": 29,
+  "pivots": {}
+ },
+ "nettoyage": {
+  "faces_nulles": 0,
+  "points_seuls": 0,
+  "maillages_corriges": 0
+ },
+ "apres": {
+  "objets": 127,
+  "triangles": 420939,
+  "dimensions": [
+   232.565,
+   409.828,
+   114.851
+  ],
+  "bas": [
+   -92.432,
+   -333.528,
+   -4.401
+  ],
+  "materiaux": 29,
+  "pivots": {}
+ },
+ "aller_retour": {
+  "glb": {
+   "triangles": true,
+   "ecart_mm": 0.0,
+   "pivots_mm": 0
+  },
+  "fbx": {
+   "triangles": true,
+   "ecart_mm": 0.0,
+   "pivots_mm": 0
+  }
+ },
+ "octets": {
+  "blend": 13275581,
+  "glb": 27010708,
+  "fbx": 13912428
+ }
+}
