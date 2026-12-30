@@ -2,7 +2,7 @@
 // this file holds the walking, the camera, the action button, the shop panel, the bag, and the doors in the street.
 // The rooms themselves are in ezymart.js and star.js, petrol in fuel.js.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
-import { release } from './leger.js';
+import { release, SMALL } from './leger.js';
 import { toon, inked } from './bd.js';
 import { col, clamp, project, U } from './kit.js';
 const { sin, cos, atan2, hypot, min, max, abs, PI, exp, random, ceil } = Math, V3 = THREE.Vector3;
@@ -149,8 +149,11 @@ export const bag = {
 };
 
 /* ---------- the street seen through the shop window: one picture, taken from the door ---------- */
+// The working copy: the whole town is drawn into it while the street is still in memory, so it is the moment when a phone's graphics chip gives up. What the street
+// uses to finish its pictures is given back first (made again at the next one), and phones smooth this view exactly as much as they smooth the street
+export function sketch(city, w, h) { city.finish?.reset(); return new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: SMALL ? 2 : 4 }); }
 export function outside(city, door, w = 1024, h = 512, fov = 50) {
-  const r = city.renderer, rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 }), c = new THREE.PerspectiveCamera(fov, w / h, .4, 4200), lit = U.uLitOn.value; const y = city.height(door.x, door.z, city.me.y) + (door.up ?? 1.5); c.position.set(door.x, y, door.z); c.lookAt(door.x + door.nx, y, door.z + door.nz); c.updateMatrixWorld();
+  const r = city.renderer, rt = sketch(city, w, h), c = new THREE.PerspectiveCamera(fov, w / h, .4, 4200), lit = U.uLitOn.value; const y = city.height(door.x, door.z, city.me.y) + (door.up ?? 1.5); c.position.set(door.x, y, door.z); c.lookAt(door.x + door.nx, y, door.z + door.nz); c.updateMatrixWorld();
   const seen = city.avatar.visible; city.avatar.visible = false; U.uLitOn.value = 1; r.setRenderTarget(rt); r.clear(); r.render(city.scene, c); r.setRenderTarget(null); U.uLitOn.value = lit; city.avatar.visible = seen; return plain(r, rt);
 }
 // the finished picture alone: the working copy with its smooth edges weighs six times more
