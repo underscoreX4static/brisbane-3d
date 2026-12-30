@@ -16,11 +16,15 @@ function go(city, { x, y, z, yaw }) { const m = city.me; m.x = x; m.z = z; m.y =
 // same street, same light, same number of pixels; everything is put back afterwards
 async function test(city, say) {
   const R = city.renderer, was = { ratio: R.getPixelRatio(), hour: city.set.heure, look: city.look() };
-  city.essai = true; city.set.heure = 0; city.setLook('jour', true); go(city, SPOT);
+  // a thumb on the glass or a car that pushes would move the player between the two tests: nothing gets through, and every step starts and ends on the spot
+  const glass = el('div'), step = city.update; glass.style.cssText = 'position:fixed;inset:0;z-index:59;touch-action:none'; document.body.append(glass);
+  const still = () => { for (const k in city.keys) city.keys[k] = false; city.stick.x = city.stick.y = 0; go(city, SPOT); };
+  city.update = dt => { still(); step(dt); go(city, SPOT); };
+  city.essai = true; city.set.heure = 0; city.setLook('jour', true); still();
   for (let i = 0; i < 90; i++) { city.update(1 / 30); if (i % 10 === 9) await rest(0); }
   R.setPixelRatio(Math.min(devicePixelRatio || 1, city.small ? 1 : 1.5)); city.finish.k = 1; for (let i = 0; i < 6; i++) { city.render(); await rest(20); }
-  try { const r = await run(city, say); return r && { tout: r.tout, petit: r.petit, parts: r.parts, texte: r.texte }; }
-  finally { city.essai = false; R.setPixelRatio(was.ratio); city.setLook(was.look, true); city.set.heure = was.hour; }
+  try { const r = await run(city, say); return r && { tout: r.tout, petit: r.petit, fin: r.fin, parts: r.parts, texte: r.texte, tri: r.tri, at: [city.me.x, city.me.z, city.me.yaw] }; }
+  finally { city.essai = false; city.update = step; glass.remove(); R.setPixelRatio(was.ratio); city.setLook(was.look, true); city.set.heure = was.hour; }
 }
 
 function box(title, ...kids) {
@@ -28,8 +32,15 @@ function box(title, ...kids) {
   d.setAttribute('aria-label', title); shut.onclick = () => d.close(); d.onclose = () => d.remove(); document.body.append(d); d.showModal(); return d;
 }
 
+// two tests can be compared only if they drew the same thing, and if the device kept the same pace from the start of each to its end
+export function doubt(a, b) {
+  if (Math.hypot(a.at[0] - b.at[0], a.at[1] - b.at[1]) > 1 || Math.abs(a.at[2] - b.at[2]) > .05) return 'Test à refaire : les deux n’ont pas eu lieu au même endroit.';
+  if (Math.abs(a.tri - b.tri) > .08 * Math.min(a.tri, b.tri)) return 'Test à refaire : il n’y avait pas la même chose à dessiner les deux fois.';
+  if ([a, b].some(r => Math.abs(r.fin[0] - r.tout[0]) > .12 * r.tout[0])) return 'Test à refaire : l’appareil a changé de vitesse en route.';
+  return null;
+}
 function show([a, b]) {
-  const n = v => v.toFixed(1), gain = Math.round(100 - 100 * b.tout[0] / a.tout[0]), verdict = Math.abs(gain) < 4 ? 'Pas de vraie différence.' : gain > 0 ? `${gain} % plus rapide avec l’option.` : `${-gain} % plus lent avec l’option.`;
+  const n = v => v.toFixed(1), gain = Math.round(100 - 100 * b.tout[0] / a.tout[0]), verdict = doubt(a, b) ?? (Math.abs(gain) < 4 ? 'Pas de vraie différence.' : gain > 0 ? `${gain} % plus rapide avec l’option.` : `${-gain} % plus lent avec l’option.`);
   const text = ['COMPARAISON, sans puis avec les points partagés', verdict, ...LINES.map(([k, f]) => `${k} : ${n(f(a))} -> ${n(f(b))} ms`), '', 'SANS', a.texte, '', 'AVEC', b.texte].join('\n');
   const code = el('textarea', { readOnly: true, rows: 5, value: text }), copy = el('button', { type: 'button', className: 'go' }, 'Copier le résultat');
   copy.onclick = async () => { try { await navigator.clipboard.writeText(text); copy.textContent = 'Copié'; } catch { code.focus(); code.select(); copy.textContent = 'Sélectionné : copie-le'; } };
