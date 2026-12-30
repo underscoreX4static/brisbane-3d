@@ -1,6 +1,6 @@
 # Blender et Meshoptimizer : deuxième étape
 
-Branche `blender-meshopt`, à partir de `essai-textures-felix`. Rien n'est en ligne, `main` n'a pas bougé. Suite de `PRE_UNITY_REPORT.md`.
+Branche `blender-meshopt`, à partir de `essai-textures-felix`. Le rendu de Felix Street dans toute la ville est à part, sur `felix-partout`. Rien n'est en ligne, `main` n'a pas bougé. Suite de `PRE_UNITY_REPORT.md`.
 
 ## Ce qui dessinait trop
 `tools/pre-unity/qui.cjs` compte les triangles de chaque objet, image et ombre du soleil séparées.
@@ -12,7 +12,7 @@ Branche `blender-meshopt`, à partir de `essai-textures-felix`. Rien n'est en li
 |---|---|---|
 | Herbe : seules les touffes en vue et sur une pelouse sont dessinées | `grass.js`, `loin.js`, `main.js` | commit « Grass » |
 | Personnages : trois niveaux plus légers (8, 25 et 60 mm d'écart au plus) sur les mêmes points, choisis selon la distance et la taille de l'écran ; ombres plus légères aussi, voitures comprises | `maille.js`, `bd.js`, `people.js`, `hero.js`, `inside.js`, `met.js` | commit « People », ou `?maille=0` |
-| Textures fines : retirées toutes seules sur un appareil déjà au minimum de netteté. L'extension à toute la ville existe, **éteinte** | `fin.js`, `main.js` | commit « Fine textures » |
+| Textures fines : retirées toutes seules sur un appareil déjà au minimum de netteté. L'extension à toute la ville est éteinte sur `blender-meshopt`, allumée sur `felix-partout` | `fin.js`, `main.js` | commit « Fine textures » |
 
 Un niveau n'est pris que si aucun point ne bouge de plus d'un pixel. Gameplay, économie, missions, sauvegardes et serveur : aucun fichier touché.
 
@@ -33,7 +33,7 @@ The Star, dehors : 1,73 % de points changés, mais 1,38 % changent déjà entre 
 
 Ombres seules (`qui.cjs`, avant et après cette étape) : Circulation 246 945 → 189 877 triangles (-23 %), Pompette 273 840 → 211 268 (-23 %), Mary Street 159 097 → 131 721 (-17 %), Felix Street 313 840 → 290 054 (-8 %).
 
-Temps par image : mesure en cours.
+Temps par image, avant et après, une scène à la fois : The Star 486,7 → 465,5 ms (-4,4 %), Mary Street 618,6 → 598,7 ms (-3,2 %), Pompette 503,1 → 504,5 ms (aucun gain). Ces écarts sont proches de la marge d'erreur (3 à 5 %).
 
 Téléchargement : `maille-persos.bin` passe de 614 à 753 Ko (+139 Ko). Il reste 639 Ko sous le fichier d'origine.
 
@@ -57,15 +57,14 @@ Téléchargement : `maille-persos.bin` passe de 614 à 753 Ko (+139 Ko). Il rest
 - Rouverts dans Blender : mêmes dimensions à 1 mm près, mêmes triangles, mêmes pivots de roues, 14 os pour le personnage.
 - Dans le dépôt : la voiture et le personnage. The Star et ses salles se refont avec les commandes, faute de place.
 
-## Étendre le rendu de Felix Street
-Étude seulement (`etendre.cjs`) : la zone fine suit le joueur, avec les cinq matières déjà en mémoire. Aucun téléchargement ni mémoire en plus.
-- Rendu : net sur les routes, trottoirs, béton et pierre. Façades vitrées et enseignes : aucun changement.
-- Temps d'image, à 150 m : Mary Street -0,7 %, centre +2,9 %, The Star -3,0 %, Holman Street +7,0 %. Sous environ 5 %, ce n'est pas distinguable du bruit.
-- Prévu pour les téléphones et tablettes : zone de 60 m au lieu de 150, images de 512 points pour trois matières sur cinq (déjà le cas), retrait automatique si l'appareil peine.
+## Le rendu de Felix Street dans toute la ville
+Demandé après essai, fait sur `felix-partout`. La zone fine suit le joueur, avec les cinq matières déjà en mémoire. Aucun téléchargement ni mémoire en plus.
+- Rendu : net sur les routes, trottoirs, béton et pierre. Façades vitrées, enseignes, herbe et eau : aucun changement. Vérifié de jour, au couchant, de nuit et sous la pluie.
+- Temps d'image, mesuré seul (`etendre.cjs`) : Kangaroo Point -1,0 %, Mary Street +1,6 %, Holman Street +2,1 % : dans la marge d'erreur.
+- Téléphones et tablettes : zone de 60 m, qui s'élargit à 150 m en arrivant à Felix Street, dont le rendu ne change pas. Images de 512 points pour trois matières sur cinq (déjà le cas). Retrait automatique si l'appareil est déjà au minimum de netteté.
+- Annuler : `?textures=0`, ou `all = false` dans `fin.js` pour revenir à Felix Street seule.
 
-![rendu actuel, puis rendu fin](pre-unity/etendre.jpg)
-
-Étapes proposées, chacune à valider : 1. sols de toute la ville, 2. pierre et béton, 3. retouches quartier par quartier.
+![rendu d'avant, puis rendu fin](pre-unity/etendre.jpg)
 
 ## Regardé, non fait
 - Sol lointain (environ 60 000 triangles entre 850 et 1 600 m) : construit par le jeu au démarrage. Le simplifier allongerait ce démarrage, fragile sur iPhone.
@@ -78,7 +77,13 @@ Téléchargement : `maille-persos.bin` passe de 614 à 753 Ko (+139 Ko). Il rest
 - Le personnage est au repos : la marche est calculée par le jeu, pas enregistrée dans le fichier.
 
 ## Tests
-Relance en cours.
+- `blender-meshopt` : 29 fichiers de tests automatiques, et 3 multijoueurs sur un vrai serveur local (`online`, `garage`, `basket`), chacun dans un monde neuf.
+- `felix-partout` : 16 fichiers automatiques, et les 3 mêmes multijoueurs.
+- Tous passent, trois après une relance ou une correction :
+  - `loin` : son image de référence gardait l'herbe de l'endroit précédent. Le test dessine maintenant toute l'herbe dans la référence, et passe (0,07 %).
+  - `fight` : 18,66 pour une limite de 18,6, une fois. Ce combat contient du hasard ; il est repassé 2 fois sur 2.
+  - `valley` : un taxi garé devant la porte a changé le texte du bouton, une fois. Repassé 2 fois sur 2.
+- Non relancés : `lieux.cjs` et `invite.mjs`, qui échouaient déjà avant ce chantier, et les tests des autres métiers et menus.
 
 ## Commandes
 ```
