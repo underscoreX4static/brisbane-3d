@@ -44,7 +44,7 @@ export class Many {
     this.L.push({ o, k: o.layers.mask, D: [make(g, 0), ...(o.userData.far ?? (g.attributes.uv ? [] : farShapes(g, o.userData.unit))).map(([c, q]) => make(q, c))] }); o.layers.disableAll(); return true;
   }
   sort(r, cam) {
-    const { F, S, B, C } = this, t = r.getRenderTarget(), high = t ? t.height : r.domElement.height; this.details?.look(cam, high);
+    const { F, S, B, C } = this, t = r.getRenderTarget(), high = t ? t.height : r.domElement.height; this.details?.look(cam, high); this.grass?.look(cam);
     const px = cam.isPerspectiveCamera ? 2 * tan(cam.fov * Math.PI / 360) / cam.zoom / high : 0, shade = r.shadowMap.enabled && r.shadowMap.needsUpdate && this.sun.castShadow; this.squares?.look(cam.getWorldPosition(this.C), px);
     F.setFromProjectionMatrix(this.V.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); C.setFromMatrixPosition(cam.matrixWorld); if (shade) { this.sun.shadow.updateMatrices(this.sun); S.copy(this.sun.shadow.getFrustum()); }
     for (const q of this.lands) { const far = q.box.distanceToPoint(C) * px * FINE >= q.err || q.away > 0;      // away: carres.js is bringing it back
