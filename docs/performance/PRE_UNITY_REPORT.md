@@ -61,7 +61,7 @@ Essai dans le jeu même (`tools/pre-unity/pilote-matieres.cjs`, images `pre-unit
 Asphalte, trottoir, béton et grès reprennent le dessin exact du jeu ; bois et métal sont nouveaux. Contrôles automatiques : pas de couture, sens des normales. Asphalte et béton en 512, autres couleurs et normales en 1024, cartes grises en 512.
 
 ## Poids ajouté
-- Dépôt : 14,2 Mo, rapport et images compris (limite fixée : 15 Mo).
+- Dépôt : 14,5 Mo, rapport et images compris (limite fixée : 15 Mo).
 - Site publié : 3,8 Mo de plus sur l'hébergeur, car les fichiers d'origine restent en secours. Un joueur ne reçoit qu'une des deux versions : il télécharge **moins** qu'avant.
 
 ## Fichiers modifiés
