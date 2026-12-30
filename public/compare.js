@@ -9,7 +9,7 @@ const rest = ms => new Promise(r => setTimeout(r, ms));
 const el = (t, p = {}, ...kids) => { const e = Object.assign(document.createElement(t), p); e.append(...kids); return e; };
 const read = () => { try { return JSON.parse(sessionStorage.getItem(KEY)); } catch { return null; } };
 const write = s => { try { s ? sessionStorage.setItem(KEY, JSON.stringify(s)) : sessionStorage.removeItem(KEY); return true; } catch { return false; } };
-const load = on => location.replace(location.pathname + (on ? '?points=1&test=1' : '?test=1'));
+const load = on => location.replace(location.pathname + (on ? '?points=1&test=1' : '?points=0&test=1'));
 
 function go(city, { x, y, z, yaw }) { const m = city.me; m.x = x; m.z = z; m.y = m.ty = y ?? city.height(x, z, 9); m.vx = m.vz = 0; m.yaw = yaw; }
 
