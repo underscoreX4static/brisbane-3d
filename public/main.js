@@ -37,6 +37,7 @@ import { buildSigns } from './signs.js';
 import { bakeFine, textures, zone } from './fin.js';
 import { bakeMaterials, bakeHeights, bakeLight, skyMaterial, Probe } from './surface.js';
 import { buildCarDecks, carDeck, HIGH } from './decks.js';
+import { murs } from './v3.js';
 import { lazy, slim, settle, freed, SMALL, sharpest, release } from './leger.js';
 import { Many } from './loin.js';
 import { Details } from './details.js';
@@ -663,7 +664,7 @@ const here = {
 const details = new Details(sun), squares_ = new Squares(renderer, window.__carres ?? undefined);
 // what may leave and come back is written to the disk before its points are given to the graphics card (carres.js)
 const keepAll = () => { for (const q of details.L) squares_.keep(q.g, q); for (const l of lands) for (const m of l.near) squares_.keep(m.geometry); return squares_.save(); };
-const stored = async () => { details.take(scene, later, touchable); slim(scene, later, touchable); await keepAll(); settle(renderer, scene, later, touchable); return new Promise(r => setTimeout(r, 30)); };
+const stored = async () => { details.take(scene, later, touchable); slim(scene, later, touchable); murs?.capture(scene, details); await keepAll(); settle(renderer, scene, later, touchable); return new Promise(r => setTimeout(r, 30)); };
 // where the start is, for index.html: written down before each big step, and a breath for the phone to write it and to throw away what it no longer needs
 const mark = n => { window.etape?.(n); return new Promise(r => setTimeout(r, 0)); };
 // The very first picture used to send everything in sight to the graphics card at once (about 95 MB of pictures, 35 MB of buffers, fifty materials to prepare), at the moment when
@@ -701,7 +702,7 @@ async function main(saved) {
     for (const [k, s] of [['mx5', 11], ['gr', 24.2], ['moto', 7.4]]) { const c = garage[k], [x, z] = front.at(s, 11.55); c.position.set(x, .02, z); c.rotation.y = atan2(-.664, -.748); scene.add(c); homes[k] = { p: c.position.clone(), r: c.rotation.clone() }; }
     { const [x, z] = front.at(17.5, 14.6), [tx, tz] = front.at(7, 2); me.x = x; me.z = z; me.yaw = atan2(-(tx - x), -(tz - z)); } if (saved?.me) { Object.assign(me, saved.me); view.dist = saved.dist; if (saved.sky) setSky(true); } else { const p = here.last(); if (p && onMap(p[0], p[1]) && !solidAt(p[0], p[1]) && !wet(p[0], p[1])) { me.x = p[0]; me.z = p[1]; me.yaw = p[2]; me.y = groundY(me.x, me.z); } } if (above() < 0) me.y = groundY(me.x, me.z) + PAVE;
     { const big = []; scene.updateMatrixWorld(); scene.traverse(o => { if (o.isMesh && !o.isInstancedMesh && !o.isSkinnedMesh && o.parent === scene && !Array.isArray(o.material) && o.material.type !== 'ShaderMaterial' && o.geometry.attributes.position?.count > 60000 && o.position.lengthSq() === 0 && !o.geometry.groups.length) { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); if (o.geometry.boundingSphere.radius > 700) big.push(o); } }); big.forEach(o => squares(o)); }
-    { const alone = o => o === avatar || o === beacon || Object.values(garage).includes(o); details.take(scene, alone, touchable); slim(scene, alone, touchable); await keepAll(); }
+    { const alone = o => o === avatar || o === beacon || Object.values(garage).includes(o); details.take(scene, alone, touchable); slim(scene, alone, touchable); murs?.capture(scene, details); await keepAll(); }
     await mark('lumière'); bake(); for (const l of [sun, amb]) l.layers.enable(1); probe = new Probe(renderer, scene, small);
     if (set.heure) pass(0, Date.now()); else setLook(LOOK[saved?.look] ? saved.look : 'jour'); await mark('portraits'); portraits(); garage.moto.rotation.z = garage.moto.S.stand; wire(); window.claude?.hot?.snapshot?.(() => ({ me: { x: me.x, y: me.y, z: me.z, yaw: me.yaw }, look, sky: view.sky, dist: view.dist }));
     tip(phone ? innerWidth < innerHeight ? 'Tourne ton téléphone, c’est plus confortable en paysage' : 'Pouce gauche pour marcher, pouce droit pour regarder' : 'ZQSD pour marcher, majuscule pour courir, E pour agir, P pour le téléphone. F1 : toutes les touches', 8000);
@@ -717,6 +718,7 @@ async function main(saved) {
     window.city.search = t => found(t).map(({ p, d }) => ({ p, d, s: about(p) })); import('./raccourci.js').then(m => m.start(window.city)).catch(e => console.error('raccourci.js', e));      // vehicles and GPS, one touch away
     import('./ecran.js').then(m => m.start(window.city)).catch(e => console.error('ecran.js', e));      // full screen, or how to get there
     if (/[?&](test|points)=1/.test(location.search)) import('./compare.js').then(m => m.start(window.city)).catch(e => console.error('compare.js', e));      // one button: compares two versions on this device
+    if (murs) import('./v3.js').then(m => m.start(window.city)).catch(e => console.error('v3.js', e));      // trial of the V3 (hidden things not drawn): two buttons, only with ?v3=1
     import('./ath.js').then(m => m.start(window.city)).catch(e => console.error('ath.js', e));      // what the screen shows, and when
     import('./garage.js').then(m => m.start(window.city)).then(() => startRue(window.city)).then(() => import('./nuit.js')).then(m => m.start(window.city)).catch(e => console.error('nuit.js', e)).then(() => import('./talal.js')).then(m => m.start(window.city)).then(() => { mark('police'); return import('./police.js'); }).then(m => m.start(window.city)).catch(e => console.error(e)).then(() => import('./money.js')).then(m => m.start(window.city)).catch(e => console.error(e)).then(() => { mark('monde partagé'); return import('./online.js'); }).then(m => m.start(window.city)).catch(e => { console.info('Monde partagé indisponible', e); window.city.ready(); }).then(() => { mark('effets'); window.city.warmed = warm(paint); mark('effets prêts'); });      // stays solo when there is no server
     import('./inside.js').then(m => m.start(window.city)).catch(e => console.error('inside.js', e));      // shops, casino and petrol: places you can walk into
