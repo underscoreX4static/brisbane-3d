@@ -64,6 +64,9 @@ addEventListener('error', e => { if (/^(SCRIPT|LINK)$/.test(e.target?.tagName) &
       var t = document.createElement('textarea'); t.readOnly = true; t.rows = 11; t.value = text; t.style.cssText = 'width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:12px;background:#ffffff1c;color:#fff;font:15px/1.4 ui-monospace,monospace'; d.appendChild(t);
       function b(n, f, main) { var e = document.createElement('button'); e.textContent = n; e.style.cssText = 'display:block;width:100%;min-height:52px;margin-top:12px;border:0;border-radius:26px;font:700 17px system-ui;' + (main ? 'background:#e8432e;color:#fff' : 'background:#ffffff1c;color:#fff'); e.onclick = f; d.appendChild(e); return e; }
       var c = b('Copier', function () { function hand() { t.focus(); t.select(); c.textContent = 'Sélectionné : copie-le'; } if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { c.textContent = 'Copié'; }, hand); else hand(); }, 1);
+      // one's own character, for another device: the same link as in the game (online.js), when the game itself cannot start
+      var key = null; try { var P = JSON.parse(localStorage.getItem('brisbane.persos.2')) || {}; key = P.keys && P.keys[P.cur]; } catch (e) { }
+      if (typeof key === 'string' && !/^(solo|dev)-/.test(key)) { var u = location.origin + location.pathname + '#perso=' + key, l = b('Jouer ma partie sur un autre appareil', function () { function hand() { t.value = u; t.focus(); t.select(); l.textContent = 'Lien sélectionné : copie-le'; } if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { l.textContent = 'Lien copié. Garde-le pour toi'; }, hand); else hand(); }); }
       b('Relancer le jeu', function () { d.remove(); now.at = since = Date.now(); now.n = 1; save(); go(); });
       document.body.appendChild(d);
     });
