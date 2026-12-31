@@ -19,13 +19,16 @@ export function groundY(x, z) {
 }
 
 /* ---------- geometry helpers ---------- */
+export const packing = { on: true };      // while the city is built; main.js turns it off afterwards, what is made later is small
 export class Geo {
-  constructor(extra = {}) { this.p = []; this.n = []; this.c = []; this.x = {}; this.size = extra; for (const k in extra) this.x[k] = []; }
-  // compact: what is already there moves to small numbers of 4 bytes, so that a big shape does not weigh three times its size while it is made.
-  // Only for shapes nobody reads back by index (felix.js, ville.js, and the ground below): the lists then hold the latest points only, never none
+  constructor(extra = {}) { this.p = []; this.n = []; this.c = []; this.x = {}; this.size = extra; this.small = packing.on; for (const k in extra) this.x[k] = []; }
+  // What is already there moves to small numbers of 4 bytes, so that a big shape does not weigh three times its size while it is made: in Safari the lists of the
+  // whole city took about 1 GB, and an iPhone closed the page. The lists then hold the latest points only, never none.
+  // open: for a shape whose points are read or changed by index before build(), or laid on the ground (drape)
   compact() { this.small = true; return this; }
+  open() { this.small = false; return this; }
   pack() {
-    const f = a => Float32Array.from(a), x = {};
+    const f = a => new Float32Array(a), x = {};
     for (const k in this.x) { x[k] = f(this.x[k]); this.x[k] = []; }
     (this.done ??= []).push({ p: f(this.p), n: f(this.n), c: f(this.c), x });
     this.p = []; this.n = []; this.c = [];
@@ -35,7 +38,7 @@ export class Geo {
     if (!this.done) return last;
     let at = last.length; for (const d of this.done) at += get(d).length;
     const out = new Float32Array(at); at = 0;
-    for (const d of this.done) { out.set(get(d), at); at += get(d).length; }
+    for (const d of this.done) { const a = get(d); out.set(a, at); at += a.length; get(d, 1); }      // given back as soon as copied
     out.set(last, at); return out;
   }
   v(p, n, c, x) { if (this.small && this.p.length > 24000) this.pack(); this.p.push(...p); this.n.push(...n); this.c.push(c.r, c.g, c.b); for (const k in this.x) this.x[k].push(...x[k]); }
@@ -61,7 +64,7 @@ export class Geo {
   // lay everything on the ground: triangles are halved until the land bends less than tol under every edge
   // into: a Map to fill square by square (S metres); a triangle goes with the piece it is cut from, so that two finenesses of one square cover the very same ground
   drape(tol = .05, fine = 5, most = 90, into = null, S = 260) {
-    let out = new Geo(this.size).compact(); const src = this, keys = Object.keys(this.x), at = i => ({ p: src.p.slice(i * 3, i * 3 + 3), n: src.n.slice(i * 3, i * 3 + 3), c: src.c.slice(i * 3, i * 3 + 3), x: keys.map(k => src.x[k].slice(i * src.size[k], (i + 1) * src.size[k])) });
+    let out = new Geo(this.size).compact(); const keys = Object.keys(this.x), src = this.done ? { size: this.size, p: this.whole(d => d.p, this.p), n: this.whole(d => d.n, this.n), c: this.whole(d => d.c, this.c), x: Object.fromEntries(keys.map(k => [k, this.whole(d => d.x[k], this.x[k])])) } : this, cut = (a, i, n) => Array.from(a.slice(i * n, i * n + n)), at = i => ({ p: cut(src.p, i, 3), n: cut(src.n, i, 3), c: cut(src.c, i, 3), x: keys.map(k => cut(src.x[k], i, src.size[k])) });
     const mix = (a, b) => a.map((v, i) => (v + b[i]) / 2), mid = (a, b) => ({ p: mix(a.p, b.p), n: a.n, c: a.c, x: a.x.map((v, i) => mix(v, b.x[i])) });
     const len = (a, b) => Math.hypot(a.p[0] - b.p[0], a.p[2] - b.p[2]);
     const bend = (a, b) => { const l = Math.hypot(a.p[0] - b.p[0], a.p[2] - b.p[2]); if (l < fine) return 0; if (l > most) return l; const A = groundY(a.p[0], a.p[2]), B = groundY(b.p[0], b.p[2]); for (const t of l < 12 ? [.5] : [.2, .35, .5, .65, .8]) if (abs(groundY(a.p[0] + (b.p[0] - a.p[0]) * t, a.p[2] + (b.p[2] - a.p[2]) * t) - A - (B - A) * t) > tol) return l; return 0; };
@@ -71,8 +74,8 @@ export class Geo {
   }
   build() {
     const g = new THREE.BufferGeometry(), f = (a, s) => new THREE.Float32BufferAttribute(a, s);
-    g.setAttribute('position', f(this.whole(d => d.p, this.p), 3)); g.setAttribute('normal', f(this.whole(d => d.n, this.n), 3)); g.setAttribute('color', f(this.whole(d => d.c, this.c), 3));
-    for (const k in this.x) g.setAttribute(k, f(this.whole(d => d.x[k], this.x[k]), this.size[k]));
+    g.setAttribute('position', f(this.whole((d, end) => end ? d.p = null : d.p, this.p), 3)); g.setAttribute('normal', f(this.whole((d, end) => end ? d.n = null : d.n, this.n), 3)); g.setAttribute('color', f(this.whole((d, end) => end ? d.c = null : d.c, this.c), 3));
+    for (const k in this.x) g.setAttribute(k, f(this.whole((d, end) => end ? d.x[k] = null : d.x[k], this.x[k]), this.size[k]));
     this.done = null;
     this.p = []; this.n = []; this.c = []; for (const k in this.x) this.x[k] = [];     // built once: the lists are far heavier than the result
     return g;

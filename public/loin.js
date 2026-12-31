@@ -1,7 +1,8 @@
 // The same thing many times over (traffic, the arbour, scooters): only the copies that can be seen are drawn, and from far away
 // with fewer triangles. Nothing disappears and nothing changes up close: a copy is swapped only where the difference is about a pixel.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
-const { hypot, max, min, round, tan, sqrt } = Math, CELLS = [.05, .12, .3], FINE = 1.2;      // metres a point may move by, at most, in each far shape; how many pixels that may cover on screen
+const { hypot, max, min, round, tan, sqrt } = Math, CELLS = [.05, .12, .3];      // metres a point may move by, at most, in each far shape; how many pixels that may cover on screen
+export const FINE = 1.2;
 
 // points closer than `cell` become one. Piece by piece: a thin one (mirror, tube, lamp) that would fold flat is kept as it is
 export function simpler(g, cell) {

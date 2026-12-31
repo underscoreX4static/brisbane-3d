@@ -46,7 +46,7 @@ export function prepareWharf(D) {
 /* ---------- the building ---------- */
 export function buildWharf({ scene, D, mesh, walls, rails, decks, floors, small, afar, people, lights }) {
   const mid = at(71, 15), parts = {}, K = { aC: 3 }, LAY = ['stone', 'metal', 'glass', 'clear', 'light']; let P = null;
-  const part = (n, d = 0) => { P = parts[n] ??= { d, g: Object.fromEntries(LAY.map(k => { const q = new Geo(K); q.fill = { aC: [mid[0], mid[1], 90] }; return [k, q]; })), o: [] }; }, C = c => c.isColor ? c : col(c);
+  const part = (n, d = 0) => { P = parts[n] ??= { d, g: Object.fromEntries(LAY.map(k => { const q = new Geo(K).open(); q.fill = { aC: [mid[0], mid[1], 90] }; return [k, q]; })), o: [] }; }, C = c => c.isColor ? c : col(c);
   const box = (m, s0, s1, y0, y1, r0, r1, c, a = 0) => { const [x, z] = at((s0 + s1) / 2, (r0 + r1) / 2); P.g[m].box(x, (y0 + y1) / 2, z, abs(s1 - s0), y1 - y0, abs(r1 - r0), C(c), TURN + a); }, geo = (m, q, s, y, r, c, a = 0) => { const [x, z] = at(s, r); P.g[m].add(q.rotateY(TURN + a).translate(x, y, z), C(c)); };
   // a wall along a line: N is the side it is seen from (out: away from the inside point), quads only
   const wall = (m, A, B, y0, y1, c, o = 0, out = 1) => { const [a, b] = at(...A), [d, e] = at(...B), l = hypot(d - a, e - b); if (l < .02) return; const n = [(e - b) / l * out, 0, -(d - a) / l * out]; P.g[m].quad([a + n[0] * o, y0, b + n[2] * o], [d + n[0] * o, y0, e + n[2] * o], [d + n[0] * o, y1, e + n[2] * o], [a + n[0] * o, y1, b + n[2] * o], n, C(c)); }, side = Q => { let q = 0; Q.forEach(([a, b], i) => { const [c, d] = Q[(i + 1) % Q.length]; q += a * d - c * b; }); return q > 0 ? 1 : -1; };
