@@ -722,6 +722,7 @@ async function main(saved) {
     window.city.wharf = window.star_; delete window.star_;
     Object.assign(window.city, { finish, scene, renderer, tip, nearest, height: roadY, hooks, room: null });      // for online.js
     blackBox(window.city, canvas);
+    if (window.__loin3d || /[?&]loin3d=1\b/.test(location.search)) await import('./petits.js').then(m => m.start(window.city)).catch(e => console.error('petits.js', e));      // trial: what is smaller than a pixel is not drawn
     // before anything else starts: what is copied from the street meanwhile would stay set aside with it
     $('msg').textContent = 'Premières images'; await mark('premières images'); if (!window.__still || window.__images) await firstPictures();
     window.city.search = t => found(t).map(({ p, d }) => ({ p, d, s: about(p) })); import('./raccourci.js').then(m => m.start(window.city)).catch(e => console.error('raccourci.js', e));      // vehicles and GPS, one touch away
