@@ -2,7 +2,7 @@
 // this file holds the walking, the camera, the action button, the shop panel, the bag, and the doors in the street.
 // The rooms themselves are in ezymart.js and star.js, petrol in fuel.js.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
-import { release, SMALL } from './leger.js';
+import { lazy, release, SMALL } from './leger.js';
 import { toon, inked } from './bd.js';
 import { grain } from './maille.js';
 import { col, clamp, project, U } from './kit.js';
@@ -10,7 +10,7 @@ const { sin, cos, atan2, hypot, min, max, abs, PI, exp, random, ceil } = Math, V
 export const el = (t, p = {}, ...kids) => { const e = Object.assign(document.createElement(t), p); e.append(...kids); return e; };
 
 /* ---------- pictures: labels, screens and signs share one texture ---------- */
-export const picture = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+export const picture = lazy;
 export class Atlas {
   constructor(size = 2048) { this.s = size; this.c = document.createElement('canvas'); this.c.width = this.c.height = size; this.g = this.c.getContext('2d'); this.g.fillStyle = '#fff'; this.g.fillRect(0, size - 8, 8, 8); this.x = 0; this.y = 0; this.row = 0; }
   cell(w, h, draw) {
