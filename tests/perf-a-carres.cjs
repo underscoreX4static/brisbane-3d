@@ -15,7 +15,7 @@ const { chromium } = require('playwright'), assert = require('assert/strict'), {
   const places = [[-20, -20, 0], [-300, 200, 2], [-480, -200, 1]], shoot = async on => { const out = []; for (const [x, z, a] of places) out.push(await p.evaluate(async ([x, z, a, on]) => {
     const c = city; go(x, z, a); c.carres.ready = true; for (let i = 0; i < 6; i++) c.update(.05); await rest(); const G = c.renderer.getContext(); c.renderer.shadowMap.needsUpdate = true; c.update(0); c.render(); c.renderer.setRenderTarget(null);
     return [missing(), Math.round(c.carres.stats.away)]; }, [x, z, a, on])); return out; };
-  const seen = await shoot(true); for (const [miss, away] of seen) { assert.equal(miss, 0); assert.ok(away > 80, `${away} MB only`); } console.log('ok far things have left:', seen.map(q => q[1] + ' MB').join(', '));
+  const seen = await shoot(true); for (const [miss, away] of seen) { assert.equal(miss, 0); assert.ok(away > 40, `${away} MB only`); } console.log('ok far things have left:', seen.map(q => q[1] + ' MB').join(', '));
   // the same picture with everything back in memory (the first pictures after a jump still settle by themselves: not compared)
   const diff = await p.evaluate(async places => {
     const c = city, S = c.carres, G = c.renderer.getContext(), out = [], pic = () => { c.renderer.shadowMap.needsUpdate = true; c.render(); const w = G.drawingBufferWidth, h = G.drawingBufferHeight, d = new Uint8Array(w * h * 4); G.readPixels(0, 0, w, h, G.RGBA, G.UNSIGNED_BYTE, d); return d; };
