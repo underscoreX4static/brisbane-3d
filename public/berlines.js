@@ -97,7 +97,7 @@ export function makeSedan(key) {
 }
 // the same shapes, light and in one piece, for the traffic; white areas take the colour of each car
 export function trafficSedan(key) {
-  const S = SEDANS[key], o = shape(S, true), g = new Geo(); g.part = []; for (const k of ['paint', 'dark', 'glass', 'chrome', 'head', 'tail']) { g.p.push(...o[k].p); g.n.push(...o[k].n); g.c.push(...o[k].c); g.part.push([k === 'glass' ? 'glass' : k === 'paint' ? 'paint' : 'dark', g.p.length / 9]); }
+  const S = SEDANS[key], o = shape(S, true), g = new Geo().open(); g.part = []; for (const k of ['paint', 'dark', 'glass', 'chrome', 'head', 'tail']) { g.p.push(...o[k].p); g.n.push(...o[k].n); g.c.push(...o[k].c); g.part.push([k === 'glass' ? 'glass' : k === 'paint' ? 'paint' : 'dark', g.p.length / 9]); }
   for (const e of [-1, 1]) { const y = e > 0 ? S.low + .165 : S.clad ? .74 : .70, z = e * (S.L / 2 + .035); g.box(0, y, z, .37, .115, .012, col('#efece2')); g.box(0, y - .004, z + e * .007, .29, .052, .004, col('#7a2030')); }      // Queensland maroon
   const w = wheelOf({ ...S, rims: '#8f9499' }, true); for (const s of [-1, 1]) for (const z of [S.front, S.rear]) for (const k of ['dark', 'chrome']) for (let i = 0; i < w[k].p.length; i += 3) { g.p.push(w[k].p[i] + s * S.track, w[k].p[i + 1] + S.R, w[k].p[i + 2] + z); g.n.push(...w[k].n.slice(i, i + 3)); g.c.push(...w[k].c.slice(i, i + 3)); } return g;
 }
