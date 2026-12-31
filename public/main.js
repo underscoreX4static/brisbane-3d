@@ -673,7 +673,7 @@ const mark = n => { window.etape?.(n); return new Promise(r => setTimeout(r, 0))
 // what building the town took is not given back yet: there Safari closed the page on an iPhone. Now a few things at a time, a pause after each, all of it behind the film.
 // Things are set aside with their layer, not with `visible`: lights stay, so materials are prepared once, for good. The picture one gets at the end is the same
 async function firstPictures() {
-  const pause = ms => new Promise(r => setTimeout(r, ms)), L = [], box = new THREE.Frustum(), M = new THREE.Matrix4(); await pause(SMALL ? 400 : 30);
+  const pause = ms => new Promise(r => setTimeout(r, ms)), L = [], box = new THREE.Frustum(), M = new THREE.Matrix4(); await pause(SMALL ? 1500 : 30);
   try {
     update(1 / 60); cam.updateMatrixWorld(); box.setFromProjectionMatrix(M.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     const see = o => { if (!o.visible) return; if (o.isMesh || o.isPoints || o.isLine || o.isSprite) L.push([o, o.layers.mask]); for (const c of o.children) see(c); }; see(scene);
