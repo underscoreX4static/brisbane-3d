@@ -3,6 +3,7 @@ import { groove } from './danse.js';
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { clamp } from './kit.js';
 import { BONES, bakeWalk } from './people.js';
+import { lighter } from './maille.js';
 import { BONES as FLESH, person, extra, FLESH as TONES, INK } from './bd.js';
 const { sin, cos, max, min, abs, PI, hypot, exp } = Math;
 
@@ -41,7 +42,7 @@ function seated(S, wheel, turn) {
 export function makeHero(look = {}) {
   const root = new THREE.Group(), rig = new THREE.Group(); root.add(rig); const S = skeleton(rig); root.updateMatrixWorld(true);
   const F = look.plain && !look.peau ? extra(look) : person(look), sk = new THREE.Skeleton(FLESH.map(n => S[n] ?? S.J[n.endsWith('R') ? -1 : 1][n.slice(0, 2)]));
-  for (const [g, m] of [[F.g, TONES], [F.line, INK]]) { const o = new THREE.SkinnedMesh(g, m); o.castShadow = o.receiveShadow = m === TONES; o.userData.ink = m === INK; o.frustumCulled = false; rig.add(o); o.bind(sk, new THREE.Matrix4()); } rig.scale.setScalar(F.scale);
+  for (const [g, m] of [[F.g, TONES], [F.line, INK]]) { const o = new THREE.SkinnedMesh(g, m); o.castShadow = o.receiveShadow = m === TONES; o.userData.ink = m === INK; o.frustumCulled = false; rig.add(lighter(o)); o.bind(sk, new THREE.Matrix4()); } rig.scale.setScalar(F.scale);
   root.hips = S.hips; root.free = () => { for (const o of rig.children) if (o.isSkinnedMesh) o.geometry.dispose(); sk.dispose(); };
   let ph = 0, run = 0, mv = 0, air = 0, lean = 0;
   root.pose = (dt, speed, up, turn = 0, T = 0) => {                 // up: height above the ground, or null when sitting

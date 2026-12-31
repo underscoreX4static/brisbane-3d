@@ -1,10 +1,10 @@
 // Indoors: a room you walk in, with the same thumbs and the same body as outside. Used by the clubs, the hideouts and the car park.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { col, clamp, Geo, pbr, U } from './kit.js';
-import { release } from './leger.js';
+import { lazy, release } from './leger.js';
 const { sin, cos, PI, min, max, abs, hypot, exp, atan2 } = Math, $ = id => document.getElementById(id);
 export const el = (t, p = {}, ...kids) => { const e = Object.assign(document.createElement(t), p); e.append(...kids); return e; };
-export const board = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+export const board = lazy;
 let blob; const soft = () => blob ??= board(128, 128, (x, w) => { const g = x.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(.55, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, w, w); });
 export const shade = (w, l, a = .55) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, l).rotateX(-PI / 2), new THREE.MeshBasicMaterial({ map: soft(), color: '#000', transparent: true, opacity: a, depthWrite: false })); m.position.y = .012; m.renderOrder = 1; return m; };
 

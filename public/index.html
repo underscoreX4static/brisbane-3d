@@ -13,7 +13,10 @@ addEventListener('error', e => { if (/^(SCRIPT|LINK)$/.test(e.target?.tagName) &
 (function () {
   var K = 'brisbane.charge', ua = navigator.userAgent, old = null, now = { at: Date.now(), n: 1, step: 'ouverture' };
   try { old = JSON.parse(localStorage.getItem(K)); } catch (e) { }
-  var died = window.__charge = old && !old.ok && (!old.fin || old.gl) && Date.now() - old.at < 864e5 ? old : null; if (died) now.n = (died.n || 1) + 1;
+  var died = window.__charge = old && !old.calm && (!old.fin || old.gl) && Date.now() - old.at < 864e5 ? old : null; if (died) now.n = (died.n || 1) + 1;
+  // the version of Safari itself: since 2025 the one of the system no longer moves in this line
+  var saf = (/Version\/([\d.]+)/.exec(ua) || [])[1] || '';
+  now.trace = []; window.etape = function (n) { now.sub = n; now.trace.push(n + ' ' + Math.round((Date.now() - now.at) / 100) / 10); save(); };
   function save() { now.t = Date.now(); try { localStorage.setItem(K, JSON.stringify(now)); } catch (e) { } }
   function msg() { return document.getElementById('msg'); }
   // iPhone and iPad: 16.3 in "OS 16_3 like Mac OS X", or in "Version/16.3" on an iPad that says it is a Mac
@@ -21,7 +24,7 @@ addEventListener('error', e => { if (/^(SCRIPT|LINK)$/.test(e.target?.tagName) &
   function tell(why) {
     now.err = String(why).slice(0, 200); save(); var box = msg(); if (!box || document.getElementById('pourquoi')) return;
     var p = document.createElement('p'); p.id = 'pourquoi'; p.style.cssText = 'font-size:13px;line-height:1.4;opacity:.85;max-width:34em;margin:8px auto;user-select:text;-webkit-user-select:text';
-    p.textContent = 'Arrêté à : ' + now.step + (ios ? '. Version ' + ios : '') + '. ' + now.err; box.parentNode.insertBefore(p, box.nextSibling);
+    p.textContent = 'Arrêté à : ' + (now.sub || now.step) + (ios ? '. Version ' + ios : '') + '. ' + now.err; box.parentNode.insertBefore(p, box.nextSibling);
   }
   function button() { var b = document.createElement('button'); b.textContent = 'Réessayer'; b.style.cssText = 'margin:4px 0 10px;padding:10px 18px;border-radius:8px;border:0;background:#fff;color:#14191e;font:inherit;font-weight:600'; b.onclick = function () { location.reload(); }; var p = document.getElementById('pourquoi'); if (p && !p.nextSibling.onclick) p.parentNode.insertBefore(b, p.nextSibling); }
   // the graphics chip gave up while the city was being built: two more tries, lighter each time, then it says so instead of starting again for ever. true: taken care of
@@ -44,28 +47,45 @@ addEventListener('error', e => { if (/^(SCRIPT|LINK)$/.test(e.target?.tagName) &
   function again() { try { return +sessionStorage.getItem('brisbane.relance') || 0; } catch (e) { return 9; } }
   var wanted = null;      // what rescue() asked for again and did not get
   function rescue() {
-    if (now.ok || now.err || now.gl || window.__debut || again() > 1) return;
+    if (now.ok || now.err || now.gl || window.__debut || window.__stop || again() > 1) return;
     var L = missing(), left = L.length; wanted = L.slice(); now.lost = L.slice(0, 5).map(name).join(', '); save(); if (!left || !window.fetch) return;
     var box = msg(); if (box) box.textContent = 'Connexion lente, on redemande ' + (left > 1 ? left + ' fichiers' : 'un fichier');
     L.forEach(function (u) { var t = window.AbortController && new AbortController(); if (t) setTimeout(function () { t.abort(); }, 15000);
       fetch(u, { cache: 'reload', signal: t ? t.signal : undefined }).then(function (r) { return r.ok ? r.blob() : Promise.reject(); }).then(function () { wanted.splice(wanted.indexOf(u), 1); if (!--left && !window.__debut && !now.ok) { try { sessionStorage.setItem('brisbane.relance', again() + 1); } catch (e) { } location.reload(); } }, function () { }); });
   }
   setTimeout(rescue, 12000);
+  // two starts in a row have died: no third one by itself. It says where, big enough to be read and copied, and waits
+  if (died && now.n > 2) window.__stop = new Promise(function (go) {
+    document.addEventListener('readystatechange', function () {
+      if (document.readyState !== 'interactive') return;
+      var text = 'Démarrage arrêté ' + (now.n - 1) + ' fois\nDernière étape : ' + (died.sub || died.step) + '\nAprès ' + Math.round((died.t - died.at) / 100) / 10 + ' s, puce perdue ' + (died.gl || 0) + ' fois\nSafari ' + saf + ', écran ' + screen.width + 'x' + screen.height + ' @' + devicePixelRatio + '\nÉtapes : ' + (died.trace || []).join(', ') + (died.err ? '\n' + died.err : '');
+      var d = document.createElement('div'); d.id = 'panne'; d.style.cssText = 'position:fixed;inset:0;z-index:9999;overflow:auto;background:#14191e;color:#fff;padding:calc(env(safe-area-inset-top,0px) + 28px) 20px 40px;font:17px/1.45 system-ui,sans-serif';
+      d.innerHTML = '<h2 style="margin:0 0 10px;font-size:26px">Le jeu plante au démarrage</h2><p style="margin:0 0 14px">Il s’est arrêté pour ne pas tourner en boucle. Copie ce texte et envoie-le.</p>';
+      var t = document.createElement('textarea'); t.readOnly = true; t.rows = 11; t.value = text; t.style.cssText = 'width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:12px;background:#ffffff1c;color:#fff;font:15px/1.4 ui-monospace,monospace'; d.appendChild(t);
+      function b(n, f, main) { var e = document.createElement('button'); e.textContent = n; e.style.cssText = 'display:block;width:100%;min-height:52px;margin-top:12px;border:0;border-radius:26px;font:700 17px system-ui;' + (main ? 'background:#e8432e;color:#fff' : 'background:#ffffff1c;color:#fff'); e.onclick = f; d.appendChild(e); return e; }
+      var c = b('Copier', function () { function hand() { t.focus(); t.select(); c.textContent = 'Sélectionné : copie-le'; } if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { c.textContent = 'Copié'; }, hand); else hand(); }, 1);
+      b('Relancer le jeu', function () { d.remove(); now.at = since = Date.now(); now.n = 1; save(); go(); });
+      document.body.appendChild(d);
+    });
+  });
   function lost() { if (window.__debut) return 'Les données de la ville n’arrivent pas.'; var L = wanted || missing(); return L.length ? 'Il manque ' + L.length + ' fichier' + (L.length > 1 ? 's' : '') + ' du jeu : ' + L.slice(0, 3).map(name).join(', ') + '.' : 'Tous les fichiers sont là.'; }
   // nothing has moved for 30 seconds: say where, the film alone would go round for ever
   var last = '', since = Date.now(); setInterval(function () {
-    var box = msg(); if (now.ok || !box || document.hidden) { since = Date.now(); return; }
+    var box = msg(); if (now.ok || !box || document.hidden || document.getElementById('panne')) { since = Date.now(); return; }
     if (box.textContent !== last) { last = box.textContent; since = Date.now(); } else if (Date.now() - since > 30000 && !now.err && !now.gl) { tell('Plus rien ne bouge depuis 30 secondes. ' + lost() + ' Coupe le VPN ou le bloqueur, ou change de réseau.'); button(); }
   }, 1000);
   window.arret = function (e) { tell(e && e.message || e); };
-  window.arrive = function () { try { sessionStorage.removeItem('brisbane.relance'); } catch (e) { } now.ok = 1; now.step = 'en jeu'; save(); };
+  // calm: ten seconds of play. Before that, a start that dies is still a start that died
+  // until then the time is written down every second: how long the last one lasted
+  var beat = setInterval(function () { if (!now.calm && !now.fin) save(); }, 1000);
+  window.arrive = function () { setTimeout(function () { now.calm = 1; clearInterval(beat); save(); }, 10000); try { sessionStorage.removeItem('brisbane.relance'); } catch (e) { } now.ok = 1; now.step = 'en jeu'; save(); };
   window.addEventListener('error', function (e) { if (now.ok || !e.message) return; tell(e.message + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : '')); if (/SyntaxError/.test(e.message) && msg()) msg().textContent = ios ? 'Cette version de Safari ne sait pas lire le jeu. Mets l\u2019iPhone ou l\u2019iPad à jour.' : 'Ce navigateur ne sait pas lire le jeu. Mets-le à jour.'; });
   window.addEventListener('pagehide', function () { now.fin = 1; save(); }); window.addEventListener('pageshow', function () { now.fin = 0; save(); });
   document.addEventListener('visibilitychange', function () { now.fin = document.hidden ? 1 : 0; save(); });
   // interactive: the page is read. DOMContentLoaded only comes once every file of the game is there
   document.addEventListener('readystatechange', function () {
     var box = msg(); if (!box || document.readyState !== 'interactive') return;
-    if (died) { var p = document.createElement('p'); p.style.cssText = 'font-size:13px;opacity:.8;margin:8px auto'; p.textContent = 'Dernier essai arrêté à : ' + died.step + (ios ? ' (version ' + ios + ')' : '') + '. Essai n° ' + now.n + ', en plus léger.'; box.parentNode.insertBefore(p, box.nextSibling); }
+    if (died) { var p = document.createElement('p'); p.style.cssText = 'font-size:13px;opacity:.8;margin:8px auto'; p.textContent = 'Dernier essai arrêté à : ' + (died.sub || died.step) + (ios ? ' (version ' + ios + ')' : '') + '. Essai n° ' + now.n + ', en plus léger.'; box.parentNode.insertBefore(p, box.nextSibling); }
     new MutationObserver(function () { var s = box.textContent.replace(/, [\d,]+ Mo.*/, ''); if (s && s !== now.step && !now.err && !/^Connexion/.test(s)) { now.step = s; save(); } }).observe(box, { childList: true, characterData: true, subtree: true });
   });
   save();

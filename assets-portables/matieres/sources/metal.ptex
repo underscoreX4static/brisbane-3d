@@ -1,0 +1,134 @@
+{
+ "name": "whm_metal",
+ "label": "Graph",
+ "type": "graph",
+ "node_position": {
+  "x": 0,
+  "y": 0
+ },
+ "parameters": {},
+ "nodes": [
+  {
+   "name": "dessin",
+   "type": "shader",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {},
+   "shader_model": {
+    "name": "Brisbane metal",
+    "shortdesc": "Brisbane metal",
+    "longdesc": "tools/pre-unity/matieres.mjs, one tile = 1 m",
+    "code": "",
+    "global": "float wh_h1(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}\nvec2 wh_h2(vec2 p){return vec2(wh_h1(p+3.1),wh_h1(p+17.7));}\nfloat wh_vn(vec2 p,float n){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec2 a=mod(i,n),b=mod(i+1.,n);return mix(mix(wh_h1(a),wh_h1(vec2(b.x,a.y)),f.x),mix(wh_h1(vec2(a.x,b.y)),wh_h1(b),f.x),f.y);}\nfloat wh_fb(vec2 u,float n){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*wh_vn(u*n+float(i)*0.,n);n*=2.;a*=.5;}return s/.97;}\nvec3 wh_vo(vec2 p,float n){vec2 i=floor(p),f=fract(p);float d=9.,e=9.;float id=0.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(x,y),c=mod(i+g,n),o=g+wh_h2(c)-f;float q=dot(o,o);if(q<d){e=d;d=q;id=wh_h1(c+5.);}else if(q<e)e=q;}return vec3(sqrt(d),sqrt(e),id);}\nvec4 wh_bond(vec2 p,vec2 n,float gap,float off){float r=floor(p.y);p.x+=off*mod(r,2.);vec2 c=vec2(mod(floor(p.x),n.x),mod(r,n.y)),f=fract(p);vec2 e=min(f,1.-f);return vec4(e,c);}\n\nfloat wh_vq(vec2 p,vec2 n){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec2 a=mod(i,n),b=mod(i+1.,n);return mix(mix(wh_h1(a),wh_h1(vec2(b.x,a.y)),f.x),mix(wh_h1(vec2(a.x,b.y)),wh_h1(b),f.x),f.y);}\nvec4 wh_look(vec2 u){vec3 c=vec3(.5);float h=.5;\nfloat a=wh_vq(u*vec2(6.,512.),vec2(6.,512.)),b=wh_vq(u*vec2(16.,256.),vec2(16.,256.)),d=wh_fb(u,4.);float v=.50+.05*(a-.5)+.04*(b-.5)+.05*(d-.5);c=vec3(v);h=.5+.25*(a-.5)+.20*(b-.5);\nreturn vec4(clamp(c,0.,1.),clamp(h,0.,1.));}\nvec3 wh_base(vec2 u){vec3 v=clamp(wh_look(u).rgb*2.*vec3(0.4851,0.5029,0.5271),0.,1.);return mix(1.055*pow(v,vec3(1./2.4))-.055,v*12.92,lessThanEqual(v,vec3(.0031308)));}\nfloat wh_height(vec2 u){return wh_look(u).a;}\nfloat wh_rough(vec2 u){vec4 l=wh_look(u);vec3 c=l.rgb;float h=l.a,j_=h;return clamp(.30+.16*(h-.5)+.10*(c.g-.5),0.04,1.);}\nfloat wh_ao(vec2 u){float h=wh_look(u).a;return 1.;}\nfloat wh_metal(vec2 u){return 1.;}\nvec3 wh_normal(vec2 u){float e=1./1024.,k=0.06144;return normalize(vec3(-(wh_height(u+vec2(e,0.))-wh_height(u-vec2(e,0.)))*k,-(wh_height(u+vec2(0.,e))-wh_height(u-vec2(0.,e)))*k,-1.))*.5+.5;}\n",
+    "instance": "",
+    "inputs": [],
+    "parameters": [],
+    "outputs": [
+     {
+      "type": "rgb",
+      "rgb": "wh_base($uv)",
+      "shortdesc": "baseColor",
+      "longdesc": ""
+     },
+     {
+      "type": "f",
+      "f": "wh_metal($uv)",
+      "shortdesc": "metallic",
+      "longdesc": ""
+     },
+     {
+      "type": "f",
+      "f": "wh_rough($uv)",
+      "shortdesc": "roughness",
+      "longdesc": ""
+     },
+     {
+      "type": "f",
+      "f": "wh_height($uv)",
+      "shortdesc": "height",
+      "longdesc": ""
+     },
+     {
+      "type": "f",
+      "f": "wh_ao($uv)",
+      "shortdesc": "occlusion",
+      "longdesc": ""
+     },
+     {
+      "type": "rgb",
+      "rgb": "wh_normal($uv)",
+      "shortdesc": "normal",
+      "longdesc": ""
+     }
+    ]
+   }
+  },
+  {
+   "name": "Material",
+   "type": "material",
+   "node_position": {
+    "x": 600,
+    "y": 0
+   },
+   "export_paths": {},
+   "parameters": {
+    "albedo_color": {
+     "a": 1,
+     "b": 1,
+     "g": 1,
+     "r": 1,
+     "type": "Color"
+    },
+    "ao": 1,
+    "depth_scale": 0.2,
+    "emission_energy": 1,
+    "flags_transparent": false,
+    "metallic": 1,
+    "normal": 1,
+    "roughness": 1,
+    "size": 10,
+    "sss": 0
+   }
+  }
+ ],
+ "connections": [
+  {
+   "from": "dessin",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 0
+  },
+  {
+   "from": "dessin",
+   "from_port": 1,
+   "to": "Material",
+   "to_port": 1
+  },
+  {
+   "from": "dessin",
+   "from_port": 2,
+   "to": "Material",
+   "to_port": 2
+  },
+  {
+   "from": "dessin",
+   "from_port": 5,
+   "to": "Material",
+   "to_port": 4
+  },
+  {
+   "from": "dessin",
+   "from_port": 4,
+   "to": "Material",
+   "to_port": 5
+  },
+  {
+   "from": "dessin",
+   "from_port": 3,
+   "to": "Material",
+   "to_port": 6
+  }
+ ]
+}

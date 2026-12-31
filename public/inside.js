@@ -2,14 +2,15 @@
 // this file holds the walking, the camera, the action button, the shop panel, the bag, and the doors in the street.
 // The rooms themselves are in ezymart.js and star.js, petrol in fuel.js.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
-import { release } from './leger.js';
+import { lazy, release, SMALL } from './leger.js';
 import { toon, inked } from './bd.js';
+import { grain } from './maille.js';
 import { col, clamp, project, U } from './kit.js';
 const { sin, cos, atan2, hypot, min, max, abs, PI, exp, random, ceil } = Math, V3 = THREE.Vector3;
 export const el = (t, p = {}, ...kids) => { const e = Object.assign(document.createElement(t), p); e.append(...kids); return e; };
 
 /* ---------- pictures: labels, screens and signs share one texture ---------- */
-export const picture = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+export const picture = lazy;
 export class Atlas {
   constructor(size = 2048) { this.s = size; this.c = document.createElement('canvas'); this.c.width = this.c.height = size; this.g = this.c.getContext('2d'); this.g.fillStyle = '#fff'; this.g.fillRect(0, size - 8, 8, 8); this.x = 0; this.y = 0; this.row = 0; }
   cell(w, h, draw) {
@@ -108,17 +109,25 @@ export function sitDown(h, seat = .5) { const J = h.J, hips = h.hips ?? h.childr
 // people who only fill the room: bodies frozen in a pose and merged, with a slow sway added on the graphics card
 export function crowd(list) {
   // shared points stay shared, and every number has its place from the start: a full casino is a few MB
-  const L = [], v = new V3(), q = new V3(), nm = new THREE.Matrix3(); let n = 0, M = 0; list.forEach((h, i) => { h.updateMatrixWorld(true); h.traverse(o => { if (!o.isMesh || o.userData.ink) return; const N = o.geometry.attributes.position.count; L.push([o, i, n, N]); n += N; M += o.geometry.index?.count ?? N; }); });
-  const P = new Float32Array(n * 3), B = new Int8Array(n * 4), C = new Float32Array(n * 3), W = new Float32Array(n), J = n > 65535 ? new Uint32Array(M) : new Uint16Array(M); let w = 0;
+  const L = [], v = new V3(), q = new V3(), nm = new THREE.Matrix3(); let n = 0, M = 0; list.forEach((h, i) => { h.updateMatrixWorld(true); h.traverse(o => { if (!o.isMesh || o.userData.ink) return; const N = o.geometry.attributes.position.count; L.push([o, i, n, N]); n += N; const [, f = 0, c = o.geometry.index?.count ?? N] = o.geometry.userData.far?.[0] ?? []; M += c; o.userData.full = [f, c]; }); });
+  const P = new Float32Array(n * 3), B = new Int8Array(n * 4), C = new Float32Array(n * 3), W = new Float32Array(n), J = n > 65535 ? new Uint32Array(M) : new Uint16Array(M); let w = 0; const LV = [], kept = new Map(), once = a => { let h = a.length; for (const v of a) h = Math.imul(h, 31) + v | 0; const L = kept.get(h) ?? []; let b = L.find(b => b.length === a.length && b.every((v, i) => v === a[i])); if (!b) { L.push(b = a.slice()); kept.set(h, L); } return b; };      // people of the same build share their lists
   for (const [o, i, at, N] of L) {
     const a = o.geometry.attributes, I = o.geometry.index?.array, skin = o.isSkinnedMesh; nm.getNormalMatrix(o.matrixWorld);
     // bodies bend with their skeleton: the pose has to be worked out here, since the merged copy has no bones
     for (let k = 0; k < N; k++) { v.fromBufferAttribute(a.position, k); q.fromBufferAttribute(a.normal, k); if (skin) { q.multiplyScalar(.01).add(v); o.applyBoneTransform(k, v); o.applyBoneTransform(k, q); q.applyMatrix4(o.matrixWorld); v.applyMatrix4(o.matrixWorld); q.sub(v); } else { v.applyMatrix4(o.matrixWorld); q.applyMatrix3(nm); } q.normalize(); const e = at + k; v.toArray(P, e * 3); B[e * 4] = q.x * 127; B[e * 4 + 1] = q.y * 127; B[e * 4 + 2] = q.z * 127; C[e * 3] = a.color.getX(k); C[e * 3 + 1] = a.color.getY(k); C[e * 3 + 2] = a.color.getZ(k); W[e] = i * 1.7; }
-    for (let m = 0, E = I?.length ?? N; m < E; m++) J[w++] = at + (I ? I[m] : m); o.geometry.dispose(); if (skin) o.skeleton.dispose();
+    const [f, c] = o.userData.full, far = (o.geometry.userData.far ?? [[0, f, c]]).map(([most, f, c]) => [most, once(I ? I.subarray(f, f + c) : Uint16Array.from({ length: c }, (_, m) => m))]), s = o.geometry.boundingSphere ?? (o.geometry.computeBoundingSphere(), o.geometry.boundingSphere); LV.push({ at, far, k: 0, p: s.center.clone().applyMatrix4(o.matrixWorld) });
+    for (let m = f; m < f + c; m++) J[w++] = at + (I ? I[m] : m); o.geometry.dispose(); if (skin) o.skeleton.dispose();
   }
   const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(P, 3)); G.setAttribute('normal', new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(B, 4), 3, 0, true)); G.setAttribute('color', new THREE.BufferAttribute(C, 3)); G.setAttribute('sway', new THREE.BufferAttribute(W, 1)); G.setIndex(new THREE.BufferAttribute(J, 1)); const m = toon(), time = { value: 0 };
   m.onBeforeCompile = s => { s.uniforms.uT = time; s.vertexShader = 'attribute float sway;uniform float uT;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat sk=max(0.,position.y-.5);transformed.x+=sin(uT*.8+sway)*.022*sk;transformed.z+=sin(uT*.57+sway*2.3)*.026*sk;transformed.y+=sin(uT*1.5+sway)*.003*sk;'); }; inked(m);
-  const o = new THREE.Mesh(G, m); o.castShadow = o.receiveShadow = true; o.time = time; return o;
+  const o = new THREE.Mesh(G, m); o.castShadow = o.receiveShadow = true; o.time = time;
+  // those at the other end of the room are drawn with fewer triangles (maille.js); the list is written again only when somebody changes
+  if (LV.some(q => q.far.length > 1)) o.onBeforeRender = (r, s, cam) => {
+    const px = o.plain ? 0 : grain(cam, r.getRenderTarget()?.height ?? r.domElement.height), e = v.setFromMatrixPosition(cam.matrixWorld); let moved = false;
+    for (const q of LV) { const d = max(0, q.p.distanceTo(e) - 1) * px; let k = 0; for (let j = 1; j < q.far.length; j++) if (q.far[j][0] <= d * (j > q.k ? .85 : 1)) k = j; if (k !== q.k) { q.k = k; moved = true; } }
+    if (!moved) return; let w = 0; for (const q of LV) { const I = q.far[q.k][1]; for (let m = 0; m < I.length; m++) J[w++] = q.at + I[m]; } G.setDrawRange(0, w); G.index.needsUpdate = true;
+  };
+  return o;
 }
 
 /* ---------- interface ---------- */
@@ -149,8 +158,11 @@ export const bag = {
 };
 
 /* ---------- the street seen through the shop window: one picture, taken from the door ---------- */
+// The working copy: the whole town is drawn into it while the street is still in memory, so it is the moment when a phone's graphics chip gives up. What the street
+// uses to finish its pictures is given back first (made again at the next one), and phones smooth this view exactly as much as they smooth the street
+export function sketch(city, w, h) { city.finish?.reset(); return new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: SMALL ? 2 : 4 }); }
 export function outside(city, door, w = 1024, h = 512, fov = 50) {
-  const r = city.renderer, rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 }), c = new THREE.PerspectiveCamera(fov, w / h, .4, 4200), lit = U.uLitOn.value; const y = city.height(door.x, door.z, city.me.y) + (door.up ?? 1.5); c.position.set(door.x, y, door.z); c.lookAt(door.x + door.nx, y, door.z + door.nz); c.updateMatrixWorld();
+  const r = city.renderer, rt = sketch(city, w, h), c = new THREE.PerspectiveCamera(fov, w / h, .4, 4200), lit = U.uLitOn.value; const y = city.height(door.x, door.z, city.me.y) + (door.up ?? 1.5); c.position.set(door.x, y, door.z); c.lookAt(door.x + door.nx, y, door.z + door.nz); c.updateMatrixWorld();
   const seen = city.avatar.visible; city.avatar.visible = false; U.uLitOn.value = 1; r.setRenderTarget(rt); r.clear(); r.render(city.scene, c); r.setRenderTarget(null); U.uLitOn.value = lit; city.avatar.visible = seen; return plain(r, rt);
 }
 // the finished picture alone: the working copy with its smooth edges weighs six times more

@@ -1,0 +1,13 @@
+// Samsung Xclipse: solid things drawn in the order of the scene, same picture, and what it costs. Other chips keep the usual order.
+const { chromium, devices } = require('playwright'), assert = require('assert'), { serve, local } = require('./serve.cjs');
+(async () => {
+  const { url, close } = await serve(), b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), c = await b.newContext({ ...devices['Pixel 7 landscape'], deviceScaleFactor: 1 }), p = await c.newPage(), bad = []; await local(p); p.on('pageerror', e => bad.push(e.message));
+  await p.addInitScript(() => { window.__still = window.__essai = true; window.__chip = 'ANGLE (Samsung Xclipse 960) on Vulkan'; }); await p.goto(url); await p.waitForFunction(() => window.city?.online && city.many && document.querySelector('#persos[open]'), null, { timeout: 90000 }); await p.click('[data-who=chauffeur]'); await p.waitForTimeout(300);
+  const R = await p.evaluate(() => {
+    const r = city.renderer, G = r.getContext(), out = [], shot = () => { city.finish.k = 1; city.render(); city.render(); const t = performance.now(); r.setRenderTarget(null); const d = new Uint8Array(G.drawingBufferWidth * G.drawingBufferHeight * 4); city.render(); G.readPixels(0, 0, G.drawingBufferWidth, G.drawingBufferHeight, G.RGBA, G.UNSIGNED_BYTE, d); return [d, performance.now() - t]; };
+    let calls = null; const use = G.useProgram.bind(G); G.useProgram = q => { calls++; use(q); }; let mine = null; const set = r.setOpaqueSort.bind(r); mine = (a, b) => a.groupOrder - b.groupOrder || a.renderOrder - b.renderOrder;
+    for (const [n, x, z, yaw, pitch] of [['mur', 1, -31, -.1, .55], ['felix', -2.5, 6, .77, -.1], ['mary', -44, -20, 3.14, 0], ['mall', -560, 420, .8, 0]]) { const m = city.me; city.set.heure = 0; city.setLook('jour', true); for (let i = 0; i < 6; i++) { m.x = x; m.z = z; m.y = m.ty = city.groundY(x, z) + .15; m.vx = m.vz = 0; m.yaw = yaw; m.pitch = pitch; city.update(1 / 30); }
+      const one = s => { set(s); shot(); calls = 0; const [d, t] = shot(); return [d, t, Math.round(calls / 3)]; }, A = one(null), B = one(mine); let k = 0; for (let i = 0; i < A[0].length; i += 4) if (Math.max(Math.abs(A[0][i] - B[0][i]), Math.abs(A[0][i + 1] - B[0][i + 1]), Math.abs(A[0][i + 2] - B[0][i + 2])) > 24) k++; out.push({ n, changed: +(k * 400 / A[0].length).toFixed(3), ms: [A[1], B[1]].map(Math.round), programs: [A[2], B[2]] }); }
+    return out; });
+  for (const q of R) { console.log(JSON.stringify(q)); assert.ok(q.changed < .4, q.n); } assert.deepEqual(bad, []); console.log('ok no errors'); await b.close(); close();
+})().catch(e => { console.error(e.message ?? e); process.exit(1); });

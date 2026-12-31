@@ -9,7 +9,8 @@ Jouer en ligne : https://brisbane-3d.drice-mkd.workers.dev
 ```
 npm install
 npm run dev      # le jeu et le monde partagé sur http://localhost:8787
-npm test         # dans un autre terminal : deux joueurs simulés
+npm test         # les règles et le site construit, sans serveur
+npm run test:monde   # dans un autre terminal, serveur allumé et monde neuf : deux joueurs simulés
 ```
 
 Le site et le serveur partagé forment un seul Worker Cloudflare (`wrangler.jsonc`), mis en ligne par `npm run deploy` ou par la liaison GitHub de Cloudflare. Les parties tiennent dans l'offre gratuite. Pour n'accepter que des invités, ajoute un secret `INVITE` au Worker et partage `https://…/#invite=le-code`.
@@ -60,6 +61,9 @@ Tests : `node tests/spawn.cjs` (on apparaît là où on était, une seule fois),
 | `public/garage.js`, `public/parking.js`, `public/collection.js` | Voitures, parking souterrain, trottinettes |
 | `public/car-griffe.bin` | La Gaspish GT3, dessinée par `tools/griffe.mjs` (`THREE_DIR=<dossier de three> node tools/griffe.mjs`) |
 | `public/car-*.bin` | Modèles allégés par `tools/cars.mjs`, auteurs dans `public/credits.html` |
+| `public/maille.js`, `public/maille-*.bin`, `public/meshopt.js` | Les mêmes voitures et les mêmes personnages, compressés avec meshoptimizer par `tools/pre-unity/meshopt.mjs`, avec moins de triangles de loin. En cas de souci, les fichiers `car-*.bin` et `persos-bd.bin` sont lus à la place. `?maille=0` pour s’en passer. **À relancer après `tools/cars.mjs`, `tools/griffe.mjs` ou `tools/persos.py`.** Test : `node tests/perf-a-maille.cjs` |
+| `public/fin.js` | Matières plus fines, avec du relief, autour du joueur dans toute la ville. Calculées au démarrage. `?textures=0` pour s’en passer |
+| `assets-portables/`, `tools/pre-unity/` | Matières et modèles réutilisables dans Unity, et leurs outils. Rien n’y est chargé par le jeu. Rapport : `docs/performance/PRE_UNITY_REPORT.md` |
 | `public/felix.js` | Felix Street refaite à la main |
 | `public/met.js`, `public/danse.js` | The MET, 256 Wickham Street : façade, salle française, grande salle techno, salle latino, dernier bar, toilettes et balcon fumeur, une musique par salle (façade et grande salle d’après des photos, sans logo copié ; le reste du plan est inventé). `danse.js` : les pas de danse. Test : `node tests/met.cjs` |
 | `public/lina.js` | Lina Rooftop : l’immeuble, l’ascenseur, le restaurant, la piscine, la musique |
@@ -115,6 +119,7 @@ Tests : `node tests/spawn.cjs` (on apparaît là où on était, une seule fois),
 | `server/index.js` | Monde partagé : WebSocket et sauvegarde (Durable Object) |
 | `public/loin.js` | Objets répétés (circulation, voitures garées, pergola, trottinettes) : seules les copies visibles sont dessinées, avec moins de triangles au loin quand l'écart est d'environ un pixel. Un nouvel objet répété et lourd s'ajoute avec `city.many.add(mesh)`. Choisit aussi, par carreau de 520 m, entre le vrai sol et un sol aux pentes un peu plus simples (`lay()` dans `main.js`) |
 | `public/invite.js` | Première visite : nom et look d'un invité. Drice, Gas et Mo appartiennent chacun à une personne (`kept()` dans `server/index.js`) ; tous les autres jouent un invité |
+| `public/v3.js`, `v3-passe.js`, `v3-filtre.js`, `v3-murs.js`, `v3-masque.js` | Essai, éteint sans `?v3=1` : ce qui est entièrement caché derrière un mur n’est pas dessiné (prototype V3.1 d’Astra). Deux boutons : « Sans V3 / Avec V3 », et « Mesurer » qui compare les deux dans six rues. Test : `node tests/v3.cjs` |
 | `public/essai.js` | Réglages > Tester mon appareil : dit où part le temps d'une image sur cet appareil, en coupant une chose à la fois. À lire avant toute optimisation |
 | `public/pace.js` | Qualité automatique : netteté et effets selon l'appareil. Reconnaît un téléphone bloqué à 30 images/s (économie d'énergie) et garde alors toute la qualité |
 | `public/kit.js` | Matières, façades, lumière |

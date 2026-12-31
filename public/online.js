@@ -89,12 +89,13 @@ export async function start(city) {
 
   /* ---------- the others ---------- */
   const tags = el('div', { id: 'tags' }); document.getElementById('labels').after(tags); const tag = c => { const s = el('span', { className: c, hidden: true }); tags.append(s); return s; };
+  // each body is made for one player: its two shapes and its skeleton go with it (free, hero.js). Materials and cars are shared and stay
   function join(o) {
-    let p = players.get(o.id); if (p) { scene.remove(p.body); p.body.removeFromParent(); p.wet?.removeFromParent(); p.wet?.free?.(); p.wet = null; } else { p = { id: o.id, q: [], tag: tag(''), cars: {}, sp: 0 }; players.set(o.id, p); }
+    let p = players.get(o.id); if (p) { p.body.removeFromParent(); p.body.free(); p.wet?.removeFromParent(); p.wet?.free?.(); p.wet = null; } else { p = { id: o.id, q: [], tag: tag(''), cars: {}, sp: 0 }; players.set(o.id, p); }
     Object.assign(p, { tune: o.tune ?? {}, gang: o.gang ?? null, st: o.st ?? null, r: o.r ?? null, name: o.name, role: o.role, who: o.who, look: o.look, body: makeHero({ ...o.look, who: o.who }) }); p.body.visible = false; scene.add(p.body); if (o.p && !p.q.length) heardAt(p, o.p);
   }
   function heardAt(p, s) { const now = performance.now(), l = p.q.at(-1); if (l && (now - l.at > 1000 || hypot(s[0] - l.s[0], s[2] - l.s[2]) > 40)) p.q = hypot(s[0] - l.s[0], s[2] - l.s[2]) > 40 ? [] : [{ at: now - 100, s: l.s }]; p.q.push({ at: now, s }); if (p.q.length > 12) p.q.shift(); }
-  function drop(k) { const p = players.get(k); if (!p) return; p.body.removeFromParent(); p.wet?.removeFromParent(); p.wet?.free?.(); for (const c in p.cars) scene.remove(p.cars[c]); p.lime?.removeFromParent(); p.tag.remove(); p.rtag?.remove(); players.delete(k); }
+  function drop(k) { const p = players.get(k); if (!p) return; p.body.removeFromParent(); p.body.free(); p.wet?.removeFromParent(); p.wet?.free?.(); for (const c in p.cars) scene.remove(p.cars[c]); p.lime?.removeFromParent(); p.tag.remove(); p.rtag?.remove(); players.delete(k); }
   function carOf(p, k) {                             // same model as in the garage, sharing its geometry
     if (p.cars[k]) return p.cars[k]; if (parse(k)) { if (!(p.wait ??= new Set()).has(k)) { p.wait.add(k); wheelsOf(k, F.copy).then(src => { if (players.get(p.id) !== p) return; for (const q in p.cars) if (parse(q)?.how === parse(k).how) { scene.remove(p.cars[q]); delete p.cars[q]; } const c = p.cars[k] = src.shell ? src : F.copy(src); c.visible = true; }).catch(() => 0).finally(() => p.wait.delete(k)); } return null; } const model = k === 'uber' ? UBER : k, src = city.garage[model]; if (!src) { if (F.all[model]) F.load(model).catch(() => 0); return null; } const c = p.cars[k] = F.copy(src); c.visible = true; return c;
   }
