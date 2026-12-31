@@ -1,0 +1,33 @@
+// Other players who leave, change clothes or are lost with the connection give their memory back, and nobody else's picture changes. Plays alone, the messages of the server are made here. node tests/avatars.cjs
+const { chromium } = require('playwright'), assert = require('assert/strict'), { serve, local } = require('./serve.cjs');
+(async () => {
+  const { url, close } = await serve(), b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 480, height: 300 } }), bad = []; p.on('pageerror', e => bad.push(e.stack)); p.on('console', m => /WebGL|INVALID/.test(m.text()) && !/GPU stall|ReadPixels/.test(m.text()) && bad.push(m.text())); await local(p);
+  // the socket of the game is found when it says who listens to it
+  await p.addInitScript(() => { window.__still = window.__essai = true; Object.defineProperty(Object.prototype, 'onmessage', { configurable: true, set(f) { Object.defineProperty(this, 'onmessage', { value: f, writable: true, configurable: true }); if ('onclose' in this || 'tell' in this) window.wire = this; } }); });
+  await p.goto(url); await p.waitForFunction(() => window.city?.online && city.fleet?.stand && document.querySelector('#persos[open]'), null, { timeout: 150000 }); await p.click('[data-who=chauffeur]'); await p.waitForFunction(() => city.online.id, null, { timeout: 20000 }); await p.waitForTimeout(1500);
+  const R = await p.evaluate(async () => {
+    const { me, online } = city, P = online.players, nap = ms => new Promise(r => setTimeout(r, ms)), out = {}; city.set.heure = 0; city.setLook('jour', true); document.getElementById('load')?.remove(); me.x = 0; me.z = 12; me.y = me.ty = city.groundY(0, 12) + .15; me.yaw = 0;
+    const hear = m => wire.onmessage({ data: JSON.stringify(m) }), mem = () => [city.info.memory.geometries, city.info.memory.textures], ids = [...Array(8)].map((_, i) => 9001 + i), run = n => { for (let i = 0; i < n; i++) city.update(1 / 30); city.render(); };
+    const come = (i, jacket = '#b3261e', car = '') => hear({ t: 'in', o: { id: i, name: `Test ${i}`, role: 'joueur', who: 'invite', look: { jacket }, p: [me.x - 3.5 + (i - 9001), me.y, me.z - 6, 0, 0, car, 0, 0] } }), all = L => { for (const i of L) come(i); }, seen = async () => { await nap(300); run(3); }, gone = async () => { run(3); await nap(50); };
+    // the first visit prepares what is shared by everybody
+    all(ids); await seen(); for (const i of ids) hear({ t: 'out', i }); await gone(); out.start = mem(); all(ids); await seen(); out.there = mem(); out.drawn = ids.filter(i => P.get(i)?.body.visible && P.get(i).body.parent).length;
+    for (const i of ids) hear({ t: 'out', i }); await gone(); for (let k = 0; k < 2; k++) { all(ids); await seen(); for (const i of ids) hear({ t: 'out', i }); await gone(); } out.left = mem(); out.nobody = P.size;
+    // the same one in six jackets
+    come(9001); await seen(); const one = mem(); const old = P.get(9001).body; for (const c of ['#111111', '#222222', '#333333', '#444444', '#555555', '#666666']) { come(9001, c); await seen(); } out.dressed = [one, mem()]; out.fresh = [old.parent === null, P.get(9001).body !== old, P.get(9001).body.parent === city.scene, P.size];
+    // somebody stays while the others leave: exactly the same points on the graphics card, the same picture
+    const photo = () => { city.render(); const G = city.renderer.getContext(), w = G.drawingBufferWidth, h = G.drawingBufferHeight, a = new Uint8Array(w * h * 4); G.readPixels(0, 0, w, h, G.RGBA, G.UNSIGNED_BYTE, a); return a; }, differ = (a, c) => { let n = 0; for (let i = 0; i < a.length; i++) if (Math.abs(a[i] - c[i]) > 2) n++; return n; };
+    const stays = P.get(9001).body, hidden = i => { P.get(i).body.visible = false; }; all(ids.slice(1)); await seen(); for (const i of ids.slice(1)) hidden(i); stays.visible = true; city.renderer.shadowMap.needsUpdate = true; photo(); const before = photo(); stays.visible = false; const without = photo(); stays.visible = true; for (const i of ids.slice(1)) hear({ t: 'out', i }); out.same = [differ(before, photo()), differ(before, without)];
+    // leaving at the wheel, the body is then inside the car (the first visits also bring one shape of the city, once)
+    const car = Object.keys(city.garage).find(k => city.garage[k]?.S?.cock && city.garage[k].body); out.car = car; if (car) { const base = async () => { come(9002, '#b3261e', car); await seen(); const q = P.get(9002), inside = !!q.body.parent && q.body.parent !== city.scene; hear({ t: 'out', i: 9002 }); await gone(); return inside; }; out.wheel = await base(); await base(); const m = mem(); for (let k = 0; k < 3; k++) await base(); out.cars = [m, mem()]; out.garage = !!city.garage[car].children.length; }
+    hear({ t: 'out', i: 9001 }); await gone();
+    // the connection is lost three times with eight people in town
+    out.cut0 = mem(); for (let k = 0; k < 3; k++) { all(ids); await seen(); const s = wire; s.onclose({ code: 1006 }); out.empty = P.size; await gone(); for (let i = 0; i < 100 && (wire === s || !online.id); i++) await nap(100); if (!online.id) throw Error('not back online'); } await nap(300); run(3); out.cut = mem(); return out;
+  });
+  // a body is two shapes and a texture, each part below makes at least three of them; the city itself loads one shape now and then
+  console.log(JSON.stringify(R)); const flat = (a, c, say) => assert.ok(c[0] <= a[0] + 2 && c[1] <= a[1] + 1, `${say}: ${a} then ${c}`);
+  assert.equal(R.drawn, 8); assert.ok(R.there[0] >= R.start[0] + 16 && R.there[1] >= R.start[1] + 8, 'eight bodies are really on the graphics card'); assert.equal(R.nobody, 0); flat(R.start, R.left, 'players who left stay in memory'); console.log('ok those who leave give everything back');
+  flat(...R.dressed, 'old clothes stay in memory'); assert.deepEqual(R.fresh, [true, true, true, 1]); console.log('ok changing clothes replaces the body');
+  assert.equal(R.same[0], 0, 'the one who stays is drawn the same'); assert.ok(R.same[1] > 50, 'and is really in the picture'); console.log('ok those who stay do not change');
+  assert.ok(R.car && R.wheel, 'at the wheel'); flat(...R.cars, 'a driver who left stays in memory'); assert.ok(R.garage); console.log('ok leaving at the wheel');
+  assert.equal(R.empty, 0); flat(R.cut0, R.cut, 'a lost connection leaves bodies behind'); console.log('ok three lost connections leave nothing behind'); assert.deepEqual(bad, []); console.log('ok no errors'); await b.close(); close();
+})().catch(e => { console.error(e.message ?? e); process.exit(1); });
