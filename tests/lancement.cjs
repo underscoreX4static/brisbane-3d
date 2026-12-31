@@ -28,6 +28,11 @@ const phone = { viewport: { width: 428, height: 746 }, isMobile: true, hasTouch:
   await p.unroute('**/main.js'); await p.evaluate(() => { sessionStorage.removeItem('once'); localStorage.removeItem('brisbane.charge'); }); await p.addInitScript(() => { window.__still = window.__essai = true; }); await p.reload({ waitUntil: 'commit' }); await p.waitForFunction(() => window.city?.groundY, null, { timeout: 120000 });
   assert.equal(await p.evaluate(async () => (await import(new URL('leger.js', document.baseURI))).shared.on), true); console.log('ok after a start that died, the city is lighter');
 
+  // the first picture comes a few things at a time, and at the end the same things are drawn as without it (details.js sets some aside itself)
+  { const R = []; for (const steps of [false, true]) { const c = await b.newContext(phone); p = await c.newPage(); await local(p); await p.addInitScript(k => { window.__still = window.__essai = true; window.__images = k; }, steps);
+      await p.goto(url, { waitUntil: 'commit' }); await p.waitForFunction(() => JSON.parse(localStorage.getItem('brisbane.charge') || '{}').ok, null, { timeout: 200000 });
+      R.push(await p.evaluate(() => { let off = 0; city.scene.traverse(o => { if (o.isMesh && !o.layers.mask) off++; }); return { off, trace: JSON.parse(localStorage.getItem('brisbane.charge')).trace }; })); await c.close(); }
+    assert.equal(R[1].off, R[0].off, 'something stayed aside'); const t = R[1].trace; assert.ok(t.filter(k => /^images \d/.test(k)).length > 2 && t.some(k => /^image faite/.test(k)), t.join()); console.log('ok the first picture comes in steps, nothing left aside'); }
   // two starts died: the third waits, says where, and starts when asked
   { const c = await b.newContext(phone); p = await c.newPage(); await local(p);
     await p.addInitScript(() => { window.__still = window.__essai = true; if (!localStorage.fait) { localStorage.fait = 1; localStorage.setItem('brisbane.charge', JSON.stringify({ at: Date.now() - 9000, t: Date.now() - 1000, n: 2, step: 'Construction des immeubles', sub: 'monuments', trace: ['sol 1.2', 'monuments 7.9'] })); } });
