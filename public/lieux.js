@@ -1,8 +1,8 @@
 // The doors you can go through, on real walls: the car park's shutter, the clubs' porches, the hideouts' street doors.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { col, Geo, pbr, lam, patch } from './kit.js';
-import { once, FINE } from './leger.js';
-const { PI, sin, cos } = Math, sign = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w * FINE; c.height = h * FINE; const g = c.getContext('2d'); g.scale(c.width / w, c.height / h); draw(g, w, h); const t = once(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return new THREE.MeshBasicMaterial({ map: t }); };
+import { lazy, FINE } from './leger.js';
+const { PI, sin, cos } = Math, sign = (w, h, draw) => new THREE.MeshBasicMaterial({ map: lazy(w, h, draw, FINE, true) });
 const say = (t, bg, fg, w = 512, h = 96, font = 'Figtree,sans-serif') => sign(w, h, (x) => { x.fillStyle = bg; x.fillRect(0, 0, w, h); x.fillStyle = fg; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `700 ${h * .56}px ${font}`; x.fillText(t, w / 2, h * .54, w * .92); });
 const CLUB = { c1: ['#1f3a33', '#8d1f26'], c2: ['#4a1d22', '#1c1f24'], c3: ['#1d2c46', '#24344d'] };
 // ordinary shops: [sign, letters, wall, a line under the window], and what one sees behind the glass

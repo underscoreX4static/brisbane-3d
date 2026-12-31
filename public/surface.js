@@ -48,11 +48,13 @@ export function bakeMaterials(r, small) {
 const [X0, Z0, W, H] = AROUND; let heights, lit, march;
 export function bakeHeights(r, scene, skip, small) {
   const w = small ? 1408 : 2048, h = Math.round(w * H / W), o = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };
-  heights ??= new THREE.WebGLRenderTarget(w, h, o); lit ??= new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+  // drawn with a depth buffer that is given back at once, and kept as one number per point: only the height is ever read. 29 MB on a phone, now 5
+  const ink = new THREE.WebGLRenderTarget(w, h, { ...o, format: THREE.RedFormat }); heights ??= new THREE.WebGLRenderTarget(w, h, { ...o, format: THREE.RedFormat, depthBuffer: false }); lit ??= new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
   const c = new THREE.OrthographicCamera(-W / 2, W / 2, H / 2, -H / 2, 1, 700); c.position.set(X0 + W / 2, 500, Z0 + H / 2); c.up.set(0, 0, -1); c.lookAt(c.position.x, 0, c.position.z); c.updateMatrixWorld();
   const mat = new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexShader: 'varying float y;void main(){vec4 p=modelMatrix*vec4(position,1.);y=p.y;gl_Position=projectionMatrix*viewMatrix*p;}', fragmentShader: 'varying float y;void main(){gl_FragColor=vec4(y,0.,0.,1.);}' });
   const hid = []; scene.traverse(q => { if (q !== scene && q.visible && (q.isInstancedMesh || q.isPoints || q.isSprite || q.isLine || skip(q))) { hid.push(q); q.visible = false; } });
-  const fog = scene.fog, old = r.getRenderTarget(), cc = r.getClearColor(new THREE.Color()), ca = r.getClearAlpha(), sh = r.shadowMap.enabled; scene.fog = null; scene.overrideMaterial = mat; r.shadowMap.enabled = false; r.setClearColor(0, 1); r.setRenderTarget(heights); r.render(scene, c); r.setRenderTarget(old); r.setClearColor(cc, ca); scene.overrideMaterial = null; scene.fog = fog; r.shadowMap.enabled = sh; for (const q of hid) q.visible = true; mat.dispose();
+  const fog = scene.fog, old = r.getRenderTarget(), cc = r.getClearColor(new THREE.Color()), ca = r.getClearAlpha(), sh = r.shadowMap.enabled; scene.fog = null; scene.overrideMaterial = mat; r.shadowMap.enabled = false; r.setClearColor(0, 1); r.setRenderTarget(ink); r.render(scene, c); r.setRenderTarget(old); r.setClearColor(cc, ca); scene.overrideMaterial = null; scene.fog = fog; r.shadowMap.enabled = sh; for (const q of hid) q.visible = true; mat.dispose();
+  const copy = new THREE.ShaderMaterial({ vertexShader: VS, depthTest: false, depthWrite: false, blending: THREE.NoBlending, uniforms: { tH: { value: ink.texture } }, fragmentShader: 'varying vec2 vUv;uniform sampler2D tH;void main(){gl_FragColor=vec4(texelFetch(tH,ivec2(gl_FragCoord.xy),0).r,0.,0.,1.);}' }); pass(r, heights, copy); copy.dispose(); ink.dispose();
   U.uLitB.value.set(X0, Z0, 1 / W, 1 / H);
 }
 export function bakeLight(r) {

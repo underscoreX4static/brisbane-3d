@@ -1,6 +1,7 @@
 // Felix Street, modelled by hand on top of the real footprints.
 // To adjust it: SHOPS (order, widths and signs along no. 26), the colours in C, and one function per building.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+import { lazy } from './leger.js';
 import { col, PAVE, hash, Geo, inPoly, U, lam, patch, pbr, STONE, FIN } from './kit.js';
 const { hypot, sin, cos, atan2, min, max, PI, floor, round } = Math;
 
@@ -21,7 +22,7 @@ export const SHOPS = [
 ];
 
 /* ---------- canvas textures ---------- */
-export const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+export const tex = lazy;
 const pickc = (a, i) => a[floor(hash(i) * a.length)];
 const FOOD = ['#d8372c', '#f0b42a', '#2f7fbd', '#3c9a56', '#e9e4d8', '#7c3f98', '#e8702a', '#1f3f73', '#c9c3b4'], WINE = ['#2b3a22', '#1f2a1c', '#5a1f28', '#3a1a20', '#7a6a2c', '#203528'];
 function shelves(kind, seed) {

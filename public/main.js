@@ -37,7 +37,7 @@ import { buildSigns } from './signs.js';
 import { bakeFine, textures, zone } from './fin.js';
 import { bakeMaterials, bakeHeights, bakeLight, skyMaterial, Probe } from './surface.js';
 import { buildCarDecks, carDeck, HIGH } from './decks.js';
-import { slim, settle, freed, SMALL, sharpest, release } from './leger.js';
+import { lazy, slim, settle, freed, SMALL, sharpest, release } from './leger.js';
 import { Many } from './loin.js';
 import { Details } from './details.js';
 import { Squares } from './carres.js';
@@ -137,6 +137,8 @@ function strip(g, p, w, y, c, off = 0) {     // flat ribbon along a 2D line
   for (let i = 0; i + 3 < p.length; i += 2) { const [a, b, d, e] = p.slice(i, i + 4), l = hypot(d - a, e - b); if (l < .05) continue; const nx = (e - b) / l, nz = -(d - a) / l, A = off - w / 2, B = off + w / 2; g.quad([a + nx * A, y, b + nz * A], [d + nx * A, y, e + nz * A], [d + nx * B, y, e + nz * B], [a + nx * B, y, b + nz * B], [0, 1, 0], c); }
 }
 const band2 = (g, p, w, y, c, off, k) => { const [a, b, d, e] = p, l = hypot(d - a, e - b); if (l < .05) return; const nx = (e - b) / l, nz = -(d - a) / l, A = off - w / 2, B = off + w / 2, L = { aT: [-1, k] }, R = { aT: [1, k] }; g.quad([a + nx * A, y, b + nz * A], [d + nx * A, y, e + nz * A], [d + nx * B, y, e + nz * B], [a + nx * B, y, b + nz * B], [0, 1, 0], c, [L, L, R, R]); };
+// the name of a street, painted on the ground. On its own out here: written inside the loop below, each drawing kept everything that function had worked with, 28 MB
+const ruler = document.createElement('canvas').getContext('2d'), INK = '700 52px Figtree,sans-serif', painted = n => { ruler.font = INK; const wide = floor(ruler.measureText(n).width + 16); return [wide, lazy(wide, 64, x => { x.font = INK; x.fillStyle = '#f3efe5'; x.textBaseline = 'middle'; x.fillText(n, 8, 34); })]; };
 function buildRoads() {
   const worn = new Geo({ aT: 2 }), tyre = col('#141517'), gut = col('#a7a39a'), yellow = col('#d9a92e');
   const paint = new Geo(), white = col('#ece9e0'), path = new Geo({ aK: 1 }), named = new Map();
@@ -164,9 +166,8 @@ function buildRoads() {
   for (const [n, ws] of named) {
     const spots = []; for (const w of ws.sort((a, b) => b.len - a.len)) for (let s = w.len > 120 ? 30 : w.len / 2; s < w.len; s += 90) { const a = along(w, s); if (spots.every(q => hypot(q.x - a.x, q.z - a.z) > 75)) spots.push(a); }
     if (!spots.length) continue; streets.push(...spots.map(s => ({ n, x: s.x, z: s.z, street: 1 })));
-    const c = document.createElement('canvas'), x = c.getContext('2d'), f = '700 52px Figtree,sans-serif'; x.font = f; c.width = x.measureText(n).width + 16; c.height = 64; x.font = f; x.fillStyle = '#f3efe5'; x.textBaseline = 'middle'; x.fillText(n, 8, 34);
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true;
-    const m = new THREE.MeshLambertMaterial({ map: t, transparent: true, opacity: .82, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -16 }), h = 1.9, wd = h * c.width / 64;
+    const [wide, t] = painted(n);
+    const m = new THREE.MeshLambertMaterial({ map: t, transparent: true, opacity: .82, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -16 }), h = 1.9, wd = h * wide / 64;
     for (const s of spots) { const q = new THREE.Mesh(new THREE.PlaneGeometry(wd, h).rotateX(-PI / 2), m); let a = s.a; if (cos(a) < 0) a += PI; const e = [cos(a) * 2, sin(a) * 2]; q.position.set(s.x, groundY(s.x, s.z) + .09, s.z); q.rotation.set(0, -a, atan2(groundY(s.x + e[0], s.z + e[1]) - groundY(s.x - e[0], s.z - e[1]), 4), 'YXZ'); q.receiveShadow = true; scene.add(q); afar.push([q, s.x, s.z, 150]); }
   }
 }

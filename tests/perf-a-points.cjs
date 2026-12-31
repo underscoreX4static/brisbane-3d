@@ -14,8 +14,9 @@ const { chromium } = require('playwright'), assert = require('assert/strict'), {
       const g = new T.BufferGeometry(), pos = new Float32Array(size * 3), nor = new Int8Array(size * 4), col = new Uint16Array(size * 4), uv = new Float32Array(size * 2);
       for (let i = 0; i < size; i++) { const k = Math.floor(Math.random() * size / 4); pos.set([k * .37, k % 7, -k % 11], i * 3); nor.set([k % 100, 3, 5, 0], i * 4); col.set([k % 65535, 9, 9, 0], i * 4); uv.set([k / 3, .1], i * 2); }
       g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('normal', new T.InterleavedBufferAttribute(new T.InterleavedBuffer(nor, 4), 3, 0, true)); g.setAttribute('color', new T.InterleavedBufferAttribute(new T.InterleavedBuffer(col, 4), 3, 0, true)); g.setAttribute('aU', new T.BufferAttribute(uv, 2));
+      const was0 = [pos, nor, col, uv].map(a => a.slice());      // share() gives the old lists back at once
       if (!share(g)) { wrong++; continue; } const I = g.index.array; if (I.length !== size) wrong++;
-      for (const [k, was, w] of [['position', pos, 3], ['normal', nor, 4], ['color', col, 4], ['aU', uv, 2]]) { const A = g.attributes[k], now = A.isInterleavedBufferAttribute ? A.data.array : A.array; for (let i = 0; i < size; i++) for (let j = 0; j < w; j++) if (now[I[i] * w + j] !== was[i * w + j]) wrong++; }
+      for (const [k, was, w] of [['position', was0[0], 3], ['normal', was0[1], 4], ['color', was0[2], 4], ['aU', was0[3], 2]]) { const A = g.attributes[k], now = A.isInterleavedBufferAttribute ? A.data.array : A.array; for (let i = 0; i < size; i++) for (let j = 0; j < w; j++) if (now[I[i] * w + j] !== was[i * w + j]) wrong++; }
       if (!g.attributes.normal.normalized || !g.attributes.color.normalized) wrong++;
     }
     return wrong; }); assert.equal(wrong, 0); console.log('ok the same triangles, to the last bit');
