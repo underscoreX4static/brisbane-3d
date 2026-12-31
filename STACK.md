@@ -3,7 +3,7 @@
 Comment le jeu est fabriqué : ce qu'on a codé nous-mêmes, ce qu'on emprunte, quel algo sert à quoi et pourquoi.
 Écrit pour quelqu'un qui n'est pas développeur. À tenir à jour : voir [la règle](#tenir-cette-fiche-à-jour) en bas.
 
-**Dernière vérification dans le code : 31 décembre 2026, `main` à `15f6a12`.**
+**Dernière vérification complète dans le code : 31 décembre 2026, `main` à `15f6a12`.** Retouches le 1er janvier 2027, à `bf96d54`.
 
 ## L'essentiel
 
@@ -88,6 +88,7 @@ Seuls three.js et wrangler sont dans `package.json`. Les autres s'installent à 
 | Fonction | Comment ça marche | Pourquoi | Fichier |
 |---|---|---|---|
 | **Matières** (bitume, brique, pelouse…) | Dessinées par la carte graphique au démarrage | Rien à télécharger | `surface.js` |
+| **Matières fines** | Du relief en plus autour du joueur, calculé au démarrage (`?textures=0` pour s'en passer) | De près, les surfaces ne sont plus lisses | `fin.js` |
 | **Ombres** | Une carte d'ombre nette près du joueur, une carte de toute la ville pour le reste | Net de près, léger de loin | `main.js`, `surface.js` |
 | **Reflets** | Six petites photos autour du joueur, plus l'image précédente | Vitres et sol mouillé reflètent la vraie rue | `surface.js`, `kit.js` |
 | **Effets d'image** | Ombres de contact, halos, rayons de soleil, flou de vitesse, exposition automatique, sur mesure | Un seul passage final, réglable selon l'appareil | `post.js` |
@@ -103,9 +104,10 @@ Seuls three.js et wrangler sont dans `package.json`. Les autres s'installent à 
 | **Qualité automatique** | Baisse la netteté si l'appareil peine, la remet si ça n'aide pas | `pace.js` |
 | **Objets répétés** | Une forme, beaucoup de copies ; seules les visibles sont dessinées, simplifiées au loin | `loin.js` |
 | **Petits détails des immeubles** | Rangés du plus gros au plus petit : de loin, on s'arrête avant la fin | `details.js` |
-| **Points partagés** | Les points en double sont fusionnés. Téléphones et tablettes seulement | `leger.js`, `share()` |
+| **Points partagés** | Les points en double sont fusionnés, sur tous les appareils (`?points=0` pour s'en passer) | `leger.js`, `share()` |
+| **Formes compressées** | Voitures et persos compressés avec meshoptimizer, simplifiés au loin (`?maille=0` pour s'en passer) | `maille.js` |
 | **Mémoire** | Données compactées, copies jetées après envoi à la carte graphique | `leger.js` |
-| **Ville par carrés** | **Éteinte** : un appareil redémarrait en boucle au chargement | `carres.js` |
+| **Ville par étapes** | Les alentours du départ d'abord, le lointain vient du disque de l'appareil en avançant. **Éteinte**, en essai avec `?etapes=1` | `carres.js` |
 
 ## En ligne et sauvegardes
 
@@ -134,13 +136,12 @@ Le rôle de chaque fichier est dans [README.md](README.md).
 2. **`main.js` fait trop de choses**, et ses lignes sont très longues : le lire et le modifier à plusieurs est difficile.
 3. **Deux Dijkstra** (`plan()` et `lead()`) font presque le même travail.
 4. **Outils non déclarés** : Playwright et les paquets Python ne sont dans aucune liste d'installation.
-5. **Aucun test ne tourne tout seul** quand on pousse du code : il faut penser à les lancer.
+5. **Les essais automatiques ne bloquent rien** : GitHub lance `npm test` à chaque envoi, mais `main` accepte quand même du code en échec. Les essais qui ouvrent le jeu restent à lancer à la main.
 
 ## En essai, pas dans le jeu
 
 | Branche | Ce qu'elle ajouterait |
 |---|---|
-| `blender-meshopt`, `felix-partout` | Meshopt pour compresser les formes, objets passés par Blender, textures plus fines |
 | `perf/sol-pixels` | Sol précalculé, 3 % de gain mesuré sur serveur |
 | `design-realiste` | Persos MakeHuman, abandonnés pour le style BD |
 
@@ -160,3 +161,4 @@ Une ligne par fonction : **quoi, comment, pourquoi, où**. En français simple. 
 | Date | Changement |
 |---|---|
 | 31 décembre 2026 | Création de la fiche, à partir du code de `main` |
+| 1er janvier 2027 | Points partagés sur tous les appareils, ville par étapes en essai, essais automatiques, textures fines et Meshopt sortis des essais (déjà en ligne) |
