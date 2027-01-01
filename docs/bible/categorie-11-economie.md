@@ -20,12 +20,13 @@
 - [x] **Véhicules offerts :** pas de parking à payer, pas de revente (S3 et S4).
 - [x] **Directeur :** 600 $ par journée travaillée.
 
+- [x] **Avantages à 40 % de confiance :** 20 % de remise dans les garages avec Vince, 25 % de plus que la casse avec Ghost (F6-8).
+
 ## Encore à équilibrer
 
 - [ ] Le prix normal du studio de Marcus, au-dessus des 10 000 $ du Fantôme (R5).
 - [ ] La mise de 1 000 $ chez Amar, alors que la grille propose 500 $ par partie (R8).
 - [ ] « Le baron » et « La double vie » à recalculer sans les 25 000 $ du Grossiste.
-- [ ] Les avantages des garages et du point de revente (F6-8).
 
 ## Fiche à remplir pour chaque cas
 

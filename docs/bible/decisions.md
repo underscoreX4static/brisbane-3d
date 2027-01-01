@@ -64,6 +64,16 @@ Validé par Gaspard le 1er janvier 2027. **Il manque l'accord de son collègue.*
 - Les garages et la casse restent ouverts à tous. Vince et Ghost donnent un avantage en plus à 40 %.
 - Une date du calendrier et une journée de travail sont deux mesures différentes.
 
+## Les filons (catégorie 6)
+
+Validé par Gaspard le 1er janvier 2027, accord du collègue à venir. Voir les [18 filons](categorie-06-filons.md).
+
+- Un service ou une bonne réputation rapporte environ la moitié d'une mission.
+- Pour l'ombre comptent le pari et la marchandise de Vince, et la mission privée de Dylan. Pas la livraison de Vince, ni la fausse carte.
+- Pour la camionnette, toutes les journées de chantier comptent, une fois Jack rencontré.
+- Abandonner un filon coûte 4 points de confiance, le rater 6. Refuser ne coûte rien.
+- À 40 % : 20 % de remise dans les garages avec Vince, 25 % de plus à la revente avec Ghost.
+
 ## Les carrières (catégorie 7)
 
 Validé par Gaspard le 1er janvier 2027, accord du collègue à venir. Voir les [carrières](categorie-07-carrieres.md) et les [missions](categorie-07-missions.md).
@@ -77,7 +87,7 @@ Validé par Gaspard le 1er janvier 2027, accord du collègue à venir. Voir les 
 - Cinq missions distinctes de Karen permettent de remplacer les scènes non réussies avant l'accident, sans double gain ni changement des conséquences de Mary Street. Les critères de fin restent ceux des catégories déjà validées.
 - Onglet Carrière professionnelle dans le téléphone.
 
-C7-2 (huit repas, six courses) et C7-8 (60 XP) sont retenus pour test, pas encore chiffrés définitivement. F6-1, D3 et F9 restent ouverts.
+C7-2 (huit repas, six courses) et C7-8 (60 XP) sont retenus pour test, pas encore chiffrés définitivement. D3 et F9 restent ouverts.
 
 ## L'économie
 

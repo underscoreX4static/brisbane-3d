@@ -32,8 +32,8 @@ Relevé dans le code de `main` le 1er janvier 2027, en lecture seule. **À réut
 ## Ce que Gaspard a décidé ensuite
 
 - **Courses (B6) :** Enzo garde les cinq courses. Vince a les paris et les courses exclusives.
-- **Garages (B7) :** ouverts à tous. Des avantages exclusifs avec Vince à 40 %.
-- **Casse (B8) :** ouverte à tous. Un point de revente exclusif avec Ghost à 40 %.
+- **Garages (B7) :** ouverts à tous. À 40 % avec Vince, 20 % de remise (F6-8).
+- **Casse (B8) :** ouverte à tous. À 40 % avec Ghost, un point de revente qui paie 25 % de plus (F6-8).
 - **Ordre des voitures :** camionnette, Twingo, 206, Golf, GT-R. Il tient même avec le moteur au maximum.
 
 Rien n'est retiré au joueur. À créer plus tard : le point de revente, les avantages et les courses exclusives.

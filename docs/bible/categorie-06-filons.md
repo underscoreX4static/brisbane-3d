@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les missions](categorie-06-missions.md) · [Inventaire automobile](inventaire-automobile.md) · [Questions ouvertes](questions-ouvertes.md)
 
-**Dossier de travail, 1er janvier 2027. Prêt à relire à deux.** Les décisions déjà prises sont reprises telles quelles. Tout le reste est PROPOSÉ par Claude.
+**Dossier de travail, 1er janvier 2027. Prêt à relire à deux.** Les décisions déjà prises sont reprises telles quelles. Les huit questions F6-1 à F6-8 sont réglées par Gaspard, accord de son collègue à venir. Le reste, surtout les missions, est PROPOSÉ par Claude.
 
 - **Cette page :** les règles, les 18 filons et ce qu'il reste à décider.
 - **[Les missions](categorie-06-missions.md) :** les variantes, les missions personnelles, le petit grossiste et les légendaires.
@@ -26,7 +26,7 @@ Les niveaux des filons viennent de la catégorie 1 et ne bougent pas.
 
 ## Comment la confiance monte
 
-Le joueur gagne des points de trois façons. Seule la première colonne est décidée.
+Le joueur gagne des points de trois façons. Ces chiffres sont **validés par Gaspard** (L15 et F6-1).
 
 | Confiance du moment | Mission importante | Service personnel ou bonne réputation |
 | --- | ---: | ---: |
@@ -39,6 +39,16 @@ Le joueur gagne des points de trois façons. Seule la première colonne est déc
 - **Mission importante :** un filon ou une mission personnelle, avec un vrai choix et un risque de rater.
 - **Service personnel :** un petit coup de main, court et non payé.
 - **Réputation :** quelqu'un que le contact connaît lui raconte ce que le joueur a fait. Il faut qu'il l'ait vraiment vu.
+
+**Ce qui fait perdre des points** (F6-7, validé par Gaspard)
+
+| Ce que fait le joueur | Confiance |
+| --- | ---: |
+| Refuser un filon dès le départ | 0 |
+| L'abandonner en route | −4 |
+| Le rater | −6 |
+
+Accepter puis ne pas venir sans prévenir reste une faute mineure, à −10. Une trahison suit aussi les [règles communes](categorie-04-fiches.md).
 
 ### Contre le farming
 
@@ -99,7 +109,7 @@ Les paies sont celles de la [grille](prix-et-equilibrage.md), encore à discuter
 | Une voiture à récupérer | 8 | 20 % | La conduire à la casse | Une journée | 180 à 280 $ | Ghost demande à Vince | Oui |
 | Un objet rare | 11 | 60 % | Trois cachettes, un seul objet | Deux dates | Un objet cher | L'objet part chez un autre | Oui |
 
-**À 40 %, niveau 8 :** son point de revente, dans un des deux parkings. Il paie mieux que la casse. La limite d'une voiture vendue par journée vaut pour les deux ensemble.
+**À 40 %, niveau 8 :** son point de revente, dans un des deux parkings. Il paie **25 % de plus** que la casse. La limite d'une voiture vendue par journée vaut pour les deux ensemble.
 
 **Fins nourries :** La double vie, Le baron.
 
@@ -111,7 +121,7 @@ Les paies sont celles de la [grille](prix-et-equilibrage.md), encore à discuter
 | Un pari sur une course | 9 | 20 % | Finir dans les deux premiers d'une course d'Enzo | Une date | 200 à 300 $, en plus de la prime | La course reste ouverte chez Enzo, sans pari | Oui |
 | Une marchandise à reprendre | 12 | 60 % | Une caisse gardée par deux types | Une journée | 200 à 300 $ | Il y va seul et revient en retard | Oui |
 
-**À 40 %, niveau 9 :** ses avantages dans les trois garages, une remise et des étoiles effacées moins cher.
+**À 40 %, niveau 9 :** ses avantages dans les trois garages : **20 % de remise**, aussi pour effacer ses étoiles.
 
 **À 60 %, niveau 12 :** trois courses exclusives, sur les parcours qui existent déjà. Elles sont dans [les missions](categorie-06-missions.md).
 
@@ -133,29 +143,30 @@ Les paies sont celles de la [grille](prix-et-equilibrage.md), encore à discuter
 
 | Filon | Niveau | Le besoin | Le délai | Ce qu'on gagne | Si le joueur refuse | Ombre |
 | --- | ---: | --- | --- | --- | --- | --- |
-| Un rendez-vous médical | 12 | La fausse carte, puis la vraie ordonnance au niveau 15 (P1) | La date du rendez-vous | De l'énergie et des boîtes | Rien ne se ferme | À décider |
+| Un rendez-vous médical | 12 | La fausse carte, puis la vraie ordonnance au niveau 15 (P1) | La date du rendez-vous | De l'énergie et des boîtes | Rien ne se ferme | Non |
 | Un extra dans un palace | 14 | Une soirée au service. RSA | Le soir même | 200 à 280 $ | L'hôtel garde ses candidatures ouvertes | Non |
-| Une mission privée | 17 | Une enveloppe, une adresse | Le soir même | 250 à 350 $ | Les extras continuent | À décider |
+| Une mission privée | 17 | Une enveloppe, une adresse | Le soir même | 250 à 350 $ | Les extras continuent | Oui |
 
 **Fins nourries :** Le sponsorisé, La double vie.
 
-## Ce qu'il reste à décider
+## Les huit réponses de Gaspard
 
-- [ ] **F6-1. Les points des services.** La moitié d'une mission, comme dans le tableau ?
-- [x] **F6-2. Les contacts de l'ombre.** Ghost, Vince, Lenny et le petit grossiste. (Gaspard)
-- [ ] **F6-3. Les filons illégaux de Vince.** Le pari et la marchandise, mais pas la livraison ?
-- [ ] **F6-4. Dylan.** Sa mission privée et sa fausse carte ne sont pas dans la liste de la [catégorie 9](categorie-09-ombre.md). Comptent-elles ?
-- [x] **F6-5. Les courses de la 206.** Celles avec un pari de Vince, et ses courses exclusives. (Gaspard)
-- [ ] **F6-6. Les journées de chantier de la camionnette.** Toutes les journées, ou seulement celles trouvées par Jack ? *Proposition : toutes, une fois Jack rencontré.*
-- [ ] **F6-7. Abandonner ou rater un filon.** Le jeu retire 4 et 6 points aujourd'hui. Les garder ?
-- [ ] **F6-8. Les avantages de Vince et de Ghost.** *Proposition : −20 % dans les garages, +25 % sur une voiture revendue.*
+Accord de son collègue à venir.
+
+- [x] **F6-1. Services et réputation.** Environ la moitié d'une mission, comme dans le tableau.
+- [x] **F6-2. Les contacts de l'ombre.** Ghost, Vince, Lenny et le petit grossiste.
+- [x] **F6-3. Vince.** Le pari et la marchandise comptent pour l'ombre, pas la livraison.
+- [x] **F6-4. Dylan.** Sa mission privée compte pour l'ombre, pas la fausse carte.
+- [x] **F6-5. La 206.** Les courses avec un pari de Vince, et ses courses exclusives.
+- [x] **F6-6. La camionnette.** Toutes les journées de chantier comptent, une fois Jack rencontré.
+- [x] **F6-7. Abandonner ou rater.** −4 et −6. Refuser ne coûte rien.
+- [x] **F6-8. Avantages à 40 %.** 20 % de remise dans les garages avec Vince, 25 % de plus à la revente avec Ghost.
 
 ## Par où continuer
 
-1. Répondre aux six questions encore ouvertes ci-dessus.
-2. Relire les missions, contact par contact, et garder celles qui plaisent.
-3. Écrire les répliques, en commençant par Jack et Maya, que tous les joueurs rencontrent.
-4. Puis le petit grossiste, Ghost et Vince, parce que l'ombre en dépend.
+1. Relire les missions, contact par contact, et garder celles qui plaisent.
+2. Écrire les répliques, en commençant par Jack et Maya, que tous les joueurs rencontrent.
+3. Puis le petit grossiste, Ghost et Vince, parce que l'ombre en dépend.
 
 ## Relecture commune
 

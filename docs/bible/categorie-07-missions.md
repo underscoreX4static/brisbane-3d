@@ -8,7 +8,7 @@
 
 Stock de référence pour atteindre 100 % avec un patron : 18 missions importantes, 5 services et 3 témoins, comme pour les contacts de la catégorie 6. Pour Karen, Fadi et Grace, ce sont **huit moments** propres au patron et les **dix missions à responsabilités**. Talal réutilise le stock et la confiance de la catégorie 6. Une situation peut servir plusieurs personnages si chacun en a réellement connaissance, pour une seule récompense de travail.
 
-Avec L15 et les valeurs de services encore proposées en F6-1, 18 missions seules donnent 92 %. Avec huit petits gains, les ordres testés atteignent tous 100 % depuis zéro, sans perte de confiance ni verrou narratif. Avec sept petits gains, certains ordres terminent à 99 %. Prévoir un autre témoin direct quand un témoignage est inaccessible. La réparation de confiance après faute suit les règles communes de la catégorie 4.
+Avec L15 et les valeurs de services validées en F6-1, 18 missions seules donnent 92 %. Avec huit petits gains, les ordres testés atteignent tous 100 % depuis zéro, sans perte de confiance ni verrou narratif. Avec sept petits gains, certains ordres terminent à 99 %. Prévoir un autre témoin direct quand un témoignage est inaccessible. La réparation de confiance après faute suit les règles communes de la catégorie 4.
 
 ## Les dix missions à responsabilités
 
@@ -164,7 +164,7 @@ Le joueur peut expliquer, s'excuser ou partir sans rien dire. Le poste est perdu
 ## Vérifications d'équilibrage
 
 - [x] Dix types de responsabilités distincts décrits pour chacun des quatre patrons, y compris Talal.
-- [x] Les cinq remplacements de Karen couvrent toutes les 32 combinaisons de scènes réalisées ou manquées. Le stock théorique conserve dix-huit missions. Avec le barème de service F6-1 proposé, dix-huit missions et huit petits gains permettent 100 % sans perte. Sans les cinq remplacements, le parcours tardif plafonne entre 90 et 94 %.
+- [x] Les cinq remplacements de Karen couvrent toutes les 32 combinaisons de scènes réalisées ou manquées. Le stock théorique conserve dix-huit missions. Avec le barème de service F6-1 validé, dix-huit missions et huit petits gains permettent 100 % sans perte. Sans les cinq remplacements, le parcours tardif plafonne entre 90 et 94 %.
 - [x] Grace dispose de douze missions importantes accessibles sans recommandation ni témoin externe, soit 80 % avec L15, en supposant réussite sans perte.
 - [ ] Tester tous les parcours réels, la réparation de confiance après un témoignage honnête, les témoins non rencontrés et les horaires de missions.
 - [ ] Vérifier le transfert du sponsor vers un poste de directeur avec un contrat réellement signé, le cas de dossier incomplet et une journée au chantier avec Jack (une paie, une journée, gain de Karen seulement si elle a vu ou appris le travail).

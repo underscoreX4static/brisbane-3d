@@ -129,7 +129,12 @@ R5 à R10 se règlent dans les catégories 6 à 11. Les propositions sont dans l
 
 ## Catégorie 6
 
-- [ ] Six questions restent ouvertes (F6-1, 3, 4, 6, 7 et 8) dans le [dossier des filons](categorie-06-filons.md).
+**Réponses de Gaspard, à cocher par son collègue s'il est d'accord :**
+
+- [ ] **F6-1 à F6-8.** Points des services, ombre, 206, camionnette, pertes de confiance et avantages. Le détail est dans le [dossier des filons](categorie-06-filons.md).
+
+**Encore à faire :**
+
 - [ ] Trier les [missions proposées](categorie-06-missions.md).
 
 ## Catégorie 7

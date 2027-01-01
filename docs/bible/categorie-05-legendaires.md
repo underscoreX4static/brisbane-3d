@@ -148,7 +148,7 @@ Le principe est **VALIDÉ PAR GASPARD** (B1). Le [barème](categorie-04-personna
 2. des **services personnels** ;
 3. la **réputation**, quand quelqu'un parle en bien du joueur.
 
-**Contre le farming, PROPOSÉ par Claude :** une même situation ne donne de la confiance qu'une seule fois. La refaire peut encore payer, jamais rapprocher. Les chiffres et les missions, eux aussi PROPOSÉS, sont en [catégorie 6](categorie-06-filons.md).
+**Contre le farming, PROPOSÉ par Claude :** une même situation ne donne de la confiance qu'une seule fois. La refaire peut encore payer, jamais rapprocher. Les points sont validés (F6-1), les missions restent PROPOSÉES. Tout est en [catégorie 6](categorie-06-filons.md).
 
 ## Les séries de missions
 
@@ -218,7 +218,7 @@ Il faut les trois conditions.
 
 | Avec | Véhicule | Ancienneté | Confiance | Ce qu'il a fait |
 | --- | --- | --- | ---: | --- |
-| Jack | Une camionnette de chantier | 30 dates au moins dans le chantier | 40 % | 15 journées de chantier |
+| Jack | Une camionnette de chantier | 30 dates au moins dans le chantier | 40 % | 15 journées de chantier, avec ou sans Jack, une fois qu'il est rencontré |
 | Ghost | Une Twingo | 30 dates au moins dans les missions de voiture | 40 % | 5 missions de conduite réussies |
 | Vince | Une vieille 206 reprogrammée | 30 dates au moins dans les courses | 40 % | 5 courses terminées, dont 3 gagnées |
 

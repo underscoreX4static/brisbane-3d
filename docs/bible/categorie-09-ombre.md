@@ -15,7 +15,8 @@
 | Compte | Ne compte pas |
 | --- | --- |
 | Les missions de Ghost | Toute activité légale |
-| Les missions **illégales** de Vince | |
+| Les missions **illégales** de Vince : le pari et la marchandise (F6-3) | La livraison de Vince |
+| La mission privée de Dylan (F6-4) | La fausse carte de Dylan |
 | Les activités du charbon | |
 | Les missions de Lenny liées aux colis | |
 | Les activités illégales du Grossiste | |
@@ -26,7 +27,6 @@ Si Ghost et Vince sont fâchés, Lenny, l'imprimeur et le charbon restent possib
 Cette liste sert aussi pour la mission demandée par Linh (L10) et pour les 25 missions du Grossiste (L2).
 
 - [ ] **Charbon :** « Le baron » demande quatre missions. Dire si une simple vente compte, ou seulement une vraie mission.
-- [ ] **Vince :** *proposition en [catégorie 6](categorie-06-filons.md) : le pari et la marchandise, pas la livraison.*
 
 ## Les fausses fiches et le deuxième visa
 
