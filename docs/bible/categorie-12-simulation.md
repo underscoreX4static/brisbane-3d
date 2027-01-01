@@ -28,6 +28,7 @@
 - [ ] Un couple complet avec chacune des quatre, jusqu'au visa, commencé en 2e année.
 - [ ] Une faute à −30 juste après le début du couple : avertissement, puis réparation possible.
 - [ ] Une trahison grave, une réconciliation, puis un retour à 80 %.
+- [ ] Se séparer après le visa : il reste acquis, « Par amour » se ferme et les autres fins restent ouvertes.
 - [ ] Déposer le dossier 10 dates avant le dernier bilan.
 - [ ] Jouer une année entière et compter les messages reçus par journée.
 - [ ] Vérifier que chaque événement de vie laisse les 18 filons, les légendaires et les douze fins accessibles.

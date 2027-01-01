@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les scènes](categorie-08-scenes.md) · [La vie des personnages](categorie-08-vie-des-personnages.md) · [Les 42 fiches](categorie-04-fiches.md) · [Questions ouvertes](questions-ouvertes.md)
 
-**Version 3, 2 janvier 2027. Règles C8-1 à C8-9 VALIDÉES PAR GASPARD**, accord de son collègue à venir. Il a donné son accord à condition que tout soit cohérent avec l'histoire et agréable à jouer. Claude a donc tout comparé aux autres catégories et corrigé ce qui bloquait : voir la fin de la page. Les scènes et les dialogues restent PROPOSÉS.
+**Version 3, 2 janvier 2027. Règles C8-1 à C8-10 VALIDÉES PAR GASPARD**, accord de son collègue à venir. Il a donné son accord à condition que tout soit cohérent avec l'histoire et agréable à jouer. Claude a donc tout comparé aux autres catégories et corrigé ce qui bloquait : voir la fin de la page. Les scènes et les dialogues restent PROPOSÉS.
 
 ## Déjà décidé
 
@@ -187,6 +187,16 @@ Cela prend environ 13 h 30 de jeu. En 2e ou 3e année, il faut donc avoir rencon
 - **Ses filons :** après une séparation simple, Maya continue de travailler avec le joueur. Après une trahison, il faut d'abord réparer. Ghost reste accessible autrement (P4).
 - **Le légendaire :** la règle est en [catégorie 5](categorie-05-legendaires.md). On lit **la confiance du légendaire**, pas celle de la partenaire. Une trahison envers elle ne le touche que s'il l'apprend et s'en sent concerné.
 
+### Après le Partner Visa
+
+**Validé par Gaspard** (C8-10). On peut encore se séparer, mais ce n'est plus pareil :
+
+- Le joueur **garde son visa**.
+- La fin « Par amour » **se ferme**. Les autres fins restent possibles.
+- Il n'y a **pas de deuxième Partner Visa**, même avec une autre partenaire.
+
+Le jeu prévient clairement avant de confirmer. Une nouvelle histoire reste possible, pour elle-même.
+
 ### Se remettre ensemble
 
 | | Ce qu'il faut |
@@ -194,7 +204,7 @@ Cela prend environ 13 h 30 de jeu. En 2e ou 3e année, il faut donc avoir rencon
 | **La première fois** | 30 dates, une mission de réparation et son accord |
 | **La dernière chance**, seulement si plus aucune histoire n'est possible avec les quatre | 60 dates, deux missions de réparation et son accord |
 
-Elle peut demander plus de temps. Mais si les deux réparations sont réussies, **au moins une des quatre finit par dire oui.** « Par amour » garde donc toujours un chemin, comme le demande P12, tant qu'il reste assez de temps : environ 180 dates jusqu'au visa, soit 17 h.
+Elle peut demander plus de temps. Mais si les deux réparations sont réussies, **au moins une des quatre finit par dire oui.** Avant le Partner Visa, « Par amour » garde donc toujours un chemin, comme le demande P12, tant qu'il reste assez de temps : environ 180 dates jusqu'au visa, soit 17 h.
 
 **Pour ne pas rester bloqué :**
 
@@ -233,7 +243,7 @@ Une page **Relations** montre les gens rencontrés, la confiance, les promesses 
 
 **L'expérience :** le couple donne 120 points, une seule fois par partie. Sinon, changer quatre fois de partenaire en rapporterait 480.
 
-## Les neuf règles validées
+## Les dix règles validées
 
 - [x] **C8-1. La confiance en couple.** +8, +5, +3.
 - [x] **C8-2. Le Partner Visa.** Six conditions, réponse après 30 dates, et le droit d'attendre.
@@ -244,6 +254,7 @@ Une page **Relations** montre les gens rencontrés, la confiance, les promesses 
 - [x] **C8-7. Les amis.** Dix personnes, quatre stades, trois meilleurs amis au plus.
 - [x] **C8-8. Les 120 points,** une seule fois par partie. *Touche la catégorie 3.*
 - [x] **C8-9. La vie des personnages.** Ils évoluent même sans le joueur.
+- [x] **C8-10. Se séparer après le visa.** Le joueur garde son visa, mais « Par amour » se ferme. Pas de deuxième Partner Visa.
 
 ### Ce que la vérification a corrigé
 
@@ -262,7 +273,6 @@ Une page **Relations** montre les gens rencontrés, la confiance, les promesses 
 
 ### Encore ouvert
 
-- [ ] **C8-10. Se séparer après le visa.** Rien ne le dit. *Proposition : c'est possible, le joueur garde son statut, mais « Par amour » se ferme et il n'y a pas de deuxième Partner Visa.*
 - [ ] **Les 5 000 $ et le loyer partagé :** à vérifier en [catégorie 11](categorie-11-economie.md).
 
 ## Relecture commune

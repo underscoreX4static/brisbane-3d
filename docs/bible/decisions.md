@@ -95,6 +95,7 @@ Validé par Gaspard le 2 janvier 2027, après vérification de la cohérence. Ac
 
 - En couple, un grand moment rapporte 8, puis 5, puis 3 points de confiance.
 - Partner Visa : 80 %, ses deux grandes scènes vécues, 60 dates sous le même toit, deux promesses tenues, aucun conflit grave, et l'accord des deux. Réponse après 30 dates. Le joueur peut rester en attendant.
+- Séparation après le visa : le joueur le garde, mais « Par amour » se ferme. Pas de deuxième Partner Visa.
 - Habiter ensemble : après 30 dates de couple, loyer partagé.
 - Un rendez-vous caché découvert coûte 30 points. Une vraie liaison met fin au couple.
 - Elle peut partir après 60 dates de silence ou sous 20 %, avec un avertissement.

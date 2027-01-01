@@ -265,7 +265,7 @@ Aucun filon ne bloque une fin, ce qui respecte R8. Le tableau montre vers quoi i
 
 **Ce qui compte comme activité dans l'ombre (P13).** La liste est dans la [catégorie 9](categorie-09-ombre.md). Chaque fin garde ses propres critères : « Le baron » demande toujours quatre missions.
 
-**Le Partner Visa (Q4) et le dossier en cours (F12).** Réglés par Gaspard le 2 janvier 2027 pour le couple, accord de son collègue à venir. Les deux obtiennent le visa ensemble. Le dernier bilan attend la réponse, 30 dates au plus. Toutes les conditions sont en [catégorie 8](categorie-08-relations.md). F12 reste ouvert pour un recours.
+**Le Partner Visa (Q4) et le dossier en cours (F12).** Réglés par Gaspard le 2 janvier 2027 pour le couple, accord de son collègue à venir. Les deux obtiennent le visa ensemble. Le dernier bilan attend la réponse, 30 dates au plus. Se séparer après le visa ferme « Par amour », mais le joueur garde son visa (C8-10). Toutes les conditions sont en [catégorie 8](categorie-08-relations.md). F12 reste ouvert pour un recours.
 
 ## Préparation de la catégorie 3
 

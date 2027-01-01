@@ -15,7 +15,7 @@
 
 - **Partner Visa :** les deux l'obtiennent ensemble. Six conditions, réponse après 30 dates, droit de rester en attendant. Voir la [catégorie 8](categorie-08-relations.md). (C8-2, validé par Gaspard)
 - [ ] Un joueur déjà sans papiers peut-il déposer ce dossier ? « Le revenant » le laisse entendre.
-- [ ] Se séparer après le visa (C8-10).
+- **Séparation après le visa :** le joueur le garde. Pas de deuxième Partner Visa. (C8-10, validé par Gaspard)
 
 ## Fiche à remplir pour chaque cas
 

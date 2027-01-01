@@ -154,10 +154,10 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 - [ ] **C8-1 à C8-7.** Confiance, visa, logement, autre relation, départ, réconciliation et amitiés.
 - [ ] **C8-8.** Les 120 points du couple, une seule fois par partie. *Touche la catégorie 3.*
 - [ ] **C8-9.** La vie des personnages pendant les trois années.
+- [ ] **C8-10.** Séparation après le visa : il le garde, « Par amour » se ferme, pas de deuxième Partner Visa.
 
 **Encore à faire :**
 
-- [ ] **C8-10.** Ce qui arrive en cas de séparation après le visa.
 - [ ] Trier les [scènes](categorie-08-scenes.md) et [la vie des personnages](categorie-08-vie-des-personnages.md).
 
 ## Différences entre les documents
