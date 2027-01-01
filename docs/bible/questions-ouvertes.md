@@ -46,6 +46,17 @@ Le détail et les options sont dans [categorie-02-fins.md](categorie-02-fins.md)
 - [ ] Q8 : une nouvelle fin après le bilan.
 - [ ] Choisir une cinématique pour Le vétéran, Le sponsorisé, Le fantôme, Le revenant et Grillé.
 
+## Entre les catégories 3 et 4
+
+Réponses de Gaspard du 1er janvier, à valider par son collègue. Le détail est dans la [fiche 4](categorie-04-personnages.md). La fiche 3 n'a pas été modifiée.
+
+- [ ] **P1 · Ordonnance.** Fausse carte avec Dylan au niveau 12, vraie ordonnance au niveau 15.
+- [ ] **P2 · Karen.** Aucun patron ne signe avant l'accident du niveau 13. La fiche 3 dit « un patron peut signer » au niveau 12, et la fin « Le sponsorisé » demande le niveau 12 : les deux passeraient à 13.
+- [ ] **P3 · Dylan raté.** Il vient au joueur. La fiche 3 indique « Fadi, Karen ou Talal », qui ne mènent pas à lui.
+- [ ] **P4 · Meubles de Maya refusés.** Une visite de chambre mène à Ghost.
+- [ ] **P5 · Le Grossiste avant la 2e année.** La fiche 3 permet la rencontre secrète dès 10 h, la règle validée dit « pas pendant la 1re année ». Gaspard propose « pas pendant les 9 premiers mois ». À traiter en catégorie 5.
+- [ ] **P6 · La voie classique du Grossiste.** La confiance maximale de plusieurs contacts de l'ombre est très dure à avoir vers 24 h. À traiter en catégorie 5.
+
 ## Différences entre les documents
 
 - **« L'ombre »** (sans papiers et trafic) est la 13e fin dans « Tes vies à Brisbane » et dans le tableau de prix. La catégorie 2 n'en a que 12. La retire-t-on pour de bon ? Un trafiquant sans papiers peut déjà être « Le baron ».

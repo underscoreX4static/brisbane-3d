@@ -1,6 +1,8 @@
 # 4 · Les personnages
 
-[Sommaire](README.md) · **Gaspard** · À préparer
+[Sommaire](README.md) · **Gaspard** · En cours, 1er janvier 2027
+
+**Tout ce qui est écrit ici est PROPOSÉ.** *Gaspard* = choisi par lui. *Claude* = idée ou chiffre de Claude. Rien ne passe en DÉCIDÉ sans l'accord des deux.
 
 ## Travail proposé
 
@@ -16,12 +18,81 @@ L’[inventaire](personnages.md) décrit le jeu actuel. Les [fondamentaux](categ
 | --- | --- | --- | --- | --- |
 | Théo | Premier hostel | 1 | Durée du séjour envisagée | À écrire |
 | Bruno | Premier hostel | 1 | Accepter la plonge si éligible | Chercher une offre sur les affiches |
-| Jack | Prohibition | EN ATTENTE | | |
-| Maya | Prohibition | EN ATTENTE | | |
-| Ghost | MET | EN ATTENTE | | |
-| Vince | MET | EN ATTENTE | | |
-| Marcus | Lina Rooftop | EN ATTENTE | | |
-| Dylan | Lina Rooftop | EN ATTENTE | | |
+| Jack | Prohibition | 2 | Trois réponses, voir sa scène | Revient au niveau 4 avec le chantier |
+| Maya | Prohibition | 3 | À écrire | Meubles refusés : la visite, voir plus bas |
+| Ghost | MET | 5 | À écrire | À écrire |
+| Vince | MET | 7 | À écrire | À écrire |
+| Marcus | Lina Rooftop | 10 | À écrire | À écrire |
+| Dylan | Hôtel, puis Lina Rooftop | 12 | À écrire | Course de Marcus refusée : il vient au joueur, voir plus bas |
+
+## Réponses aux problèmes de niveau
+
+Les niveaux de rencontre ne changent pas : Jack 2, Maya 3, Ghost 5, Vince 7, Marcus 10, Dylan 12.
+
+### Dylan et l'ordonnance
+
+La fausse carte arrive tôt, la vraie ordonnance est meilleure. (Gaspard)
+
+| | Fausse carte Medicare, niveau 12 | Vraie ordonnance, niveau 15 | Source |
+| --- | --- | --- | --- |
+| Énergie | +30 | +30 | Même énergie : Gaspard. +30 : valeur du jeu actuel |
+| Revente | 3 boîtes par semaine | 10 boîtes par semaine | Gaspard. Les 10 boîtes viennent du manifeste |
+| Le médecin | Peut refuser s'il a un doute | Accepte | Claude |
+| Contrôle de police | Carte et boîtes confisquées, casier taché | En règle, sauf si le joueur se fait prendre à revendre | Claude |
+
+À valider : les prises d'énergie sortent-elles des mêmes boîtes que la revente ? (Claude) Le prix d'une boîte se règle dans la [catégorie 11](categorie-11-economie.md). Le nom « Medicare » sera à changer pour la version vendue.
+
+### Karen et la signature
+
+**Aucun patron ne signe avant l'accident. L'accident arrive au niveau 13, pour tout le monde.** (Gaspard)
+
+Détail proposé par Claude :
+
+1. Niveau 12 : le joueur devient chef d'équipe. Karen lui promet de le sponsoriser, rien n'est signé.
+2. Niveau 13, après quelques journées calmes : l'accident.
+3. Il travaille pour Karen : il fait le choix de la catégorie 1, la couvrir ou dire la vérité.
+4. Il travaille ailleurs : il l'apprend par Jack ou au café. Personne ne lui reproche rien. Fadi ou Talal peut ensuite signer, selon ses propres conditions.
+
+### Si le joueur refuse la course de Marcus
+
+Personne n'est allé chercher Dylan. Il arrive au Lina Rooftop en retard et énervé, et Marcus montre le joueur du doigt. (Gaspard, sur une idée de Claude)
+
+> **Dylan** — C'est toi qui m'as laissé attendre quarante minutes ?
+
+Il finit par en rire, mais la confiance commence un peu plus bas. (Claude)
+
+### Si le joueur refuse les meubles de Maya
+
+Maya lui demande de faire visiter une chambre à sa place. Dans le placard, un colis que personne n'a réclamé mène au MET, donc à Ghost. (Gaspard, sur une idée de Claude)
+
+- **Il accepte les meubles :** le colis est dans les meubles. La première visite vient plus tard, sans colis. (Claude)
+- **Maya et Marcus :** elle s'occupe des chambres et des colocs, lui des beaux appartements. (Claude)
+
+## Scènes écrites
+
+### Jack · Prohibition, niveau 2
+
+Texte de Claude, gardé par Gaspard.
+
+**Conditions.** Le backpacker du Tequila a parlé du Prohibition. Jack est au bar, de la poussière de chantier sur les chaussures.
+
+> **Jack** — T'as les mains de quelqu'un qui a bossé aujourd'hui. Ou qui a fait la vaisselle.
+
+| Réponse du joueur | Ce que fait Jack | La rencontre suivante |
+| --- | --- | --- |
+| « Les deux, bientôt. » | Il rit et parle d'un resto à qui il manque quelqu'un ce soir | Il salue le joueur par son prénom |
+| « Tu cherches quelqu'un ? » | Il aime qu'on soit direct. Même information | « Ah, celui qui perd pas de temps. » |
+| « Je suis juste là pour boire un verre. » | « Alors bois. » Il ne propose rien ce soir-là | Il revient parler lui-même |
+
+- **Le joueur refuse le resto :** Jack ne lui en veut pas. Au niveau 4, il revient avec une journée de chantier. « La cuisine, c'était pas ton truc. Et porter des plaques ? »
+- **Le joueur accepte et ne vient pas :** « J'ai donné ton nom, moi. » Il faut une journée bien faite pour se rattraper.
+- **Vers Maya, niveau 3 :** il demande combien le joueur paie son lit, puis se retourne vers la table d'à côté.
+- **Son caractère :** il pardonne un refus, jamais une parole non tenue.
+
+## Gardé pour la catégorie 5
+
+- **Maya et le légendaire de l'immobilier.** Elle peut le présenter au joueur : c'est le lien avec les visites. (Gaspard) Détail à discuter : trois visites réussies de suite, jamais avant 20 h, et un album oublié dans la chambre. (Claude)
+- **Le Grossiste.** Pas pendant les 9 premiers mois. (Gaspard) Cela fait environ 26 h de jeu si l'année dure 35 h. La confiance demandée par la voie classique reste à fixer.
 
 ## Scène à compléter pour chaque rencontre
 
