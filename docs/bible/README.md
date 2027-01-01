@@ -11,7 +11,7 @@ Toute l'histoire du jeu, réunie au même endroit le 1er janvier 2027. Gaspard e
 | 1. Les fondamentaux | Original retrouvé · points ouverts | [categorie-01.md](categorie-01.md), [compte rendu](categorie-01-compte-rendu.md) |
 | 2. Les fins | Validée sous réserve | [categorie-02-fins.md](categorie-02-fins.md) |
 | 3. Les 30 niveaux | Collègue de Gaspard | [Fiche de travail](categorie-03-niveaux.md) |
-| 4. Les personnages | Gaspard | [Fiche de travail](categorie-04-personnages.md) |
+| 4. Les personnages | Gaspard · à relire à deux | [Fiche de travail](categorie-04-personnages.md), [42 fiches](categorie-04-fiches.md), [liens et fins](categorie-04-liens-et-fins.md), [compte rendu](categorie-04-compte-rendu.md) |
 | 5. Les 4 légendaires | À répartir | [Fiche de travail](categorie-05-legendaires.md) |
 | 6. Les 18 filons | À répartir | [Fiche de travail](categorie-06-filons.md) |
 | 7. Les carrières | À répartir | [Fiche de travail](categorie-07-carrieres.md) |

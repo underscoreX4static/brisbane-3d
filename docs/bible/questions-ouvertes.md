@@ -57,6 +57,21 @@ Réponses de Gaspard du 1er janvier, à valider par son collègue. Le détail es
 - [ ] **P5 · Le Grossiste avant la 2e année.** La fiche 3 permet la rencontre secrète dès 10 h, la règle validée dit « pas pendant la 1re année ». Gaspard propose « pas pendant les 9 premiers mois ». À traiter en catégorie 5.
 - [ ] **P6 · La voie classique du Grossiste.** La confiance maximale de plusieurs contacts de l'ombre est très dure à avoir vers 24 h. À traiter en catégorie 5.
 
+## Catégorie 4, après les 42 fiches
+
+Désaccords trouvés entre le dossier de Gaspard et les catégories 1 à 3. Rien n'est tranché. Le détail est dans le [compte rendu](categorie-04-compte-rendu.md).
+
+- [ ] **P7 · Amar.** La fiche 3 propose une rencontre classique au niveau 15. Gaspard n’en veut pas : secret, Sienna ou Talal seulement. *Recommandation : suivre Gaspard, et donner autre chose au niveau 15.*
+- [ ] **P8 · Présentation d’un légendaire.** Règle prise à deux : une série de missions, qui repart de zéro et s’allonge après un échec. Les quatre couples et Talal ont d’autres conditions, qui s’additionnent. Pour Maya, il y a même deux versions : le couple, ou trois visites réussies. *Recommandation : la série pour Talal et les visites de Maya. Le couple garde ses propres conditions.*
+- [ ] **P9 · Les partenaires.** La catégorie 1 nomme la photographe Sienna et place la première rencontre au travail ou en colocation. Le dossier : Alice est photographe, Sienna aime les chevaux, et on les rencontre à un événement ou aux courses. Les quatre sont des femmes, alors que la catégorie 1 écrit « ton ou ta partenaire ». *Recommandation : valider les deux prénoms et corriger la catégorie 1. Dire si un partenaire homme est prévu.*
+- [ ] **P10 · Niveaux absents de la fiche 3.** Rencontres : Linh 4, Sienna 5, Alice 6, Nico 8. Couples : Maya 5, Linh 6, Sienna 7, Alice 8. *Recommandation : ajouter les rencontres à la grille. Pour les couples, compter les rendez-vous et la confiance, sans niveau.*
+- [ ] **P11 · Expérience des rencontres.** La fiche 3 donne 60 points par « rencontre importante ». À 42 personnages, cela fait 2 520 points, plus que le seuil du niveau 9 (2 460). *Recommandation : 60 pour les six contacts, les quatre partenaires, les patrons et les légendaires. 20 pour les autres.*
+- [ ] **P12 · Tout le monde est fâché.** Huit fins peuvent se fermer si leurs personnages refusent tous le joueur. La règle choisie par Gaspard l’interdit. Le tableau est dans le [compte rendu](categorie-04-compte-rendu.md). *Recommandation : valider les sept secours d’un coup.*
+- [ ] **P13 · Missions dans l’ombre.** Aucune liste ne dit lesquelles comptent pour « Le baron » et « La double vie ». Ghost et Vince ont six filons à eux deux : si trois ne comptent pas, il n’en reste pas quatre différents. *Recommandation : une liste signée, avec au moins une source hors de Ghost et Vince.*
+- [ ] **P14 · Trois règles de vie.** Rivalités, appels spontanés, amitiés : le dossier les traite comme des variantes. *Recommandation : une rivalité pèse seulement si deux engagements s’opposent. Seuls les gens rencontrés appellent. L’amitié est réservée à certains.*
+- [ ] **P15 · Le vendeur de rue.** Est-ce un personnage distinct du légendaire ? Sa fiche et son lien avec Lenny en dépendent. *Recommandation : oui, distinct, avec un autre nom.*
+- [ ] **P16 · Ne pas venir après avoir dit oui.** Chez Jack, une journée bien faite suffit pour se rattraper. La règle générale demande 30 dates pour une faute mineure, une mission pour une faute importante. *Recommandation : Jack garde sa scène : la journée bien faite est sa mission de réparation.*
+
 ## Différences entre les documents
 
 - **« L'ombre »** (sans papiers et trafic) est la 13e fin dans « Tes vies à Brisbane » et dans le tableau de prix. La catégorie 2 n'en a que 12. La retire-t-on pour de bon ? Un trafiquant sans papiers peut déjà être « Le baron ».

@@ -4,6 +4,14 @@
 
 **Tout ce qui est écrit ici est PROPOSÉ.** *Gaspard* = choisi par lui. *Claude* = idée ou chiffre de Claude. Rien ne passe en DÉCIDÉ sans l'accord des deux.
 
+## Le dossier complet
+
+- [Les 42 fiches](categorie-04-fiches.md) : passé, caractère, répliques, choix et autre chemin de chacun.
+- [Les 51 liens et les 12 fins](categorie-04-liens-et-fins.md) : qui sait quoi, et à quelle fin chacun peut servir.
+- [Compte rendu](categorie-04-compte-rendu.md) : les décisions encore nécessaires.
+
+En cas d'écart, cette page l'emporte sur les fiches.
+
 ## Travail proposé
 
 - [ ] Partir de l’inventaire existant et distinguer les rencontres déjà jouables des scènes à écrire.
