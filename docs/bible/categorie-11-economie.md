@@ -21,9 +21,11 @@
 - [x] **Directeur :** 600 $ par journée travaillée.
 
 - [x] **Avantages à 40 % de confiance :** 20 % de remise dans les garages avec Vince, 25 % de plus que la casse avec Ghost (F6-8).
+- [x] **Fausses fiches :** 6 300 $, en trois paiements de 2 100 $ (D5, C9-4).
 
 ## Encore à équilibrer
 
+- [ ] Fausses fiches de la troisième année : 12 600 $ à tester.
 - [ ] Partner Visa à 5 000 $, et la moitié du loyer payée par la partenaire (catégorie 8).
 - [ ] Le prix normal du studio de Marcus, au-dessus des 10 000 $ du Fantôme (R5).
 - [ ] La mise de 1 000 $ chez Amar, alors que la grille propose 500 $ par partie (R8).

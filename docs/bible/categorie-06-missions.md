@@ -156,6 +156,14 @@ Cinq missions originales, avec quatre situations chacune.
 | **4. Promis deux fois** | La même marchandise est promise à deux personnes | Le premier arrivé · le plus fidèle · le plus pressé · partager en deux |
 | **5. Son vrai prénom** | Devant quelqu'un qui compte pour lui, il ne veut plus de son surnom | Un ami d'avant · un client · un rival · quelqu'un de sa famille |
 
+**Chaque situation est un vrai rendez-vous, un soir à part.** (Validé par Gaspard) Elle a sa promesse, son choix et son risque de rater. Douze sont détaillées ici. Leur texte reste PROPOSÉ, et huit restent à écrire pour les missions 3 et 5.
+
+| Mission | Rendez-vous 1 | Rendez-vous 2 | Rendez-vous 3 | Rendez-vous 4 |
+| --- | --- | --- | --- | --- |
+| **Plus gros que lui** | Il s’est vanté devant un nouveau. Obtenir son accord pour réduire la promesse. | Un habitué repart bientôt. Négocier un délai ou accepter son départ. | Un collègue se désiste. Demander une relève consentie ou annuler en face. | Devant un rival, le petit grossiste recommence. Lui laisser annoncer lui-même la vérité ou intervenir. |
+| **Le carton en trop** | Il y a un surplus et quelqu’un attend qu’on le lui dise. | Un manque est attribué au dernier arrivé. Écouter sa version avant de trancher. | Deux personnes repartent déçues d’un échange. Les réunir ou assumer deux explications séparées. | Cette fois, le joueur est à l’origine de l’erreur. Le reconnaître en public ou réparer en privé. |
+| **Promis deux fois** | Une réservation ancienne est oubliée. Arbitrer avec le premier arrivé. | Une promesse écrite contredit la parole donnée à un fidèle. Lui annoncer la décision. | Un client doit partir avant les autres. Demander à l’autre de céder sa place ou tenir l’ordre initial. | Deux clients acceptent de partager, mais chacun veut être celui qui a rendu service. Leur faire accepter le même récit ou renoncer à l’arrangement. |
+
 **Services :** garder sa place au coin de la rue ; le présenter par son prénom ; lui ramener sa veste ; ne pas raconter son cinéma.
 
 **S'il est humilié devant des témoins,** il faut une mission de réparation.

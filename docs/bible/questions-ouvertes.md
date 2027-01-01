@@ -26,7 +26,7 @@ Les recommandations sont des propositions de Claude. Rien ici n'est décidé.
 | D2 | Les 88 jours de ferme durent-ils vraiment 8 h 26 de jeu ? | 1 à 2 h de scènes, puis un saut dans le temps |
 | D3 | Première entreprise : dès le 11e mois (30 décembre) ou après la résidence (bible) ? | Petite entreprise dès le 11e mois, et la fin « Le patron » demande la résidence |
 | D4 | Argent de départ : 3 500 $ ou 1 000 $ ? | Entre 1 500 et 2 000 $ |
-| D5 | Que coûte la voie des fausses fiches ? | Un prix et un risque, sinon personne ne fera la ferme |
+| D5 | Que coûte la voie des fausses fiches ? | **Réglé par Gaspard, accord du collègue à venir :** 6 300 $, et un risque choisi, jamais tiré au hasard (C9-4) |
 
 Les dix incohérences de l'histoire sont dans le [compte rendu](categorie-01-compte-rendu.md).
 
@@ -162,10 +162,17 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 
 ## Catégorie 9
 
-Version 3 : la relecture complète de ChatGPT est intégrée. À valider par Gaspard, puis par son collègue.
+**Réponses de Gaspard, à cocher par son collègue s'il est d'accord.** Le détail est dans la [catégorie 9](categorie-09-ombre.md).
 
-- [ ] Les neuf questions C9-1 à C9-9 et quatre accords en plus sont dans la [catégorie 9](categorie-09-ombre.md). D5 est concerné. F1, F8 et F12 restent ouverts.
-- [ ] Trier les [missions et les scènes](categorie-09-missions.md).
+- [ ] **C9-1 à C9-9.** Risques, casier, courriers, prix, contrôles, Priya, Mickey et Mo, sortie et baron.
+- [ ] **Les quatre nouvelles missions,** et trois missions de Lenny qui comptent pour l'ombre.
+- [ ] **Le petit grossiste** en vrais rendez-vous séparés. *Touche la catégorie 6.*
+- [ ] **94 dates** restantes à 26 h, au lieu de 91.
+
+**Encore à faire :**
+
+- [ ] Quatre points ouverts à la fin de la [catégorie 9](categorie-09-ombre.md), dont la fausse carte de Dylan.
+- [ ] Trier les [autres scènes](categorie-09-missions.md).
 
 ## Différences entre les documents
 

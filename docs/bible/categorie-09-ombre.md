@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les missions et les scènes](categorie-09-missions.md) · [Les filons](categorie-06-filons.md) · [Les légendaires](categorie-05-legendaires.md) · [Questions ouvertes](questions-ouvertes.md)
 
-**Version 3, 2 janvier 2027.** Écrite par Claude, corrigée après deux analyses de ChatGPT ([la dernière est archivée](archives/categorie-09-relecture-chatgpt.md)). À valider par Gaspard, puis à relire à deux. **Seules les deux parties marquées VALIDÉ PAR GASPARD sont décidées. Le reste est PROPOSÉ.** Rien n'a été testé dans le jeu.
+**Version 3, 2 janvier 2027.** Écrite par Claude, corrigée après deux analyses de ChatGPT ([la dernière est archivée](archives/categorie-09-relecture-chatgpt.md)). **Règles VALIDÉES PAR GASPARD** le 2 janvier 2027, accord de son collègue à venir. Ce qui porte « à décider », « à trancher », « à tester » ou PROPOSÉ reste ouvert. Rien n'a été testé dans le jeu.
 
 ## L'idée
 
@@ -87,7 +87,7 @@ L'imprimeur demande **ses quatre conditions**, pas seulement 15 missions. Le Gro
 | Le petit grossiste, douze situations | 80 % | 12 |
 | **Total** | Deux contacts au-dessus de 60 % | **15** |
 
-**La condition :** les situations du petit grossiste doivent être de vrais rendez-vous séparés, pas quatre réponses dans une même scène. Douze sont détaillées dans [les missions](categorie-09-missions.md). Avec ses vingt situations, le maximum est de 23.
+**La condition :** les situations du petit grossiste doivent être de vrais rendez-vous séparés, pas quatre réponses dans une même scène. C'est validé par Gaspard, et douze sont détaillées en [catégorie 6](categorie-06-missions.md). Avec ses vingt situations, le maximum est de 23.
 
 À une situation par journée, ces vingt rendez-vous prennent 8 h. Il faut donc avoir commencé avant 26 h : en partant de zéro à ce moment-là, l'année serait déjà finie.
 
@@ -168,7 +168,7 @@ Personne ne perd sa partie parce qu'il est seul ou sans argent. S'il manque quel
 3. **À partir de là,** les objectifs sont dans le téléphone. Les missions déjà faites comptent, et le joueur voit où il en est, par exemple 10 sur 15.
 4. **Avant 35 h,** tout doit être terminé. Le deuxième visa n'est jamais gratuit.
 
-Les 88 jours restent une voie à part. À 26 h, il reste environ 91 dates : on peut encore les faire, mais tout juste.
+Les 88 jours restent une voie à part. À 26 h, il reste environ 94 dates : on peut encore les faire, mais tout juste.
 
 **Les conditions de l'imprimeur** (B5, validé par Gaspard). Il faut tout ça :
 
@@ -181,9 +181,9 @@ C'est faisable : un joueur de l'ombre atteint le niveau 12 vers 26 h. Il lui res
 
 - **Ce que le téléphone montre** (R2, validé par Gaspard). Les objectifs à partir de 26 h. L'imprimeur n'apparaît que quand tout est rempli.
 - **Les contacts de l'ombre** (R1, validé par Gaspard) : Ghost, Vince, Lenny et le petit grossiste. Ainsi, se fâcher avec l'un d'eux ne ferme pas la voie.
-- **Les missions du petit grossiste** comptent pour les 15. (PROPOSÉ)
+- **Les missions du petit grossiste** comptent pour les 15, et **trois missions de Lenny** : 1, 3 et 6. (Validé par Gaspard)
 
-**Précision sur les dates.** À 26 h, il reste en réalité **environ 94 dates**, pas 91. Le texte validé au-dessus n'est pas modifié : Gaspard décidera s'il faut le corriger.
+*Le chiffre de 94 dates remplace l'ancien 91, qui était une erreur de calcul. (Corrigé avec l'accord de Gaspard)*
 
 ### Le calendrier de la quête
 
@@ -302,26 +302,29 @@ Les conditions sont celles de la [catégorie 2](categorie-02-fins.md). Cette pag
 
 **F8 reste ouvert.** Demander une mission pendant la dernière année pourrait bloquer un joueur qui a déjà réussi toutes ses situations. Il faudrait alors en garder une de côté pour la fin.
 
-## Ce qu'il reste à décider
+## Ce que Gaspard a validé
 
-Les avis sont ceux de ChatGPT, repris par Claude. **Rien n'est validé.**
+Accord de son collègue à venir.
 
-- [ ] **C9-1. Les trois risques.** Étoiles, attention et casier. *Avis : oui.*
-- [ ] **C9-2. Le casier propre.** 120 dates sans arrestation retenue. *Avis : oui.*
-- [ ] **C9-3. Les courriers.** Troisième arrestation retenue en 365 dates, 60 dates pour répondre, trois réponses possibles dont une gratuite. *Avis : oui, ainsi corrigé.*
-- [ ] **C9-4. Le prix.** 6 300 $, et 12 600 $ à tester. *Avis : oui pour les essais.*
-- [ ] **C9-5. Le contrôle annoncé.** 24 min pour réagir, 60 dates entre deux. *Avis : oui.*
-- [ ] **C9-6. Les revenus reconnus,** seulement chez Priya. *Avis : oui, ainsi corrigé.*
-- [ ] **C9-7. Mickey et Mo.** Aucune de leurs missions ne compte pour l'ombre. *Avis : garder P13 sans y toucher.*
-- [ ] **C9-8. Sortir et revenir.** Trois étapes, 30 dates, pas de punition collective. *Avis : oui, ainsi corrigé.*
-- [ ] **C9-9. Le baron.** Toujours quatre missions, jamais une simple vente, et trois détails avant la même scène. F8 reste ouvert. *Avis : oui, ainsi corrigé.*
+- [x] **C9-1. Les trois risques.** Étoiles, attention et casier, séparés.
+- [x] **C9-2. Le casier propre.** 120 dates sans arrestation retenue.
+- [x] **C9-3. Les courriers.** Troisième arrestation retenue en 365 dates, 60 dates pour répondre, trois réponses possibles dont une gratuite.
+- [x] **C9-4. Le prix.** 6 300 $. Les 12 600 $ de la troisième année sont à tester.
+- [x] **C9-5. Le contrôle annoncé.** 24 min pour réagir, 60 dates entre deux.
+- [x] **C9-6. Les revenus reconnus,** seulement chez Priya.
+- [x] **C9-7. Mickey et Mo.** Aucune de leurs missions ne compte pour l'ombre.
+- [x] **C9-8. Sortir et revenir.** Trois étapes, 30 dates, pas de punition collective.
+- [x] **C9-9. Le baron.** Toujours quatre missions, jamais une simple vente, et trois détails avant la même scène.
+- [x] **Les quatre nouvelles missions,** et les trois missions de Lenny qui comptent.
+- [x] **Le petit grossiste :** de vrais rendez-vous séparés.
+- [x] **94 dates** au lieu de 91.
 
-**Accords à demander en plus**
+### Encore ouvert
 
-- [ ] Corriger « 91 dates » en « 94 dates » dans la partie validée.
-- [ ] Les missions de Lenny qui comptent : 1, 3 et 6 seulement.
-- [ ] Jouer les situations du petit grossiste comme de vrais rendez-vous séparés. *Touche la catégorie 6.*
 - [ ] La police et la fausse carte de Dylan. *Touche la catégorie 4.*
+- [ ] Les gains à l'hippodrome, chez Priya.
+- [ ] Les 88 dates de ferme faites pour répondre au courrier comptent-elles dans les 179 ?
+- [ ] F1, F8 et le recours de F12, en [catégorie 2](categorie-02-fins.md).
 
 ## Relecture commune
 

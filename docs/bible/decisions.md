@@ -104,6 +104,20 @@ Validé par Gaspard le 2 janvier 2027, après vérification de la cohérence. Ac
 - Le couple donne 120 points d'expérience, une seule fois par partie.
 - Les personnages évoluent pendant les trois années, sans jamais fermer un filon ou une fin.
 
+## Le monde de l'ombre (catégorie 9)
+
+Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. Voir les [règles](categorie-09-ombre.md).
+
+- Trois risques séparés : les étoiles, l'attention et le casier. Casier propre après 120 dates sans arrestation avec marchandise illicite ou objet volé.
+- À la troisième arrestation de ce type en 365 dates, un courrier. 60 dates pour répondre, avec une voie gratuite.
+- Sans papiers, un contrôle est toujours annoncé : 24 min pour réagir, 60 dates entre deux.
+- Fausses fiches : 6 300 $ en trois fois, sans hasard. 12 600 $ à tester pour la troisième année.
+- Seule Priya demande de l'argent gagné au travail.
+- Comptent pour l'ombre : trois missions de Lenny et celles du petit grossiste, jouées comme de vrais rendez-vous. Pas celles de Mickey et Mo, ni une simple vente.
+- On peut sortir de l'ombre et y revenir, sans punition collective.
+- « Le baron » garde ses quatre missions.
+- Quatre nouvelles missions : Le dernier arrêt, Face B, Il manque quelqu'un, Fermé à neuf.
+
 ## L'économie
 
 - Un prix par catégorie, pas par modèle : motos, voitures de base, supercars. La M4 et l'AMG sont des supercars.

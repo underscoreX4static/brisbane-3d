@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les règles](categorie-09-ombre.md) · [Les missions des filons](categorie-06-missions.md) · [Les 42 fiches](categorie-04-fiches.md)
 
-**Version 3. Tout est PROPOSÉ, à trier à deux.** ChatGPT a relu les dix-huit missions une par une : six gardées, huit améliorées, quatre remplacées. Celles de Ghost et de Vince sont en [catégorie 6](categorie-06-missions.md).
+**Version 3. Les quatre nouvelles missions et le compte de Lenny sont VALIDÉS PAR GASPARD**, accord de son collègue à venir. Les autres scènes et les dialogues restent PROPOSÉS, à trier à deux. ChatGPT a relu les dix-huit missions une par une : six gardées, huit améliorées, quatre remplacées. Celles de Ghost et de Vince sont en [catégorie 6](categorie-06-missions.md).
 
 Chaque mission repose sur un choix, pas sur une technique. « Ombre » sert à l'écriture : le joueur ne voit jamais ce mot.
 
@@ -106,15 +106,9 @@ Elle remplace « Le gros coup », qui n'apprenait rien sur Mo.
 - **Le choix.** Rester seul avec Mo et perdre sa soirée, ou refuser la prime et fermer. L'équipe part dans les deux cas.
 - **Ce qui reste.** Mo attend le joueur à la fin de son prochain service, avec deux cafés. Ou une photo de la devanture éteinte rejoint son vieux projet encadré. « J'avais jamais vu mon magasin d'en face à cette heure-ci. »
 
-## Le petit grossiste · douze vrais rendez-vous
+## Le petit grossiste
 
-Ses cinq missions sont validées. Il faut seulement que **chaque situation soit une soirée à part**, avec sa promesse, son choix et son risque de rater. Voici douze exemples, à reporter en [catégorie 6](categorie-06-missions.md) si Gaspard est d'accord.
-
-| Mission | Rendez-vous 1 | Rendez-vous 2 | Rendez-vous 3 | Rendez-vous 4 |
-| --- | --- | --- | --- | --- |
-| **Plus gros que lui** | Il s’est vanté devant un nouveau. Obtenir son accord pour réduire la promesse. | Un habitué repart bientôt. Négocier un délai ou accepter son départ. | Un collègue se désiste. Demander une relève consentie ou annuler en face. | Devant un rival, le petit grossiste recommence. Lui laisser annoncer lui-même la vérité ou intervenir. |
-| **Le carton en trop** | Il y a un surplus et quelqu’un attend qu’on le lui dise. | Un manque est attribué au dernier arrivé. Écouter sa version avant de trancher. | Deux personnes repartent déçues d’un échange. Les réunir ou assumer deux explications séparées. | Cette fois, le joueur est à l’origine de l’erreur. Le reconnaître en public ou réparer en privé. |
-| **Promis deux fois** | Une réservation ancienne est oubliée. Arbitrer avec le premier arrivé. | Une promesse écrite contredit la parole donnée à un fidèle. Lui annoncer la décision. | Un client doit partir avant les autres. Demander à l’autre de céder sa place ou tenir l’ordre initial. | Deux clients acceptent de partager, mais chacun veut être celui qui a rendu service. Leur faire accepter le même récit ou renoncer à l’arrangement. |
+Ses cinq missions et ses douze premiers rendez-vous sont en [catégorie 6](categorie-06-missions.md).
 
 ## Quinze soirs où tout tombe en même temps
 
