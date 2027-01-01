@@ -54,7 +54,7 @@ Rien ici ne rouvre une décision. R1 à R4 sont réglés. Pour R5 à R10, les r�
 | R6 | **La weed avant le niveau 9.** La grille permet 15 g par semaine dès le début, mais le petit grossiste se rencontre au niveau 9 | Avant, c'est un vendeur sans nom trouvé par Zack. Au niveau 9, il se présente et la confiance commence |
 | R7 | **Directeur et +20 %.** Un chef d'équipe à +20 % gagne déjà 576 $. Le directeur n'a que 24 $ de plus | Garder 600 $ et ne jamais ajouter le +20 %. L'intérêt est l'établissement à gérer |
 | R8 | **Mise de 1 000 $ chez Amar.** La grille propose 500 $ au maximum par partie pour les jeux | Écrire qu'Amar est une exception |
-| R9 | **Le patron à 100 %.** Le Recruteur le demande, mais aucun patron n'a assez de missions | Les écrire en [catégorie 7](categorie-07-carrieres.md), avec la même méthode |
+| R9 | **Le patron à 100 %.** Le Recruteur le demande, mais aucun patron n'a assez de missions | Écrites en [catégorie 7](categorie-07-missions.md), à relire |
 | R10 | **Les 4 jours de ferme** | Ce sont quatre dates, comme les 88 jours. Cela fait environ une journée de travail |
 
 **À savoir.** Loué, le penthouse rapporte 500 $ par journée sans travailler, un peu plus qu'un chef d'équipe. C'est validé. Cela rend surtout important de ne l'ouvrir qu'à 100 % de confiance.

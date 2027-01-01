@@ -79,7 +79,7 @@ Gaspard a tout validé. **Cases à cocher par son collègue s'il est d'accord.**
 - [ ] **Talal.** Son lien avec Dennis n'est pas dans le manifeste. Le garde-t-on ? Les quatre autres sont validés (L5).
 - [ ] **Deux raccords de Maya** : le colis de Vince et le ruban jaune, dans la [fiche 4](categorie-04-personnages.md).
 - [ ] **Le premier filon de Maya.** Une chambre (catégories 1 et 4) ou une remise sur le lit en hostel ([décisions](decisions.md)) ?
-- [ ] **L'autre patron** du chemin de secours n'a pas encore de nom. À voir en [catégorie 7](categorie-07-carrieres.md).
+- [ ] **L'autre patron** du chemin de secours n'a pas encore de nom validé. Proposition en [catégorie 7](categorie-07-carrieres.md) : Grace, à l'hôtel.
 
 ## Catégorie 5, réponses de Gaspard
 
@@ -131,6 +131,13 @@ R5 à R10 se règlent dans les catégories 6 à 11. Les propositions sont dans l
 
 - [ ] Six questions restent ouvertes (F6-1, 3, 4, 6, 7 et 8) dans le [dossier des filons](categorie-06-filons.md).
 - [ ] Trier les [missions proposées](categorie-06-missions.md).
+
+## Catégorie 7
+
+Première version de Claude, à analyser par ChatGPT puis à relire à deux.
+
+- [ ] Les huit questions C7-1 à C7-8 sont dans la [catégorie 7](categorie-07-carrieres.md).
+- [ ] Trier les [missions de métier](categorie-07-missions.md).
 
 ## Différences entre les documents
 

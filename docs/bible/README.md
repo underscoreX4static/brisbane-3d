@@ -15,7 +15,7 @@ Toute l'histoire du jeu, réunie au même endroit le 1er janvier 2027. Gaspard e
 | 3 et 4 ensemble | **À lire à deux** | [Correspondance](categorie-03-04-correspondance.md) |
 | 5. Les 4 légendaires | Validée par Gaspard · à relire à deux | [Les légendaires](categorie-05-legendaires.md), [les douze missions](categorie-05-missions.md), [compte rendu](categorie-05-compte-rendu.md) |
 | 6. Les 18 filons | Dossier prêt · à relire à deux | [Les 18 filons](categorie-06-filons.md), [les missions](categorie-06-missions.md), [inventaire automobile](inventaire-automobile.md) |
-| 7. Les carrières | À répartir | [Fiche de travail](categorie-07-carrieres.md) |
+| 7. Les carrières | Première version · à analyser, puis à relire à deux | [Les carrières](categorie-07-carrieres.md), [les missions de métier](categorie-07-missions.md) |
 | 8. Les relations | À répartir | [Fiche de travail](categorie-08-relations.md) |
 | 9. Le monde de l’ombre | À répartir | [Fiche de travail](categorie-09-ombre.md) |
 | 10. Les visas | À répartir | [Fiche de travail](categorie-10-visas.md) |
