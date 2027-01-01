@@ -160,6 +160,13 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 
 - [ ] Trier les [scènes](categorie-08-scenes.md) et [la vie des personnages](categorie-08-vie-des-personnages.md).
 
+## Catégorie 9
+
+Première version de Claude, à analyser par ChatGPT puis à relire à deux.
+
+- [ ] Les neuf questions C9-1 à C9-9 sont dans la [catégorie 9](categorie-09-ombre.md). Elles touchent D5, F1 et F8.
+- [ ] Trier les [missions et les scènes](categorie-09-missions.md).
+
 ## Différences entre les documents
 
 - **« L'ombre »** (sans papiers et trafic) est la 13e fin dans « Tes vies à Brisbane » et dans le tableau de prix. La catégorie 2 n'en a que 12. La retire-t-on pour de bon ? Un trafiquant sans papiers peut déjà être « Le baron ».
