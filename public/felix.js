@@ -75,7 +75,7 @@ export const signMat = map => patch(new THREE.MeshLambertMaterial({ map }), { ke
 
 // facade modelling helper: wall(a, b) gives a local frame (s along, y up, o outwards) to place boxes, panes and pictures
 export function maker({ scene, mesh }) {
-  let g; const layers = [], G = new Proxy({}, { get: (_, k) => g[k] }), names = new WeakMap(), begin = (cx, cz, r, name) => { g = Object.fromEntries(Object.keys(M).map(k => { const q = new Geo(K).compact(); q.fill = { aC: [cx, cz, r] }; return [k, q]; })); layers.push(g); if (name) names.set(g, name); };
+  let g; const layers = [], G = new Proxy({}, { get: (_, k) => g[k] }), begin = (cx, cz, r) => { g = Object.fromEntries(Object.keys(M).map(k => { const q = new Geo(K).compact(); q.fill = { aC: [cx, cz, r] }; return [k, q]; })); layers.push(g); };
   // a facade plane: s runs along the wall, y up, o outwards
   const wall = (ax, az, bx, bz, ox, oz) => {
     const L = hypot(bx - ax, bz - az), dx = (bx - ax) / L, dz = (bz - az) / L; let nx = dz, nz = -dx; if (nx * ((ax + bx) / 2 - ox) + nz * ((az + bz) / 2 - oz) < 0) { nx = -nx; nz = -nz; }
@@ -90,7 +90,7 @@ export function maker({ scene, mesh }) {
   };
   const edges = (o, f) => { const p = o.p, n = p.length; let mx = 0, mz = 0; for (let i = 0; i < n; i += 2) { mx += p[i] * 2 / n; mz += p[i + 1] * 2 / n; } for (let i = 0; i < n; i += 2) f(wall(p[i], p[i + 1], p[(i + 2) % n], p[(i + 3) % n], mx, mz), i / 2); return [mx, mz]; };
   const cap = (o, y, c, m = 'stone') => g[m].poly(o.p, o.h, y, col(C[c] || c));
-  const flush = () => { for (const q of layers) for (const k in q) if (q[k].p.length) { const m = mesh(q[k].build(), M[k], k !== 'clear' && k !== 'light', true); if (names.has(q)) m.userData.mur = names.get(q); if (k === 'clear') m.renderOrder = 5; } layers.length = 0; };
+  const flush = () => { for (const q of layers) for (const k in q) if (q[k].p.length) { const m = mesh(q[k].build(), M[k], k !== 'clear' && k !== 'light', true); if (k === 'clear') m.renderOrder = 5; } layers.length = 0; };
   return { begin, wall, edges, cap, flush, g: G };
 }
 export function buildFelix({ scene, D, mesh, walls }) {
@@ -148,7 +148,7 @@ export function buildFelix({ scene, D, mesh, walls }) {
   /* ----- 26 Felix Street: podium with shops, curved tower above ----- */
   const P = H.podium, T = H.tower;
   if (P && T) {
-    begin(-18, 0, 24, 'felix26-podium'); const f = wall(-32.9, -27.2, 5.4, 16, -30, 15);
+    begin(-18, 0, 24); const f = wall(-32.9, -27.2, 5.4, 16, -30, 15);
     edges(P, w => {
       const street = Math.abs(w.L - f.L) < .5 && w.n[0] > 0, mary = w.n[1] < -.5 && w.L > 20, q = street ? f : w;
       const n = max(1, round(q.L / 4.8)), st = q.L / n;
@@ -173,7 +173,7 @@ export function buildFelix({ scene, D, mesh, walls }) {
     const hr = tex(256, 64, (x, W, H) => { x.fillStyle = '#f3cf3a'; x.fillRect(0, 0, W, H); x.fillStyle = '#111'; x.font = '700 34px Arial'; x.textAlign = 'center'; x.fillText('MAX 2.1 m', W / 2, 44); }); f.pic(signMat(hr), (cp.a + cp.b) / 2, 3.1, .02, 2.4, .5);
     cap(P, 15.05, 'grey'); f.box('stone', 0, f.L, 15, 15.9, -.2, .28, 'slab');
     // the tower, storey by storey: white slabs, blade walls, deep balconies with glass rails
-    begin(-26, 0, 17, 'felix26-tour'); const y0 = 15, fh = 3.05, N = 37;
+    begin(-26, 0, 17); const y0 = 15, fh = 3.05, N = 37;
     edges(T, (w, i) => {
       const n = max(1, round(w.L / 3.9)), st = w.L / n, back = i >= 10 || i === 0;
       w.box('stone', 0, w.L, y0, y0 + N * fh, -2.2, -1.75, back ? 'white' : '#6d7476'); if (back) w.box('stone', 0, w.L, y0, y0 + N * fh, -1.75, -.1, 'white');
@@ -186,7 +186,7 @@ export function buildFelix({ scene, D, mesh, walls }) {
 
   /* ----- 10 Felix Street: precast frame, bronze window pairs, Boardroom Cafe at street level ----- */
   const Q = H.ten; if (Q) {
-    begin(13, 36, 18, 'felix10'); const f = wall(10.7, 19.5, 25.5, 36.3, 8, 36), fl = 4.05, y0 = 4.5, N = 10;
+    begin(13, 36, 18); const f = wall(10.7, 19.5, 25.5, 36.3, 8, 36), fl = 4.05, y0 = 4.5, N = 10;
     edges(Q, w => {
       const n = max(1, round(w.L / 3.3)), st = w.L / n, s26 = Math.abs(w.L - f.L) < .3 && w.n[0] > 0; w.box('stone', 0, w.L, y0, 45, -.9, -.5, '#3c3a37'); w.pane('glass', 0, w.L, y0, 45, -.48, '#3a4448');
       for (let l = 0; l < N; l++) { const y = y0 + l * fl; w.box('stone', -.02, w.L + .02, y, y + 1.45, -.6, .1, 'precast'); w.box('stone', -.02, w.L + .02, y + 1.45, y + 1.53, -.5, .2, 'precast2'); if (w.L > 2.5) for (let i = 0; i < n; i++) { const a = i * st + .32, b = (i + 1) * st - .32, t = y + 1.53, u = y + 3.75; for (const [p, q, r, s] of [[a, b, t, t + .11], [a, b, u - .11, u], [a, a + .11, t, u], [b - .11, b, t, u], [(a + b) / 2 - .08, (a + b) / 2 + .08, t, u]]) w.box('metal', p, q, r, s, -.5, -.36, 'bronze'); } w.box('stone', 0, w.L, y + 3.75, y + fl, -.6, 0, 'precast'); }
@@ -222,7 +222,7 @@ export function buildFelix({ scene, D, mesh, walls }) {
 
   /* ----- Naldham House: three rendered storeys, arches, balustrade, octagonal tower with cupola ----- */
   const R = H.naldham; if (R) {
-    begin(0, -48, 17, 'naldham'); const h1 = 5.2, h2 = 9.8, h3 = 13.6, cr = 'heritage', cr2 = 'heritage2';
+    begin(0, -48, 17); const h1 = 5.2, h2 = 9.8, h3 = 13.6, cr = 'heritage', cr2 = 'heritage2';
     const arch = (w, s, y0, wd, ht, o) => { const r = wd / 2; w.pane('glass', s - r, s + r, y0, y0 + ht - r, o, '#33393a'); const sh = new THREE.CircleGeometry(r, 16, 0, PI); w.geo('glass', sh, s, y0 + ht - r, o, '#33393a'); w.geo('stone', new THREE.TorusGeometry(r + .06, .1, 6, 18, PI), s, y0 + ht - r, o + .06, cr); w.geo('stone', vert([.26, .42, .2]), s, y0 + ht + .1, o + .12, cr); w.box('metal', s - .03, s + .03, y0, y0 + ht - .05, o, o + .05, '#efe9dc'); w.box('metal', s - r, s + r, y0 + ht - r - .04, y0 + ht - r + .02, o, o + .05, '#efe9dc'); };
     const column = (w, s, y0, h, o, r) => { w.geo('stone', new THREE.CylinderGeometry(r * .84, r, h - .5, 14), s, y0 + h / 2 - .05, o, cr); w.box('stone', s - r * 1.4, s + r * 1.4, y0, y0 + .22, o - r * 1.4, o + r * 1.4, cr); w.box('stone', s - r * 1.5, s + r * 1.5, y0 + h - .26, y0 + h, o - r * 1.5, o + r * 1.5, cr); for (const q of [-1, 1]) w.geo('stone', new THREE.CylinderGeometry(.1, .1, r * 2.4, 10).rotateX(PI / 2), s + q * r * 1.15, y0 + h - .32, o, cr); };
     edges(R, w => {
