@@ -16,7 +16,10 @@ const { chromium } = require('playwright'), assert = require('assert'), { serve,
         const before = sh.stats.added, a = draw(true), quick = sh.stats.added > before, A = read(), z = draw(false), B = read(); let d = 0; for (let i = 0; i < A.length; i += 4) if (Math.abs(A[i] - B[i]) > 1 || Math.abs((A[i] - B[i]) * 256 + A[i + 1] - B[i + 1]) > 40) d++;
         out.worst = Math.max(out.worst, d / (A.length / 4)); out.looks++; if (quick) { out.n++; out.add += a; out.all += z; }
       }
-    } sh.on = true; return out; });
-  console.log(JSON.stringify(r)); assert.deepEqual(E, []); assert.ok(r.n > r.looks * .5, 'the kept part is hardly ever used'); assert.ok(r.worst < .002, `${(r.worst * 100).toFixed(3)} % of the shadow picture differs`); assert.ok(r.add < r.all * .6, 'not many orders spared');
+    }
+    // one thing takes the place of another between two pictures: the first must be let go at once
+    sh.on = true; draw(true); const near = sh.moving.children.find(o => o.isMesh && o.parent === c.scene && !o.isInstancedMesh && !o.isSkinnedMesh), make = () => { const o = new near.constructor(near.geometry, near.material); o.castShadow = true; o.position.set(c.me.x, c.me.y + 1, c.me.z); c.scene.add(o); return o; };
+    const one = make(); draw(true); c.scene.remove(one); const two = make(); draw(true); out.swap = [sh.moving.children.includes(one), sh.moving.children.includes(two)]; c.scene.remove(two); draw(true); return out; });
+  console.log(JSON.stringify(r)); assert.deepEqual(E, []); assert.deepEqual(r.swap, [false, true], 'what has left the street still throws a shadow'); assert.ok(r.n > r.looks * .5, 'the kept part is hardly ever used'); assert.ok(r.worst < .002, `${(r.worst * 100).toFixed(3)} % of the shadow picture differs`); assert.ok(r.add < r.all * .6, 'not many orders spared');
   console.log(`ok same shadows (${(r.worst * 100).toFixed(3)} % at worst), ${Math.round(r.all / r.n)} orders for all of it, ${Math.round(r.add / r.n)} with the still part kept`); await b.close(); close(); process.exit(0);
 })().catch(e => { console.error(e); process.exit(1); });
