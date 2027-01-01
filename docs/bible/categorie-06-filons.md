@@ -1,55 +1,160 @@
 # 6 · Les 18 filons
 
-[Sommaire](README.md) · **À répartir** · À préparer
+[Sommaire](README.md) · [Les missions](categorie-06-missions.md) · [Inventaire automobile](inventaire-automobile.md) · [Questions ouvertes](questions-ouvertes.md)
 
-## Travail proposé
+**Dossier de travail, 1er janvier 2027. Prêt à relire à deux.** Les décisions déjà prises sont reprises telles quelles. Tout le reste est PROPOSÉ par Claude.
 
-- [ ] Reprendre les trois pistes de chacun des six contacts.
-- [ ] Pour chaque offre, préciser le besoin, le délai, la récompense et la conséquence d’un refus.
-- [ ] Vérifier les liens avec la confiance, les carrières et les fins.
+- **Cette page :** les règles, les 18 filons et ce qu'il reste à décider.
+- **[Les missions](categorie-06-missions.md) :** les variantes, les missions personnelles, le petit grossiste et les légendaires.
 
-## Ce qui est déjà fixé
+## Ce qui est déjà décidé
 
-Les niveaux viennent de la catégorie 1 et ne changent pas. Les paies sont dans la [grille](prix-et-equilibrage.md).
+| Sujet | Décision de Gaspard |
+| --- | --- |
+| Confiance | Le barème ne change pas. Missions variées, services personnels et réputation. Pas de farming (B1, L15) |
+| Petit grossiste | Niveau 9, cinq missions originales (B3) |
+| Marcus | Il propose un premier studio, au prix normal (B4). Ses trois filons et 100 % mènent au Fantôme de l'immobilier (L3) |
+| Courses | Enzo garde les courses ordinaires. Vince a les courses exclusives et les paris (B6) |
+| Garages | Ouverts à tous. Avantages exclusifs avec Vince à 40 % (B7) |
+| Casse | Ouverte à tous. Point de revente exclusif avec Ghost à 40 % (B8) |
+| Refus | Refuser n'est pas trahir. Accepter et ne pas venir coûte de la confiance (P16) |
+| Surprises | Jamais annoncées, ni dans un dialogue, ni dans le téléphone (L16, L17) |
 
-| Contact | Premier filon | Deuxième | Troisième |
-| --- | --- | --- | --- |
-| Jack | Restauration, 2 | Chantier, 4 | Ferme, 6 |
-| Maya | Logement, 3 | Meubles, 5 | Déménagement, 8 |
-| Ghost | Colis, 5 | Voiture, 8 | Objet rare, 11 |
-| Vince | Livraison, 7 | Course, 9 | Marchandise, 12 |
-| Marcus | Visite privée, 10 | Chauffeur, 12 | Collection, 15 |
-| Dylan | Rendez-vous médical, 12 | Palace, 14 | Mission privée, 17 |
+Les niveaux des filons viennent de la catégorie 1 et ne bougent pas.
 
-**Ghost et Vince** (L14, validé par Gaspard). Réutiliser ce qui existe : voir l'[inventaire automobile](inventaire-automobile.md).
+## Comment la confiance monte
 
-| Confiance | Ghost, voitures et parkings | Vince, courses et garages |
-| ---: | --- | --- |
-| 0 % | Niveau 5 : rencontre | Niveau 7 : rencontre |
-| 20 % | Niveau 8 : première mission automobile | Niveau 9 : première course |
-| 40 % | Niveau 8 : parkings de revente | Niveau 9 : garages partenaires |
-| 60 % | Niveau 11 : autres missions automobiles | Niveau 12 : courses exclusives |
+Le joueur gagne des points de trois façons. Seule la première colonne est décidée.
 
-**Marcus.** Ses trois filons terminés et 100 % de confiance mènent au Fantôme de l'immobilier. (L3)
+| Confiance du moment | Mission importante | Service personnel ou bonne réputation |
+| --- | ---: | ---: |
+| 0 à 19 | +20 | +10 |
+| 20 à 39 | +10 | +5 |
+| 40 à 59 | +5 | +3 |
+| 60 à 79 | +4 | +2 |
+| 80 à 99 | +2 | +1 |
 
-**Surprises.** Les missions de conduite de Ghost et les courses de Vince comptent aussi pour leurs véhicules cachés. Ne jamais l'écrire dans les dialogues. ([Catégorie 5](categorie-05-legendaires.md), L16)
+- **Mission importante :** un filon ou une mission personnelle, avec un vrai choix et un risque de rater.
+- **Service personnel :** un petit coup de main, court et non payé.
+- **Réputation :** quelqu'un que le contact connaît lui raconte ce que le joueur a fait. Il faut qu'il l'ait vraiment vu.
 
-## Par où commencer
+### Contre le farming
 
-1. **Assez de missions.** Il en faut 7 pour 60 %, 12 pour 80 % et 22 pour 100 %, et trois filons ne suffisent pas. Écrire des variantes. (B1)
-2. **Le petit grossiste.** Son niveau et ses missions. (B3)
-3. **Ce qu'est une mission importante**, et un petit service qui rapporte moins.
+1. **Une même situation ne donne de la confiance qu'une fois** par contact. La refaire peut payer, pas rapprocher.
+2. Par contact et par journée : **une mission importante et un service** comptent, pas plus.
+3. Chaque témoin ne parle **qu'une fois** à un même contact.
+4. Une situation ratée peut être reprise. Elle compte seulement quand elle est réussie.
+5. Recharger, se fâcher puis se réconcilier, ou changer de partenaire ne remet rien à zéro.
+6. **Le filet :** si le joueur a tout fait et n'est pas encore à 100 %, une ancienne situation recompte une fois toutes les 30 dates. Personne n'est bloqué.
 
-Les blocages B1 à B8 sont dans le [compte rendu de la catégorie 5](categorie-05-compte-rendu.md).
+Une série pour Talal ou une partenaire peut reprendre une situation déjà vue. Elle compte alors pour la série, pas pour la confiance.
 
-## Fiche à remplir pour chaque cas
+### Combien de situations il faut écrire
 
-| Situation et conditions | Choix ou refus | Effet immédiat | Suite possible et fin concernée | Statut |
-| --- | --- | --- | --- | --- |
-| | | | | EN ATTENTE |
+Calculé dans tous les ordres possibles, chaque stock atteint son seuil.
+
+| Qui | Seuil | Missions importantes | Services | Témoins |
+| --- | ---: | ---: | ---: | ---: |
+| Chacun des six contacts | 100 % | 18 : 3 filons × 4 situations, et 6 missions personnelles | 5 | 3 |
+| Le petit grossiste | 100 % | 20 : 5 missions × 4 situations | 4 | 0 |
+| Le Grossiste, le Recruteur, le Fantôme | 100 % | 18 : 3 rendez-vous, et 5 demandes × 3 situations | 5 | 3 |
+| Amar | 100 % | 17 : 2 rendez-vous, et 5 demandes × 3 situations | 6 | 4 |
+| Talal | 100 % | 20 : 5 missions × 4 situations | 4 | 0 |
+| Lenny | 80 % | 8 | 6 | 2 |
+| Nico | 60 % | 4 | 5 | 1 |
+
+Les patrons restent pour la [catégorie 7](categorie-07-carrieres.md), les couples pour la [catégorie 8](categorie-08-relations.md).
+
+## Les 18 filons
+
+Les paies sont celles de la [grille](prix-et-equilibrage.md), encore à discuter. « Ombre » veut dire que la mission compte pour « Le baron », « La double vie », le Grossiste et l'imprimeur.
+
+### Jack · Prohibition
+
+| Filon | Niveau | Le besoin | Le délai | Ce qu'on gagne | Si le joueur refuse | Ombre |
+| --- | ---: | --- | --- | --- | --- | --- |
+| Un service en restauration | 2 | Il manque quelqu'un ce soir. RSA | Le soir même | 130 à 170 $ | Jack revient au niveau 4 avec le chantier | Non |
+| Une journée de chantier | 4 | Un mur à monter. White Card | Une journée | 320 à 380 $, et une journée de métier | Une affiche propose un autre chantier | Non |
+| Un contrat à la ferme | 6 | Une récolte | Quatre dates | 400 à 480 $, et quatre dates pour le visa | La ferme par affiche | Non |
+
+**Fins nourries :** Le sponsorisé, Le patron, Le vétéran.
+
+### Maya · Prohibition
+
+| Filon | Niveau | Le besoin | Le délai | Ce qu'on gagne | Si le joueur refuse | Ombre |
+| --- | ---: | --- | --- | --- | --- | --- |
+| Un logement à prix d'ami | 3 | Une place se libère | Deux dates pour répondre | Sept nuits moins chères | Les annonces et les hostels | Non |
+| Des meubles sur le trottoir | 5 | À ramasser avant les autres | Le soir même | Des objets à revendre, et le colis de Ghost | La visite de chambre mène quand même à Ghost (P4) | Non |
+| Un déménagement | 8 | Une voiture et quatre bras | Une journée | 150 à 200 $ | Elle trouve quelqu'un d'autre, sans rancune | Non |
+
+**Fins nourries :** Chez soi, Par amour.
+
+### Ghost · The MET
+
+| Filon | Niveau | Confiance | Le besoin | Le délai | Ce qu'on gagne | Si le joueur refuse | Ombre |
+| --- | ---: | ---: | --- | --- | --- | --- | --- |
+| Des colis oubliés | 5 | 0 % | Quatre colis à retrouver | Une journée | Des objets à revendre | Dire où était le carton suffit pour continuer | Oui |
+| Une voiture à récupérer | 8 | 20 % | La conduire à la casse | Une journée | 180 à 280 $ | Ghost demande à Vince | Oui |
+| Un objet rare | 11 | 60 % | Trois cachettes, un seul objet | Deux dates | Un objet cher | L'objet part chez un autre | Oui |
+
+**À 40 %, niveau 8 :** son point de revente, dans un des deux parkings. Il paie mieux que la casse. La limite d'une voiture vendue par journée vaut pour les deux ensemble.
+
+**Fins nourries :** La double vie, Le baron.
+
+### Vince · The MET
+
+| Filon | Niveau | Confiance | Le besoin | Le délai | Ce qu'on gagne | Si le joueur refuse | Ombre |
+| --- | ---: | ---: | --- | --- | --- | --- | --- |
+| Une livraison chronométrée | 7 | 0 % | Un sac, trois adresses | Le chrono | 150 à 220 $ | Aider ses invités à rentrer. Marcus vient en chercher un | Non |
+| Un pari sur une course | 9 | 20 % | Finir dans les deux premiers d'une course d'Enzo | Une date | 200 à 300 $, en plus de la prime | La course reste ouverte chez Enzo, sans pari | Oui |
+| Une marchandise à reprendre | 12 | 60 % | Une caisse gardée par deux types | Une journée | 200 à 300 $ | Il y va seul et revient en retard | Oui |
+
+**À 40 %, niveau 9 :** ses avantages dans les trois garages, une remise et des étoiles effacées moins cher.
+
+**À 60 %, niveau 12 :** trois courses exclusives, sur les parcours qui existent déjà. Elles sont dans [les missions](categorie-06-missions.md).
+
+**Fins nourries :** La double vie, Le baron.
+
+### Marcus · Lina Rooftop
+
+| Filon | Niveau | Le besoin | Le délai | Ce qu'on gagne | Si le joueur refuse | Ombre |
+| --- | ---: | --- | --- | --- | --- | --- |
+| Une visite privée | 10 | Faire visiter un appartement | Le jour de la visite | 120 à 180 $, et un appartement à louer | Il propose la conduite | Non |
+| Chauffeur privé | 12 | Un client important. Une voiture et un ABN | Le soir même | 180 à 240 $ | Dylan arrive en retard et vient au joueur (P3) | Non |
+| Un objet de collection | 15 | Acheter ici, vendre là-bas | Deux dates | 500 $ au plus | Il garde la pièce pour lui | Non |
+
+**Le premier studio (B4).** Dès que sa première visite est réussie et que la confiance atteint 40 %, il propose un petit studio au prix normal. Une seule vente, sans limite de temps.
+
+**Fins nourries :** Chez soi, Le patron.
+
+### Dylan · Lina Rooftop
+
+| Filon | Niveau | Le besoin | Le délai | Ce qu'on gagne | Si le joueur refuse | Ombre |
+| --- | ---: | --- | --- | --- | --- | --- |
+| Un rendez-vous médical | 12 | La fausse carte, puis la vraie ordonnance au niveau 15 (P1) | La date du rendez-vous | De l'énergie et des boîtes | Rien ne se ferme | À décider |
+| Un extra dans un palace | 14 | Une soirée au service. RSA | Le soir même | 200 à 280 $ | L'hôtel garde ses candidatures ouvertes | Non |
+| Une mission privée | 17 | Une enveloppe, une adresse | Le soir même | 250 à 350 $ | Les extras continuent | À décider |
+
+**Fins nourries :** Le sponsorisé, La double vie.
+
+## Ce qu'il reste à décider
+
+- [ ] **F6-1. Les points des services.** La moitié d'une mission, comme dans le tableau ?
+- [ ] **F6-2. Les contacts de l'ombre.** Ghost, Vince, Lenny et le petit grossiste ? C'est la question R1 du [compte rendu](categorie-05-compte-rendu.md).
+- [ ] **F6-3. Les filons illégaux de Vince.** Le pari et la marchandise, mais pas la livraison ?
+- [ ] **F6-4. Dylan.** Sa mission privée et sa fausse carte ne sont pas dans la liste de la [catégorie 9](categorie-09-ombre.md). Comptent-elles ?
+- [ ] **F6-5. Les courses de la 206.** Seulement celles avec un pari de Vince, et ses courses exclusives ? (R3)
+- [ ] **F6-6. Les journées de chantier de la camionnette.** Toutes les journées, ou seulement celles trouvées par Jack ? *Proposition : toutes, une fois Jack rencontré.*
+- [ ] **F6-7. Abandonner ou rater un filon.** Le jeu retire 4 et 6 points aujourd'hui. Les garder ?
+- [ ] **F6-8. Les avantages de Vince et de Ghost.** *Proposition : −20 % dans les garages, +25 % sur une voiture revendue.*
+
+## Par où continuer
+
+1. Répondre aux huit questions ci-dessus.
+2. Relire les missions, contact par contact, et garder celles qui plaisent.
+3. Écrire les répliques, en commençant par Jack et Maya, que tous les joueurs rencontrent.
+4. Puis le petit grossiste, Ghost et Vince, parce que l'ombre en dépend.
 
 ## Relecture commune
 
-Indiquer la source de chaque règle et son statut (DÉCIDÉ, PROPOSÉ ou EN ATTENTE). Reporter les désaccords dans les [questions ouvertes](questions-ouvertes.md).
-
-[Personnages](personnages.md) · [Grille économique](prix-et-equilibrage.md) · [Fins](categorie-02-fins.md)
+[Personnages](personnages.md) · [Grille économique](prix-et-equilibrage.md) · [Fins](categorie-02-fins.md) · [Questions ouvertes](questions-ouvertes.md)

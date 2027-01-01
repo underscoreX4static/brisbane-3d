@@ -77,11 +77,11 @@ Les personnages sont validés dans le manifeste. Les détails restent des propos
 
 ## Les quatre légendaires
 
-Facultatifs pour toutes les fins. Les chiffres sont à équilibrer. Tout est dans la [catégorie 5](categorie-05-legendaires.md).
+Facultatifs pour toutes les fins. Tout est dans la [catégorie 5](categorie-05-legendaires.md).
 
 | Personnage | Voie classique | Ce qu'il apporte | Son grand cadeau |
 | --- | --- | --- | --- |
-| Le Grossiste | Niveau 14 et 35 h, par le petit grossiste | Réductions, puis son réseau | Une opération de 25 000 $ à 75 000 $ |
-| Le Recruteur | Niveau 16 et 32 h, sur le lieu de travail | Essais, primes, meilleurs postes | La direction d'un établissement |
+| Le Grossiste | Niveau 14 et 35 h, par le petit grossiste | Réductions, puis son réseau | Un investissement unique de 25 000 $, 50 000 $ de bénéfice possible |
+| Le Recruteur | Niveau 16 et 32 h, sur le lieu de travail | Essais, primes, meilleurs postes | La direction d'un établissement, 600 $ par journée travaillée |
 | Le Fantôme de l'immobilier | Niveau 18 et 40 h, par Marcus | Logements, achats, locataires | Pouvoir acheter le penthouse |
 | Amar, au Pompette | Aucune | Pronostics et conseils | Un cheval gagnant, cote de 15 |

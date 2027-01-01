@@ -10,7 +10,7 @@
 
 ## Déjà fixé
 
-- **Fausses fiches :** cachées jusqu'à 26 h, terminées avant 35 h, jamais gratuites. Voir la [catégorie 9](categorie-09-ombre.md). (L13, validé par Gaspard)
+- **Fausses fiches :** cachées jusqu'à 26 h, terminées avant 35 h, jamais gratuites. Conditions fixées : niveau 12, deux contacts de l'ombre à 60 %, 15 missions (B5). Voir la [catégorie 9](categorie-09-ombre.md). (L13, validé par Gaspard)
 - **Sponsor :** aucune signature avant l'accident du niveau 13, même avec le Recruteur. (P2, L11)
 
 ## Fiche à remplir pour chaque cas

@@ -15,6 +15,14 @@
 - [ ] Se séparer juste avant une présentation : la voie se ferme, les autres restent.
 - [ ] Refaire le calcul des niveaux avec 60 et 20 points par rencontre.
 
+## Tests demandés par les catégories 5 et 6
+
+- [ ] Refaire dix fois le même filon : la confiance ne monte qu'une fois.
+- [ ] Atteindre l'imprimeur en étant fâché avec Ghost, puis avec Vince.
+- [ ] Obtenir chaque surprise, puis recharger et se réconcilier : aucun doublon.
+- [ ] Atteindre « Le baron » et « La double vie » sans jamais rencontrer le Grossiste.
+- [ ] Louer le penthouse jusqu'à la fin de la 3e année, puis comparer avec un chef d'équipe.
+
 ## Fiche à remplir pour chaque cas
 
 | Situation et conditions | Choix ou refus | Effet immédiat | Suite possible et fin concernée | Statut |

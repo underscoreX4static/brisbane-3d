@@ -29,6 +29,15 @@ Relevé dans le code de `main` le 1er janvier 2027, en lecture seule. **À réut
 | Vince : garages partenaires | Les 3 garages | Ils sont ouverts à tous : il faudrait un avantage réservé |
 | Vince : courses exclusives | Rien de réservé | Choisir parmi les 5, ou en prévoir d'autres |
 
+## Ce que Gaspard a décidé ensuite
+
+- **Courses (B6) :** Enzo garde les cinq courses. Vince a les paris et les courses exclusives.
+- **Garages (B7) :** ouverts à tous. Des avantages exclusifs avec Vince à 40 %.
+- **Casse (B8) :** ouverte à tous. Un point de revente exclusif avec Ghost à 40 %.
+- **Ordre des voitures :** camionnette, Twingo, 206, Golf, GT-R. Il tient même avec le moteur au maximum.
+
+Rien n'est retiré au joueur. À créer plus tard : le point de revente, les avantages et les courses exclusives.
+
 ## Pour les véhicules surprises
 
 Décisions L16 et L17, dans la [catégorie 5](categorie-05-legendaires.md).
@@ -39,5 +48,5 @@ Décisions L16 et L17, dans la [catégorie 5](categorie-05-legendaires.md).
 ## Le reste du jeu, comparé aux nouvelles règles
 
 - **Confiance.** Le jeu a déjà une jauge de 0 à 100 pour les six contacts, avec les mêmes paliers : 20, 40, 60 et 80. Les gains par mission ne sont pas ceux du nouveau barème.
-- **Fausses fiches.** L'imprimeur en vend dès le début, sans rien cacher : 700 $ la fiche, 10 jours chacune, avec un risque d'amende. La décision L13 demande de cacher cette voie jusqu'à 26 h.
-- **Petit grossiste.** Zack donne sa position chaque jour. Il vend, mais n'a ni mission ni jauge de confiance.
+- **Fausses fiches.** L'imprimeur en vend dès le début, sans rien cacher : 700 $ la fiche, 10 jours chacune, avec un risque d'amende. La décision L13 demande de cacher cette voie jusqu'à 26 h, et B5 ajoute ses conditions.
+- **Petit grossiste.** Zack donne sa position chaque jour. Il vend, mais n'a ni mission ni jauge de confiance. Il lui faudra les deux, au niveau 9 (B3).

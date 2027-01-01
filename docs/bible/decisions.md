@@ -46,11 +46,21 @@ Validé par Gaspard le 1er janvier 2027. **Il manque l'accord de son collègue.*
 - Talal recommande les quatre, petit à petit.
 - Un seul grand cadeau chacun, à 100 % de confiance, en retournant le voir.
 - Aucun nom ne change.
-- Le cheval gagnant d'Amar : 3 000 $ de mise au maximum. Le penthouse se revend à 80 % du prix payé.
-- La confiance monte vite au début, puis de plus en plus lentement : 22 missions pour 100 %.
-- Les fausses fiches restent cachées jusqu'à 26 h.
-- Trois véhicules gratuits et quatre récompenses de réseau, toujours en surprise. Rien n'est annoncé au joueur.
+- Amar : 3 000 $ de mise au maximum sur le grand pronostic, cote 15. Ensuite, 50 % de réussite, cote 2 et 1 000 $ au maximum.
+- Penthouse : 35 000 $ pour y vivre, 50 000 $ pour le louer, 500 $ nets par journée de 24 min. Revente à 80 % du prix payé.
+- Le Grossiste : un investissement unique de 25 000 $, 50 000 $ de bénéfice possible. Plus de droit d'entrée.
+- Directeur : 600 $ par journée travaillée.
+- Pour le Grossiste par la voie classique : le petit grossiste à 100 %, deux autres contacts de l'ombre à 80 %, 25 missions au minimum.
+- Le petit grossiste se rencontre au niveau 9 et a cinq missions à lui.
+- Marcus propose un premier studio, au prix normal.
+- La confiance monte vite au début, puis de plus en plus lentement. Elle se gagne par des missions variées, des services et la réputation, jamais en répétant la même chose.
+- Les fausses fiches restent cachées jusqu'à 26 h. L'imprimeur demande le niveau 12, deux contacts de l'ombre à 60 % et 15 missions depuis le début.
+- Trois véhicules gratuits et quatre récompenses de réseau, toujours en surprise, une seule fois, sans doublon. Rien n'est annoncé au joueur.
+- L'ordre des voitures : camionnette, Twingo, 206, Golf, GT-R.
 - Ghost a les voitures et les parkings, Vince les courses et les garages. On réutilise ce qui existe.
+- Enzo garde les courses ordinaires, Vince a les courses exclusives et les paris.
+- Les garages et la casse restent ouverts à tous. Vince et Ghost donnent un avantage en plus à 40 %.
+- Une date du calendrier et une journée de travail sont deux mesures différentes.
 
 ## L'économie
 

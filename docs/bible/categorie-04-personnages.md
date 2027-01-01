@@ -145,7 +145,8 @@ Plus on monte, plus c'est lent. (L15) Il vaut pour les contacts, les patrons et 
 | 60 à 79 | +4 | 12 en tout |
 | 80 à 99 | +2 | 22 en tout |
 
-- Les petits services répétés rapportent moins. On ne doit pas pouvoir monter en refaisant toujours la même chose.
+- Elle monte aussi par des services personnels et par la réputation, qui rapportent moins. (B1)
+- **Pas de farming :** une même situation ne donne de la confiance qu'une fois (moyen PROPOSÉ). Le détail est en [catégorie 6](categorie-06-filons.md).
 - Une trahison peut coûter plus qu'une mission ne rapporte.
 - **Ce barème remplace** les anciens « +20 » écrits dans les fiches, par exemple chez Nico.
 

@@ -4,6 +4,19 @@ Copie du tableau « Brisbane 3D, prix et équilibrage » du 30 décembre 2026, p
 
 **« À discuter » veut dire pas encore validé à deux.** Seules les lignes « OK » sont décidées. Les heures, les niveaux et les pertes dues à la police sont des estimations. Le tableau compte 30 h de jeu par an, la catégorie 1 en compte 35 (voir D1 dans `questions-ouvertes.md`). Les écarts sont en proportion : -0,93 veut dire 93 % de moins.
 
+## Ce qui a changé depuis cette copie
+
+Le 1er janvier 2027, Gaspard a validé des montants qui **remplacent** ceux du tableau « Légendaires » et des lignes « La double vie » et « Le baron ». Les calculs et le fichier Excel n'ont pas été refaits.
+
+| Élément | Dans la grille | Maintenant |
+| --- | --- | --- |
+| Le Grossiste, entrée | 25 000 $ | **Gratuit.** Investissement unique de 25 000 $ à part, 50 000 $ de bénéfice possible |
+| Amar | Cote 2,5, deux conseils sur trois | Cote 15, 3 000 $ au maximum. Puis 50 %, cote 2, 1 000 $ au maximum |
+| Le Recruteur | Pas de grosse somme | Directeur à 600 $ par journée travaillée |
+| Penthouse | À voir plus tard | 35 000 $ ou 50 000 $, 500 $ nets par journée, revente à 80 % du prix payé |
+
+Le détail est en [catégorie 11](categorie-11-economie.md).
+
 ## Prix
 
 | Élément | Actuel ($) | Proposé ($) | Écart | Décision | Notre prix ($) | Pourquoi | Famille | Fichier |

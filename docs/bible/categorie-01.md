@@ -184,7 +184,7 @@ Chaque légendaire apporte une petite histoire secrète liée à son domaine. Un
 | Le Recruteur | Des emplois rares | Un poste a été promis deux fois. L’autre candidat est le collègue qui t’a recommandé, si tu as utilisé cette faveur. |
 | Le Fantôme de l’immobilier | Des logements hors marché | Dans une chambre encore meublée, les anciens locataires ont laissé un album. En cherchant à le leur rendre, tu découvres pourquoi ils sont partis. |
 
-**Le secret du Grossiste.** L’homme demande une cigarette. Si le joueur reste environ dix secondes sans en donner, il révèle son identité. Il n’y a pas de bouton « Refuser ». Si le joueur lui donne la cigarette, l’occasion revient deux jours plus tard. La voie classique demande la confiance maximale de trois contacts de l’ombre. Le détail est dans la [catégorie 5](categorie-05-legendaires.md).
+**Le secret du Grossiste.** L’homme demande une cigarette. Si le joueur reste environ dix secondes sans en donner, il révèle son identité. Il n’y a pas de bouton « Refuser ». Si le joueur lui donne la cigarette, l’occasion revient deux jours plus tard. La voie classique demande le petit grossiste à 100 % et deux autres contacts de l’ombre à 80 %. *(Mis à jour par Gaspard le 1er janvier 2027, accord de son collègue à venir.)* Le détail est dans la [catégorie 5](categorie-05-legendaires.md).
 
 **Zack** demeure un contact de l’ombre. Retirer toute indication qui mène de lui au Grossiste, y compris les dialogues, la position, les messages et les marqueurs. Pour les quatre, aucun GPS secret, portrait grisé ou compteur de collection. Les déclencheurs d’Amar, du Recruteur et du Fantôme seront détaillés dans leur catégorie.
 

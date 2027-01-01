@@ -8,6 +8,12 @@
 - [ ] Séparer expérience du métier, promotion et niveau général.
 - [ ] Tester une reconversion et le passage à un contrat pouvant mener au sponsor.
 
+## À reprendre de la catégorie 5
+
+- **Directeur :** 600 $ par journée travaillée. (Validé par Gaspard) Un directeur reste salarié, cela ne valide pas « Le patron ».
+- [ ] Le Recruteur demande 100 % de confiance avec le patron et dix missions à responsabilités. Il faut les écrire, avec la méthode de la [catégorie 6](categorie-06-filons.md).
+- [ ] La hausse de 20 % ne s'ajoute pas au salaire de directeur. (PROPOSÉ)
+
 ## Fiche à remplir pour chaque cas
 
 | Situation et conditions | Choix ou refus | Effet immédiat | Suite possible et fin concernée | Statut |

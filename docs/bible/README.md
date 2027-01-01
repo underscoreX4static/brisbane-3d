@@ -13,8 +13,8 @@ Toute l'histoire du jeu, réunie au même endroit le 1er janvier 2027. Gaspard e
 | 3. Les 30 niveaux | Collègue de Gaspard | [Fiche de travail](categorie-03-niveaux.md) |
 | 4. Les personnages | Gaspard · à relire à deux | [Fiche de travail](categorie-04-personnages.md), [42 fiches](categorie-04-fiches.md), [liens et fins](categorie-04-liens-et-fins.md), [compte rendu](categorie-04-compte-rendu.md) |
 | 3 et 4 ensemble | **À lire à deux** | [Correspondance](categorie-03-04-correspondance.md) |
-| 5. Les 4 légendaires | Validée par Gaspard · à relire à deux | [Les légendaires](categorie-05-legendaires.md), [compte rendu](categorie-05-compte-rendu.md) |
-| 6. Les 18 filons | Prête à ouvrir, à répartir | [Fiche de travail](categorie-06-filons.md), [inventaire automobile](inventaire-automobile.md) |
+| 5. Les 4 légendaires | Validée par Gaspard · à relire à deux | [Les légendaires](categorie-05-legendaires.md), [les douze missions](categorie-05-missions.md), [compte rendu](categorie-05-compte-rendu.md) |
+| 6. Les 18 filons | Dossier prêt · à relire à deux | [Les 18 filons](categorie-06-filons.md), [les missions](categorie-06-missions.md), [inventaire automobile](inventaire-automobile.md) |
 | 7. Les carrières | À répartir | [Fiche de travail](categorie-07-carrieres.md) |
 | 8. Les relations | À répartir | [Fiche de travail](categorie-08-relations.md) |
 | 9. Le monde de l’ombre | À répartir | [Fiche de travail](categorie-09-ombre.md) |
@@ -36,6 +36,7 @@ Le sommaire reprend le découpage initial de la discussion « Résumé du jeu en
 | [questions-ouvertes.md](questions-ouvertes.md) | Ce qu'il reste à trancher et ce qui manque |
 | [personnages.md](personnages.md) | Les personnages, les 18 filons, les légendaires |
 | [prix-et-equilibrage.md](prix-et-equilibrage.md) | Les prix, les règles, les niveaux et l'argent de chaque fin ([version Excel](prix-et-equilibrage.xlsx)) |
+| [archives/categorie-05-dossier-original.md](archives/categorie-05-dossier-original.md) | Le dossier d'origine des légendaires |
 | [archives/manifeste-v1.md](archives/manifeste-v1.md) | Le premier document d'histoire, 29 décembre |
 | [archives/tes-vies-a-brisbane.md](archives/tes-vies-a-brisbane.md) | L'arbre des choix et les 13 fins d'origine |
 
@@ -43,10 +44,11 @@ Le sommaire reprend le découpage initial de la discussion « Résumé du jeu en
 
 Le plus récent l'emporte, dans cet ordre :
 
-1. Les réponses de Gaspard dans la catégorie 2 (31 décembre).
-2. Le texte d'origine de la catégorie 1 (31 décembre).
-3. Les lignes « OK » du tableau de prix (30 décembre).
-4. Le manifeste et « Tes vies à Brisbane » (archives).
+1. Les décisions de Gaspard du 1er janvier : P, L, B et montants validés.
+2. Les réponses de Gaspard dans la catégorie 2 (31 décembre).
+3. Le texte d'origine de la catégorie 1 (31 décembre).
+4. Les lignes « OK » du tableau de prix (30 décembre).
+5. Le manifeste et « Tes vies à Brisbane » (archives).
 
 Une contradiction qui n'est pas réglée va dans `questions-ouvertes.md`. On ne choisit pas en silence.
 
@@ -58,7 +60,7 @@ Une contradiction qui n'est pas réglée va dans `questions-ouvertes.md`. On ne 
 4. **Un fichier par catégorie** : `categorie-03-sujet.md`, et ainsi de suite.
 5. **Marque chaque règle :** DÉCIDÉ (tranché par vous), PROPOSÉ (idée à valider) ou EN ATTENTE (question ouverte).
 6. **Une IA ne passe jamais une ligne en DÉCIDÉ toute seule.** Elle demande.
-7. Écris « journée » ou « date », jamais « jour » seul, une fois D1 tranchée.
+7. Écris « journée » ou « date », jamais « jour » seul. Une date dure 5 min 45 s, une journée 24 min.
 8. Commence le message d'envoi par `[skip ci]`.
 
 **La phrase à donner à ton IA :**

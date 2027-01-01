@@ -11,7 +11,7 @@ Les recommandations sont des propositions de Claude. Rien ici n'est décidé.
 
 | N° | Question | Recommandation |
 | --- | --- | --- |
-| D1 | Combien dure un jour : 5 min 45 s (bible) ou 24 min (jeu) ? | Deux mesures : la journée (24 min) pour dormir, travailler et payer, la date (5 min 45 s) pour le visa |
+| D1 | Combien dure un jour : 5 min 45 s (bible) ou 24 min (jeu) ? | **Réglé par Gaspard, accord du collègue à venir :** deux mesures. La date (5 min 45 s) et la journée (24 min) |
 | Q1 | Quelle est la dernière année ? | Le joueur l'annonce au bilan précédent, et la 3e année l'est d'office |
 | F1 | « Grillé » peut tomber avant la dernière année, ce que la règle interdit | Un départ imposé et définitif fait de l'année en cours la dernière |
 | Q7 | « Le retour » demande « aucune autre voie ouverte », presque impossible | Ne compter que les voies encore actives au bilan |
@@ -101,19 +101,34 @@ Gaspard a tout validé. **Cases à cocher par son collègue s'il est d'accord.**
 - [ ] **L16 · Véhicules surprises.** Camionnette, Twingo et 206.
 - [ ] **L17 · Récompenses de réseau.** À 65 et 100 %, avec les six contacts et les quatre légendaires.
 
-## Catégorie 5, encore bloqué
+## Catégorie 5, blocages réglés par Gaspard
 
-Le détail et les propositions sont dans le [compte rendu](categorie-05-compte-rendu.md).
+**Cases à cocher par son collègue s'il est d'accord.** Le détail est dans le [compte rendu](categorie-05-compte-rendu.md).
 
-- [ ] **B1.** Pas assez de missions pour atteindre 60, 80 ou 100 %.
-- [ ] **B2.** Trois contacts à 100 % font 66 missions, donc la règle des 25 ne sert à rien.
-- [ ] **B3.** Le petit grossiste n'a ni niveau ni missions.
-- [ ] **B4.** Qui vend le premier bien immobilier ?
-- [ ] **B5.** Les seuils des fausses fiches ne tiennent pas en 9 h.
-- [ ] **B6.** Enzo ou Vince pour les courses ?
-- [ ] **B7.** Les garages sont déjà ouverts à tous.
-- [ ] **B8.** La revente dans un parking n'existe pas encore.
-- [ ] **S1 à S4.** Les réglages des surprises, dans la [catégorie 5](categorie-05-legendaires.md).
+- [ ] **B1 · Confiance.** Missions variées, services et réputation, sans farming. *Touche la catégorie 3.*
+- [ ] **B2 · Grossiste.** Petit grossiste à 100 %, deux autres à 80 %, 25 missions.
+- [ ] **B3 · Petit grossiste.** Niveau 9. *Touche la catégorie 3.*
+- [ ] **B4 · Premier studio.** Marcus, au prix normal.
+- [ ] **B5 · Imprimeur.** 26 h, niveau 12, deux contacts à 60 %, 15 missions. *Touche la catégorie 3.*
+- [ ] **B6 · Courses.** Enzo les ordinaires, Vince les exclusives et les paris.
+- [ ] **B7 · Garages.** Ouverts à tous, avantages avec Vince.
+- [ ] **B8 · Casse.** Ouverte à tous, point de revente avec Ghost.
+- [ ] **Montants.** Amar, penthouse, Grossiste et directeur.
+
+## Catégorie 5, à répondre par Gaspard
+
+- [ ] **S1 à S4.** Vérifiés, sans contradiction. Dire oui ou non. ([catégorie 5](categorie-05-legendaires.md))
+- [ ] **R1.** Qui compte comme contact de l'ombre ?
+- [ ] **R2.** L'imprimeur : des objectifs visibles dès 26 h, ou tout caché jusqu'au bout ?
+- [ ] **R3.** Quelles courses comptent pour la 206 ?
+- [ ] **R4.** Que se passe-t-il si l'opération du Grossiste rate ?
+
+R5 à R10 se règlent dans les catégories 6 à 11. Les propositions sont dans le [compte rendu](categorie-05-compte-rendu.md).
+
+## Catégorie 6
+
+- [ ] Les huit questions F6-1 à F6-8 sont dans le [dossier des filons](categorie-06-filons.md).
+- [ ] Trier les [missions proposées](categorie-06-missions.md).
 
 ## Différences entre les documents
 

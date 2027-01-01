@@ -1,8 +1,8 @@
 # 5 · Les 4 légendaires
 
-[Sommaire](README.md) · [Compte rendu](categorie-05-compte-rendu.md) · [Les fiches 38 à 41](categorie-04-fiches.md)
+[Sommaire](README.md) · [Les douze missions](categorie-05-missions.md) · [Compte rendu](categorie-05-compte-rendu.md) · [Les fiches 38 à 41](categorie-04-fiches.md)
 
-**Validée par Gaspard le 1er janvier 2027.** Il manque l'accord de son collègue. Les règles sont validées, **les montants ne sont pas encore équilibrés**, sauf la mise maximum d'Amar et la revente du penthouse. Ce qui porte « À régler » est dans le [compte rendu](categorie-05-compte-rendu.md).
+**Validée par Gaspard le 1er janvier 2027.** Il manque l'accord de son collègue. Les règles, les blocages B1 à B8 et les grands montants sont validés. Les points encore ouverts sont dans le [compte rendu](categorie-05-compte-rendu.md).
 
 ## Règles pour les quatre
 
@@ -11,6 +11,17 @@
 - Aucun GPS secret, portrait grisé ou compteur de collection. (Cat. 1)
 - Les biens et contrats acquis restent acquis après une séparation.
 - Les noms ne changent pas : Ghost, le Fantôme de l'immobilier, le Grossiste et le petit grossiste.
+
+### Dates et journées
+
+**Ce sont deux mesures différentes.** (Validé par Gaspard)
+
+| Mesure | Durée de jeu | Sert à compter |
+| --- | ---: | --- |
+| Une **date** du calendrier | 5 min 45 s | L'ancienneté, les délais, le visa, les 88 jours |
+| Une **journée** | 24 min | Le travail, la paie, le sommeil, les loyers |
+
+Le tri de la dernière colonne est PROPOSÉ par Claude. Une journée dure un peu plus de quatre dates.
 
 ### Le calendrier
 
@@ -40,21 +51,24 @@ Pas de hasard, pas de SMS, pas d'attente en plus. Après le cadeau, chacun reste
 
 ## Le Grossiste
 
-**La rencontre secrète.** Il demande une cigarette. Attendre environ dix secondes sans la donner révèle qui il est. Si le joueur la donne, il revient deux jours plus tard.
+**La rencontre secrète.** Il demande une cigarette. Attendre environ dix secondes sans la donner révèle qui il est. Si le joueur la donne, il revient deux dates plus tard.
 
 **La voie classique.** Il faut tout ça :
 
 - le niveau 14 et la 2e année, donc 35 h ;
-- trois contacts de l'ombre à 100 % de confiance, **dont le petit grossiste** ;
-- 25 missions de l'ombre réussies.
+- **le petit grossiste à 100 %** de confiance ;
+- **deux autres contacts de l'ombre à 80 %** ;
+- 25 missions de l'ombre réussies, au minimum. (B2)
 
 C'est le **petit grossiste qui le présente**, parce que c'est son propre fournisseur. Zack ne le présente jamais.
 
-**Le petit grossiste** est accessible dès la 1re année. Son niveau et ses missions sont à régler.
+**Le petit grossiste** se rencontre au **niveau 9**, dès la 1re année. Ses cinq missions sont en [catégorie 6](categorie-06-missions.md). (B3)
 
 **Ce qu'il apporte.** Des services intermédiaires, des réductions qui augmentent, puis un accès permanent à son réseau. Il ne vend rien avant la 2e année.
 
-**Le grand cadeau.** Une opération exceptionnelle : 25 000 $ investis, 75 000 $ à la revente, donc 50 000 $ de gain possible. L'offre attend si le joueur n'a pas l'argent. « Le baron » et « La double vie » restent possibles sans elle.
+**Il n'y a plus de droit d'entrée.** L'accès à son réseau se gagne par la confiance, pas avec de l'argent. (Validé par Gaspard)
+
+**Le grand cadeau.** Un investissement **unique** de 25 000 $, pour un bénéfice possible de 50 000 $. Le joueur récupère donc 75 000 $ au plus. (Validé par Gaspard) L'offre attend s'il n'a pas l'argent. « Le baron » et « La double vie » restent possibles sans elle.
 
 ## Le Recruteur
 
@@ -70,7 +84,7 @@ Il vient rencontrer le joueur **sur son lieu de travail**.
 
 **Ce qu'il apporte.** Des essais privilégiés, des primes, des postes mieux payés, des recommandations et des occasions de sponsor. Aucun sponsor ne se signe avant l'accident du niveau 13, et le sponsor garde ses propres conditions.
 
-**Le grand cadeau.** La direction d'un établissement, avec une équipe à gérer. Salaire envisagé : 600 $ par journée travaillée.
+**Le grand cadeau.** La direction d'un établissement, avec une équipe à gérer. Salaire : **600 $ par journée travaillée**. (Validé par Gaspard) Pas de travail, pas de salaire.
 
 ## Le Fantôme de l'immobilier
 
@@ -81,6 +95,8 @@ Il vient rencontrer le joueur **sur son lieu de travail**.
 - 100 % de confiance avec Marcus ;
 - un premier bien immobilier.
 
+**Le premier bien** peut venir de Marcus : il propose un premier studio, **au prix normal**. (B4) Le Fantôme vend ensuite moins cher, hors marché.
+
 **Marcus le présente** pendant une visite.
 
 **Ce qu'il apporte.** Il devient le contact immobilier permanent. Ses services s'ouvrent petit à petit : négocier un loyer, logements hors marché, achats à prix réduit, ventes urgentes, recherche de locataires, gestion, patrimoine et revenus des loyers.
@@ -88,17 +104,19 @@ Il vient rencontrer le joueur **sur son lieu de travail**.
 **Ses trois missions**
 
 1. **Une semaine pour souffler.** Sept nuits gratuites dans un studio.
-2. **La boîte aux lettres pleine.** L'accès à un premier investissement.
+2. **La boîte aux lettres pleine.** L'accès à un investissement hors marché.
 3. **La clé sans numéro.** De la gestion, et un séjour temporaire au penthouse.
 
 **Le grand cadeau.** Pouvoir acheter le penthouse, au milieu de la 2e année.
 
-| Penthouse | Prix envisagé |
+| Penthouse | Montant validé par Gaspard |
 | --- | ---: |
-| Pour y habiter | 35 000 $ |
+| Pour y vivre | 35 000 $ |
 | Pour le louer | 50 000 $ |
-| Valeur normale | 150 000 $ |
-| Loyer net | 750 $ par jour |
+| Loyer net | **500 $ par journée de 24 min** |
+| Revente | 80 % du prix payé |
+
+Sa valeur normale reste affichée à 150 000 $, mais ne sert à aucun calcul.
 
 Le joueur y habite ou le loue. S'il l'achète pour y habiter puis veut le louer, il paie la différence.
 
@@ -116,9 +134,21 @@ Trois voies : par hasard au Pompette, par Sienna ou par Talal. Jamais par une vo
 
 **Mise maximum sur ce cheval : 3 000 $.** Il rapporte donc 42 000 $ net au plus. (Validé par Gaspard)
 
+Avant lui, le premier pronostic est un bon offert et le deuxième un concours gratuit. Le joueur n'y risque pas son argent.
+
 Si la Melbourne Cup est passée, c'est la prochaine édition, ou une autre grande course inventée.
 
-**Ensuite,** il donne régulièrement des conseils : roulette rouge, chevaux, chiens. Chacun a **50 % de chances**. Le joueur ne sait pas lequel est bon et mise s'il veut. Il n'y a plus jamais de pari garanti.
+**Ensuite,** il donne régulièrement des conseils : roulette rouge, chevaux, chiens. Chacun a **50 % de chances**, une cote de **2 au maximum** et une mise de **1 000 $ au maximum**. (Validé par Gaspard) Le joueur ne sait pas lequel est bon et mise s'il veut. Sur la durée, il ne gagne ni ne perd. Il n'y a plus jamais de pari garanti.
+
+## La confiance, sans farming
+
+Le principe est **VALIDÉ PAR GASPARD** (B1). Le [barème](categorie-04-personnages.md) ne change pas : rapide au début, puis de plus en plus lent. La confiance monte par trois chemins :
+
+1. des **missions variées** ;
+2. des **services personnels** ;
+3. la **réputation**, quand quelqu'un parle en bien du joueur.
+
+**Contre le farming, PROPOSÉ par Claude :** une même situation ne donne de la confiance qu'une seule fois. La refaire peut encore payer, jamais rapprocher. Les chiffres et les missions, eux aussi PROPOSÉS, sont en [catégorie 6](categorie-06-filons.md).
 
 ## Les séries de missions
 
@@ -157,7 +187,7 @@ Il recommande les quatre, **petit à petit**. Ce n'est jamais un raccourci facil
 
 La règle 4, 6, 8 s'applique à chaque série. Il faut aussi :
 
-- connaître Talal depuis au moins 60 jours de jeu ;
+- connaître Talal depuis au moins 60 dates, soit 5 h 45 de jeu (lecture PROPOSÉE) ;
 - n'avoir ni dette ni engagement non tenu envers lui ;
 - n'avoir aucun conflit ouvert avec ses partenaires ;
 - ne pas avoir trahi son réseau sans réparer ;
@@ -180,7 +210,7 @@ On lit la confiance du légendaire, seulement si c'est le couple qui a créé le
 
 **VALIDÉ PAR GASPARD** (L16 et L17), accord de son collègue à venir.
 
-**Le joueur ne sait rien avant.** Ni condition, ni récompense, ni compteur, ni message qui annonce la suite. La surprise arrive naturellement, parce qu'il a avancé. Chaque récompense se gagne **une seule fois par partie**, reste acquise pour toujours et se cumule avec les autres.
+**Le joueur ne sait rien avant.** Ni condition, ni récompense, ni compteur, ni message qui annonce la suite. La surprise arrive naturellement, parce qu'il a avancé. Chaque récompense se gagne **une seule fois par partie, sans doublon**, reste acquise pour toujours et se cumule avec les autres. Recharger la partie, se réconcilier ou regagner une confiance perdue ne la redonne pas.
 
 ### Trois véhicules gratuits
 
@@ -188,9 +218,9 @@ Il faut les trois conditions.
 
 | Avec | Véhicule | Ancienneté | Confiance | Ce qu'il a fait |
 | --- | --- | --- | ---: | --- |
-| Jack | Une camionnette de chantier | 30 jours au moins dans le chantier | 40 % | 15 journées de chantier |
-| Ghost | Une Twingo | 30 jours au moins dans les missions de voiture | 40 % | 5 missions de conduite réussies |
-| Vince | Une vieille 206 reprogrammée | 30 jours au moins dans les courses | 40 % | 5 courses terminées, dont 3 gagnées |
+| Jack | Une camionnette de chantier | 30 jours au moins (S1) dans le chantier | 40 % | 15 journées de chantier |
+| Ghost | Une Twingo | 30 jours au moins (S1) dans les missions de voiture | 40 % | 5 missions de conduite réussies |
+| Vince | Une vieille 206 reprogrammée | 30 jours au moins (S1) dans les courses | 40 % | 5 courses terminées, dont 3 gagnées |
 
 ### Les récompenses de réseau
 
@@ -205,7 +235,7 @@ Ces récompenses s'ajoutent au grand cadeau de chaque légendaire. Elles ne le r
 
 ### Les voitures à choisir
 
-Aucun de ces cinq modèles n'existe dans le jeu. Les chiffres sont PROPOSÉS par Claude, pour garder le bon ordre. Ils se lisent comme ceux du jeu : accélération, vitesse maximum, tenue de route.
+**L'ordre est validé : camionnette, Twingo, 206, Golf, GT-R.** Aucun de ces cinq modèles n'existe dans le jeu. Les chiffres sont PROPOSÉS par Claude, pour garder cet ordre. Ils se lisent comme ceux du jeu : accélération, vitesse maximum, tenue de route.
 
 | Véhicule | Chiffres visés | Repère dans le jeu actuel |
 | --- | --- | --- |
@@ -215,14 +245,20 @@ Aucun de ces cinq modèles n'existe dans le jeu. Les chiffres sont PROPOSÉS par
 | Type Golf GTI | 8 · 64 · 19,5 | Entre la GR Corolla et l'A 45 (8,6 · 70 · 20) |
 | Type GT-R, déjà préparée | 10,5 · 81 · 25,5 | Au niveau des meilleures, comme la Huracán GT3 (10 · 78 · 25) |
 
-**En attendant les vrais modèles**, garder l'ordre : camionnette, Twingo, 206, Golf, GT-R. Les noms de marques seront à changer pour la version vendue.
+**Avec le tuning.** Même avec le moteur au maximum, la Twingo reste sous la 206, la 206 sous la Golf et la Golf sous la GT-R. Seule la camionnette au maximum rattrape tout juste une Twingo d'origine. Le pack des légendaires ne casse donc pas l'ordre. La préparation de la 206 et celle de la GT-R comptent déjà comme leur moteur : on ne l'ajoute pas deux fois. (PROPOSÉ)
 
-### À régler
+Les noms de marques seront à changer pour la version vendue.
 
-- [ ] **S1. Qu'est-ce qu'un « jour » ?** 30 dates font 2 h 52 de jeu, 30 journées font 12 h. Cela dépend de D1. *Proposition : des dates, car 15 journées de chantier prennent déjà 6 h.*
-- [ ] **S2. En même temps ?** Si Jack redescend à 60 % quand Dylan arrive à 65 %, est-ce que ça compte ? *Proposition : oui, il suffit d'avoir atteint le seuil une fois avec chacun. Une dispute ne bloque donc pas la surprise.*
-- [ ] **S3. Le parking payant.** Dans le jeu, une voiture sans place à la maison coûte 200 $ par semaine. Un cadeau qui fait payer, c'est une mauvaise surprise. *Proposition : pas de parking à payer pour ces cinq véhicules.*
-- [ ] **S4. La revente.** *Proposition : ces véhicules ne se revendent pas et ne vont pas à la casse.*
+### Les quatre réglages, vérifiés
+
+Aucun ne contredit les règles validées. **Ils restent PROPOSÉS jusqu'au oui de Gaspard.**
+
+| | Réglage | Vérification |
+| --- | --- | --- |
+| **S1** | « 30 jours » veut dire 30 **dates**. Les 15 journées de chantier sont des journées de **travail** | Suit la nouvelle règle sur les dates et les journées. 30 dates font 2 h 52, 15 journées font 6 h |
+| **S2** | Il suffit d'avoir atteint le seuil **une fois** avec chacun | Sans risque de farming, car la récompense est unique |
+| **S3** | Pas de parking à payer pour ces cinq véhicules | Le jeu demande 200 $ par semaine pour une voiture sans place |
+| **S4** | Ils ne se revendent pas et ne vont pas à la casse | À étendre au nouveau point de revente de Ghost (B8). Ils ne peuvent pas non plus être saisis, puisqu'ils sont acquis pour toujours |
 
 ## Relecture commune
 

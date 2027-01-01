@@ -129,6 +129,7 @@ Choisies par Gaspard, à valider à deux.
 - **Appui possible :** Le vétéran
 - **Contexte ou écho :** Le sponsorisé, Le patron, La double vie
 - **Ajusté :** La scène écrite dans la [fiche 4](categorie-04-personnages.md) l’emporte. Sa réplique et ses réponses remplacent ici celles du dossier. Le chantier vient au niveau 4, pas dès la première rencontre.
+- **Ajusté :** Variantes, missions personnelles et services proposés en [catégorie 6](categorie-06-missions.md).
 
 ### 07 · Maya — La clé au ruban jaune
 
@@ -150,6 +151,7 @@ Choisies par Gaspard, à valider à deux.
 - **Ajusté :** Sa scène est écrite dans la [fiche 4](categorie-04-personnages.md) et l’emporte. Les meubles et le colis arrivent au niveau 5. S’ils sont refusés, une visite de chambre mène à Ghost (P4).
 - **Ajusté :** Elle présente son légendaire seulement en couple, toutes conditions remplies (P8).
 - **Ajusté :** Présentation dès 36 h, après sa série de missions (L1, L4). Conditions, heures et missions : la [catégorie 5](categorie-05-legendaires.md) l’emporte sur les repères de cette fiche.
+- **Ajusté :** Variantes, missions personnelles et services proposés en [catégorie 6](categorie-06-missions.md).
 
 ### 08 · Ghost — Le nom sur le carton
 
@@ -168,6 +170,7 @@ Choisies par Gaspard, à valider à deux.
 - **Liens à lire :** Maya (lien 11), Vince (lien 12), Nico (lien 18)
 - **Appui possible :** La double vie, Le baron
 - **Ajusté :** Contact des voitures volées et des parkings de revente. Niveau 5 : rencontre. Niveau 8 : première mission automobile à 20 %, parkings à 40 %. Niveau 11 : autres missions automobiles à 60 % (L14, voir l’[inventaire](inventaire-automobile.md)).
+- **Ajusté :** La casse reste ouverte à tous. À 40 %, son point de revente exclusif paie mieux (B8). Missions : [catégorie 6](categorie-06-missions.md).
 
 ### 09 · Vince — Les deux minutes de trop
 
@@ -186,6 +189,7 @@ Choisies par Gaspard, à valider à deux.
 - **Liens à lire :** Ghost (lien 12), Marcus (lien 13), Enzo (lien 42)
 - **Appui possible :** La double vie, Le baron
 - **Ajusté :** Contact des courses et des garages partenaires. Niveau 7 : rencontre. Niveau 9 : première course à 20 %, garages à 40 %. Niveau 12 : courses exclusives à 60 % (L14, voir l’[inventaire](inventaire-automobile.md)).
+- **Ajusté :** Il a les paris et les courses exclusives, Enzo les courses ordinaires (B6). Les garages restent ouverts à tous, avec des avantages à 40 % (B7). Missions : [catégorie 6](categorie-06-missions.md).
 
 ### 10 · Marcus — La visite sans meubles
 
@@ -205,6 +209,7 @@ Choisies par Gaspard, à valider à deux.
 - **Contexte ou écho :** Chez soi, Le patron
 - **Ajusté :** Refus de la course : la réponse P3 de la [fiche 4](categorie-04-personnages.md) remplace la scène du hall.
 - **Ajusté :** Il présente le Fantôme de l’immobilier pendant une visite : trois filons terminés, 100 % de confiance, un premier bien, niveau 18 et 40 h (L3).
+- **Ajusté :** Il propose un premier studio au prix normal (B4). Missions : [catégorie 6](categorie-06-missions.md).
 
 ### 11 · Dylan — Le dernier couvert
 
@@ -224,6 +229,7 @@ Choisies par Gaspard, à valider à deux.
 - **Liens à lire :** Marcus (lien 14), Talal (lien 32)
 - **Contexte ou écho :** Le sponsorisé, La double vie, Le baron
 - **Ajusté :** Ordonnance : réponse P1. Course refusée : réponse P3, il vient au joueur. Détail dans la [fiche 4](categorie-04-personnages.md).
+- **Ajusté :** Variantes, missions personnelles et services proposés en [catégorie 6](categorie-06-missions.md).
 
 ### 12 · Linh — Le numéro appris par cœur
 
@@ -265,7 +271,7 @@ Choisies par Gaspard, à valider à deux.
 - **Liens à lire :** Linh (lien 17), Ghost (lien 18), Le Grossiste (lien 19), Talal (lien 30)
 - **Contexte ou écho :** La double vie
 - **Ajusté :** Niveaux validés par Gaspard et ajoutés à la catégorie 3 (P10).
-- **Ajusté :** Avec le nouveau barème, 40 demande trois missions et 60 en demande sept. Ses scènes ne suffisent pas encore (B1, [compte rendu](categorie-05-compte-rendu.md)).
+- **Ajusté :** Avec le nouveau barème, 40 demande trois missions et 60 en demande sept. Ce qu’il manque est listé en [catégorie 6](categorie-06-missions.md) (B1).
 
 ### 14 · Alice — Ceux qui restent sur le quai
 
@@ -506,6 +512,7 @@ Choisies par Gaspard, à valider à deux.
 - **Autre chemin :** La prochaine rencontre avec Vince ne dépend pas de la course. Une photo retirée puis une promesse respectée ouvrent une réparation.
 - **Liens à lire :** Vince (lien 42)
 - **Contexte ou écho :** Le vétéran, La double vie, Le baron
+- **Ajusté :** Il garde les cinq courses ordinaires. Les paris et les courses exclusives sont à Vince (B6).
 
 ### 27 · Zack — Celui qui coupe court
 
@@ -543,7 +550,7 @@ Choisies par Gaspard, à valider à deux.
 
 ### 29 · Le vendeur de rue — Une confusion de noms
 
-- **Rencontre :** Lieu variable · Contact existant
+- **Rencontre :** N9 · Lieu variable · Contact existant
 - **Rôle de départ :** Le jeu l’appelle « grossiste de rue ». Personnage distinct du légendaire (P15).
 - **Personnalité proposée :** Frimeur, susceptible, capable de rire de lui-même en petit comité.
 - **Passé :** Les autres lui ont donné un titre beaucoup trop grand pour lui. Il entretient le malentendu parce que c’est le seul endroit où quelqu’un semble l’admirer. Son obsession est de savoir comment on parle de lui en son absence.
@@ -558,7 +565,7 @@ Choisies par Gaspard, à valider à deux.
 - **Liens à lire :** Lenny (lien 46)
 - **Contexte ou écho :** La double vie, Le baron
 - **Ajusté :** Il permet de progresser dans le charbon pendant la 1re année. Son nom, ses conditions et ses prix se règlent en catégorie 5 (P15).
-- **Ajusté :** C’est lui qui présente le Grossiste, son fournisseur (L2). Il lui faut un niveau de rencontre et des missions (B3, [compte rendu](categorie-05-compte-rendu.md)).
+- **Ajusté :** C’est lui qui présente le Grossiste, son fournisseur (L2). Rencontre au niveau 9 et cinq missions originales (B3), en [catégorie 6](categorie-06-missions.md).
 
 ### 30 · Dennis — Les vendredis
 
@@ -594,6 +601,7 @@ Choisies par Gaspard, à valider à deux.
 - **Liens à lire :** Priya (lien 48)
 - **Contexte ou écho :** La double vie, Le baron, Le fantôme, Le revenant, Grillé, Attrapé
 - **Ajusté :** La voie des fausses fiches reste cachée jusqu’à 26 h. Un contact de l’ombre la révèle, puis le téléphone montre la progression (L13, [catégorie 9](categorie-09-ombre.md)).
+- **Ajusté :** À partir de 26 h, il faut le niveau 12, deux contacts de l’ombre à 60 % et 15 missions depuis le début (B5).
 
 ### 32 · Valou — La gravure à l’intérieur
 
@@ -700,7 +708,7 @@ Choisies par Gaspard, à valider à deux.
 ### 38 · Le Grossiste — Le patron de Nico
 
 - **Rencontre :** Secret 15 h · Linh 27 h · Talal 28 h · Petit grossiste, niveau 14 et 35 h
-- **Rôle de départ :** Fournisseur de restaurants et figure de l’ombre. La découverte révèle l’identité seulement. La voie classique demande la confiance maximale de plusieurs contacts de l’ombre.
+- **Rôle de départ :** Fournisseur de restaurants et figure de l’ombre. La découverte révèle l’identité seulement. La voie classique demande le petit grossiste à 100 % et deux autres contacts de l’ombre à 80 % (B2).
 - **Personnalité proposée :** Posé, attentif aux dettes morales, exigeant au point d’en abuser.
 - **Passé :** Il a commencé en portant les commandes d’une société où personne ne savait son prénom. Il prend encore lui-même les appels de certains petits restaurants. Linh fait partie de ceux qui l’ont payé avant de se verser un salaire. Il respecte cette fidélité et s’en sert parfois pour demander trop.
 - **Motivation et point sensible :** Savoir qui accepte de répondre d’un autre quand il n’y gagne rien. Il a tendance à traiter la fidélité comme un dû.
@@ -714,6 +722,7 @@ Choisies par Gaspard, à valider à deux.
 - **Liens à lire :** Nico (lien 19), Linh (lien 20), Talal (lien 33)
 - **Contexte ou écho :** La double vie, Le baron
 - **Ajusté :** Horaires et voie classique fixés par Gaspard (L1, L2). Conditions, heures et missions : la [catégorie 5](categorie-05-legendaires.md) l’emporte sur les repères de cette fiche.
+- **Ajusté :** Plus de droit d’entrée. Ses trois rendez-vous sont dans les [missions](categorie-05-missions.md).
 
 ### 39 · Le Recruteur — Le portrait absent
 
@@ -732,6 +741,7 @@ Choisies par Gaspard, à valider à deux.
 - **Liens à lire :** Rémi (lien 05), Alice (lien 21), Talal (lien 34)
 - **Contexte ou écho :** Le sponsorisé
 - **Ajusté :** Par la voie classique, il vient voir le joueur sur son lieu de travail (L3). Si le joueur n’a jamais rencontré Rémi, le deuxième candidat est un inconnu. Conditions, heures et missions : la [catégorie 5](categorie-05-legendaires.md) l’emporte sur les repères de cette fiche.
+- **Ajusté :** Ses trois rendez-vous sont dans les [missions](categorie-05-missions.md).
 
 ### 40 · Le Fantôme de l’immobilier — La clé sans adresse
 
@@ -750,6 +760,7 @@ Choisies par Gaspard, à valider à deux.
 - **Liens à lire :** Maya (lien 16), Talal (lien 35)
 - **Contexte ou écho :** Chez soi
 - **Ajusté :** Marcus le présente par la voie classique (L3). Il devient le contact immobilier permanent (L11). Conditions, heures et missions : la [catégorie 5](categorie-05-legendaires.md) l’emporte sur les repères de cette fiche.
+- **Ajusté :** Ses trois rendez-vous sont dans les [missions](categorie-05-missions.md).
 
 ### 41 · Amar — Le couvert solitaire
 
@@ -768,6 +779,7 @@ Choisies par Gaspard, à valider à deux.
 - **Liens à lire :** Talal (lien 36), Sienna (lien 37)
 - **Contexte ou écho :** Le vétéran
 - **Ajusté :** Aucune rencontre classique. Il garde des conseils à donner après son grand cadeau (L7). Conditions, heures et missions : la [catégorie 5](categorie-05-legendaires.md) l’emporte sur les repères de cette fiche.
+- **Ajusté :** Ses trois rendez-vous sont dans les [missions](categorie-05-missions.md).
 
 ### 42 · Sienna — La dernière des tribunes
 

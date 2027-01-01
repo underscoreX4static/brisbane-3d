@@ -28,7 +28,7 @@ Les heures sont celles d'un joueur qui fait un peu de tout.
 | 6 | 5 h | Ouvrier qualifié, filon ferme | Alice. Billie à la ferme. Couple avec Linh |
 | 7 | 7 h | Filon livraison | **Vince**, qui devait livrer le colis. Couple avec Sienna |
 | 8 | 8 h | Planque, filons déménagement et voiture | Nico. Couple avec Alice |
-| 9 | 11 h | Filon course | Vince et Enzo |
+| 9 | 11 h | Filon course | Vince et Enzo. Le petit grossiste (B3) |
 | 10 | 14 h | Filon visite privée | **Marcus**, par la livraison de Vince |
 | 11 | 16 h | Filon objet rare | Ghost |
 | 12 | 20 h | Chef d'équipe, médecin, chauffeur, marchandise, entreprise au 11e mois | **Dylan**. Karen promet. Zoé, si tu ouvres |

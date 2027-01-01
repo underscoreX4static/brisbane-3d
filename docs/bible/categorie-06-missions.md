@@ -1,0 +1,193 @@
+# 6 · Les missions
+
+[Sommaire](README.md) · [Les 18 filons et les règles](categorie-06-filons.md) · [Les missions des légendaires](categorie-05-missions.md) · [Les 42 fiches](categorie-04-fiches.md)
+
+**Tout est PROPOSÉ par Claude, à trier à deux.** Chaque idée part du passé et du caractère déjà écrits dans les fiches. Les scènes déjà décidées sont en **gras**. Une situation ne donne de la confiance qu'une fois.
+
+🚗 = mission de conduite, utile pour l'équilibrage. Ne jamais le montrer au joueur.
+
+## Jack · Celui qui donne sa parole
+
+| Filon | Situation 1 | Situation 2 | Situation 3 | Situation 4 |
+| --- | --- | --- | --- | --- |
+| Restauration | Remplacer un serveur absent, service calme | Salle pleine, un débutant à aider sans ralentir | Deux réservations au même nom : qui asseoir ? | La fermeture, avec une erreur de caisse à signaler |
+| Chantier | Monter un mur à Mary Street | La pluie arrive : finir, ou protéger le matériel | Un nouveau sans gants : l'équiper ou laisser faire | Le plan est faux : le dire avant de commencer |
+| Ferme | Une récolte simple | Le coloc veut repartir dès le premier soir | Former un nouveau au milieu de la saison | La navette est en panne : avec qui rentrer ? |
+
+**Missions personnelles**
+
+1. *Le cinquième nom.* Jack a recommandé quatre amis, aucun n'est venu. Lui présenter quelqu'un de fiable, et en répondre.
+2. *La fermeture à deux.* Retourner avec lui dans le resto où il avait fini seul.
+3. *Merci pour le lit.* L'aider à remercier Maya sans qu'elle le prenne mal.
+4. *L'heure de fin.* Obtenir d'un patron une heure de fin écrite pour toute l'équipe.
+5. *L'absent.* Retrouver un gars qui n'est pas venu et écouter sa version avant de juger.
+6. *Une équipe sans lui.* Réunir trois personnes pour un soir, et tenir pendant qu'il n'est pas là.
+
+**Services :** prévenir un collègue d'un changement d'heure ; ramener ses outils oubliés ; traduire une consigne à un nouveau ; garder une assiette pour celui qui finit tard ; vérifier un planning avec lui.
+
+**Témoins :** Karen, si elle a vu le travail ; Billie, pour les journées vraiment finies ; Maya, si elle a vu une promesse tenue.
+
+## Maya · La clé au ruban jaune
+
+| Filon | Situation 1 | Situation 2 | Situation 3 | Situation 4 |
+| --- | --- | --- | --- | --- |
+| Logement | Une place pour le joueur | Une place pour un nouvel arrivant | Deux personnes, une seule place | La chambre n'est pas comme promis : le dire |
+| Meubles | **Le canapé et le colis** | Les meubles sont déjà réservés par quelqu'un | Quatrième étage, sans ascenseur : trouver de l'aide | Un souvenir dans un tiroir : le rendre ou le vendre |
+| Déménagement | Deux adresses, une voiture | La voiture est trop petite : deux trajets, ou laisser des choses | Des colocs fâchés se partagent les affaires | Un départ de nuit, sans réveiller l'immeuble |
+
+**Missions personnelles**
+
+1. *La première clé.* Retrouver la propriétaire qui l'avait logée sans rien demander.
+2. *Les prénoms.* Apprendre ceux de toute une coloc avant la soirée d'accueil.
+3. *L'objet prêté.* Elle a prêté l'affaire d'un autre sans demander. L'aider à réparer.
+4. *La chambre libre.* Choisir avec elle entre un ami et un inconnu qui en a plus besoin.
+5. *Le repas des arrivants.* Nourrir huit personnes avec un petit budget.
+6. *La future coloc.* Visiter une maison pour son projet, et lui dire ce qui ne va pas.
+
+**Services :** porter une machine à laver sur un étage ; coller les noms sur les boîtes aux lettres ; accueillir quelqu'un à Roma Street ; rendre un double de clé ; demander à un voisin s'il accepte le bruit.
+
+**Témoins :** Jack, si le joueur a prévenu à temps ; une personne logée grâce au joueur ; un voisin du déménagement.
+
+## Ghost · Le nom sur le carton
+
+| Filon | Situation 1 | Situation 2 | Situation 3 | Situation 4 |
+| --- | --- | --- | --- | --- |
+| Colis | Quatre colis oubliés | Un colis porte le nom de quelqu'un que le joueur connaît | Quelqu'un est déjà passé : partager ou renoncer | Un colis est ouvert : dire qui l'a fait |
+| Voiture 🚗 | La conduire à la casse | Quelqu'un la surveille : attendre ou partir | Un siège d'enfant à l'arrière : le dire à Ghost ? | Elle tombe en panne en route |
+| Objet rare | Trois cachettes, un seul objet | L'indice est au dos d'une photo | Un autre chercheur propose de s'associer | L'objet est un faux : le dire ou se taire |
+
+**Missions personnelles**
+
+1. *La photo de la valise.* Trouver où elle a été prise.
+2. *Le nom au téléphone.* Quelqu'un appelle pour la valise. Vérifier s'il dit vrai.
+3. *La réserve de l'hôtel.* Retrouver son ancien registre des objets trouvés.
+4. *Le trajet de nuit.* 🚗 Conduire Ghost quelque part, sans poser de question.
+5. *La mauvaise voiture.* 🚗 Elle a été prise par erreur. La ramener avant le matin.
+6. *La valise.* La rendre, ou accepter que personne ne la réclame.
+
+**Services :** lire une inscription qu'il n'arrive pas à voir ; surveiller la porte cinq minutes ; lui rapporter une photo trouvée ; raconter deux fois la même histoire, sans rien changer ; rendre un petit objet à son propriétaire.
+
+**Témoins :** Vince, pour une vérité dite devant lui ; Maya, pour le carton ; le casseur, pour une voiture livrée proprement.
+
+## Vince · Les deux minutes de trop
+
+| Filon | Situation 1 | Situation 2 | Situation 3 | Situation 4 |
+| --- | --- | --- | --- | --- |
+| Livraison | Un sac, trois adresses | **La livraison pour Marcus**, dès le niveau 10 | Le client est absent : attendre ou laisser au voisin | Le délai est impossible : le dire avant de partir |
+| Pari sur une course | Finir dans les deux premiers | Finir devant un rival que Vince a choisi | Finir avec une voiture prêtée, sans l'abîmer | Battre son propre temps |
+| Marchandise | Reprendre la caisse à deux types | La récupérer sans se battre | La caisse ne contient pas ce qui était annoncé | Deux personnes disent qu'elle est à elles |
+
+**Missions personnelles**
+
+1. *Les deux minutes.* Il doit enfin dire à Ghost pourquoi il était en retard. L'accompagner sans parler à sa place.
+2. *Le collègue attendu.* Retrouver celui qu'il avait attendu ce soir-là.
+3. *Le chrono cassé.* Une journée entière sans chrono. Le convaincre de tenir.
+4. *Le retour des invités.* 🚗 Ramener tout le monde avant le matin.
+5. *Le retardataire.* Attendre quelqu'un, et expliquer le retard au client.
+6. *La relève.* Former un livreur débutant qui va trop vite.
+
+**Services :** chronométrer un trajet ; aller chercher une pièce au garage ; prévenir un client d'un retard ; laver une voiture prêtée ; déposer un collègue après son service.
+
+**Témoins :** Ghost, si le joueur a laissé Vince s'expliquer ; Enzo, pour une course propre ; Marcus, pour sa livraison.
+
+### Les trois courses exclusives de Vince
+
+Niveau 12, 60 % de confiance. Elles réutilisent les parcours du jeu.
+
+| Course | Parcours réutilisé | Ce qui change |
+| --- | --- | --- |
+| Le Tour à l'envers | Tour du Botanique | Dans l'autre sens, de nuit |
+| La Gare sous la pluie | La Boucle de la Gare | Route mouillée |
+| L'Express contre la montre | Brisbane Express | Seul, contre le chrono de Vince |
+
+## Marcus · La visite sans meubles
+
+| Filon | Situation 1 | Situation 2 | Situation 3 | Situation 4 |
+| --- | --- | --- | --- | --- |
+| Visite privée | **Le bruit de l'ascenseur** : le dire ou se taire | Deux visiteurs arrivent à la même heure | Un défaut découvert pendant la visite | Le client n'a pas le budget : l'orienter ailleurs |
+| Chauffeur 🚗 | **Aller chercher Dylan à l'hôtel** | Un client pressé, mais qui veut du calme | Une conversation privée : ne rien répéter | Il change d'adresse, et un autre attend |
+| Collection | Acheter ici, revendre là-bas | Un doute sur l'authenticité | Le vendeur ne connaît pas la valeur : lui dire ? | Deux acheteurs : tenir parole au premier |
+
+**Missions personnelles**
+
+1. *L'appartement témoin.* Retourner avec lui là où sa mère faisait le ménage.
+2. *Le client rappelé.* Il avait caché un défaut. L'accompagner pour le reconnaître.
+3. *L'état des lieux.* Être juste entre un propriétaire et un locataire.
+4. *Le désaccord.* Écouter Maya puis Marcus sur un loyer, sans rapporter.
+5. *Seul avec les clés.* Il laisse un appartement au joueur pour un soir. Le rendre comme il était.
+6. *Le premier achat.* Aider un jeune couple à comprendre ce qu'il signe.
+
+**Services :** ouvrir un appartement à un artisan ; relire une annonce trop belle ; porter un dossier à un client ; relever un compteur ; remettre un appartement en ordre après une visite.
+
+**Témoins :** Vince, pour une livraison à l'heure ; Maya, pour un défaut signalé ; un acheteur satisfait.
+
+## Dylan · Le dernier couvert
+
+| Filon | Situation 1 | Situation 2 | Situation 3 | Situation 4 |
+| --- | --- | --- | --- | --- |
+| Rendez-vous médical | **La fausse carte**, niveau 12 | **La vraie ordonnance**, niveau 15 | Accompagner quelqu'un et attendre avec lui | Le rendez-vous est annulé : en trouver un autre |
+| Palace | Une soirée au service | Un client humilie un collègue | Deux équipes, une seule pause | **Le dernier couvert** : le portier à table |
+| Mission privée, niveau 17 | Une enveloppe, une adresse | Le destinataire n'est pas là | Quelqu'un propose de l'ouvrir | Elle tombe pendant un service : prévenir ou partir |
+
+**Missions personnelles**
+
+1. *L'ancien badge.* Il l'a perdu. Le retrouver sans dire aux autres ce que c'est.
+2. *Les prénoms.* Lui apprendre ceux de toute l'équipe avant la soirée.
+3. *Le directeur.* Préparer avec lui la proposition d'une soirée entière.
+4. *La table du personnel.* Trouver une place et une heure pour que tous mangent.
+5. *Le client difficile.* Le calmer sans mentir ni accuser un collègue.
+6. *Sa soirée.* Tenir la salle pendant qu'il dirige sous son propre nom.
+
+**Services :** repasser une veste avant le service ; garder l'entrée cinq minutes ; raccompagner un client perdu ; compter les couverts ; transmettre un message à la cuisine.
+
+**Témoins :** Marcus, pour une course ; le portier de l'hôtel ; le maître d'hôtel.
+
+## Le petit grossiste · Une confusion de noms
+
+**Rencontre : niveau 9**, dès la 1re année. Zack ou Lenny parle de lui. Il est frimeur et susceptible, et il a peur qu'on le prenne pour un petit. Il ne parle **jamais** de son fournisseur avant que toute la voie classique du Grossiste soit remplie.
+
+Cinq missions originales, avec quatre situations chacune.
+
+| Mission | L'idée | Les quatre situations |
+| --- | --- | --- |
+| **1. Plus gros que lui** | Il a promis trop à un client pour faire le patron. L'aider à tenir une promesse plus petite | Réduire la commande · gagner du temps honnêtement · trouver un remplaçant · lui faire dire la vérité |
+| **2. Le carton en trop** | Le compte n'est pas bon, et personne d'autre ne l'a vu | Il y en a un de trop · il en manque un · deux cartons échangés · le joueur s'est trompé lui-même |
+| **3. Ce qu'on dit de lui** | Il veut savoir ce que les gens pensent. Le lui rapporter sans l'humilier | Un compliment · une moquerie · un mensonge · un vrai reproche |
+| **4. Promis deux fois** | La même marchandise est promise à deux personnes | Le premier arrivé · le plus fidèle · le plus pressé · partager en deux |
+| **5. Son vrai prénom** | Devant quelqu'un qui compte pour lui, il ne veut plus de son surnom | Un ami d'avant · un client · un rival · quelqu'un de sa famille |
+
+**Services :** garder sa place au coin de la rue ; le présenter par son prénom ; lui ramener sa veste ; ne pas raconter son cinéma.
+
+**S'il est humilié devant des témoins,** il faut une mission de réparation.
+
+**À 100 %,** il présente enfin son propre fournisseur, si tout le reste est rempli.
+
+## Les légendaires, entre les rendez-vous
+
+Cinq demandes chacun, à jouer dans trois situations. Les grands rendez-vous sont [dans leur page](categorie-05-missions.md).
+
+| Légendaire | Les cinq demandes | Les trois situations |
+| --- | --- | --- |
+| **Le Grossiste** | La commande incomplète · Le restaurateur qui paie en retard · Le livreur absent · Répondre de quelqu'un · La faveur de trop, à refuser | Food truck, marché, restaurant |
+| **Le Recruteur** | Le CV trop beau · L'équipe du matin · Le candidat oublié · Le planning impossible · Annoncer un refus en face | Restauration, chantier, hôtel |
+| **Le Fantôme de l'immobilier** | La fuite du dimanche · Les étiquettes des boîtes aux lettres · Le double des clés · Le repas des voisins · Le locataire qui part | Chambre, studio, résidence |
+| **Amar** | L'histoire sans la fin · Le jockey à la retraite · Le ticket d'un autre · La table réservée · Le dessin à finir | Pompette, hippodrome, écurie |
+
+- [ ] Écrire leurs services et leurs témoins : cinq et trois chacun, six et quatre pour Amar.
+
+## Les autres contacts à compléter
+
+| Contact | Seuil | Déjà écrit | À écrire |
+| --- | --- | --- | --- |
+| Talal | 85 à 100 % | Ses cinq missions ([catégorie 5](categorie-05-legendaires.md)) | Quatre situations pour chacune, et quatre services |
+| Nico | 60 % | La commande, l'erreur assumée, la troisième promesse | Une mission, cinq services et un témoin |
+| Lenny | 80 %, s'il compte comme contact de l'ombre | Le carton et la radio | Six missions, six services et deux témoins |
+
+## À vérifier avant de valider
+
+- [ ] Un joueur qui refait dix fois le même filon ne gagne de la confiance qu'une fois.
+- [ ] Un joueur qui fait tout arrive à 100 % avec chaque contact, dans n'importe quel ordre.
+- [ ] Ghost a six missions de conduite, pour cinq demandées par sa surprise.
+- [ ] Refuser un filon ne bloque jamais la rencontre suivante.
+- [ ] Se fâcher avec Ghost ou Vince ne ferme ni une fin, ni la voie des fausses fiches.
+- [ ] Aucune phrase n'annonce une surprise ou un légendaire.

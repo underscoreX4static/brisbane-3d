@@ -48,7 +48,7 @@ Quand il croise quelqu'un qu'il connaît, c'est varié : parfois un salut ou une
 
 « Exp. » est le total depuis l'arrivée. « Vers » est le temps de jeu d'un joueur qui fait un peu de tout.
 
-**En italique :** ajouts de la catégorie 4 (P10), validés par Gaspard, accord du collègue à venir. Pour un couple, le niveau ne suffit jamais : les rendez-vous, la confiance et les autres conditions restent nécessaires.
+**En italique :** ajouts des catégories 4 et 5 (P10, B3, B5), validés par Gaspard, accord du collègue à venir. Pour un couple, le niveau ne suffit jamais : les rendez-vous, la confiance et les autres conditions restent nécessaires.
 
 **Passer au niveau 2 :** démarches de la section 1.1, Bruno écouté et première journée de travail terminée. (Cat. 1)
 
@@ -62,10 +62,10 @@ Quand il croise quelqu'un qu'il connaît, c'est varié : parfois un salut ou une
 | 6 | 1 180 | 5 h | Ouvrier qualifié, avec 4 journées. Filon ferme de Jack. *Alice. Couple possible avec Linh* | Ferme par affiche | Cat. 1 |
 | 7 | 1 580 | 7 h | **Vince**, filon livraison. *Couple possible avec Sienna* | Ghost revient autrement | Cat. 1 |
 | 8 | 2 000 | 8 h | Planque standard. Filons déménagement de Maya et voiture de Ghost. *Nico. Couple possible avec Alice* | Rester en hostel | PROPOSÉ |
-| 9 | 2 460 | 11 h | Filon course de Vince | Courses sans Vince | PROPOSÉ |
+| 9 | 2 460 | 11 h | Filon course de Vince. *Le petit grossiste (B3)* | Courses sans Vince, avec Enzo | PROPOSÉ |
 | 10 · Débrouillard | 2 950 | 14 h | **Marcus**, visite privée. Weed : de 15 à 40 g par semaine | Marcus vient chercher un invité de Vince | Marcus : cat. 1 |
 | 11 | 3 460 | 16 h | Filon objet rare de Ghost | | Repère cat. 1 |
-| 12 | 3 990 | 20 h | **Dylan**, rendez-vous médical. Chef d'équipe, avec 10 journées. Un patron peut signer. Filons chauffeur de Marcus et marchandise de Vince. **Ouvrir une entreprise, à partir du 11e mois** (à deux) | Fadi, Karen ou Talal | Dylan, chef d'équipe : cat. 1 |
+| 12 | 3 990 | 20 h | **Dylan**, rendez-vous médical. Chef d'équipe, avec 10 journées. Un patron peut signer. Filons chauffeur de Marcus et marchandise de Vince. **Ouvrir une entreprise, à partir du 11e mois** (à deux). *L'imprimeur, dès 26 h et avec ses autres conditions (B5)* | Fadi, Karen ou Talal | Dylan, chef d'équipe : cat. 1 |
 | 13 | 4 550 | 22 h | L'accident de Mary Street, après quelques journées calmes | | PROPOSÉ |
 | 14 | 5 130 | 24 h | Filon palace de Dylan | | PROPOSÉ |
 | 15 · Presque du coin | 5 720 | 27 h | Filon collection de Marcus. Prescription | | PROPOSÉ |
