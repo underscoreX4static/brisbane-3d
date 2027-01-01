@@ -162,9 +162,9 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 
 ## Catégorie 9
 
-Version 2 : les dix remarques de ChatGPT sont intégrées. À valider par Gaspard, puis par son collègue.
+Version 3 : la relecture complète de ChatGPT est intégrée. À valider par Gaspard, puis par son collègue.
 
-- [ ] Les neuf questions C9-1 à C9-9 sont dans la [catégorie 9](categorie-09-ombre.md). Elles touchent D5, F1 et F8.
+- [ ] Les neuf questions C9-1 à C9-9 et quatre accords en plus sont dans la [catégorie 9](categorie-09-ombre.md). D5 est concerné. F1, F8 et F12 restent ouverts.
 - [ ] Trier les [missions et les scènes](categorie-09-missions.md).
 
 ## Différences entre les documents

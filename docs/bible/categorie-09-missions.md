@@ -2,13 +2,13 @@
 
 [Sommaire](README.md) · [Les règles](categorie-09-ombre.md) · [Les missions des filons](categorie-06-missions.md) · [Les 42 fiches](categorie-04-fiches.md)
 
-**Version 2. Tout est PROPOSÉ, à trier à deux.** Les missions trop passives ont été réécrites après l'analyse de ChatGPT : chacune a maintenant une action, un imprévu et une trace. Les missions de Ghost, de Vince et du petit grossiste sont déjà en [catégorie 6](categorie-06-missions.md). Ici, il y a Lenny, l'imprimeur, Mickey et Mo, et les grandes scènes de l'ombre.
+**Version 3. Tout est PROPOSÉ, à trier à deux.** ChatGPT a relu les dix-huit missions une par une : six gardées, huit améliorées, quatre remplacées. Celles de Ghost et de Vince sont en [catégorie 6](categorie-06-missions.md).
 
-Chaque mission compte une seule fois. Elle repose sur un choix, pas sur une technique.
+Chaque mission repose sur un choix, pas sur une technique. « Ombre » sert à l'écriture : le joueur ne voit jamais ce mot.
 
 ## La première fois
 
-**Quand :** à la première mission acceptée en sachant ce que c'est. Une seule fois par partie. Le contact change selon la porte choisie.
+**Quand :** à la première mission acceptée en sachant ce que c'est. Le contact change selon la porte choisie.
 
 > **Le contact** — Là, tu peux encore dire que t'avais pas compris.
 >
@@ -18,24 +18,44 @@ Chaque mission compte une seule fois. Elle repose sur un choix, pas sur une tech
 
 | Réponse | La suite |
 | --- | --- |
-| « J'ai compris. » | La mission commence. C'est l'entrée dans l'ombre |
-| « Je rends juste service. » | « C'est ce qu'on dit tous. » La mission commence aussi |
-| « Pas pour moi. » | Le contact hausse les épaules. L'offre reviendra une fois, plus tard, autrement |
+| « J'ai compris. » | La mission commence. C'est l'entrée dans l'ombre. Seule la réussite comptera |
+| « Je rends juste service. » | « C'est ce qu'on dit tous. » Il repose la question. Il faut un vrai oui |
+| « Pas pour moi. » | Il hausse les épaules. L'offre reviendra avec une phrase plus courte |
+
+C'est aussi là que le contact explique le risque pour le casier, **avant** que le joueur accepte.
 
 ## Lenny · La valeur des choses
 
-Il ne compte pas en argent. Il regarde si le joueur comprend ce que les objets représentent pour les gens.
+**Son fil :** le regret d'avoir vendu un souvenir de son père. Les huit missions peuvent améliorer la confiance. **Trois seulement comptent pour l'ombre**, et Lenny le dit avant le oui.
 
-| Mission | Ce que le joueur fait | L'imprévu et le choix | Ce qui reste |
-| --- | --- | --- | --- |
-| **1. Le carton du Dépôt** | Traverser la ville à pied avec un carton trop grand, sans le cogner | Il s'ouvre en chemin : des jouets. Le refermer, ou demander à qui ils sont | Un jouet sur l'étagère de Lenny |
-| **2. La radio** | Tourner le bouton et chercher une voix dans le bruit | Ce n'est pas son père. Le lui dire, ou le laisser y croire ce soir | La radio reste allumée quand on passe |
-| **3. Le mauvais nom** | Frapper à trois portes pour retrouver la bonne personne | Le colis est pour Tess, et elle ne l'attendait pas | Tess pose une question de plus, ou de moins |
-| **4. La voiture sans histoire** 🚗 | La conduire à la casse, avec une radio bloquée sur une chanson pour enfants | Des dessins sont coincés sous le siège. Les garder, les rendre, ou les laisser | Le casseur les accroche, ou pas |
-| **5. Deux acheteurs** | Parler aux deux, et découvrir pourquoi chacun y tient | L'un veut l'offrir, l'autre l'avait perdu | Celui qui repart sans rien salue, ou change de trottoir |
-| **6. La nuit du Dépôt** | Tenir jusqu'au matin : faire une ronde, écouter, parler avec qui passe | Un homme dit que le carton est à lui. Trois questions permettent de savoir | Lenny arrive avec deux cafés |
-| **7. Ce qu'a dit Zack** | Remonter une rumeur, personne par personne | Chacun a changé un mot. Retrouver la vraie phrase | Zack s'assoit à la même table |
-| **8. Le prix du double** | Négocier face à face, en lisant les réactions | Lenny est prêt à tout payer. L'aider à gagner, ou à renoncer | Un emplacement vide, ou enfin rempli |
+| Mission | Ce que le joueur fait | L'imprévu et le choix | Ce qui reste | Ombre |
+| --- | --- | --- | --- | --- |
+| **1. Le carton du Dépôt** | Traverser la ville avec un carton trop grand | Il s'ouvre : des jouets, et un vieux poste avec des initiales. Le signaler et perdre du temps, ou aller droit au comptoir | Un jouet sur l'étagère. Dans les deux cas, le poste pourra être essayé | **Oui** |
+| **2. La radio** | Tourner le bouton et chercher une voix | Ce n'est jamais celle du père. Rester jusqu'au bout et rater une vente, ou partir | S'il est resté, Lenny lui garde une chaise près du poste | Non |
+| **3. Le mauvais nom** | Frapper à trois portes. Le colis est au nom de Tess | Une ancienne apprentie a donné ce nom pour être prise au sérieux. La faire venir s'expliquer, en retard, ou rendre le colis sans la désigner et perdre la prime | Elle signe enfin de son prénom, ou laisse encore Tess parler | **Oui** |
+| **4. Le dernier arrêt** 🚗 | Voir plus bas | | | Non |
+| **5. Deux acheteurs** | Écouter les deux. L'un veut offrir la boîte à musique, l'autre a dû la vendre autrefois | Choisir à qui annoncer la mauvaise nouvelle, en face | C'est cette personne qui le reconnaît la fois suivante | Non |
+| **6. La nuit du Dépôt** | Prendre la relève, écouter un homme décrire le colis, rappeler Lenny | Il connaît le contenu, mais il avait promis d'attendre sa sœur. Le lui confier avec l'accord de Lenny, ou attendre la sœur | Au matin, le deuxième café est pour celui qui est resté | **Oui** |
+| **7. Ce qu'a dit Zack** | Remonter la phrase, de « Je sais pas s'il viendra » à « Il viendra pas » | La rétablir devant tous, ou parler à Lenny seul pour ménager un témoin | Zack revient à la table, ou attend que ce soit dit en public | Non |
+| **8. Face B** | Voir plus bas | | | Non |
+
+### 4 · Le dernier arrêt
+
+Elle remplace « La voiture sans histoire », trop proche d'une mission de Ghost.
+
+- **L'action.** Conduire à la casse l'ancien minibus d'un hostel, avec Lenny. Sur les pare-soleil, les passagers ont écrit leur prochaine destination.
+- **L'imprévu.** À Roma Street, l'ancienne conductrice attend avec deux habitués. Lenny leur avait promis un dernier tour. Le casseur ferme bientôt.
+- **Le choix.** Faire le tour avec eux et perdre la prime. Ou tenir l'heure, les laisser dire au revoir à l'arrêt et emporter le pare-soleil avec leur accord.
+- **Ce qui reste.** Une photo prise depuis la dernière rangée. Ou une ligne libre sur le pare-soleil, où le joueur peut écrire sa propre destination.
+
+### 8 · Face B
+
+Elle remplace « Le prix du double ».
+
+- **L'action.** Accompagner Lenny à la vente d'un lot de vieux postes. Il reconnaît son écriture sur une cassette, et ils l'écoutent ensemble.
+- **L'imprévu.** Un enfant dit « Papa, parle un peu ». Une voix répond « Mais c'est toi que je voulais enregistrer, Len. » Le vendeur veut le double. Le seul acheteur prêt à avancer la somme veut en échange la radio du comptoir.
+- **Le choix.** L'encourager à céder la radio pour garder la cassette. Ou finir l'écoute ensemble et laisser partir le lot. C'est Lenny qui décide, avec l'avis du joueur, et le joueur ne paie rien.
+- **Ce qui reste.** Le comptoir est silencieux, et la cassette est dans sa poche. Ou la radio joue encore, et c'est Lenny qui enregistre un message pour quelqu'un. Si le joueur était resté à la mission 2, il ajoute : « T'es resté les deux fois. »
 
 **Services :** tenir une lampe ; écouter une station jusqu'au bout ; rapporter un câble à Tess ; prévenir quand la rue est calme ; remettre une étiquette ; ne pas marchander, une fois.
 
@@ -43,102 +63,116 @@ Il ne compte pas en argent. Il regarde si le joueur comprend ce que les objets r
 
 ## L'imprimeur · Le portrait de travers
 
-**Il apparaît quand tout est rempli** : 26 h, niveau 12, deux contacts de l'ombre à 60 %, 15 missions. La quête se fait en quatre scènes.
+**Son fil :** il oublie facilement la suite de l'histoire des gens. Il apparaît quand ses quatre conditions sont remplies. Il ne peut pas aider à les remplir.
 
 | Scène | Ce que le joueur fait | Le choix |
 | --- | --- | --- |
-| **1. La photo d'équipe** | Regarder les photos du mur et retrouver celle où l'imprimeur est à moitié coupé. Premier paiement | Dire pourquoi la ferme n'est pas possible, ou inventer |
-| **2. Le prénom des autres** | Remettre des prénoms sur des visages, à partir de ce qu'il raconte. Il manque la fin de chaque histoire. Deuxième paiement | Aller voir l'une de ces personnes, ou ne pas vouloir savoir |
-| **3. Celui qui revient** | Un ancien client bloque la porte. Le calmer, le suivre dehors, l'écouter. Troisième paiement | Prendre sa part, réparer avec lui, ou laisser l'autre payer |
-| **4. Le cadre droit** | Redresser les cadres, puis choisir où accrocher le dernier | Entrer dans la photo, ou partir sans laisser d'image |
+| **1. La photo d'équipe** · 2 100 $ | Trouver la photo où l'imprimeur est à moitié coupé | Dire pourquoi il vient, ou inventer. L'imprimeur s'en souvient, sans autre conséquence |
+| **2. Le prénom des autres** · 2 100 $ | Reconnaître deux visages. L'imprimeur ne sait pas ce qu'est devenu le troisième | Aller l'écouter à la sortie de son service, ou garder ce temps pour son propre travail |
+| **3. Celui qui revient** · 2 100 $ | L'ancien client doit répondre seul d'une décision prise à plusieurs | Rester et assumer sa part, faire revenir l'imprimeur pour parler à trois, ou le laisser seul |
+| **4. Il manque quelqu'un** · rien à payer | Revenir à la boutique, où les anciens se sont réunis. Confirmer la quête, ou renoncer | Prendre la photo, y entrer avec lui, ou partir sans portrait |
 
-Ces scènes parlent des gens, jamais de la fabrication des documents.
+**Avant le premier paiement,** le téléphone affiche le prix total, les trois échéances, la première date de fin possible et ce qui est perdu si on renonce.
 
-- **Au moins sept dates** entre deux scènes. Tout doit être fini avant 35 h.
-- **Laisser l'autre payer** à la scène 3 est le seul choix qui laisse une trace. C'est lui qui peut faire arriver le courrier de la deuxième année.
-- **Renoncer** est possible jusqu'à la scène 4. Les paiements déjà faits sont perdus.
+**La scène 3 est la seule trace de la quête.** Avant que le joueur parte, l'ancien client prévient : « Si tu pars, la prochaine fois, je raconte aussi ta partie. » Le téléphone dit que ça peut amener une vérification en 2e année. S'il l'avait écouté à la scène 2, l'homme commence par « Toi, tu sais déjà ».
 
-**Ensuite,** en deuxième année, il peut proposer l'atelier. Quatre missions : *La cliente qui hésite*, *Le même prénom*, *La photo manquante* et *Fermer l'atelier*. La dernière permet aussi de sortir.
+**La scène 4 remplace « Le cadre droit ».** Au moment de la photo, l'imprimeur se met au bord par habitude, et il est encore coupé. Si l'ancien client a été laissé seul, sa chaise reste vide.
+
+- **Une seule réussite** pour toute la quête, à la confirmation finale. Refuser la photo ne change rien.
+- **Une pause** garde l'étape atteinte. Renoncer demande une confirmation, et l'argent versé est perdu.
+- **Après la confirmation,** la voie reste ouverte au bilan, même si le joueur raccroche.
+
+**Ensuite,** en 2e année, l'atelier peut proposer quatre missions distinctes : *La cliente qui hésite*, *Le même prénom*, *La photo manquante* et *Fermer l'atelier*.
 
 ## Mickey et Mo
 
-Leurs six missions existent déjà dans le jeu. Il leur manquait une raison et un choix.
+**Leurs fils :** Mickey paie les dettes de son frère et tient ses comptes au prénom près. Mo rêve de fermer tôt. **Aucune de leurs six missions ne compte pour l'ombre**, et aucune n'est obligatoire.
 
-| Mission | Ce qui existe | L'action à ajouter | Le choix | Compte pour l'ombre |
+| Mission | Ce que le joueur fait | Le choix | Ce qui reste |
+| --- | --- | --- | --- |
+| **Le paquet** · Mickey | Trouver le destinataire. Deux clients ont le même prénom, et l'enveloppe était déjà ouverte | Retourner voir Mickey au risque de le rater, ou réunir les deux personnes | Mickey ajoute un détail à côté du prénom |
+| **L'ardoise** · Mickey | Comparer le carnet et le reçu. Le client avait déjà payé | Corriger la ligne devant lui, ou convaincre Mickey de sortir s'excuser | Le crayon devient du stylo |
+| **La tournée** 🚗 · Mickey | Trois arrêts dans l'ordre qu'on veut. Le troisième client a déménagé | Prévenir et rentrer à l'heure, ou tenir la promesse et perdre la prime de vitesse | Mickey demande au joueur d'annoncer lui-même son heure |
+| **Rupture de stock** · Mo | Rapporter deux cartons. Le second est réservé aux travailleurs de nuit | Servir les derniers clients du soir, ou garder la réserve et l'expliquer | Une règle écrite sur l'ardoise de Mo. Nadia s'en souvient si elle était là |
+| **Les gars d'en face** · Mo | Écouter les clients gênés, puis l'ancien habitué du groupe | Proposer une discussion à la fermeture, ou leur demander de partir et tenir le comptoir | L'habitué revient seul, ou passe devant la vitrine sans entrer |
+| **Fermé à neuf** · Mo | Voir plus bas | | |
+
+### Fermé à neuf
+
+Elle remplace « Le gros coup », qui n'apprenait rien sur Mo.
+
+- **L'action.** Aider Mo à fermer à 21 h pour la première fois : la dernière commande, le service, la pancarte.
+- **L'imprévu.** À 20 h 59, un client arrive avec une mallette. Il offre une grosse prime si la boutique reste ouverte une heure. Mo avait promis à son équipe qu'elle pourrait prendre le dernier bus.
+- **Le choix.** Rester seul avec Mo et perdre sa soirée, ou refuser la prime et fermer. L'équipe part dans les deux cas.
+- **Ce qui reste.** Mo attend le joueur à la fin de son prochain service, avec deux cafés. Ou une photo de la devanture éteinte rejoint son vieux projet encadré. « J'avais jamais vu mon magasin d'en face à cette heure-ci. »
+
+## Le petit grossiste · douze vrais rendez-vous
+
+Ses cinq missions sont validées. Il faut seulement que **chaque situation soit une soirée à part**, avec sa promesse, son choix et son risque de rater. Voici douze exemples, à reporter en [catégorie 6](categorie-06-missions.md) si Gaspard est d'accord.
+
+| Mission | Rendez-vous 1 | Rendez-vous 2 | Rendez-vous 3 | Rendez-vous 4 |
 | --- | --- | --- | --- | --- |
-| Le paquet | Une enveloppe à chercher | Retrouver la bonne personne dans une salle pleine, avec une seule description | Elle est déjà ouverte. Le dire | Non |
-| L'ardoise | Rappeler une dette | Comparer le carnet de Mickey et le reçu du client | Le type a déjà payé. Corriger la page devant lui | Non |
-| La tournée 🚗 | Trois dépôts, très vite | Choisir l'ordre des trois arrêts | La dernière adresse est fausse. Improviser ou rentrer | *Oui, si C9-7 est validé* |
-| Rupture de stock | Un carton pour l'EzyMart | Compter avec Mo pendant qu'il sert des clients | Il y en a deux, il n'en attend qu'un | Non |
-| Les gars d'en face | Trois types embêtent ses clients | Parler au premier avant que ça parte mal | L'un d'eux est un ancien habitué. Mo peut lui pardonner | Non |
-| Le gros coup | Une mallette, et la police pas loin | Observer la rue et décider du moment | Arrêter juste avant. Mo respecte ça | *Oui, si C9-7 est validé* |
+| **Plus gros que lui** | Il s’est vanté devant un nouveau. Obtenir son accord pour réduire la promesse. | Un habitué repart bientôt. Négocier un délai ou accepter son départ. | Un collègue se désiste. Demander une relève consentie ou annuler en face. | Devant un rival, le petit grossiste recommence. Lui laisser annoncer lui-même la vérité ou intervenir. |
+| **Le carton en trop** | Il y a un surplus et quelqu’un attend qu’on le lui dise. | Un manque est attribué au dernier arrivé. Écouter sa version avant de trancher. | Deux personnes repartent déçues d’un échange. Les réunir ou assumer deux explications séparées. | Cette fois, le joueur est à l’origine de l’erreur. Le reconnaître en public ou réparer en privé. |
+| **Promis deux fois** | Une réservation ancienne est oubliée. Arbitrer avec le premier arrivé. | Une promesse écrite contredit la parole donnée à un fidèle. Lui annoncer la décision. | Un client doit partir avant les autres. Demander à l’autre de céder sa place ou tenir l’ordre initial. | Deux clients acceptent de partager, mais chacun veut être celui qui a rendu service. Leur faire accepter le même récit ou renoncer à l’arrangement. |
 
-**Le fond de l'histoire.** Mickey paie encore les dettes de son frère. Mo veut ouvrir un endroit qui ferme tôt. Aucun des deux ne veut que le joueur fasse ça toute sa vie, et ils ont chacun leur façon de le dire.
+## Quinze soirs où tout tombe en même temps
 
-## Cinq soirs où tout tombe en même temps
+**Les règles sont sur la [page principale](categorie-09-ombre.md).** Chaque fois, le joueur a accepté les deux promesses lui-même. Il peut prévenir, trouver un relais qui accepte, ou choisir. Prévenir évite la sanction, mais ne compte pas comme une tâche faite. Un seul geste ne remplit jamais les deux promesses.
 
-**Les règles :** une collision toutes les 30 dates au plus, jamais deux fois la même variante, et toujours entre deux promesses **acceptées par le joueur**. Le jeu prévient dès que les deux heures se touchent. La variante dépend des gens qu'il connaît.
+### 1 · Karen et Vince
 
-### 1 · Karen ou Vince
+| | Les deux promesses, et le choix |
+| --- | --- |
+| **A · Le départ de 5 h** | Ouvrir à 6 h et participer à la course avec pari de 5 h. Remettre les clés la veille à une personne agréée, ou renoncer au départ. La course ordinaire d’Enzo ne compte pas pour l’ombre. |
+| **B · Les planches** | Accepter d’accueillir un apprenti avec Karen et d’accompagner Vince pour reprendre sa marchandise. Choisir qui appeler. L’apprenti peut demander à être formé par celui qui l’a accueilli. Si Vince vient aider ensuite, le geste lui appartient. |
+| **C · Le témoin** | Karen attend le joueur au débriefing d’équipe et Vince à la remise d’un prix contesté. Le collègue présent propose de porter la version du joueur au chantier. Accepter de lui confier l’explication ou la donner soi-même et laisser Vince parler seul. |
 
-| | La situation | Ce qui peut sauver la soirée |
-| --- | --- | --- |
-| **A** | Ouvrir le chantier à 6 h, et une course à 5 h | Rendre les clés à Karen la veille, ou arriver en sueur |
-| **B** | Karen demande un coup de main, et Vince attend déjà en bas | Faire monter Vince. Il finit par porter des planches |
-| **C** | Un collègue du chantier a vu la course | Lui parler avant qu'il en parle |
+### 2 · Fadi et Ghost
 
-### 2 · Fadi ou Ghost
+| | Les deux promesses, et le choix |
+| --- | --- |
+| **A · La caisse** | Fermer la caisse et conduire Ghost. Si Zoé accepte, se charger de sa prochaine fermeture ou demander un autre horaire à Ghost. Zoé doit avoir été rencontrée et pouvoir tenir la caisse. |
+| **B · La table du fond** | Promettre de superviser le premier service autonome d’une recrue et d’écouter Ghost à huis clos avant son départ. Préserver la place de la recrue en reportant Ghost, ou confier l’observation à Fadi et perdre l’occasion de former soi-même. |
+| **C · La réserve** | Accepter de faire l’inventaire avec Fadi et de rendre à Ghost un carton déjà confié. Quand les deux créneaux se croisent, demander à Ghost de revenir ou céder le comptage avec l’accord de Fadi. Aucune découverte automatique. |
 
-| | La situation | Ce qui peut sauver la soirée |
-| --- | --- | --- |
-| **A** | La caisse à fermer, et Ghost a besoin d'un chauffeur | Zoé ferme. Il faut lui dire pourquoi, ou mentir |
-| **B** | Ghost attend dans le café, à la table du fond | Le servir comme un client. Fadi trouve qu'il paie bien son café |
-| **C** | Un carton de Ghost est dans la réserve de Fadi | Le sortir, ou le dire avant que Fadi le trouve |
+### 3 · Sa partenaire et le petit grossiste
 
-### 3 · Sa partenaire ou le petit grossiste
+| | Les deux promesses, et le choix |
+| --- | --- |
+| **A · Le dîner** | S’engager à un dîner et à l’accompagner pour annoncer à deux clients qu’il a trop promis. Le prévenir et le laisser parler seul, ou demander de décaler le dîner. Si le joueur l’a laissé faire, il dit ensuite « Je leur ai dit moi-même. » |
+| **B · L’associé** | Promettre de présenter sa partenaire à ses amis et d’accompagner le petit grossiste pour sa première présentation sous son prénom. Réunir les groupes seulement si les deux l’acceptent, ou séparer les soirées. Personne n’apprend son activité en entendant son prénom. |
+| **C · L’appel** | Accepter un appel important avec la partenaire et un appel de soutien au petit grossiste. Choisir qui rappeler avec son accord. Le message manqué ne révèle rien. Se confier ensuite reste un choix distinct. |
 
-| | La situation | Ce qui peut sauver la soirée |
-| --- | --- | --- |
-| **A** | Un dîner à deux, et il a promis à deux clients | L'appeler et le laisser se débrouiller. Il grandit un peu |
-| **B** | Il s'invite au dîner et se présente comme « un associé » | Le laisser parler, ou l'arrêter gentiment |
-| **C** | Elle répond au téléphone à la place du joueur | Dire la vérité ce soir, avec la règle de la [catégorie 8](categorie-08-relations.md) |
+### 4 · Une responsabilité et Lenny
 
-*Sans partenaire, la promesse est faite à un ami.*
+| | Les deux promesses, et le choix |
+| --- | --- |
+| **A · La garde** | Accepter de diriger une fermeture et de garder le colis de Lenny. Tess peut accepter la garde si elle a été rencontrée et si Lenny donne son accord. Seule la part réellement tenue par le joueur peut compter. |
+| **B · La recrue** | Accepter d’évaluer la recrue et de rejoindre Lenny pour la remise d’un colis. Laisser un responsable observer l’essai ou demander à Lenny un autre rendez-vous. La recrue ne peut témoigner que de leur rencontre. |
+| **C · La relève** | Assurer le service sans renfort et promettre à Lenny de relever Tess au Dépôt. Un collègue peut reprendre le service avec accord du patron, ou Lenny peut fermer plus tôt. Dans ce cas, les habitués trouvent le rideau baissé. |
 
-### 4 · Une responsabilité ou Lenny
+### 5 · Grace et l'imprimeur
 
-| | La situation | Ce qui peut sauver la soirée |
-| --- | --- | --- |
-| **A** | Une équipe à gérer, et un carton à garder toute la nuit | Demander à Tess, qui posera une question |
-| **B** | La recrue du joueur reconnaît Lenny | Lui faire confiance, ou nier |
-| **C** | Lenny lui-même se propose pour remplacer l'absent | Accepter. Il est étonnamment bon |
+| | Les deux promesses, et le choix |
+| --- | --- |
+| **A · Le départ de groupe** | Accepter un départ de groupe et la confrontation de la scène 3. Afficher l’effet de sept dates de report sur la scène 4 avant de confirmer. Une option hors délai indique clairement que la voie ne pourra plus aboutir cette année. |
+| **B · L’ancien client** | Promettre à Grace de remplacer un absent et à l’ancien client de l’écouter pendant sa seule pause, dans le cadre de la scène 2. Céder la relève ou convenir d’un autre moment. Aucun renseignement ne passe automatiquement à Grace. |
+| **C · La dernière navette** | Le joueur promet à Grace de raccompagner Nadia après la dernière navette et à l’imprimeur de venir pour la photo. Organiser une autre place avec l’accord de Nadia ou la raccompagner et demander à l’imprimeur de rester ouvert. Afficher l’échéance réelle. Le choix de figurer sur l’image reste libre. |
 
-### 5 · Grace ou l'imprimeur
-
-| | La situation | Ce qui peut sauver la soirée |
-| --- | --- | --- |
-| **A** | Un départ de groupe, et la troisième scène | La repousser de sept dates, s'il en reste assez |
-| **B** | L'ancien client en colère est employé à l'hôtel | L'écouter pendant sa pause |
-| **C** | Grace demande une lettre de motivation imprimée | La faire ailleurs, ou découvrir qu'il imprime aussi de vraies lettres |
-
-*Après la quête, ou si Grace est inconnue, un autre patron et un autre contact prennent leur place.*
+**Si quelqu'un manque.** Sans partenaire, c'est un ami qui a accepté le rendez-vous. Sans les bons personnages, la variante attend. Le groupe 5 n'apparaît jamais avant que l'imprimeur soit accessible.
 
 ## Le courrier
 
-**Quand :** à la troisième arrestation avec marchandise en 365 dates, ou pour une vérification en 2e année.
-
-Une enveloppe est posée sur le lit. Si le joueur vit avec quelqu'un, elle est déjà sur la table, et personne n'a voulu l'ouvrir.
-
 > **Le courrier** — Une réponse est attendue avant la date indiquée.
-
-Le téléphone affiche la date limite et le nombre de dates restantes.
 
 | Ce que fait le joueur | La suite |
 | --- | --- |
-| Il va voir Priya et dit tout | « Bien. Maintenant je peux travailler. » Le recours est possible |
+| Il va voir Priya et dit tout | « Bien. Maintenant je peux travailler. » |
 | Il va voir Priya et cache une partie | « Il manque une page. Revenez avec. » Rien n'est perdu, le temps passe |
 | Il demande une lettre à un proche | La personne lui demande d'abord ce qu'il a fait |
-| Il range l'enveloppe | Rappel à 30 dates, à 10 dates, puis la veille |
+| Il va à la permanence gratuite | On ne répond pas à sa place. On reste assis à côté pendant qu'il écrit |
+| Il range l'enveloppe | Rappels à 30 dates, à 10 dates, puis la veille |
 
 ## Le contrôle annoncé · sans papiers
 
@@ -146,16 +180,14 @@ Le téléphone affiche la date limite et le nombre de dates restantes.
 
 | Ce que fait le joueur | La suite |
 | --- | --- |
-| Il ne vient pas et prévient le patron | Une journée perdue. Le poste peut rester |
-| Il ne vient pas et ne prévient personne | Une absence de plus |
-| Il va dormir ailleurs | Un ami déplie un matelas et ne pose pas de question |
-| Il y va | « T'es sûr ? » demande le téléphone, une dernière fois. S'il confirme, c'est « Attrapé » |
+| Il ne vient pas et prévient le patron | Une paie perdue, pas d'absence |
+| Il ne vient pas et ne prévient personne | Une absence, avec la règle de la [catégorie 7](categorie-07-carrieres.md) |
+| Il demande à dormir ailleurs | Un ami déplie un matelas. Ou il ne peut pas, et il le dit |
+| Il y va | « T'es sûr ? » demande le téléphone. S'il confirme et que le contrôle aboutit, c'est « Attrapé » |
 
 ## Raccrocher
 
-**Avec qui :** le contact de l'ombre qui a le plus confiance en lui.
-
-| | Ce qu'il répond |
+| Contact | Ce qu'il répond |
 | --- | --- |
 | **Ghost** | « J'ai pas ton nom sur un carton. T'es pas un truc qu'on garde. » |
 | **Vince** | « T'as mis combien de temps à te décider ? » Il regarde son chrono. « C'est bien. » |
@@ -163,19 +195,21 @@ Le téléphone affiche la date limite et le nombre de dates restantes.
 | **Le petit grossiste** | « Tu diras que c'est moi qui t'ai viré ? » Il rit, puis il serre la main, longtemps |
 | **L'imprimeur** | Il remet la photo d'équipe droite. |
 
-**La tentation.** Entre la dixième et la vingtième date, quelqu'un propose une affaire facile et bien payée. Refuser suffit. Accepter remet les 30 dates à zéro, sans autre reproche.
+**La tentation.** Entre la dixième et la vingtième date, quelqu'un que le joueur connaît propose une affaire facile. Refuser suffit. Accepter relance les 30 dates, sans autre perte.
 
 **La dernière image.** Le premier matin où personne n'appelle, le joueur regarde quand même son téléphone.
 
-## À vérifier
+## Les cas à rejouer
 
-- [ ] Atteindre l'imprimeur avec seulement Lenny et le petit grossiste.
-- [ ] Trois arrestations en 365 dates : avertissement, courrier, recours réussi, puis recours ignoré.
-- [ ] Un joueur sans papiers arrêté dans la rue ne déclenche jamais « Attrapé ».
-- [ ] Finir la quête de l'imprimeur, raccrocher, puis obtenir le deuxième visa.
-- [ ] Un baron avec trois anciennes missions, deux années honnêtes, puis une dernière mission.
-- [ ] Payer Priya avec de l'argent de l'ombre : refusé, avec une explication claire.
-- [ ] Deux promesses le même soir, seulement quand le joueur les a acceptées.
-- [ ] Un joueur qui n'a vécu que de l'ombre reçoit le courrier : il doit pouvoir se défendre.
-- [ ] Sortir, tenir 30 dates, revenir, puis ressortir.
-- [ ] Voir les quinze variantes sans jamais retomber sur la même.
+| Situation | Résultat attendu ou question à conserver |
+| --- | --- |
+| Refus des meubles de Maya, puis retour du colis trouvé dans le placard | Ghost rencontré. Aucune entrée dans l’ombre. Refuser ensuite reste possible. |
+| Même situation refaite quatre fois, quatre ventes ou quatre services | Une seule réussite au maximum pour la situation. Aucune pour les ventes ou services selon la recommandation. |
+| 15 missions, niveau 12, 26 h, un contact à 60 % et l’autre à 59 % | Objectifs visibles, imprimeur absent. À 60 % pour les deux, l’accès devient possible. |
+| Troisième versement effectué, quatrième scène manquée | Quête inachevée. Si la scène 4 est confirmée puis le joueur raccroche, la voie reste disponible au bilan. |
+| Deux arrestations aux dates 10 et 20, aucune autre jusqu’à la date 150 | Le casier est redevenu propre, mais les deux faits restent dans les 365 dates. La troisième arrestation retenue à la date 150 déclenche le courrier. |
+| Avertissement puis courrier, avec ou sans argent, logement, patron et partenaire | Tester une réponse recevable par chaque voie, une omission corrigée, un refus final et un courrier ignoré. Une simple absence de moyens n’impose aucune fin. |
+| Sans statut, contrôle ordinaire puis contrôle annoncé | Aucune fin au premier. Au second, vérifier délai actif, lieu, statut toujours absent, alerte et confirmation. Pas d’issue si le contrôle n’aboutit pas. |
+| Deux alertes de planning, dont une offre refusée | Aucune collision scénarisée sans deux consentements. Vérifier la relève refusée et la prévention à temps. |
+| Trois anciennes missions, une récente et un travail classique encore dans les six dernières activités importantes | Le baron reste inéligible. Comparer avec quatre anciennes missions et aucun travail classique dans les six. Cette seconde situation relève de F8. |
+| Sortie, reprise, nouvelle sortie | Conserver les traces, le visa préparé et les conséquences individuelles. Aucun gain dupliqué. |

@@ -17,7 +17,7 @@ Toute l'histoire du jeu, réunie au même endroit le 1er janvier 2027. Gaspard e
 | 6. Les 18 filons | Règles validées par Gaspard · missions à trier, à relire à deux | [Les 18 filons](categorie-06-filons.md), [les missions](categorie-06-missions.md), [inventaire automobile](inventaire-automobile.md) |
 | 7. Les carrières | Corrections validées par Gaspard · accord du collègue et tests C7-2/C7-8 à venir | [Les carrières](categorie-07-carrieres.md), [les missions de métier](categorie-07-missions.md) |
 | 8. Les relations | Règles validées par Gaspard · scènes à trier, à relire à deux | [Les relations](categorie-08-relations.md), [les scènes](categorie-08-scenes.md), [la vie des personnages](categorie-08-vie-des-personnages.md) |
-| 9. Le monde de l’ombre | Version 2, analysée par ChatGPT · à valider par Gaspard | [Les règles](categorie-09-ombre.md), [les missions et les scènes](categorie-09-missions.md) |
+| 9. Le monde de l’ombre | Version 3, relue deux fois par ChatGPT · à valider par Gaspard | [Les règles](categorie-09-ombre.md), [les missions et les scènes](categorie-09-missions.md) |
 | 10. Les visas | À répartir | [Fiche de travail](categorie-10-visas.md) |
 | 11. L’économie | À répartir | [Fiche de travail](categorie-11-economie.md) |
 | 12. Simulation finale | À répartir | [Fiche de travail](categorie-12-simulation.md) |
@@ -37,6 +37,7 @@ Le sommaire reprend le découpage initial de la discussion « Résumé du jeu en
 | [personnages.md](personnages.md) | Les personnages, les 18 filons, les légendaires |
 | [prix-et-equilibrage.md](prix-et-equilibrage.md) | Les prix, les règles, les niveaux et l'argent de chaque fin ([version Excel](prix-et-equilibrage.xlsx)) |
 | [archives/categorie-05-dossier-original.md](archives/categorie-05-dossier-original.md) | Le dossier d'origine des légendaires |
+| [archives/categorie-09-relecture-chatgpt.md](archives/categorie-09-relecture-chatgpt.md) | La relecture de la catégorie 9 par ChatGPT |
 | [archives/manifeste-v1.md](archives/manifeste-v1.md) | Le premier document d'histoire, 29 décembre |
 | [archives/tes-vies-a-brisbane.md](archives/tes-vies-a-brisbane.md) | L'arbre des choix et les 13 fins d'origine |
 
