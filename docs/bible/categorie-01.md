@@ -251,12 +251,12 @@ Les chapitres suivent les événements. Un premier emploi ouvre la vie de backpa
 ### Repartir de zéro en année 2 · Q24, Q25
 
 - **Chercher un sponsor.** Se présenter directement pour un essai au café de Fadi, au chantier de Karen ou au magasin de Talal. Travailler, faire ses preuves et gagner la confiance du patron jusqu’à une éventuelle signature. Un conflit ancien garde ses conséquences chez la personne concernée.
-- **Construire une relation.** La première rencontre vient du travail ou de la colocation. Si le joueur la manque, un événement public offre une autre occasion. Par exemple, Sienna, la photographe envisagée, peut recroiser le joueur à une exposition de quartier. Une rencontre manquée et une rupture sont deux situations différentes.
+- **Construire une relation.** Quatre partenaires adultes sont possibles, une seule à la fois : **Maya** au Prohibition, **Linh** à son food truck, **Alice**, la photographe, à un événement, et **Sienna**, passionnée de chevaux, à l’hippodrome. Si le joueur manque la rencontre, un événement public offre une autre occasion. Par exemple, Alice peut recroiser le joueur à une exposition de quartier. Une rencontre manquée et une rupture sont deux situations différentes. Le détail est dans les [fiches des personnages](categorie-04-fiches.md). *(Mis à jour par Gaspard le 1er janvier 2027, PROPOSÉ jusqu’à l’accord de son collègue.)*
 - **Viser le Partner Visa.** Deux personnages adultes peuvent se rencontrer en année 2, apprendre à se connaître, tenir leurs promesses et choisir ensemble leur projet de vie dans cette même année de jeu. Le calendrier du couple devra rendre ce parcours possible, même si le joueur termine l’année 1 sans avoir rencontré personne.
 
 ### Le samedi où tout tombe en même temps · Q03, Q04, Q26
 
-Tu as promis d’aider ton ou ta partenaire à monter une exposition. Fadi t’appelle pour un essai le même samedi. Une faveur encore disponible peut résoudre le conflit. Sinon, il faut négocier un autre horaire.
+Tu es en couple avec Alice et tu as promis de l’aider à monter son exposition. *(Mis à jour par Gaspard le 1er janvier 2027, PROPOSÉ jusqu’à l’accord de son collègue.)* Fadi t’appelle pour un essai le même samedi. Une faveur encore disponible peut résoudre le conflit. Sinon, il faut négocier un autre horaire.
 
 *Raccord proposé entre les deux réponses du questionnaire.* Ton ancien collègue connaît un poste rare dans l’équipe du dimanche. Il appelle Fadi pour te recommander. Si Fadi te reçoit pour cette place le dimanche, tu tiens ta promesse du samedi. Le collègue a fait jouer son réseau sans prendre ton service. Cette piste demande que la faveur soit encore disponible.
 

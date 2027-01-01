@@ -280,7 +280,7 @@ Choisies par Gaspard, à valider à deux.
 - **Appui possible :** Par amour, Le fantôme
 - **Contexte ou écho :** Le retour
 - **Ajusté :** Niveau absent de la grille de la catégorie 3. Voir P10.
-- **Ajusté :** La catégorie 1 appelle la photographe Sienna. Voir P9.
+- **Ajusté :** La catégorie 1 a été mise à jour avec elle. Voir P9.
 
 ### 15 · Karen — La signature de Mary Street
 
@@ -781,4 +781,4 @@ Choisies par Gaspard, à valider à deux.
 - **Appui possible :** Par amour, Le fantôme
 - **Contexte ou écho :** Chez soi
 - **Ajusté :** Niveau absent de la grille de la catégorie 3. Voir P10.
-- **Ajusté :** Dans la catégorie 1, Sienna est la photographe. Voir P9.
+- **Ajusté :** La catégorie 1 a été mise à jour : la photographe est Alice. Voir P9.

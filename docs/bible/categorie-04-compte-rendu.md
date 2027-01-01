@@ -20,7 +20,7 @@ La dernière colonne est un avis de Claude, pas une décision.
 | --- | --- | --- | --- |
 | P7 | Amar | La fiche 3 propose une rencontre classique au niveau 15. Gaspard n’en veut pas : secret, Sienna ou Talal seulement. | Suivre Gaspard, et donner autre chose au niveau 15 |
 | P8 | Présentation d’un légendaire | Règle prise à deux : une série de missions, qui repart de zéro et s’allonge après un échec. Les quatre couples et Talal ont d’autres conditions, qui s’additionnent. Pour Maya, il y a même deux versions : le couple, ou trois visites réussies. | La série pour Talal et les visites de Maya. Le couple garde ses propres conditions |
-| P9 | Les partenaires | La catégorie 1 nomme la photographe Sienna et place la première rencontre au travail ou en colocation. Le dossier : Alice est photographe, Sienna aime les chevaux, et on les rencontre à un événement ou aux courses. Les quatre sont des femmes, alors que la catégorie 1 écrit « ton ou ta partenaire ». | Valider les deux prénoms et corriger la catégorie 1. Dire si un partenaire homme est prévu |
+| P9 | Les partenaires | La catégorie 1 est à jour : Maya, Linh, Alice la photographe et Sienna la passionnée de chevaux, avec leurs lieux de rencontre. Il reste l’accord du collègue, et une question : les quatre sont des femmes, un partenaire homme est-il prévu ? | À vous de choisir |
 | P10 | Niveaux absents de la fiche 3 | Rencontres : Linh 4, Sienna 5, Alice 6, Nico 8. Couples : Maya 5, Linh 6, Sienna 7, Alice 8. | Ajouter les rencontres à la grille. Pour les couples, compter les rendez-vous et la confiance, sans niveau |
 | P11 | Expérience des rencontres | La fiche 3 donne 60 points par « rencontre importante ». À 42 personnages, cela fait 2 520 points, plus que le seuil du niveau 9 (2 460). | 60 pour les six contacts, les quatre partenaires, les patrons et les légendaires. 20 pour les autres |
 | P12 | Tout le monde est fâché | Huit fins peuvent se fermer si leurs personnages refusent tous le joueur. La règle choisie par Gaspard l’interdit. Voir le tableau suivant. | Valider les sept secours d’un coup |
@@ -29,7 +29,7 @@ La dernière colonne est un avis de Claude, pas une décision.
 | P15 | Le vendeur de rue | Est-ce un personnage distinct du légendaire ? Sa fiche et son lien avec Lenny en dépendent. | Oui, distinct, avec un autre nom |
 | P16 | Ne pas venir après avoir dit oui | Chez Jack, une journée bien faite suffit pour se rattraper. La règle générale demande 30 dates pour une faute mineure, une mission pour une faute importante. | Jack garde sa scène : la journée bien faite est sa mission de réparation |
 
-**Qui répond.** P7, P8, P10 et P11 touchent la catégorie 3 : il faut le collègue de Gaspard. P9 corrige la catégorie 1. Pour P12, le secours du « Patron » change une réponse déjà DÉCIDÉE en catégorie 2.
+**Qui répond.** P7, P8, P10 et P11 touchent la catégorie 3 : il faut le collègue de Gaspard. P9 attend aussi son accord, car la catégorie 1 est commune. Pour P12, le secours du « Patron » change une réponse déjà DÉCIDÉE en catégorie 2.
 
 ### P12 · Les sept secours à valider
 
