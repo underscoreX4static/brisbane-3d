@@ -4,7 +4,7 @@
 
 1er janvier 2027 · Claude, pour Gaspard, son collègue et ChatGPT
 
-**Les décisions L1 à L15 sont dans la Bible, validées par Gaspard.** Il reste huit vrais blocages, B1 à B8, et des montants à équilibrer. C'est une relecture avec des calculs, pas un essai dans le jeu.
+**Les décisions L1 à L17 sont dans la Bible, validées par Gaspard.** Il reste huit vrais blocages, B1 à B8, et des montants à équilibrer. C'est une relecture avec des calculs, pas un essai dans le jeu.
 
 ## Document manquant
 
@@ -61,6 +61,25 @@ Rien n'est figé. Un chef d'équipe gagne 480 $ par journée et met environ 28 0
 - **Le penthouse.** Avec une rencontre à 36 h, 100 % est possible vers 45 h. Par la voie classique, plutôt vers 49 h. C'est bien le milieu de la 2e année.
 
 **À surveiller.** Une trahison à −30 coûte 15 missions à un joueur proche de 100 %.
+
+## Les surprises : est-ce faisable ?
+
+Ajout de Gaspard, L16 et L17. Une mission par journée de 24 min.
+
+| Récompense | Missions de confiance | Temps au minimum |
+| --- | ---: | ---: |
+| Un véhicule gratuit | 3 | Les journées, missions ou courses demandées prennent plus longtemps |
+| Six contacts à 65 % | 54 | 22 h |
+| Quatre légendaires à 65 % | 36 | 14 h |
+| Quatre légendaires à 100 % | 88 | 35 h |
+| Six contacts à 100 % | 132 | 53 h |
+
+- **Tout obtenir** demande 220 missions, environ 88 h sur les 105 h des trois années. C'est possible, mais seulement pour quelqu'un qui ne fait presque que ça. Cela convient à une récompense secrète, pas à un objectif.
+- **B1 devient encore plus important.** Il faut des missions variées pour tous les contacts.
+- **Rien de tout ça n'est visible.** Le téléphone peut montrer la confiance, jamais ce qu'elle va donner.
+- **Le pack tuning a de la valeur.** Aujourd'hui, le moteur au maximum coûte 31 000 $. La peinture caméléon et les jantes n'existent pas encore.
+
+Quatre petits réglages, S1 à S4, sont dans la [catégorie 5](categorie-05-legendaires.md).
 
 ## Ce qui a été remplacé
 

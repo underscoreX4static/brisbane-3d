@@ -172,6 +172,54 @@ On lit la confiance du légendaire, seulement si c'est le couple qui a créé le
 | 60 à 79 | Services conservés |
 | 80 à 100 | Le lien ne dépend plus du couple |
 
+## Les surprises
+
+**VALIDÉ PAR GASPARD** (L16 et L17), accord de son collègue à venir.
+
+**Le joueur ne sait rien avant.** Ni condition, ni récompense, ni compteur, ni message qui annonce la suite. La surprise arrive naturellement, parce qu'il a avancé. Chaque récompense se gagne **une seule fois par partie**, reste acquise pour toujours et se cumule avec les autres.
+
+### Trois véhicules gratuits
+
+Il faut les trois conditions.
+
+| Avec | Véhicule | Ancienneté | Confiance | Ce qu'il a fait |
+| --- | --- | --- | ---: | --- |
+| Jack | Une camionnette de chantier | 30 jours au moins dans le chantier | 40 % | 15 journées de chantier |
+| Ghost | Une Twingo | 30 jours au moins dans les missions de voiture | 40 % | 5 missions de conduite réussies |
+| Vince | Une vieille 206 reprogrammée | 30 jours au moins dans les courses | 40 % | 5 courses terminées, dont 3 gagnées |
+
+### Les récompenses de réseau
+
+Il faut que **tout le groupe** atteigne le seuil.
+
+| Groupe | À 65 % | À 100 % |
+| --- | --- | --- |
+| Jack, Maya, Ghost, Vince, Marcus et Dylan | Une tenue exclusive | Une voiture type Golf GTI, meilleure que la 206 de Vince |
+| Le Grossiste, le Recruteur, le Fantôme de l'immobilier et Amar | Un pack tuning exclusif, gratuit, sur **un** véhicule au choix : peinture caméléon, jantes uniques et moteur reprogrammé | Une voiture type Nissan GT-R, avec une préparation moteur et une personnalisation exclusives |
+
+Ces récompenses s'ajoutent au grand cadeau de chaque légendaire. Elles ne le remplacent pas.
+
+### Les voitures à choisir
+
+Aucun de ces cinq modèles n'existe dans le jeu. Les chiffres sont PROPOSÉS par Claude, pour garder le bon ordre. Ils se lisent comme ceux du jeu : accélération, vitesse maximum, tenue de route.
+
+| Véhicule | Chiffres visés | Repère dans le jeu actuel |
+| --- | --- | --- |
+| Camionnette | 4,5 · 42 · 13 | Plus lente que toutes les voitures. Utile pour les chantiers et les déménagements |
+| Twingo | 5 · 45 · 15 | Sous la MX-5 (6,2 · 50 · 17) |
+| 206 reprogrammée | 6,8 · 55 · 18 | Entre la MX-5 et la GR Corolla (7,6 · 56 · 19) |
+| Type Golf GTI | 8 · 64 · 19,5 | Entre la GR Corolla et l'A 45 (8,6 · 70 · 20) |
+| Type GT-R, déjà préparée | 10,5 · 81 · 25,5 | Au niveau des meilleures, comme la Huracán GT3 (10 · 78 · 25) |
+
+**En attendant les vrais modèles**, garder l'ordre : camionnette, Twingo, 206, Golf, GT-R. Les noms de marques seront à changer pour la version vendue.
+
+### À régler
+
+- [ ] **S1. Qu'est-ce qu'un « jour » ?** 30 dates font 2 h 52 de jeu, 30 journées font 12 h. Cela dépend de D1. *Proposition : des dates, car 15 journées de chantier prennent déjà 6 h.*
+- [ ] **S2. En même temps ?** Si Jack redescend à 60 % quand Dylan arrive à 65 %, est-ce que ça compte ? *Proposition : oui, il suffit d'avoir atteint le seuil une fois avec chacun. Une dispute ne bloque donc pas la surprise.*
+- [ ] **S3. Le parking payant.** Dans le jeu, une voiture sans place à la maison coûte 200 $ par semaine. Un cadeau qui fait payer, c'est une mauvaise surprise. *Proposition : pas de parking à payer pour ces cinq véhicules.*
+- [ ] **S4. La revente.** *Proposition : ces véhicules ne se revendent pas et ne vont pas à la casse.*
+
 ## Relecture commune
 
 [Personnages](personnages.md) · [Grille économique](prix-et-equilibrage.md) · [Fins](categorie-02-fins.md) · [Questions ouvertes](questions-ouvertes.md)

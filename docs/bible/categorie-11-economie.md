@@ -16,6 +16,7 @@ Les principes sont validés par Gaspard, pas les chiffres. Les calculs sont dans
 - [ ] Penthouse : prix de revente et loyer de 750 $ par jour.
 - [ ] Grossiste : opération de 25 000 $ à 75 000 $, et l'ancien droit d'entrée de 25 000 $.
 - [ ] Recruteur : 600 $ par journée de directeur.
+- [ ] Véhicules surprises : parking et revente (S3 et S4).
 - [ ] « Le baron » et « La double vie » sans le Grossiste. La grille compte encore ses 25 000 $.
 
 ## Fiche à remplir pour chaque cas

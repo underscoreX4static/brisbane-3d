@@ -48,6 +48,7 @@ Validé par Gaspard le 1er janvier 2027. **Il manque l'accord de son collègue.*
 - Aucun nom ne change.
 - La confiance monte vite au début, puis de plus en plus lentement : 22 missions pour 100 %.
 - Les fausses fiches restent cachées jusqu'à 26 h.
+- Trois véhicules gratuits et quatre récompenses de réseau, toujours en surprise. Rien n'est annoncé au joueur.
 - Ghost a les voitures et les parkings, Vince les courses et les garages. On réutilise ce qui existe.
 
 ## L'économie

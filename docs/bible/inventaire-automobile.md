@@ -29,6 +29,13 @@ Relevé dans le code de `main` le 1er janvier 2027, en lecture seule. **À réut
 | Vince : garages partenaires | Les 3 garages | Ils sont ouverts à tous : il faudrait un avantage réservé |
 | Vince : courses exclusives | Rien de réservé | Choisir parmi les 5, ou en prévoir d'autres |
 
+## Pour les véhicules surprises
+
+Décisions L16 et L17, dans la [catégorie 5](categorie-05-legendaires.md).
+
+- **À réutiliser :** le tuning (16 couleurs, 4 finitions, moteur en 3 niveaux), la garde-robe pour la tenue, et la liste des voitures possédées.
+- **À créer plus tard :** les cinq modèles, la peinture caméléon et les jantes uniques.
+
 ## Le reste du jeu, comparé aux nouvelles règles
 
 - **Confiance.** Le jeu a déjà une jauge de 0 à 100 pour les six contacts, avec les mêmes paliers : 20, 40, 60 et 80. Les gains par mission ne sont pas ceux du nouveau barème.

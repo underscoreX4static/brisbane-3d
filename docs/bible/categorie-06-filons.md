@@ -32,6 +32,8 @@ Les niveaux viennent de la catégorie 1 et ne changent pas. Les paies sont dans 
 
 **Marcus.** Ses trois filons terminés et 100 % de confiance mènent au Fantôme de l'immobilier. (L3)
 
+**Surprises.** Les missions de conduite de Ghost et les courses de Vince comptent aussi pour leurs véhicules cachés. Ne jamais l'écrire dans les dialogues. ([Catégorie 5](categorie-05-legendaires.md), L16)
+
 ## Par où commencer
 
 1. **Assez de missions.** Il en faut 7 pour 60 %, 12 pour 80 % et 22 pour 100 %, et trois filons ne suffisent pas. Écrire des variantes. (B1)

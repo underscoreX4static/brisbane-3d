@@ -98,6 +98,8 @@ Gaspard a tout validé. **Cases à cocher par son collègue s'il est d'accord.**
 - [ ] **L13 · Fausses fiches.** Cachées jusqu'à 26 h. *Touche la catégorie 1.*
 - [ ] **L14 · Ghost et Vince.** Voitures, parkings, courses et garages.
 - [ ] **L15 · Confiance.** Le nouveau barème.
+- [ ] **L16 · Véhicules surprises.** Camionnette, Twingo et 206.
+- [ ] **L17 · Récompenses de réseau.** À 65 et 100 %, avec les six contacts et les quatre légendaires.
 
 ## Catégorie 5, encore bloqué
 
@@ -111,6 +113,7 @@ Le détail et les propositions sont dans le [compte rendu](categorie-05-compte-r
 - [ ] **B6.** Enzo ou Vince pour les courses ?
 - [ ] **B7.** Les garages sont déjà ouverts à tous.
 - [ ] **B8.** La revente dans un parking n'existe pas encore.
+- [ ] **S1 à S4.** Les réglages des surprises, dans la [catégorie 5](categorie-05-legendaires.md).
 
 ## Différences entre les documents
 
