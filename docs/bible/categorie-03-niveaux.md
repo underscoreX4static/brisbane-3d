@@ -64,7 +64,7 @@ Quand il croise quelqu'un qu'il connaît, c'est varié : parfois un salut ou une
 | 12 | 3 990 | 20 h | **Dylan**, rendez-vous médical. Chef d'équipe, avec 10 journées. Un patron peut signer. Filons chauffeur de Marcus et marchandise de Vince. **Ouvrir une entreprise, à partir du 11e mois** (à deux) | Fadi, Karen ou Talal | Dylan, chef d'équipe : cat. 1 |
 | 13 | 4 550 | 22 h | L'accident de Mary Street, après quelques journées calmes | | PROPOSÉ |
 | 14 | 5 130 | 24 h | Filon palace de Dylan. **Le Grossiste, rencontre classique** | Rencontre secrète | PROPOSÉ |
-| 15 · Presque du coin | 5 720 | 27 h | Filon collection de Marcus. **Amar, rencontre classique**. Prescription | Rencontre secrète | PROPOSÉ |
+| 15 · Presque du coin | 5 720 | 27 h | Filon collection de Marcus. Prescription | | PROPOSÉ |
 | 16 | 6 340 | 32 h | **Le Recruteur, rencontre classique**. Chef de chantier | Rencontre secrète | PROPOSÉ |
 | 17 | 6 970 | 35 h | Début de la 2e année : les gens te reconnaissent dans la rue. Filon mission privée de Dylan, le dernier des 18 | | Idée : collègue |
 | 18 | 7 620 | 40 h | **Le Fantôme de l'immobilier, rencontre classique**. Le four | Rencontre secrète | PROPOSÉ |
@@ -85,7 +85,7 @@ Chacun a **trois portes d'entrée** : la classique et la secrète (Gaspard), et 
 | Légendaire | Rencontre classique | Rencontre secrète, sans niveau |
 | --- | --- | --- |
 | Le Grossiste | Niveau 14, vers 24 h | Dès 10 h de jeu |
-| Amar | Niveau 15, vers 27 h | Dès 10 h |
+| Amar | Aucune : secret, ou présenté par Sienna ou Talal (Gaspard) | Dès 10 h |
 | Le Recruteur | Niveau 16, vers 32 h | Dès 10 h |
 | Le Fantôme de l'immobilier | Niveau 18, vers 40 h | Dès 20 h |
 
