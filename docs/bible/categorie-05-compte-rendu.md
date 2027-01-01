@@ -27,13 +27,13 @@ Les solutions sont des propositions de Claude.
 
 ## Les montants, comparés à la grille
 
-Rien n'est figé. Un chef d'équipe gagne 480 $ par journée et met environ 28 000 $ de côté par an.
+Deux montants sont réglés, les autres restent à équilibrer. Un chef d'équipe gagne 480 $ par journée et met environ 28 000 $ de côté par an.
 
 | Montant | Ce que donne le calcul | Conseil |
 | --- | --- | --- |
-| Cheval d'Amar, cote 15 | Avec la mise maximum de 3 000 $, il rapporte 42 000 $ net. Sans plafond, 50 000 $ misés en donnent 700 000 | **Garder le plafond de 3 000 $** |
+| Cheval d'Amar, cote 15 | Avec la mise maximum de 3 000 $, il rapporte 42 000 $ net. Sans plafond, 50 000 $ misés en donnent 700 000 | **Réglé par Gaspard :** plafond de 3 000 $ |
 | Conseils à 50 % | À cote 2, le joueur ne gagne ni ne perd sur la durée. Au-dessus de 2, c'est de l'argent sans fin | Cote de 2 au maximum, et une mise plafonnée |
-| Penthouse à 35 000 $ | Revendu 150 000 $, il rapporte 115 000 $ tout de suite | Revente à 80 % **du prix payé**, comme les autres biens |
+| Penthouse à 35 000 $ | Revendu 150 000 $, il rapporte 115 000 $ tout de suite | **Réglé par Gaspard :** revente à 80 % du prix payé |
 | Penthouse loué, 750 $ par jour | Plus qu'un chef d'équipe, sans rien faire. Environ 65 000 $ par an. Remboursé en 27 h de jeu | Baisser le loyer, ou ajouter charges et mois vides |
 | Grossiste, 50 000 $ de gain | Presque deux ans d'économies. L'ancienne grille demandait déjà 25 000 $ d'entrée | Supprimer l'ancien droit d'entrée, sinon on paie deux fois |
 | Directeur, 600 $ | 25 % de plus qu'un chef d'équipe | Cohérent |

@@ -46,6 +46,7 @@ Validé par Gaspard le 1er janvier 2027. **Il manque l'accord de son collègue.*
 - Talal recommande les quatre, petit à petit.
 - Un seul grand cadeau chacun, à 100 % de confiance, en retournant le voir.
 - Aucun nom ne change.
+- Le cheval gagnant d'Amar : 3 000 $ de mise au maximum. Le penthouse se revend à 80 % du prix payé.
 - La confiance monte vite au début, puis de plus en plus lentement : 22 missions pour 100 %.
 - Les fausses fiches restent cachées jusqu'à 26 h.
 - Trois véhicules gratuits et quatre récompenses de réseau, toujours en surprise. Rien n'est annoncé au joueur.

@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Compte rendu](categorie-05-compte-rendu.md) · [Les fiches 38 à 41](categorie-04-fiches.md)
 
-**Validée par Gaspard le 1er janvier 2027.** Il manque l'accord de son collègue. Les règles sont validées, **les montants ne sont pas encore équilibrés**. Ce qui porte « À régler » est dans le [compte rendu](categorie-05-compte-rendu.md).
+**Validée par Gaspard le 1er janvier 2027.** Il manque l'accord de son collègue. Les règles sont validées, **les montants ne sont pas encore équilibrés**, sauf la mise maximum d'Amar et la revente du penthouse. Ce qui porte « À régler » est dans le [compte rendu](categorie-05-compte-rendu.md).
 
 ## Règles pour les quatre
 
@@ -102,6 +102,8 @@ Il vient rencontrer le joueur **sur son lieu de travail**.
 
 Le joueur y habite ou le loue. S'il l'achète pour y habiter puis veut le louer, il paie la différence.
 
+**La revente : 80 % du prix payé**, jamais de la valeur normale. Payé 35 000 $, il se revend 28 000 $. Payé 50 000 $, il se revend 40 000 $. (Validé par Gaspard)
+
 ## Amar
 
 Trois voies : par hasard au Pompette, par Sienna ou par Talal. Jamais par une voie classique.
@@ -111,6 +113,8 @@ Trois voies : par hasard au Pompette, par Sienna ou par Talal. Jamais par une vo
 | 40 % | Un premier pronostic |
 | 60 % | Une loge privée et un deuxième pronostic, plus intéressant |
 | 100 %, tout rempli, dès la 2e année | **Le grand cadeau :** un cheval gagnant garanti, cote de 15 |
+
+**Mise maximum sur ce cheval : 3 000 $.** Il rapporte donc 42 000 $ net au plus. (Validé par Gaspard)
 
 Si la Melbourne Cup est passée, c'est la prochaine édition, ou une autre grande course inventée.
 
