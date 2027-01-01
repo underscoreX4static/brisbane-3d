@@ -64,6 +64,21 @@ Validé par Gaspard le 1er janvier 2027. **Il manque l'accord de son collègue.*
 - Les garages et la casse restent ouverts à tous. Vince et Ghost donnent un avantage en plus à 40 %.
 - Une date du calendrier et une journée de travail sont deux mesures différentes.
 
+## Les carrières (catégorie 7)
+
+Validé par Gaspard le 1er janvier 2027, accord du collègue à venir. Voir les [carrières](categorie-07-carrieres.md) et les [missions](categorie-07-missions.md).
+
+- C7-1 : cinq métiers, seuils 4 journées + niveau 6 puis 10 journées + niveau 12. Expérience et niveau acquis conservés. Compteur propre au magasin de Talal.
+- C7-3 : chef de chantier 540 $, directeur 600 $ par journée travaillée, plafond de 600 $ pour les salaires, aucune majoration cumulée sur le poste de directeur.
+- C7-4 : Karen 60 %, Fadi 60 %, Talal 40 %, Grace 80 %. Conditions corrigées dans la catégorie 7, respect de P2. Candidature indépendante chez Grace.
+- C7-5 : nouveau sponsor signé avant départ de l'ancien, sans signature garantie par le Recruteur.
+- C7-6 : trois paliers d'anglais, sans condition supplémentaire aux promotions du chantier.
+- C7-7 : trois absences non annoncées chez un employeur, avertissement et possibilité de réparation.
+- Cinq missions distinctes de Karen permettent de remplacer les scènes non réussies avant l'accident, sans double gain ni changement des conséquences de Mary Street. Les critères de fin restent ceux des catégories déjà validées.
+- Onglet Carrière professionnelle dans le téléphone.
+
+C7-2 (huit repas, six courses) et C7-8 (60 XP) sont retenus pour test, pas encore chiffrés définitivement. F6-1, D3 et F9 restent ouverts.
+
 ## L'économie
 
 - Un prix par catégorie, pas par modèle : motos, voitures de base, supercars. La M4 et l'AMG sont des supercars.

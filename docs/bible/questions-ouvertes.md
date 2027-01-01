@@ -79,7 +79,7 @@ Gaspard a tout validé. **Cases à cocher par son collègue s'il est d'accord.**
 - [ ] **Talal.** Son lien avec Dennis n'est pas dans le manifeste. Le garde-t-on ? Les quatre autres sont validés (L5).
 - [ ] **Deux raccords de Maya** : le colis de Vince et le ruban jaune, dans la [fiche 4](categorie-04-personnages.md).
 - [ ] **Le premier filon de Maya.** Une chambre (catégories 1 et 4) ou une remise sur le lit en hostel ([décisions](decisions.md)) ?
-- [ ] **L'autre patron** du chemin de secours n'a pas encore de nom validé. Proposition en [catégorie 7](categorie-07-carrieres.md) : Grace, à l'hôtel.
+- [ ] **L'autre patron** du chemin de secours : Grace, intendante à l'hôtel, validée par Gaspard en [catégorie 7](categorie-07-carrieres.md). Accord du collègue à venir.
 
 ## Catégorie 5, réponses de Gaspard
 
@@ -134,10 +134,13 @@ R5 à R10 se règlent dans les catégories 6 à 11. Les propositions sont dans l
 
 ## Catégorie 7
 
-Première version de Claude, à analyser par ChatGPT puis à relire à deux.
+Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord du collègue à venir. Les détails sont dans les [carrières](categorie-07-carrieres.md) et les [missions de métier](categorie-07-missions.md).
 
-- [ ] Les huit questions C7-1 à C7-8 sont dans la [catégorie 7](categorie-07-carrieres.md).
-- [ ] Trier les [missions de métier](categorie-07-missions.md).
+- [x] C7-1, C7-3, C7-4, C7-5, C7-6 et C7-7 : réponses intégrées, corrections de cohérence et cinq remplacements K1 à K5.
+- [ ] C7-2 : mesurer les durées des huit repas et six courses, vérifier la progression et les revenus.
+- [ ] C7-8 : comparer le bonus unique de 60 XP avec les parcours de la catégorie 3.
+- [ ] Tester les chemins de secours Karen/Fadi/Grace, les témoins, les responsabilités, le changement de sponsor et la finale du directeur. Les simulations sur papier ne remplacent pas un test dans le jeu.
+- [ ] Catégorie 11 : vérifier les salaires, les seuils de cumul et les revenus réels. Catégorie 3 : répercuter P2 par son responsable. Les questions déjà ouvertes D3 et F9 restent inchangées.
 
 ## Différences entre les documents
 
