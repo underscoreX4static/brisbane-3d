@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les scènes](categorie-08-scenes.md) · [La vie des personnages](categorie-08-vie-des-personnages.md) · [Les 42 fiches](categorie-04-fiches.md) · [Questions ouvertes](questions-ouvertes.md)
 
-**Version 2, 2 janvier 2027.** Écrite par Claude, analysée par ChatGPT, puis corrigée et approfondie. À valider par Gaspard, puis à relire à deux. **Ce qui n'est pas dans « Déjà décidé » est PROPOSÉ.**
+**Version 3, 2 janvier 2027. Règles C8-1 à C8-9 VALIDÉES PAR GASPARD**, accord de son collègue à venir. Il a donné son accord à condition que tout soit cohérent avec l'histoire et agréable à jouer. Claude a donc tout comparé aux autres catégories et corrigé ce qui bloquait : voir la fin de la page. Les scènes et les dialogues restent PROPOSÉS.
 
 ## Déjà décidé
 
@@ -78,7 +78,7 @@ Il faut trois grands moments pour dépasser 60 %, et sept pour dépasser 80 %. P
 | Refuser une sortie, ou prévenir | 0 |
 | Accepter et ne pas venir | −10 |
 | Un mensonge important qu'elle découvre | −30 |
-| Une trahison grave, comme une autre relation cachée | Retour à 0 |
+| Une trahison grave, comme une vraie liaison cachée | Retour à 0 |
 
 Ces chiffres suivent les règles communes de la [catégorie 4](categorie-04-fiches.md).
 
@@ -109,7 +109,7 @@ Trente dates d'absence prévue comptent comme du temps ensemble pour le visa. Au
 
 **Elle l'apprend seulement par quelqu'un qui le sait vraiment**, et qui lui parle. (P14)
 
-Un secret avoué avant 60 % ne coûte rien. Après, il coûte 10 points, et une conversation suffit à réparer.
+Un secret avoué avant 60 % ne coûte rien. Après, il coûte 10 points, mais une conversation suffit à réparer, sans attendre 30 dates.
 
 ## Une autre relation en même temps
 
@@ -136,14 +136,22 @@ Elle l'apprend par quelqu'un de crédible : un témoin, un ami commun ou une ren
 
 C'est une règle inventée pour le jeu : **les deux l'obtiennent ensemble**. Les conditions reprennent la proposition Q4 de la [catégorie 2](categorie-02-fins.md).
 
-1. 80 % de confiance.
+1. 80 % de confiance, **et avoir vécu sa confidence et son grand tournant**.
 2. 60 dates sous le même toit.
 3. Deux promesses tenues.
 4. Aucun conflit grave ni grand secret non réparé.
 5. Le oui des deux.
 6. 5 000 $ de dossier, montant de la grille à discuter.
 
-**La réponse arrive 30 dates plus tard.** Si le PVT se termine après le dépôt, le joueur peut rester jusqu'à la réponse. C'est une règle du jeu, pas une règle réelle. F12 reste ouvert en [catégorie 2](categorie-02-fins.md) tant que Gaspard ne l'a pas validée.
+La première condition vaut surtout pour Maya. Ses filons peuvent l'amener à 80 % avant même le couple, et le visa serait alors un raccourci sans histoire.
+
+**La réponse arrive 30 dates plus tard.** Elle est positive si les conditions tiennent toujours ce jour-là.
+
+- **Le PVT se termine en attendant :** le joueur peut rester jusqu'à la réponse.
+- **C'est le dernier bilan :** il attend la réponse, 30 dates au plus. Aucune autre fin ne s'ouvre pendant ce temps. Cela règle F12 pour le couple.
+- **Le visa a été obtenu une année plus tôt :** il compte pour « Par amour » si le couple est toujours ensemble au dernier bilan.
+
+C'est une règle du jeu, pas une règle réelle.
 
 ### Est-ce que ça tient dans une année ?
 
@@ -166,7 +174,9 @@ Cela prend environ 13 h 30 de jeu. En 2e ou 3e année, il faut donc avoir rencon
 | En disparaissant sans rien dire | −10 |
 | Elle découvre une trahison | La perte de la trahison, rien de plus |
 
-**Elle part d'elle-même** si la confiance tombe sous 20 %, si deux fautes importantes restent sans réparation, ou après 60 dates de silence. Elle prévient toujours une fois avant, sauf pour une trahison grave.
+**Elle peut partir d'elle-même** dans trois cas : la confiance sous 20 %, deux fautes importantes sans réparation, ou 60 dates de silence.
+
+**Elle prévient toujours avant.** Sous 20 %, le joueur a 30 dates pour réparer. Sinon, une seule erreur à −30 au début du couple mettrait fin à l'histoire sans prévenir. Seule une trahison grave fait partir tout de suite.
 
 ### Après
 
@@ -174,7 +184,7 @@ Cela prend environ 13 h 30 de jeu. En 2e ou 3e année, il faut donc avoir rencon
 - **Les affaires :** chacun garde ce qu'il a acheté. Une entreprise reste au joueur.
 - **Les amis :** personne ne choisit un camp, sauf si quelqu'un a menti devant lui.
 - **Une nouvelle relation :** possible après 15 dates. Les dates du couple repartent à zéro.
-- **Ses filons :** Maya continue de travailler avec le joueur.
+- **Ses filons :** après une séparation simple, Maya continue de travailler avec le joueur. Après une trahison, il faut d'abord réparer. Ghost reste accessible autrement (P4).
 - **Le légendaire :** la règle est en [catégorie 5](categorie-05-legendaires.md). On lit **la confiance du légendaire**, pas celle de la partenaire. Une trahison envers elle ne le touche que s'il l'apprend et s'en sent concerné.
 
 ### Se remettre ensemble
@@ -184,9 +194,15 @@ Cela prend environ 13 h 30 de jeu. En 2e ou 3e année, il faut donc avoir rencon
 | **La première fois** | 30 dates, une mission de réparation et son accord |
 | **La dernière chance**, seulement si plus aucune histoire n'est possible avec les quatre | 60 dates, deux missions de réparation et son accord |
 
-Elle peut demander plus de temps. Mais si les deux réparations sont réussies, **au moins une des quatre finit par accepter d'en reparler.** « Par amour » ne se ferme donc jamais pour toujours, comme le demande P12. C'est le chemin le plus long.
+Elle peut demander plus de temps. Mais si les deux réparations sont réussies, **au moins une des quatre finit par dire oui.** « Par amour » garde donc toujours un chemin, comme le demande P12, tant qu'il reste assez de temps : environ 180 dates jusqu'au visa, soit 17 h.
 
-Les scènes déjà vues ne redonnent ni confiance, ni récompense.
+**Pour ne pas rester bloqué :**
+
+- Une fois réconciliés, la confiance remonte à 40 % si elle était plus basse.
+- Les scènes déjà vécues peuvent se rejouer autrement et compter de nouveau, **jusqu'à 80 %** seulement. Sans cela, il ne resterait plus assez de scènes pour revenir.
+- Aucune récompense, aucune expérience et aucune surprise ne se gagne deux fois.
+
+C'est la seule exception à la règle contre le farming de la [catégorie 6](categorie-06-filons.md). Elle ne peut pas être exploitée, car les réconciliations sont limitées.
 
 ## Les amitiés
 
@@ -199,12 +215,15 @@ Une amitié avance en quatre temps.
 | **Ami** | Trois moments, et un coup de main donné sans rien y gagner | Il aide une fois toutes les 30 dates, sans rien demander |
 | **Meilleur ami** | Cinq moments, et avoir été là quand **lui** en avait besoin | Il se confie, il prévient le joueur d'un problème, et il a une scène à lui |
 
-Pour ceux qui ont une confiance, il faut aussi 60 % pour être ami et 80 % pour être meilleur ami.
+Pour Jack et Vince, qui ont une confiance jusqu'à 100 %, il faut aussi 60 % pour être ami et 80 % pour être meilleur ami. Pour Nico, 40 % puis 60 %, car ses missions s'arrêtent là. Les autres amis n'ont pas de confiance chiffrée : seuls les moments comptent.
+
+**Raté le moment où il avait besoin de toi ?** Une occasion plus petite revient après 60 dates. Aucune amitié ne se ferme pour une absence.
 
 - **Trois meilleurs amis au plus.** Le joueur choisit. Les autres restent des amis, et personne n'est vexé.
 - **Un ami peut dire non.** Lui aussi travaille, dort et a ses soucis.
 - **Il ne prête pas d'argent et ne dévoile jamais un légendaire.**
-- **Un seul appel par journée**, tous amis confondus. Ne pas répondre n'abîme rien.
+- **Un seul appel d'ami par journée.** Ne pas répondre n'abîme rien.
+- **Deux messages personnels par journée au plus**, amis, partenaire et nouvelles compris. Le téléphone ne doit jamais devenir une corvée.
 
 **Dix amis possibles :** Théo, Jules, Jack, Rémi, Nico, Billie, Vince, Enzo, Nadia et Zoé. Une partenaire peut aussi rester une amie. Ce que chacun traverse est dans [la vie des personnages](categorie-08-vie-des-personnages.md).
 
@@ -214,19 +233,37 @@ Une page **Relations** montre les gens rencontrés, la confiance, les promesses 
 
 **L'expérience :** le couple donne 120 points, une seule fois par partie. Sinon, changer quatre fois de partenaire en rapporterait 480.
 
-## Ce qu'il reste à décider
+## Les neuf règles validées
 
-ChatGPT recommande de garder 1, 3, 4, 5, 7 et 8, et de modifier 2 et 6. Ses corrections sont intégrées. **Rien n'est validé tant que Gaspard ne l'a pas dit.**
+- [x] **C8-1. La confiance en couple.** +8, +5, +3.
+- [x] **C8-2. Le Partner Visa.** Six conditions, réponse après 30 dates, et le droit d'attendre.
+- [x] **C8-3. Habiter ensemble.** Après 30 dates de couple, la moitié du loyer. Elle peut préférer attendre.
+- [x] **C8-4. Une autre relation.** −30 pour un rendez-vous caché découvert, séparation pour une vraie liaison.
+- [x] **C8-5. Elle peut partir.** Après 60 dates de silence, ou sous 20 %, avec un avertissement.
+- [x] **C8-6. Se remettre ensemble.** Une fois par partenaire, et une dernière chance.
+- [x] **C8-7. Les amis.** Dix personnes, quatre stades, trois meilleurs amis au plus.
+- [x] **C8-8. Les 120 points,** une seule fois par partie. *Touche la catégorie 3.*
+- [x] **C8-9. La vie des personnages.** Ils évoluent même sans le joueur.
 
-- [ ] **C8-1. Le barème du couple.** +8, +5, +3.
-- [ ] **C8-2. Le Partner Visa.** Six conditions, réponse après 30 dates, et le droit d'attendre si le PVT se termine.
-- [ ] **C8-3. Habiter ensemble.** Après 30 dates de couple, la moitié du loyer, et elle peut préférer attendre.
-- [ ] **C8-4. Une autre relation.** Possible, avec −30 puis la séparation.
-- [ ] **C8-5. Elle peut partir.** Après 60 dates de silence, ou sous 20 %, toujours avec un avertissement.
-- [ ] **C8-6. Se remettre ensemble.** Une fois par partenaire, et une dernière chance garantie.
-- [ ] **C8-7. Les amis.** Dix personnes, quatre stades, trois meilleurs amis au plus.
-- [ ] **C8-8. Les 120 points,** une seule fois par partie. *Touche la catégorie 3.*
-- [ ] **C8-9. La vie des personnages.** Ils évoluent pendant les trois années, même sans le joueur.
+### Ce que la vérification a corrigé
+
+| Ce qui bloquait | Correction |
+| --- | --- |
+| Maya pouvait atteindre 80 % avec ses filons, puis obtenir le visa presque sans histoire | Avoir vécu sa confidence et son grand tournant |
+| Une seule erreur à −30 au début du couple la faisait partir aussitôt | 30 dates pour réparer |
+| Après une réconciliation, il ne restait plus assez de scènes pour remonter | Départ à 40 %, scènes rejouées jusqu'à 80 % |
+| Nico ne pouvait jamais devenir meilleur ami | Seuils adaptés à ses missions |
+| Un moment d'ami raté fermait le dernier stade pour toujours | Une autre occasion après 60 dates |
+| Le départ de Théo et de Jules tombait avant certains bilans | Dates déplacées |
+| La fin du dernier bus cassait les scènes de Grace | Le bus change d'heure, il ne disparaît plus |
+| Le numéro du food truck mène au Grossiste, mais Linh le ferme | Le repreneur garde le numéro |
+| Zoé pouvait partir en plein parcours « Le patron » | Elle attend la fin du service |
+| Trop de messages possibles dans une même journée | Deux messages personnels au plus |
+
+### Encore ouvert
+
+- [ ] **C8-10. Se séparer après le visa.** Rien ne le dit. *Proposition : c'est possible, le joueur garde son statut, mais « Par amour » se ferme et il n'y a pas de deuxième Partner Visa.*
+- [ ] **Les 5 000 $ et le loyer partagé :** à vérifier en [catégorie 11](categorie-11-economie.md).
 
 ## Relecture commune
 

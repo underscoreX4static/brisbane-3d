@@ -24,6 +24,7 @@
 
 ## Encore à équilibrer
 
+- [ ] Partner Visa à 5 000 $, et la moitié du loyer payée par la partenaire (catégorie 8).
 - [ ] Le prix normal du studio de Marcus, au-dessus des 10 000 $ du Fantôme (R5).
 - [ ] La mise de 1 000 $ chez Amar, alors que la grille propose 500 $ par partie (R8).
 - [ ] « Le baron » et « La double vie » à recalculer sans les 25 000 $ du Grossiste.

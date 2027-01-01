@@ -39,9 +39,9 @@ Le détail et les options sont dans [categorie-02-fins.md](categorie-02-fins.md)
 - [ ] F9 : « Le revenant » impossible pour qui n'a jamais perdu de poste.
 - [ ] F10 : « Chez soi » possible sans papiers, est-ce voulu ?
 - [ ] F11 : partir, puis changer d'avis.
-- [ ] F12 : un dossier de visa en cours au bilan.
+- [ ] F12 : un recours en cours au bilan. Pour le couple, c'est réglé par Gaspard (C8-2).
 - [ ] Q2 : un logement stable. Q3 : une promesse tenue.
-- [ ] Q4 : les conditions du Partner Visa.
+- [ ] Q4 : les conditions du Partner Visa. Réglées par Gaspard (C8-2), accord du collègue à venir.
 - [ ] Q6 : l'occasion importante refusée, pour « Le fantôme ».
 - [ ] Q8 : une nouvelle fin après le bilan.
 - [ ] Choisir une cinématique pour Le vétéran, Le sponsorisé, Le fantôme, Le revenant et Grillé.
@@ -149,9 +149,15 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 
 ## Catégorie 8
 
-Version 2 : l'analyse de ChatGPT est intégrée. À valider par Gaspard, puis par son collègue.
+**Réponses de Gaspard, à cocher par son collègue s'il est d'accord.** Le détail est dans la [catégorie 8](categorie-08-relations.md).
 
-- [ ] Les neuf questions C8-1 à C8-9 sont dans la [catégorie 8](categorie-08-relations.md).
+- [ ] **C8-1 à C8-7.** Confiance, visa, logement, autre relation, départ, réconciliation et amitiés.
+- [ ] **C8-8.** Les 120 points du couple, une seule fois par partie. *Touche la catégorie 3.*
+- [ ] **C8-9.** La vie des personnages pendant les trois années.
+
+**Encore à faire :**
+
+- [ ] **C8-10.** Ce qui arrive en cas de séparation après le visa.
 - [ ] Trier les [scènes](categorie-08-scenes.md) et [la vie des personnages](categorie-08-vie-des-personnages.md).
 
 ## Différences entre les documents

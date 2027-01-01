@@ -89,6 +89,20 @@ Validé par Gaspard le 1er janvier 2027, accord du collègue à venir. Voir les 
 
 C7-2 (huit repas, six courses) et C7-8 (60 XP) sont retenus pour test, pas encore chiffrés définitivement. D3 et F9 restent ouverts.
 
+## Les relations (catégorie 8)
+
+Validé par Gaspard le 2 janvier 2027, après vérification de la cohérence. Accord du collègue à venir. Voir les [relations](categorie-08-relations.md).
+
+- En couple, un grand moment rapporte 8, puis 5, puis 3 points de confiance.
+- Partner Visa : 80 %, ses deux grandes scènes vécues, 60 dates sous le même toit, deux promesses tenues, aucun conflit grave, et l'accord des deux. Réponse après 30 dates. Le joueur peut rester en attendant.
+- Habiter ensemble : après 30 dates de couple, loyer partagé.
+- Un rendez-vous caché découvert coûte 30 points. Une vraie liaison met fin au couple.
+- Elle peut partir après 60 dates de silence ou sous 20 %, avec un avertissement.
+- Une réconciliation par partenaire, et une dernière chance si tout est perdu.
+- Dix amis possibles, quatre stades, trois meilleurs amis au plus.
+- Le couple donne 120 points d'expérience, une seule fois par partie.
+- Les personnages évoluent pendant les trois années, sans jamais fermer un filon ou une fin.
+
 ## L'économie
 
 - Un prix par catégorie, pas par modèle : motos, voitures de base, supercars. La M4 et l'AMG sont des supercars.

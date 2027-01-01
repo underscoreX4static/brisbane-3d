@@ -135,7 +135,7 @@ Accord de son collègue à venir.
 
 ### Le barème de confiance
 
-Plus on monte, plus c'est lent. (L15) Il vaut pour les contacts, les patrons et les légendaires. Les couples ont leur propre réglage, proposé en [catégorie 8](categorie-08-relations.md).
+Plus on monte, plus c'est lent. (L15) Il vaut pour les contacts, les patrons et les légendaires. Les couples ont leur propre réglage, validé par Gaspard en [catégorie 8](categorie-08-relations.md).
 
 | Confiance du moment | Gain par mission importante | Missions pour finir le palier |
 | --- | ---: | ---: |

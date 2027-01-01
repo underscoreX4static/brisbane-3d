@@ -23,6 +23,15 @@
 - [ ] Atteindre « Le baron » et « La double vie » sans jamais rencontrer le Grossiste.
 - [ ] Louer le penthouse jusqu'à la fin de la 3e année, puis comparer avec un chef d'équipe.
 
+## Tests demandés par la catégorie 8
+
+- [ ] Un couple complet avec chacune des quatre, jusqu'au visa, commencé en 2e année.
+- [ ] Une faute à −30 juste après le début du couple : avertissement, puis réparation possible.
+- [ ] Une trahison grave, une réconciliation, puis un retour à 80 %.
+- [ ] Déposer le dossier 10 dates avant le dernier bilan.
+- [ ] Jouer une année entière et compter les messages reçus par journée.
+- [ ] Vérifier que chaque événement de vie laisse les 18 filons, les légendaires et les douze fins accessibles.
+
 ## Fiche à remplir pour chaque cas
 
 | Situation et conditions | Choix ou refus | Effet immédiat | Suite possible et fin concernée | Statut |

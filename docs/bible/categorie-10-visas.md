@@ -13,6 +13,10 @@
 - **Fausses fiches :** cachées jusqu'à 26 h, terminées avant 35 h, jamais gratuites. Conditions fixées : niveau 12, deux contacts de l'ombre à 60 %, 15 missions (B5). Voir la [catégorie 9](categorie-09-ombre.md). (L13, validé par Gaspard)
 - **Sponsor :** aucune signature avant l'accident du niveau 13, même avec le Recruteur. (P2, L11)
 
+- **Partner Visa :** les deux l'obtiennent ensemble. Six conditions, réponse après 30 dates, droit de rester en attendant. Voir la [catégorie 8](categorie-08-relations.md). (C8-2, validé par Gaspard)
+- [ ] Un joueur déjà sans papiers peut-il déposer ce dossier ? « Le revenant » le laisse entendre.
+- [ ] Se séparer après le visa (C8-10).
+
 ## Fiche à remplir pour chaque cas
 
 | Situation et conditions | Choix ou refus | Effet immédiat | Suite possible et fin concernée | Statut |

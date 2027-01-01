@@ -257,13 +257,15 @@ Aucun filon ne bloque une fin, ce qui respecte R8. Le tableau montre vers quoi i
 | --- | --- |
 | Le sponsorisé | Une candidature auprès d'un autre patron |
 | Chez soi | Un tableau public de permanences |
-| Par amour | Reconstruire une relation, après réparation et accord des deux |
+| Par amour | Reconstruire une relation, après réparation et accord des deux. Le détail est en [catégorie 8](categorie-08-relations.md) |
 | Le patron | La première recrue **formée jusqu'à l'autonomie** compte, même si une autre est partie avant |
 | La double vie, Le baron | Une autre source de missions dans l'ombre |
 | Le fantôme | Un courrier officiel |
 | Le revenant | Un autre responsable, au même endroit |
 
 **Ce qui compte comme activité dans l'ombre (P13).** La liste est dans la [catégorie 9](categorie-09-ombre.md). Chaque fin garde ses propres critères : « Le baron » demande toujours quatre missions.
+
+**Le Partner Visa (Q4) et le dossier en cours (F12).** Réglés par Gaspard le 2 janvier 2027 pour le couple, accord de son collègue à venir. Les deux obtiennent le visa ensemble. Le dernier bilan attend la réponse, 30 dates au plus. Toutes les conditions sont en [catégorie 8](categorie-08-relations.md). F12 reste ouvert pour un recours.
 
 ## Préparation de la catégorie 3
 

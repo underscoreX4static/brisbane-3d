@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les règles](categorie-08-relations.md) · [Les scènes](categorie-08-scenes.md) · [Les 42 fiches](categorie-04-fiches.md)
 
-**Tout est PROPOSÉ.** L'idée vient de l'analyse de ChatGPT : pendant les trois années, les gens vivent leur vie, même quand le joueur n'est pas là. Claude l'a mise en règles et en a écrit une première liste.
+**Le principe est VALIDÉ PAR GASPARD** (C8-9), accord de son collègue à venir : pendant les trois années, les gens vivent leur vie, même quand le joueur n'est pas là. L'idée vient de l'analyse de ChatGPT. La liste des événements et les messages restent PROPOSÉS, à trier.
 
 > Le food truck de Linh est fermé. Le joueur ne lui a pas parlé depuis un an. Le téléphone vibre.
 >
@@ -13,7 +13,7 @@
 1. **Le joueur n'apprend que par quelqu'un.** Un message, un ami, un lieu qui a changé. Jamais par un menu.
 2. **Il faut avoir rencontré la personne.** Un inconnu ne change pas de vie avant d'être rencontré.
 3. **Rien ne se ferme.** Si quelqu'un part ou déménage, ses filons, son lieu et son aide à une fin sont repris par quelqu'un d'autre, ou par lui ailleurs.
-4. **Jamais pendant une mission en cours**, ni juste avant une présentation de légendaire ou une signature.
+4. **Jamais pendant une mission ou une série en cours**, ni juste avant une présentation de légendaire ou une signature.
 5. **Un grand événement toutes les 30 dates au plus**. Cette première liste en compte 22 pour les trois années.
 6. **Le joueur peut peser, pas décider.** S'il aide, ça se passe un peu mieux. S'il n'est pas là, la vie continue, et personne ne le lui reproche.
 7. **Une fois arrivé, c'est gardé.** L'événement reste dans la sauvegarde et peut revenir dans le bilan.
@@ -24,16 +24,16 @@ Aider à ce moment-là ouvre le stade « meilleur ami ». Aucune paie.
 
 | Ami | Ce qu'il traverse | Quand | Ce que le joueur peut faire | Après |
 | --- | --- | --- | --- | --- |
-| **Théo** | Il rentre en France pour de bon, et ne sait pas comment le dire | Année 2, seconde moitié | Organiser le dernier soir, ou l'accompagner sans en faire trop | Il appelle le dimanche. Un ancien du salon aide pour les papiers |
-| **Jules** | Tous ceux de son carnet sont partis | Fin de l'année 1 | S'asseoir à côté de lui, et écrire un nom | Il part, puis revient quelques mois en année 3 |
+| **Théo** | Il rentre en France pour de bon, et ne sait pas comment le dire | Année 3, pour qu'il soit encore là aux deux premiers bilans | Organiser le dernier soir, ou l'accompagner sans en faire trop | Il appelle le dimanche. Un ancien du salon aide pour les papiers |
+| **Jules** | Tous ceux de son carnet sont partis | Début de l'année 2 | S'asseoir à côté de lui, et écrire un nom | Il part, puis revient quelques mois en année 3 |
 | **Jack** | Un gars qu'il a recommandé a fait une grosse faute, et il paie pour lui | Année 2 | Dire à un patron ce que Jack a fait pour lui | Il garde ses filons. Il pose une question de plus avant de recommander |
 | **Rémi** | Il décroche enfin un vrai poste, et il a peur de ne pas le garder | Année 2 | Faire le trajet avec lui le premier matin | Il n'a plus besoin de deux réveils |
 | **Nico** | Son patron lui propose une promotion qui l'éloigne de Linh | Année 2 | L'aider à peser le pour et le contre | Il reste ou il accepte. Il témoigne toujours du joueur |
 | **Billie** | Elle hésite à quitter la ferme | Après deux saisons | Lui rendre son vieux billet retour, ou lui demander ce qu'elle veut | Si elle part, une autre équipe accueille les saisonniers |
 | **Vince** | Il perd une course importante, et ne chronomètre plus rien | Après sa première course exclusive | Le battre pour de vrai, ou ne pas en parler | Il reprend son chrono, sans regarder le temps |
-| **Enzo** | Le propriétaire de son garage veut vendre | Année 2 | Réunir les pilotes, ou l'aider à déménager | Les courses continuent, avec un autre point de départ |
-| **Nadia** | Le dernier bus est supprimé | Année 1 ou 2 | Organiser trois trajets partagés | Le trajet commun existe. Il peut compter pour « Chez soi » |
-| **Zoé** | On lui propose d'ouvrir ailleurs | Année 3 | La laisser partir, ou lui proposer mieux | Si elle part, sa formation reste comptée pour « Le patron » |
+| **Enzo** | Le propriétaire de son garage veut vendre | Année 2 | Réunir les pilotes, ou l'aider à déménager | Les cinq courses gardent leurs départs. Seul son garage déménage |
+| **Nadia** | Le dernier bus part maintenant une demi-heure plus tôt, avant la fin de son service | Année 1 ou 2 | Organiser trois trajets partagés | Le trajet commun existe. Il peut compter pour « Chez soi ». Grace demande alors la nouvelle heure du bus |
+| **Zoé** | On lui propose d'ouvrir ailleurs | Année 3 | La laisser partir, ou lui proposer mieux | Jamais avant le service sans le joueur, s'il vise « Le patron ». Ensuite, sa formation reste comptée |
 
 ## Les partenaires, quand on n'est pas en couple
 
@@ -42,7 +42,7 @@ En couple, c'est leur grand tournant, dans [les scènes](categorie-08-scenes.md)
 | | Ce qui arrive | Quand | Où on la retrouve |
 | --- | --- | --- | --- |
 | **Maya** | Elle ouvre sa coloc pour backpackers | Année 2 | À la coloc, et toujours au Prohibition le vendredi. Ses filons continuent |
-| **Linh** | Elle ferme le food truck et ouvre son restaurant | Année 2, seconde moitié | Au restaurant. Quelqu'un reprend le camion |
+| **Linh** | Elle ferme le food truck et ouvre son restaurant | Année 2, seconde moitié | Au restaurant. Quelqu'un reprend le camion et **garde le même numéro**, qui mène toujours au Grossiste. Si le joueur est associé au food truck, elle attend son accord |
 | **Sienna** | Elle prend en charge un cheval retraité | Année 2 | À l'écurie le matin, à l'hippodrome les jours de course |
 | **Alice** | Elle expose trente dates à Sydney | Année 2 ou 3 | Elle envoie une photo, puis revient |
 

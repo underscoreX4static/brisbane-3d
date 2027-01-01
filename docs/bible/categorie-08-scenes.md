@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les règles](categorie-08-relations.md) · [La vie des personnages](categorie-08-vie-des-personnages.md) · [Les 42 fiches](categorie-04-fiches.md) · [Les séries de missions](categorie-05-legendaires.md)
 
-**Tout est PROPOSÉ par Claude, à trier à deux.** Les idées partent du passé écrit dans les fiches.
+**Les scènes et les dialogues sont PROPOSÉS, à trier à deux.** Les règles, elles, sont validées par Gaspard. Les idées partent du passé écrit dans les fiches et de l'analyse de ChatGPT.
 
 **Les douze grands moments de chaque partenaire**, une fois en couple : six moments à deux, un choix difficile, sa confidence, son grand tournant, et ses **trois premières** missions de la [catégorie 5](categorie-05-legendaires.md). Avec cinq attentions, on atteint 100 % sans jamais avoir raté quoi que ce soit.
 

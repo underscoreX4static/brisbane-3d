@@ -56,7 +56,7 @@ Accepter puis ne pas venir sans prévenir reste une faute mineure, à −10. Une
 2. Par contact et par journée : **une mission importante et un service** comptent, pas plus.
 3. Chaque témoin ne parle **qu'une fois** à un même contact.
 4. Une situation ratée peut être reprise. Elle compte seulement quand elle est réussie.
-5. Recharger, se fâcher puis se réconcilier, ou changer de partenaire ne remet rien à zéro.
+5. Recharger, se fâcher puis se réconcilier, ou changer de partenaire ne remet rien à zéro. Une seule exception, limitée : la réconciliation d'un couple, en [catégorie 8](categorie-08-relations.md).
 6. **Le filet :** si le joueur a tout fait et n'est pas encore à 100 %, une ancienne situation recompte une fois toutes les 30 dates. Personne n'est bloqué.
 
 Une série pour Talal ou une partenaire peut reprendre une situation déjà vue. Elle compte alors pour la série, pas pour la confiance.
