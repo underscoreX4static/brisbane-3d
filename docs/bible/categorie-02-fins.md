@@ -247,6 +247,24 @@ Aucun filon ne bloque une fin, ce qui respecte R8. Le tableau montre vers quoi i
 2. « Le fantôme » et « Le revenant » ne reçoivent aucun filon. Priya et le travail au noir doivent porter ces parcours.
 3. Les derniers filons de Marcus (niveau 15) et de Dylan (niveaux 14 et 17) arrivent en 2e année avec le rythme prévu. Un joueur qui choisit « Le retour » en année 1 ne les verra pas. C’est acceptable, si aucune fin n’en dépend.
 
+## Ajouts de la catégorie 4
+
+**VALIDÉ PAR GASPARD** le 1er janvier 2027, accord de son collègue à venir. Les réponses 1 à 15 ne sont pas modifiées, sauf « Le patron » si le collègue est d'accord.
+
+**Les chemins de secours (P12).** Ils servent quand les personnages utiles refusent le joueur. Ils restent toujours plus difficiles que le chemin normal.
+
+| Fin | Chemin de secours |
+| --- | --- |
+| Le sponsorisé | Une candidature auprès d'un autre patron |
+| Chez soi | Un tableau public de permanences |
+| Par amour | Reconstruire une relation, après réparation et accord des deux |
+| Le patron | La première recrue **formée jusqu'à l'autonomie** compte, même si une autre est partie avant |
+| La double vie, Le baron | Une autre source de missions dans l'ombre |
+| Le fantôme | Un courrier officiel |
+| Le revenant | Un autre responsable, au même endroit |
+
+**Ce qui compte comme activité dans l'ombre (P13).** La liste est dans la [catégorie 9](categorie-09-ombre.md). Chaque fin garde ses propres critères : « Le baron » demande toujours quatre missions.
+
 ## Préparation de la catégorie 3
 
 La [catégorie 3](categorie-03-niveaux.md) traite des 30 niveaux.

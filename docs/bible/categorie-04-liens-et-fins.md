@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Fiche 4](categorie-04-personnages.md) · [Les 42 fiches](categorie-04-fiches.md) · [Liens et fins](categorie-04-liens-et-fins.md) · [Compte rendu](categorie-04-compte-rendu.md)
 
-**Tout est PROPOSÉ.** Travail de Gaspard avec ChatGPT, 1er janvier 2027, intégré par Claude. « Choisi par Gaspard » attend encore l’accord de son collègue.
+**Tout est PROPOSÉ, sauf les décisions P7 à P16, validées par Gaspard.** Travail de Gaspard avec ChatGPT, 1er janvier 2027, intégré par Claude. « Choisi par Gaspard » attend encore l’accord de son collègue.
 
 « Base » : point de départ déjà présent dans les fiches. « Proposé » : idée à relire. Les numéros P renvoient aux [questions ouvertes](questions-ouvertes.md).
 
@@ -85,7 +85,7 @@
 
 ### 16 · Maya × Le Fantôme de l’immobilier · Une ancienne clé
 
-- **Base :** Maya peut présenter le propriétaire si les conditions du couple sont remplies. L’origine exacte du ruban reste à écrire. Couple ou visites réussies : voir P8.
+- **Base :** Maya peut présenter le propriétaire si les conditions du couple sont remplies. Il faut être en couple avec elle (P8). Un raccord pour le ruban est proposé dans la [fiche 4](categorie-04-personnages.md).
 - **Conséquence possible :** Une clé ne suffit pas à reconnaître le propriétaire. Aucun accès automatique au logement.
 
 ### 17 · Linh × Nico · Ancienne recommandation
@@ -236,7 +236,7 @@
 ### 46 · Le vendeur de rue × Lenny · Un surnom trompeur
 
 - **Proposé :** Lenny a entendu le vendeur s’attribuer un titre. Il peut demander au joueur de ne plus le répéter.
-- **Conséquence possible :** Aucun nom, adresse ou indice vers le Grossiste. L’identité distincte reste à arbitrer.
+- **Conséquence possible :** Aucun nom, adresse ou indice vers le Grossiste. Ce sont deux personnages distincts (P15).
 
 ### 47 · Dennis × Talal · Deux façons de rendre service
 
@@ -266,6 +266,8 @@
 ## Les personnages et les douze fins
 
 Les critères viennent de la [catégorie 2](categorie-02-fins.md), qui l’emporte en cas d’écart. Ce sont des cas de relecture, pas des essais dans le jeu. Un souvenir ou une conversation ne compte jamais au bilan.
+
+Les chemins de secours et la liste des activités dans l’ombre sont validés par Gaspard : voir la [catégorie 2](categorie-02-fins.md) et la [catégorie 9](categorie-09-ombre.md). Ils l’emportent sur les propositions ci-dessous.
 
 ### 01 · Le retour
 

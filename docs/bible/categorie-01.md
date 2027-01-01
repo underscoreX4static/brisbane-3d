@@ -110,7 +110,7 @@ Le niveau indique la **première rencontre possible**. L’ordre reste obligatoi
 | **10** | **Marcus** · Lina Rooftop | Vince confie au joueur une livraison destinée à Marcus. | Immobilier, chauffeur privé, collection |
 | **12** | **Dylan** · Hôtel puis Lina Rooftop | Marcus demande au joueur d’aller chercher Dylan à l’hôtel. Le Lina Rooftop devient son point de contact. | Rendez-vous médical, extra dans un palace, mission privée |
 
-**Exemple de présentation à Maya, à valider.** Au Prohibition, Jack te demande combien tu paies la semaine. Quand tu lui réponds, il se retourne vers la table d’à côté. « Maya, ta chambre, elle est toujours libre ? » Si tu es déjà logé, elle a besoin d’aide pour meubler la chambre de quelqu’un d’autre.
+**La présentation à Maya.** Au Prohibition, Jack te demande combien tu paies ton lit. Tu réponds, il se tourne vers la table d’à côté et te présente Maya. La scène est écrite dans la [fiche 4](categorie-04-personnages.md). *(Validée par Gaspard le 1er janvier 2027, accord de son collègue à venir.)*
 
 **Après un refus**, le même contact revient plus tard avec une demande dans un autre domaine. Le refus reste dans l’histoire. Le joueur peut atteindre la prochaine rencontre sans accepter le filon refusé et sans sauter un personnage.
 
@@ -251,7 +251,7 @@ Les chapitres suivent les événements. Un premier emploi ouvre la vie de backpa
 ### Repartir de zéro en année 2 · Q24, Q25
 
 - **Chercher un sponsor.** Se présenter directement pour un essai au café de Fadi, au chantier de Karen ou au magasin de Talal. Travailler, faire ses preuves et gagner la confiance du patron jusqu’à une éventuelle signature. Un conflit ancien garde ses conséquences chez la personne concernée.
-- **Construire une relation.** Quatre partenaires adultes sont possibles, une seule à la fois : **Maya** au Prohibition, **Linh** à son food truck, **Alice**, la photographe, à un événement, et **Sienna**, passionnée de chevaux, à l’hippodrome. Si le joueur manque la rencontre, un événement public offre une autre occasion. Par exemple, Alice peut recroiser le joueur à une exposition de quartier. Une rencontre manquée et une rupture sont deux situations différentes. Le détail est dans les [fiches des personnages](categorie-04-fiches.md). *(Mis à jour par Gaspard le 1er janvier 2027, PROPOSÉ jusqu’à l’accord de son collègue.)*
+- **Construire une relation.** Quatre partenaires adultes sont possibles, une seule à la fois : **Maya** au Prohibition, **Linh** à son food truck, **Alice**, la photographe, à un événement, et **Sienna**, passionnée de chevaux, à l’hippodrome. Si le joueur manque la rencontre, un événement public offre une autre occasion. Par exemple, Alice peut recroiser le joueur à une exposition de quartier. Une rencontre manquée et une rupture sont deux situations différentes. Le personnage joué est un homme. Le détail est dans les [fiches des personnages](categorie-04-fiches.md). *(Mis à jour par Gaspard le 1er janvier 2027, PROPOSÉ jusqu’à l’accord de son collègue.)*
 - **Viser le Partner Visa.** Deux personnages adultes peuvent se rencontrer en année 2, apprendre à se connaître, tenir leurs promesses et choisir ensemble leur projet de vie dans cette même année de jeu. Le calendrier du couple devra rendre ce parcours possible, même si le joueur termine l’année 1 sans avoir rencontré personne.
 
 ### Le samedi où tout tombe en même temps · Q03, Q04, Q26
@@ -325,7 +325,7 @@ Ces essais décrivent les résultats attendus lors de l’intégration. Ils ne c
 ### À reprendre avec l’équipe
 
 - **Survie.** Préciser l’effet des séjours courts en hostel et la solution si le joueur a tout dépensé avant les démarches payantes.
-- **Mise en scène.** Préciser l’invitation au Tequila depuis un autre hostel, la présentation à Maya et la recommandation qui permet de tenir une promesse de couple.
+- **Mise en scène.** Préciser l’invitation au Tequila depuis un autre hostel et la recommandation qui permet de tenir une promesse de couple.
 - **Catégorie 2.** Écrire la scène de chacune des douze fins, fixer leurs conditions et leur priorité, puis définir les scènes secondaires compatibles.
 - **Catégories suivantes.** Régler les niveaux des missions, les seuils d’anglais et de confiance, les trois autres découvertes secrètes, le calendrier du couple et les suites du parcours dans l’ombre.
 

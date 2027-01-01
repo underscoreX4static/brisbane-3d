@@ -2,13 +2,14 @@
 
 [Sommaire](README.md) · **Gaspard** · En cours, 1er janvier 2027
 
-**Tout ce qui est écrit ici est PROPOSÉ.** *Gaspard* = choisi par lui. *Claude* = idée ou chiffre de Claude. Rien ne passe en DÉCIDÉ sans l'accord des deux.
+**Tout ce qui est écrit ici est PROPOSÉ, sauf ce qui porte la mention VALIDÉ PAR GASPARD.** *Gaspard* = choisi par lui. *Claude* = idée ou chiffre de Claude. Rien ne passe en DÉCIDÉ sans l'accord des deux.
 
 ## Le dossier complet
 
 - [Les 42 fiches](categorie-04-fiches.md) : passé, caractère, répliques, choix et autre chemin de chacun.
 - [Les 51 liens et les 12 fins](categorie-04-liens-et-fins.md) : qui sait quoi, et à quelle fin chacun peut servir.
-- [Compte rendu](categorie-04-compte-rendu.md) : les décisions encore nécessaires.
+- [Correspondance avec la catégorie 3](categorie-03-04-correspondance.md) : qui arrive à quel niveau, et ce qui coince.
+- [Compte rendu](categorie-04-compte-rendu.md) : ce qui reste à régler.
 
 En cas d'écart, cette page l'emporte sur les fiches.
 
@@ -27,7 +28,7 @@ L’[inventaire](personnages.md) décrit le jeu actuel. Les [fondamentaux](categ
 | Théo | Premier hostel | 1 | Durée du séjour envisagée | À écrire |
 | Bruno | Premier hostel | 1 | Accepter la plonge si éligible | Chercher une offre sur les affiches |
 | Jack | Prohibition | 2 | Trois réponses, voir sa scène | Revient au niveau 4 avec le chantier |
-| Maya | Prohibition | 3 | À écrire | Meubles refusés : la visite, voir plus bas |
+| Maya | Prohibition | 3 | Accepter ou refuser la piste de logement, voir sa scène | Meubles refusés : la visite, voir plus bas |
 | Ghost | MET | 5 | À écrire | À écrire |
 | Vince | MET | 7 | À écrire | À écrire |
 | Marcus | Lina Rooftop | 10 | À écrire | À écrire |
@@ -97,9 +98,44 @@ Texte de Claude, gardé par Gaspard.
 - **Vers Maya, niveau 3 :** il demande combien le joueur paie son lit, puis se retourne vers la table d'à côté.
 - **Son caractère :** il pardonne un refus, jamais une parole non tenue.
 
+### Maya · Prohibition, niveau 3
+
+**VALIDÉ PAR GASPARD**. Accord de son collègue à venir.
+
+**Conditions.** Le joueur a rencontré Jack. Jack vient de lui demander combien il paie son lit, puis s'est tourné vers la table d'à côté. C'est pour ça qu'il présente Maya. (Gaspard)
+
+> **Jack** — Viens, je vais te présenter quelqu'un. Elle connaît bien Brisbane, ça pourrait t'aider.
+>
+> **Maya** — Alors, t'es arrivé quand en Australie ?
+>
+> **Joueur** — Il y a pas longtemps, je suis encore en hostel.
+>
+> **Maya** — Ah ouais, j'ai commencé comme ça aussi. Si tu cherches une chambre, je connais quelques personnes. Je peux me renseigner.
+
+| Réponse du joueur | Ce que fait Maya |
+| --- | --- |
+| Il accepte | Elle propose une piste de logement et donne son contact |
+| Il refuse poliment | Elle reste accessible, sans perte de confiance |
+
+**Au niveau 5 :** les meubles, le colis, puis Ghost. Si le joueur refuse les meubles, la visite de chambre (P4).
+
+**Deux raccords à valider (PROPOSÉ, Claude).**
+
+- **Le colis de Vince.** Il est arrivé en retard, le client était parti. Il a laissé le colis à un coloc, qui a déménagé sans le prendre. Le colis est donc resté dans le canapé, ou dans le placard de la chambre. Cela marche pour les deux versions.
+- **Le ruban jaune.** La propriétaire a prêté la clé à Maya. Le légendaire était alors gardien de la résidence, et c'est lui qui nouait un ruban jaune aux clés prêtées. Il peut donc le reconnaître.
+
+## Règles validées par Gaspard
+
+Accord de son collègue à venir.
+
+- **Présentations (P8).** Une partenaire présente son légendaire seulement si le joueur est en couple avec elle à ce moment-là et si toutes ses conditions sont remplies. Une séparation ferme cette voie. Talal peut présenter les quatre.
+- **Partenaires (P9).** Maya, Linh, Sienna et Alice, pas d'autre. Le personnage joué est un homme.
+- **Relations (P14).** Une présentation crée un lien entre deux personnages, pas forcément une amitié. Une rivalité ne pénalise pas le joueur d'office. Les conséquences se propagent seulement quand quelqu'un apprend vraiment ce qui s'est passé. Seuls les gens déjà rencontrés appellent. Certains deviennent de vrais amis, proposent des sorties et aident sans rien demander.
+- **Promesses (P16).** Refuser n'est pas trahir. Accepter et ne pas venir fait perdre de la confiance. Faute mineure : 30 jours de jeu avant de réparer. Faute importante : une mission de réparation. Chez Jack, une journée de travail bien faite suffit.
+
 ## Gardé pour la catégorie 5
 
-- **Maya et le légendaire de l'immobilier.** Elle peut le présenter au joueur : c'est le lien avec les visites. (Gaspard) Détail à discuter : trois visites réussies de suite, jamais avant 20 h, et un album oublié dans la chambre. (Claude)
+- **Maya et le légendaire de l'immobilier.** Elle le présente seulement en couple, une fois toutes ses conditions remplies, et jamais avant 20 h. Les trois visites sans couple sont supprimées. (Gaspard, P8)
 - **Le Grossiste.** Pas pendant les 9 premiers mois. (Gaspard) Cela fait environ 26 h de jeu si l'année dure 35 h. La confiance demandée par la voie classique reste à fixer.
 
 ## Scène à compléter pour chaque rencontre

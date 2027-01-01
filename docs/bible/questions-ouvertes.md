@@ -57,20 +57,29 @@ Réponses de Gaspard du 1er janvier, à valider par son collègue. Le détail es
 - [ ] **P5 · Le Grossiste avant la 2e année.** La fiche 3 permet la rencontre secrète dès 10 h, la règle validée dit « pas pendant la 1re année ». Gaspard propose « pas pendant les 9 premiers mois ». À traiter en catégorie 5.
 - [ ] **P6 · La voie classique du Grossiste.** La confiance maximale de plusieurs contacts de l'ombre est très dure à avoir vers 24 h. À traiter en catégorie 5.
 
-## Catégorie 4, après les 42 fiches
+## Catégorie 4, réponses de Gaspard
 
-Désaccords trouvés entre le dossier de Gaspard et les catégories 1 à 3. Rien n'est tranché. Le détail est dans le [compte rendu](categorie-04-compte-rendu.md).
+Gaspard a tout validé. **Cases à cocher par son collègue s'il est d'accord.** Le détail est dans la [fiche 4](categorie-04-personnages.md).
 
-- [ ] **P7 · Amar.** Réponse de Gaspard, 1er janvier : **aucune rencontre classique**. Amar est secret. On le rencontre par hasard au Pompette, par Sienna ou par Talal, qui connaît tous les légendaires. Pour Sienna et Talal, il faut avoir rempli toutes les conditions du personnage qui présente. La fiche 3 est corrigée sur ce seul point. Il reste l’accord du collègue. Le tableau des légendaires sera revu en catégorie 5.
-- [ ] **P8 · Présentation d’un légendaire.** Règle prise à deux : une série de missions, qui repart de zéro et s’allonge après un échec. Les quatre couples et Talal ont d’autres conditions, qui s’additionnent. Pour Maya, il y a même deux versions : le couple, ou trois visites réussies. *Recommandation : la série pour Talal et les visites de Maya. Le couple garde ses propres conditions.*
-- [ ] **P9 · Les partenaires.** La catégorie 1 est à jour : Maya, Linh, Alice la photographe et Sienna la passionnée de chevaux, avec leurs lieux de rencontre. Il reste l’accord du collègue, et une question : les quatre sont des femmes, un partenaire homme est-il prévu ?
-- [ ] **P10 · Niveaux absents de la fiche 3.** Rencontres : Linh 4, Sienna 5, Alice 6, Nico 8. Couples : Maya 5, Linh 6, Sienna 7, Alice 8. *Recommandation : ajouter les rencontres à la grille. Pour les couples, compter les rendez-vous et la confiance, sans niveau.*
-- [ ] **P11 · Expérience des rencontres.** La fiche 3 donne 60 points par « rencontre importante ». À 42 personnages, cela fait 2 520 points, plus que le seuil du niveau 9 (2 460). *Recommandation : 60 pour les six contacts, les quatre partenaires, les patrons et les légendaires. 20 pour les autres.*
-- [ ] **P12 · Tout le monde est fâché.** Huit fins peuvent se fermer si leurs personnages refusent tous le joueur. La règle choisie par Gaspard l’interdit. Le tableau est dans le [compte rendu](categorie-04-compte-rendu.md). *Recommandation : valider les sept secours d’un coup.*
-- [ ] **P13 · Missions dans l’ombre.** Aucune liste ne dit lesquelles comptent pour « Le baron » et « La double vie ». Ghost et Vince ont six filons à eux deux : si trois ne comptent pas, il n’en reste pas quatre différents. *Recommandation : une liste signée, avec au moins une source hors de Ghost et Vince.*
-- [ ] **P14 · Trois règles de vie.** Rivalités, appels spontanés, amitiés : le dossier les traite comme des variantes. *Recommandation : une rivalité pèse seulement si deux engagements s’opposent. Seuls les gens rencontrés appellent. L’amitié est réservée à certains.*
-- [ ] **P15 · Le vendeur de rue.** Est-ce un personnage distinct du légendaire ? Sa fiche et son lien avec Lenny en dépendent. *Recommandation : oui, distinct, avec un autre nom.*
-- [ ] **P16 · Ne pas venir après avoir dit oui.** Chez Jack, une journée bien faite suffit pour se rattraper. La règle générale demande 30 dates pour une faute mineure, une mission pour une faute importante. *Recommandation : Jack garde sa scène : la journée bien faite est sa mission de réparation.*
+- [ ] **P7 · Amar.** Aucune rencontre classique. *Touche la catégorie 3.*
+- [ ] **P8 · Présentations.** En couple seulement, ou par Talal. Les séries gardent votre règle à deux.
+- [ ] **P9 · Partenaires.** Maya, Linh, Sienna, Alice. Le personnage joué est un homme. *Touche la catégorie 1.*
+- [ ] **P10 · Niveaux.** Rencontres : Linh 4, Sienna 5, Alice 6, Nico 8. Couples : Maya 5, Linh 6, Sienna 7, Alice 8. *Touche la catégorie 3.*
+- [ ] **P11 · Expérience.** 60 points ou 20 points, une fois par personnage. *Touche la catégorie 3.*
+- [ ] **P12 · Chemins de secours.** Sept chemins pour huit fins. *« Le patron » change une réponse de la catégorie 2.*
+- [ ] **P13 · Activités dans l'ombre.** La liste est en [catégorie 9](categorie-09-ombre.md).
+- [ ] **P14 · Relations.** Rivalités, appels et amitiés.
+- [ ] **P15 · Petit grossiste.** Distinct du légendaire. La suite en catégorie 5.
+- [ ] **P16 · Promesses.** Refuser n'est pas trahir.
+- [ ] **Scène de Maya** au Prohibition.
+
+## Catégorie 4, encore ouvert
+
+- [ ] **Charbon.** Une simple vente compte-t-elle comme une des quatre missions du « Baron » ?
+- [ ] **Talal.** Ses liens avec Mo, Nico, Fadi, Dylan et Dennis ne sont pas dans le manifeste. Les garde-t-on ?
+- [ ] **Deux raccords de Maya** : le colis de Vince et le ruban jaune, dans la [fiche 4](categorie-04-personnages.md).
+- [ ] **Le premier filon de Maya.** Une chambre (catégories 1 et 4) ou une remise sur le lit en hostel ([décisions](decisions.md)) ?
+- [ ] **L'autre patron** du chemin de secours n'a pas encore de nom. À voir en [catégorie 7](categorie-07-carrieres.md).
 
 ## Différences entre les documents
 
@@ -79,4 +88,4 @@ Désaccords trouvés entre le dossier de Gaspard et les catégories 1 à 3. Rien
 - **Durée d'une année :** 30 h dans le tableau de prix, 35 h dans la bible, 146 h dans le jeu.
 - **Conditions des fins :** le tableau de prix et « Tes vies à Brisbane » datent d'avant les 15 réponses. La catégorie 2 l'emporte, et le tableau sera à recalculer.
 - **Trois fantômes :** le contact Ghost, le « Fantôme de l'immobilier » et la fin « Le fantôme ». Renommer au moins le légendaire.
-- **Deux grossistes :** le vendeur de rue de Zack et le légendaire. Un des deux doit changer de nom.
+- **Deux grossistes :** ce sont deux personnages (P15). Les noms se choisissent en catégorie 5.

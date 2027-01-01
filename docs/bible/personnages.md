@@ -68,7 +68,7 @@ Les personnages sont validés dans le manifeste. Les détails restent des propos
 | Talal | Déjà en ville. Sponsor facile, puis des services à rendre |
 | Linh | Food truck, première entreprise |
 | Priya | Avocate : visa, recours, sans-papiers. Refuse l'argent sale |
-| Un partenaire | La vie de couple, avec sa confiance, ses envies et ses choix |
+| Maya, Linh, Sienna ou Alice | La vie de couple, une seule à la fois, avec sa confiance, ses envies et ses choix |
 
 **L'histoire de Karen (PROPOSÉ).** On entend parler d'elle par Jack, par un ouvrier ou en passant devant le chantier. Il faut la White Card. Après 4 chantiers, on est ouvrier qualifié et elle donne son numéro. Avec 10 chantiers, le niveau 12, une confiance de 60 et un casier propre, elle propose de sponsoriser. Un ouvrier se blesse et elle demande de se taire :
 

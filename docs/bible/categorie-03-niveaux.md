@@ -31,20 +31,24 @@ Quand il croise quelqu'un qu'il connaît, c'est varié : parfois un salut ou une
 
 | Travail | Exp. | Gens | Exp. | Découverte | Exp. |
 | --- | ---: | --- | ---: | --- | ---: |
-| Une journée terminée | 25 | Une rencontre importante | 60 | Un nouveau lieu | 20 |
+| Une journée terminée | 25 | Une rencontre importante : six contacts, partenaires, patrons, légendaires (P11) | 60 | Un nouveau lieu | 20 |
 | Première journée dans un métier | 30 | Une promesse tenue | 35 | Une activité essayée pour la première fois | 40 |
 | Passer qualifié | 80 | Un filon, la première fois | 40 | Un secret trouvé | 100 |
 | Passer chef d'équipe | 150 | Un filon déjà fait | 15 | | |
 | | | Une mission de Mickey ou de Mo | 20 | | |
+| | | La rencontre d’un autre personnage (P11) | 20 | | |
 | | | Une grande étape : accident, sponsor, couple | 120 | | |
 
 - **Vendre en boucle ne donne presque rien.** (Cat. 1)
+- **Une rencontre ne paie qu’une fois par personnage**, même s’il est à la fois partenaire et patron. (P11, validé par Gaspard)
 - **Celui qui ne fait qu'une chose avance quand même**, sans jamais être bloqué. Il rate seulement les très gros lots des légendaires. (Collègue)
 - **La courbe est douce** : rapide au début, puis un léger ralentissement, jamais un mur. (Collègue)
 
 ## Grille des niveaux 1 à 20
 
 « Exp. » est le total depuis l'arrivée. « Vers » est le temps de jeu d'un joueur qui fait un peu de tout.
+
+**En italique :** ajouts de la catégorie 4 (P10), validés par Gaspard, accord du collègue à venir. Pour un couple, le niveau ne suffit jamais : les rendez-vous, la confiance et les autres conditions restent nécessaires.
 
 **Passer au niveau 2 :** démarches de la section 1.1, Bruno écouté et première journée de travail terminée. (Cat. 1)
 
@@ -53,11 +57,11 @@ Quand il croise quelqu'un qu'il connaît, c'est varié : parfois un salut ou une
 | 1 · Fraîchement débarqué | 0 | 0 h | Théo et Bruno au premier hostel | Hostel au choix | Cat. 1 |
 | 2 | Voir cat. 1 | moins d'1 h | **Jack**, filon restauration | Une affiche, si refus de la plonge | Cat. 1 |
 | 3 | 260 | 1 h | **Maya**, filon logement | Affiches et boulots | Cat. 1 |
-| 4 | 510 | 2 h | Uber avec l'ABN. Filon chantier de Jack | Chantier par affiche | PROPOSÉ |
-| 5 · Backpacker | 820 | 4 h | **Ghost**. Filons meubles de Maya et colis de Ghost | Maya revient avec une autre demande | Ghost : cat. 1 |
-| 6 | 1 180 | 5 h | Ouvrier qualifié, avec 4 journées. Filon ferme de Jack | Ferme par affiche | Cat. 1 |
-| 7 | 1 580 | 7 h | **Vince**, filon livraison | Ghost revient autrement | Cat. 1 |
-| 8 | 2 000 | 8 h | Planque standard. Filons déménagement de Maya et voiture de Ghost | Rester en hostel | PROPOSÉ |
+| 4 | 510 | 2 h | Uber avec l'ABN. Filon chantier de Jack. *Linh* | Chantier par affiche | PROPOSÉ |
+| 5 · Backpacker | 820 | 4 h | **Ghost**. Filons meubles de Maya et colis de Ghost. *Sienna. Couple possible avec Maya* | Maya revient avec une autre demande | Ghost : cat. 1 |
+| 6 | 1 180 | 5 h | Ouvrier qualifié, avec 4 journées. Filon ferme de Jack. *Alice. Couple possible avec Linh* | Ferme par affiche | Cat. 1 |
+| 7 | 1 580 | 7 h | **Vince**, filon livraison. *Couple possible avec Sienna* | Ghost revient autrement | Cat. 1 |
+| 8 | 2 000 | 8 h | Planque standard. Filons déménagement de Maya et voiture de Ghost. *Nico. Couple possible avec Alice* | Rester en hostel | PROPOSÉ |
 | 9 | 2 460 | 11 h | Filon course de Vince | Courses sans Vince | PROPOSÉ |
 | 10 · Débrouillard | 2 950 | 14 h | **Marcus**, visite privée. Weed : de 15 à 40 g par semaine | Marcus vient chercher un invité de Vince | Marcus : cat. 1 |
 | 11 | 3 460 | 16 h | Filon objet rare de Ghost | | Repère cat. 1 |
@@ -103,7 +107,7 @@ Un contact qui a confiance en toi te présente, parce que tu as été solide **p
 6. Elle mélange les jauges : confiance, niveau, réputation.
 7. **Elle arrive toujours après la rencontre secrète** : jamais avant 10 h, ou 20 h pour le Fantôme. (À deux)
 
-**Qui présente qui, et avec quelle série : à remplir par Gaspard** dans les catégories 4 et 5. Cette fiche ne fixe que la règle.
+**Qui présente qui :** Linh, Alice, Maya et Sienna, chacune son légendaire, et Talal pour les quatre. Validé par Gaspard (P8), voir la [catégorie 5](categorie-05-legendaires.md). Il reste à écrire la série de chacun. Cette fiche ne fixe que la règle.
 
 Des formes de séries pour varier, sans personnage attribué (PROPOSÉ) :
 
@@ -148,6 +152,8 @@ Pour un joueur qui fait un peu de tout, l'expérience de la 1re année vient à 
 - **Changement de métier :** aucun niveau perdu, seulement l'avancée vers la promotion.
 - **Personne n'est bloqué :** même celui qui ne fait que travailler atteint chaque niveau de rencontre.
 
+**À recalculer :** les points des rencontres ont changé (P11), et ce tableau n'a pas été refait.
+
 ## Encore à trancher
 
 | N° | Question | Recommandation |
@@ -158,6 +164,8 @@ Pour un joueur qui fait un peu de tout, l'expérience de la 1re année vient à 
 Le grand moment de la 1re année n'est pas choisi. Le collègue pense peut-être à l'accident du chantier.
 
 ## Relecture commune
+
+Le croisement des catégories 3 et 4 est dans la [page de correspondance](categorie-03-04-correspondance.md).
 
 À vérifier avec la [fiche 4](categorie-04-personnages.md) : le retour de chaque contact après un refus, et ce que disent les gens qu'on recroise. Avec la [fiche 5](categorie-05-legendaires.md) : les conditions secrètes, les séries et les étapes de confiance.
 

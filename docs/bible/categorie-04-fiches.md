@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Fiche 4](categorie-04-personnages.md) · [Les 42 fiches](categorie-04-fiches.md) · [Liens et fins](categorie-04-liens-et-fins.md) · [Compte rendu](categorie-04-compte-rendu.md)
 
-**Tout est PROPOSÉ.** Travail de Gaspard avec ChatGPT, 1er janvier 2027, intégré par Claude. « Choisi par Gaspard » attend encore l’accord de son collègue.
+**Tout est PROPOSÉ, sauf les décisions P7 à P16, validées par Gaspard.** Travail de Gaspard avec ChatGPT, 1er janvier 2027, intégré par Claude. « Choisi par Gaspard » attend encore l’accord de son collègue.
 
 Les lignes **Ajusté** montrent où le dossier a été aligné sur GitHub ou reste en désaccord. Les numéros P renvoient aux [questions ouvertes](questions-ouvertes.md).
 
@@ -138,8 +138,8 @@ Choisies par Gaspard, à valider à deux.
 - **Passé :** Sa première nuit, une propriétaire lui a prêté une clé sans demander de référence. Elle garde le ruban jaune qui y était attaché. Elle veut ouvrir une colocation où chaque nouvel arrivant est accueilli par son prénom. Elle prête parfois les affaires des autres sans demander.
 - **Motivation et point sensible :** Fonder une colocation accueillante. Elle confond parfois rendre service et décider chez les autres.
 - **Geste reconnaissable :** Elle demande la permission de déplacer une chaise après avoir déjà soulevé deux pieds.
-- **Première réplique :** « Tu paies combien la semaine ? Non, attends… dis-moi déjà si t’as une fenêtre. »
-- **Choix du joueur :** Accepter la chambre ou porter un canapé pour quelqu’un d’autre. Un colis est coincé sous l’assise. En couple, décider ensemble si la chambre libre doit rester disponible pour des inconnus.
+- **Première réplique :** « Alors, t’es arrivé quand en Australie ? »
+- **Choix du joueur :** Au niveau 3, accepter la piste de logement ou refuser poliment. Au niveau 5, porter un canapé pour quelqu’un d’autre : un colis est coincé sous l’assise. En couple, décider ensemble si la chambre libre doit rester disponible pour des inconnus.
 - **Ce qui revient plus tard :** Après un faux bond raconté par Jack, elle refuse de garantir ton loyer mais te laisse aider au déménagement. Si elle te présente le propriétaire, elle noue le vieux ruban autour de ta clé.
 - **Salutation possible :** « J’ai trouvé une table. Il manque juste la voiture et les quatre bras. »
 - **Souvenir si la scène a eu lieu :** « Avant de promettre le canapé à quelqu’un, je préfère te demander. T’avais raison là-dessus. »
@@ -147,8 +147,8 @@ Choisies par Gaspard, à valider à deux.
 - **Repères chiffrés, à discuter :** N5 pour le couple. N15 et 35 h, 90 dates de couple, confiance 85/100. Cumuler 21 nuits, dont celles avant le couple, en trois séjours de sept nuits. Rendre l’offre renouvelable. Variante pour un joueur déjà logé : parrainer un nouvel arrivant sans compter deux fois une nuit. Remettre une chambre en état, tenir une permanence, puis accompagner une visite. Aucun conflit irrésolu.
 - **Liens à lire :** Jack (lien 08), Ghost (lien 11), Marcus (lien 15), Le Fantôme de l’immobilier (lien 16)
 - **Appui possible :** Chez soi, Par amour, Le fantôme
-- **Ajusté :** Sa scène est réservée à ChatGPT : rien n’est écrit ici. Les meubles, donc le canapé et son colis, arrivent au niveau 5. S’ils sont refusés, une visite de chambre mène à Ghost (P4, [fiche 4](categorie-04-personnages.md)).
-- **Ajusté :** Sa présentation du légendaire a deux versions : le couple (ci-dessous) ou trois visites réussies (fiche 4, gardé pour la catégorie 5). Voir P8.
+- **Ajusté :** Sa scène est écrite dans la [fiche 4](categorie-04-personnages.md) et l’emporte. Les meubles et le colis arrivent au niveau 5. S’ils sont refusés, une visite de chambre mène à Ghost (P4).
+- **Ajusté :** Elle présente son légendaire seulement en couple, toutes conditions remplies (P8).
 
 ### 08 · Ghost — Le nom sur le carton
 
@@ -223,7 +223,7 @@ Choisies par Gaspard, à valider à deux.
 
 ### 12 · Linh — Le numéro appris par cœur
 
-- **Rencontre :** N4 proposé · Food truck
+- **Rencontre :** N4 · Food truck
 - **Rôle de départ :** Entrepreneuse, partenaire possible et lien avec le Grossiste. Elle accepte une part d’ombre si le joueur est honnête.
 - **Personnalité proposée :** Indépendante, hardie, attentive aux ambiguïtés.
 - **Passé :** Son premier associé promettait des remises en utilisant son nom. Elle lui a racheté sa part en vendant sa voiture. Elle connaît les deux activités de son fournisseur et ne prétend pas être innocente. Elle veut voir son enseigne sur un vrai local, avec une place pour sa mère à la fenêtre.
@@ -240,11 +240,12 @@ Choisies par Gaspard, à valider à deux.
 - **Appui possible :** Par amour, Le patron, La double vie, Le fantôme
 - **Ajusté :** Ouvrir une entreprise demande le niveau 12 **et** le 11e mois, vers 29 h (catégorie 3, réponse à deux). Travailler avec elle reste possible avant.
 - **Ajusté :** L’horaire de 22 h pour le Grossiste dépend de P5, réservée à la catégorie 5.
-- **Ajusté :** Niveau absent de la grille de la catégorie 3. Voir P10.
+- **Ajusté :** Niveaux validés par Gaspard et ajoutés à la catégorie 3 (P10).
+- **Ajusté :** La présentation du légendaire demande d’être en couple à ce moment-là (P8).
 
 ### 13 · Nico — Celui qui a recommandé Linh
 
-- **Rencontre :** N8 proposé · Livraison au food truck
+- **Rencontre :** N8 · Livraison au food truck
 - **Rôle de départ :** Employé du fournisseur. Sa confiance personnelle intervient dans la présentation du Grossiste par Linh. Prénom proposé.
 - **Personnalité proposée :** Méthodique, réservé, incapable de supporter une accusation injuste.
 - **Passé :** Il a signé le premier bon de livraison de Linh quand personne ne voulait lui faire crédit. Son patron l’a tenu responsable d’une commande refusée. Depuis, il garde une copie de chaque bon, même pour un repas entre amis.
@@ -259,11 +260,11 @@ Choisies par Gaspard, à valider à deux.
 - **Repères chiffrés, à discuter :** Deux occasions à +20 proposées pour atteindre 40. Corriger la commande, puis assumer sa propre erreur. Une promesse équivalente remplace une occasion manquée. N10 proposé pour la scène du MET, jamais avant le premier choix volontaire dans l’ombre. Avec Talal, son témoignage exige 60 de confiance. Ajouter une troisième promesse distincte à +20 après les deux premières, accessible sans romance.
 - **Liens à lire :** Linh (lien 17), Ghost (lien 18), Le Grossiste (lien 19), Talal (lien 30)
 - **Contexte ou écho :** La double vie
-- **Ajusté :** Niveau absent de la grille de la catégorie 3. Voir P10.
+- **Ajusté :** Niveaux validés par Gaspard et ajoutés à la catégorie 3 (P10).
 
 ### 14 · Alice — Ceux qui restent sur le quai
 
-- **Rencontre :** N6 proposé · Événement puis Roma Street
+- **Rencontre :** N6 · Événement puis Roma Street
 - **Rôle de départ :** Photographe, partenaire possible et lien avec le Recruteur. Elle prépare une exposition.
 - **Personnalité proposée :** Créative, têtue, exigeante sur le consentement.
 - **Passé :** Elle a passé un an à photographier les gens qui partent avant de remarquer sa sœur, seule au fond de chaque image. Depuis, elle attend le départ du train pour déclencher. Elle veut sa première exposition sans logo de sponsor et a du mal à demander de l’aide.
@@ -279,8 +280,9 @@ Choisies par Gaspard, à valider à deux.
 - **Liens à lire :** Le Recruteur (lien 21), Fadi (lien 22), Valou (lien 23), Sienna (lien 24)
 - **Appui possible :** Par amour, Le fantôme
 - **Contexte ou écho :** Le retour
-- **Ajusté :** Niveau absent de la grille de la catégorie 3. Voir P10.
+- **Ajusté :** Niveaux validés par Gaspard et ajoutés à la catégorie 3 (P10).
 - **Ajusté :** La catégorie 1 a été mise à jour avec elle. Voir P9.
+- **Ajusté :** La présentation du légendaire demande d’être en couple à ce moment-là (P8).
 
 ### 15 · Karen — La signature de Mary Street
 
@@ -356,6 +358,7 @@ Choisies par Gaspard, à valider à deux.
 - **Contexte ou écho :** Le baron
 - **Ajusté :** Aucun patron ne signe avant l’accident du niveau 13 (P2, [fiche 4](categorie-04-personnages.md)).
 - **Ajusté :** Le chapitre « La parole de Talal », avec ses seuils, n’est pas dans le dossier reçu.
+- **Ajusté :** Le manifeste le décrit seulement comme « sponsor facile, puis des services à rendre ». Ses liens avec Mo, Nico, Fadi, Dylan et Dennis n’y figurent pas et restent PROPOSÉ.
 
 ### 19 · Priya — Le banc du parvis
 
@@ -535,7 +538,7 @@ Choisies par Gaspard, à valider à deux.
 ### 29 · Le vendeur de rue — Une confusion de noms
 
 - **Rencontre :** Lieu variable · Contact existant
-- **Rôle de départ :** Le jeu l’appelle « grossiste de rue ». Proposition à arbitrer : en faire un personnage distinct du légendaire.
+- **Rôle de départ :** Le jeu l’appelle « grossiste de rue ». Personnage distinct du légendaire (P15).
 - **Personnalité proposée :** Frimeur, susceptible, capable de rire de lui-même en petit comité.
 - **Passé :** Les autres lui ont donné un titre beaucoup trop grand pour lui. Il entretient le malentendu parce que c’est le seul endroit où quelqu’un semble l’admirer. Son obsession est de savoir comment on parle de lui en son absence.
 - **Motivation et point sensible :** Être pris au sérieux sans emprunter le titre d’un autre. Il redoute qu’on ne le reconnaisse plus sans son surnom.
@@ -545,10 +548,10 @@ Choisies par Gaspard, à valider à deux.
 - **Ce qui revient plus tard :** S’il a été humilié devant des témoins, il refuse les arrangements personnels. Il peut reconnaître plus tard qu’il a exagéré sans jamais identifier un autre fournisseur.
 - **Salutation possible :** « Tu peux m’appeler comme la dernière fois. En moins fort. »
 - **Souvenir si la scène a eu lieu :** « T’as pas raconté mon cinéma. Je vais peut-être commencer par mon prénom. »
-- **Autre chemin :** Aucun lien automatique avec le légendaire. Si les deux rôles sont finalement fusionnés, supprimer cette scène et revoir le balisage de Zack avant intégration.
+- **Autre chemin :** Aucun lien avec le légendaire, et il ne révèle jamais son identité.
 - **Liens à lire :** Lenny (lien 46)
 - **Contexte ou écho :** La double vie, Le baron
-- **Ajusté :** Deux personnages ou un seul : voir P15.
+- **Ajusté :** Il permet de progresser dans le charbon pendant la 1re année. Son nom, ses conditions et ses prix se règlent en catégorie 5 (P15).
 
 ### 30 · Dennis — Les vendredis
 
@@ -764,7 +767,7 @@ Choisies par Gaspard, à valider à deux.
 
 ### 42 · Sienna — La dernière des tribunes
 
-- **Rencontre :** N5 proposé · Hippodrome, près du rond de présentation
+- **Rencontre :** N5 · Hippodrome, près du rond de présentation
 - **Rôle de départ :** Choisi par Gaspard · Quatrième partenaire adulte. Passionnée de chevaux, elle accompagne le joueur aux courses pour regarder ou parier. Plusieurs sorties avec paris fictifs en couple peuvent mener à Amar.
 - **Personnalité proposée :** Spontanée, compétitive, superstitieuse, profondément attentive aux animaux.
 - **Passé :** À 26 ans, elle reconnaît son ancien cheval préféré à l’oreille gauche qui retombe quand il s’impatiente. Adolescente, elle retrouvait son père dans les tribunes après ses services. Amar, un ami de celui-ci, dessinait les chevaux dans la marge des programmes. Sienna veut financer une seconde vie aux chevaux retraités. Elle déteste qu’on parte dès que les résultats tombent.
@@ -780,5 +783,6 @@ Choisies par Gaspard, à valider à deux.
 - **Liens à lire :** Alice (lien 24), Amar (lien 37)
 - **Appui possible :** Par amour, Le fantôme
 - **Contexte ou écho :** Chez soi
-- **Ajusté :** Niveau absent de la grille de la catégorie 3. Voir P10.
+- **Ajusté :** Niveaux validés par Gaspard et ajoutés à la catégorie 3 (P10).
 - **Ajusté :** La catégorie 1 a été mise à jour : la photographe est Alice. Voir P9.
+- **Ajusté :** La présentation du légendaire demande d’être en couple à ce moment-là (P8).

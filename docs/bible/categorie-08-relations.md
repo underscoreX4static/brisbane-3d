@@ -8,6 +8,12 @@
 - [ ] Écrire les étapes de la relation, les occasions manquées et les ruptures.
 - [ ] Vérifier avec les visas si une relation tardive laisse assez de temps.
 
+## Déjà fixé en catégorie 4
+
+Validé par Gaspard, accord de son collègue à venir. Le texte complet est dans la [fiche 4](categorie-04-personnages.md) : partenaires (P9), présentations en couple (P8), relations et amitiés (P14), promesses et réparation (P16). Les niveaux des couples sont dans la [catégorie 3](categorie-03-niveaux.md) : Maya 5, Linh 6, Sienna 7, Alice 8.
+
+- [ ] Dire quels personnages peuvent devenir de vrais amis.
+
 ## Fiche à remplir pour chaque cas
 
 | Situation et conditions | Choix ou refus | Effet immédiat | Suite possible et fin concernée | Statut |

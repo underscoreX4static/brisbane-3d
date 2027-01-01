@@ -22,6 +22,21 @@ Seulement ce que Gaspard a tranché. Les décisions sur les fins sont résumées
 - Les quatre légendaires sont facultatifs pour toutes les fins.
 - Sept cinématiques gardées : Le retour, Chez soi, Par amour, Le patron, La double vie, Le baron, Attrapé.
 
+## Les personnages
+
+Validé par Gaspard le 1er janvier 2027. **Il manque l'accord de son collègue.** Le détail est dans la [fiche 4](categorie-04-personnages.md).
+
+- Amar : aucune rencontre classique. Par hasard au Pompette, par Sienna ou par Talal.
+- Une partenaire présente son légendaire seulement en couple. Talal peut présenter les quatre.
+- Quatre partenaires : Maya, Linh, Sienna, Alice. Le personnage joué est un homme.
+- Rencontres : Linh 4, Sienna 5, Alice 6, Nico 8. Couples : Maya 5, Linh 6, Sienna 7, Alice 8.
+- Une rencontre donne 60 points pour les personnages importants, 20 pour les autres, une seule fois.
+- Chaque fin a un chemin de secours, plus difficile que le chemin normal.
+- Une liste dit ce qui compte comme activité dans l'ombre.
+- Le petit grossiste de rue et le Grossiste légendaire sont deux personnages.
+- Refuser n'est pas trahir. Ne pas venir après avoir dit oui fait perdre de la confiance.
+- La scène de Maya au Prohibition.
+
 ## L'économie
 
 - Un prix par catégorie, pas par modèle : motos, voitures de base, supercars. La M4 et l'AMG sont des supercars.
