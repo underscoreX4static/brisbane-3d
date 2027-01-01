@@ -181,7 +181,7 @@ Cinq demandes chacun, à jouer dans trois situations. Les grands rendez-vous son
 | --- | --- | --- | --- |
 | Talal | 85 à 100 % | Ses cinq missions ([catégorie 5](categorie-05-legendaires.md)) | Quatre situations pour chacune, et quatre services |
 | Nico | 60 % | La commande, l'erreur assumée, la troisième promesse | Une mission, cinq services et un témoin |
-| Lenny | 80 %, s'il compte comme contact de l'ombre | Le carton et la radio | Six missions, six services et deux témoins |
+| Lenny | 80 %, comme contact de l'ombre | Le carton et la radio | Six missions, six services et deux témoins |
 
 ## À vérifier avant de valider
 

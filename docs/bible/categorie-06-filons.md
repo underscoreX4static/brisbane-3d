@@ -17,6 +17,8 @@
 | Courses | Enzo garde les courses ordinaires. Vince a les courses exclusives et les paris (B6) |
 | Garages | Ouverts à tous. Avantages exclusifs avec Vince à 40 % (B7) |
 | Casse | Ouverte à tous. Point de revente exclusif avec Ghost à 40 % (B8) |
+| Contacts de l'ombre | Ghost, Vince, Lenny et le petit grossiste (R1) |
+| La 206 de Vince | Comptent les courses avec un pari de Vince et ses courses exclusives (R3) |
 | Refus | Refuser n'est pas trahir. Accepter et ne pas venir coûte de la confiance (P16) |
 | Surprises | Jamais annoncées, ni dans un dialogue, ni dans le téléphone (L16, L17) |
 
@@ -140,17 +142,17 @@ Les paies sont celles de la [grille](prix-et-equilibrage.md), encore à discuter
 ## Ce qu'il reste à décider
 
 - [ ] **F6-1. Les points des services.** La moitié d'une mission, comme dans le tableau ?
-- [ ] **F6-2. Les contacts de l'ombre.** Ghost, Vince, Lenny et le petit grossiste ? C'est la question R1 du [compte rendu](categorie-05-compte-rendu.md).
+- [x] **F6-2. Les contacts de l'ombre.** Ghost, Vince, Lenny et le petit grossiste. (Gaspard)
 - [ ] **F6-3. Les filons illégaux de Vince.** Le pari et la marchandise, mais pas la livraison ?
 - [ ] **F6-4. Dylan.** Sa mission privée et sa fausse carte ne sont pas dans la liste de la [catégorie 9](categorie-09-ombre.md). Comptent-elles ?
-- [ ] **F6-5. Les courses de la 206.** Seulement celles avec un pari de Vince, et ses courses exclusives ? (R3)
+- [x] **F6-5. Les courses de la 206.** Celles avec un pari de Vince, et ses courses exclusives. (Gaspard)
 - [ ] **F6-6. Les journées de chantier de la camionnette.** Toutes les journées, ou seulement celles trouvées par Jack ? *Proposition : toutes, une fois Jack rencontré.*
 - [ ] **F6-7. Abandonner ou rater un filon.** Le jeu retire 4 et 6 points aujourd'hui. Les garder ?
 - [ ] **F6-8. Les avantages de Vince et de Ghost.** *Proposition : −20 % dans les garages, +25 % sur une voiture revendue.*
 
 ## Par où continuer
 
-1. Répondre aux huit questions ci-dessus.
+1. Répondre aux six questions encore ouvertes ci-dessus.
 2. Relire les missions, contact par contact, et garder celles qui plaisent.
 3. Écrire les répliques, en commençant par Jack et Maya, que tous les joueurs rencontrent.
 4. Puis le petit grossiste, Ghost et Vince, parce que l'ombre en dépend.

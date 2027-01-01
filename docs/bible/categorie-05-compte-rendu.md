@@ -4,7 +4,7 @@
 
 1er janvier 2027, version 2 · Claude, pour Gaspard, son collègue et ChatGPT
 
-**Les huit blocages sont réglés par Gaspard, les grands montants aussi, et les douze missions sont intégrées.** Il manque l'accord de son collègue et quelques précisions, listées plus bas. C'est une relecture avec des calculs, pas un essai dans le jeu.
+**Les huit blocages sont réglés par Gaspard, les grands montants aussi, et les douze missions sont intégrées.** Il manque l'accord de son collègue. Six précisions, R5 à R10, attendent les catégories suivantes. C'est une relecture avec des calculs, pas un essai dans le jeu.
 
 ## Les huit blocages
 
@@ -35,16 +35,16 @@
 
 ## Ce qui reste à préciser
 
-Rien ici ne rouvre une décision. Les réponses sont des propositions de Claude.
+Rien ici ne rouvre une décision. R1 à R4 sont réglés. Pour R5 à R10, les réponses sont des propositions de Claude.
 
-### À répondre en premier
+### Réglé par Gaspard
 
-| N° | Le problème | Proposition |
+| N° | Question | Réponse validée |
 | --- | --- | --- |
-| R1 | **Qui est un « contact de l'ombre » ?** B2 et B5 en demandent deux. Si seuls Ghost et Vince comptent, se fâcher avec un des deux ferme la voie des fausses fiches. Lenny n'a pas encore de confiance | Ghost, Vince, Lenny et le petit grossiste. L'imprimeur compte aussi pour B2. Zack ne compte jamais |
-| R2 | **L'imprimeur : caché ou affiché ?** L13 montre la progression dès 26 h, par exemple 10 missions sur 15. B5 demande que tout soit rempli pour le révéler. Le compteur ne servirait plus | Dès 26 h, un contact parle de la voie et le téléphone montre les objectifs. L'imprimeur lui-même apparaît quand tout est rempli |
-| R3 | **Quelles courses comptent pour la 206 ?** La surprise s'ouvre à 40 % avec Vince, mais ses courses exclusives arrivent à 60 %. Les courses ordinaires sont à Enzo | Compter toute course avec un pari de Vince, et ses courses exclusives. Pas une course d'Enzo sans pari |
-| R4 | **Le bénéfice du Grossiste est « potentiel ».** On ne sait pas ce qui arrive si l'opération rate | La mise n'est jamais perdue : le joueur récupère 25 000 $ et le bénéfice dépend de sa réussite |
+| R1 | Qui est un contact de l'ombre ? | **Ghost, Vince, Lenny et le petit grossiste.** Se fâcher avec un seul ne ferme pas la voie des fausses fiches |
+| R2 | L'imprimeur, caché ou affiché ? | Les objectifs s'affichent à partir de 26 h. L'imprimeur apparaît **quand tout est rempli** |
+| R3 | Quelles courses comptent pour la 206 ? | Celles avec un **pari de Vince** et ses **courses exclusives**. Pas une course d'Enzo sans pari |
+| R4 | Et si l'opération du Grossiste rate ? | Le joueur récupère ses 25 000 $, **sans bénéfice** |
 
 ### À régler en catégories 6 à 11
 
@@ -61,7 +61,7 @@ Rien ici ne rouvre une décision. Les réponses sont des propositions de Claude.
 
 ## Les réglages S1 à S4
 
-**Vérifiés, aucune contradiction avec les règles validées.** S1 est même confirmé par la différence entre dates et journées. S4 doit aussi couvrir le point de revente de Ghost et les saisies de police. Il manque le oui de Gaspard. Le détail est dans la [catégorie 5](categorie-05-legendaires.md).
+**Validés par Gaspard.** Les véhicules offerts ne peuvent être ni revendus, ni saisis par la police. Le détail est dans la [catégorie 5](categorie-05-legendaires.md).
 
 ## Ce qui a changé dans l'ancien dossier
 

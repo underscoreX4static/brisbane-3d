@@ -57,7 +57,7 @@ Pas de hasard, pas de SMS, pas d'attente en plus. Après le cadeau, chacun reste
 
 - le niveau 14 et la 2e année, donc 35 h ;
 - **le petit grossiste à 100 %** de confiance ;
-- **deux autres contacts de l'ombre à 80 %** ;
+- **deux autres contacts de l'ombre à 80 %**, parmi Ghost, Vince et Lenny ;
 - 25 missions de l'ombre réussies, au minimum. (B2)
 
 C'est le **petit grossiste qui le présente**, parce que c'est son propre fournisseur. Zack ne le présente jamais.
@@ -68,7 +68,7 @@ C'est le **petit grossiste qui le présente**, parce que c'est son propre fourni
 
 **Il n'y a plus de droit d'entrée.** L'accès à son réseau se gagne par la confiance, pas avec de l'argent. (Validé par Gaspard)
 
-**Le grand cadeau.** Un investissement **unique** de 25 000 $, pour un bénéfice possible de 50 000 $. Le joueur récupère donc 75 000 $ au plus. (Validé par Gaspard) L'offre attend s'il n'a pas l'argent. « Le baron » et « La double vie » restent possibles sans elle.
+**Le grand cadeau.** Un investissement **unique** de 25 000 $, pour un bénéfice possible de 50 000 $. Le joueur récupère donc 75 000 $ au plus. (Validé par Gaspard) **Si l'opération rate**, il récupère ses 25 000 $, sans bénéfice. (Validé par Gaspard) L'offre attend s'il n'a pas l'argent. « Le baron » et « La double vie » restent possibles sans elle.
 
 ## Le Recruteur
 
@@ -218,9 +218,9 @@ Il faut les trois conditions.
 
 | Avec | Véhicule | Ancienneté | Confiance | Ce qu'il a fait |
 | --- | --- | --- | ---: | --- |
-| Jack | Une camionnette de chantier | 30 jours au moins (S1) dans le chantier | 40 % | 15 journées de chantier |
-| Ghost | Une Twingo | 30 jours au moins (S1) dans les missions de voiture | 40 % | 5 missions de conduite réussies |
-| Vince | Une vieille 206 reprogrammée | 30 jours au moins (S1) dans les courses | 40 % | 5 courses terminées, dont 3 gagnées |
+| Jack | Une camionnette de chantier | 30 dates au moins dans le chantier | 40 % | 15 journées de chantier |
+| Ghost | Une Twingo | 30 dates au moins dans les missions de voiture | 40 % | 5 missions de conduite réussies |
+| Vince | Une vieille 206 reprogrammée | 30 dates au moins dans les courses | 40 % | 5 courses terminées, dont 3 gagnées |
 
 ### Les récompenses de réseau
 
@@ -249,16 +249,16 @@ Ces récompenses s'ajoutent au grand cadeau de chaque légendaire. Elles ne le r
 
 Les noms de marques seront à changer pour la version vendue.
 
-### Les quatre réglages, vérifiés
+### Les quatre réglages
 
-Aucun ne contredit les règles validées. **Ils restent PROPOSÉS jusqu'au oui de Gaspard.**
+**VALIDÉS PAR GASPARD**, accord de son collègue à venir.
 
-| | Réglage | Vérification |
+| | Réglage | À savoir |
 | --- | --- | --- |
-| **S1** | « 30 jours » veut dire 30 **dates**. Les 15 journées de chantier sont des journées de **travail** | Suit la nouvelle règle sur les dates et les journées. 30 dates font 2 h 52, 15 journées font 6 h |
-| **S2** | Il suffit d'avoir atteint le seuil **une fois** avec chacun | Sans risque de farming, car la récompense est unique |
-| **S3** | Pas de parking à payer pour ces cinq véhicules | Le jeu demande 200 $ par semaine pour une voiture sans place |
-| **S4** | Ils ne se revendent pas et ne vont pas à la casse | À étendre au nouveau point de revente de Ghost (B8). Ils ne peuvent pas non plus être saisis, puisqu'ils sont acquis pour toujours |
+| **S1** | « 30 jours » veut dire 30 **dates**. Les 15 journées de chantier sont des journées de **travail** | 30 dates font 2 h 52, 15 journées font 6 h |
+| **S2** | Il suffit d'avoir atteint le seuil **une fois** avec chacun | Une dispute ne bloque pas la surprise |
+| **S3** | Pas de parking à payer pour ces cinq véhicules | Le jeu demande 200 $ par semaine aux autres voitures sans place |
+| **S4** | Ils ne se revendent pas, ni à la casse, ni chez Ghost. La police ne peut pas les saisir | Ils sont acquis pour toujours |
 
 ## Relecture commune
 

@@ -112,7 +112,7 @@ La cigarette, le numéro du food truck ou la parole de Talal permettent de le re
 
 **Dernière image** — Si Linh connaît déjà le patron, elle refuse de répondre à la place du joueur. Si le joueur la quitte avec 60 de confiance chez lui, le patron le rappelle directement pour la première fois.
 
-**Grand cadeau** — L'investissement unique de 25 000 $, pour un bénéfice possible de 50 000 $. Il ne sert pas à payer l'accès.
+**Grand cadeau** — L'investissement unique de 25 000 $, pour un bénéfice possible de 50 000 $. Si l'opération rate, le joueur récupère sa mise, sans bénéfice. Il ne sert pas à payer l'accès.
 
 ## Le Recruteur · Les deux candidats
 

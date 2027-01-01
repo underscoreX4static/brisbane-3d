@@ -48,14 +48,16 @@ Validé par Gaspard le 1er janvier 2027. **Il manque l'accord de son collègue.*
 - Aucun nom ne change.
 - Amar : 3 000 $ de mise au maximum sur le grand pronostic, cote 15. Ensuite, 50 % de réussite, cote 2 et 1 000 $ au maximum.
 - Penthouse : 35 000 $ pour y vivre, 50 000 $ pour le louer, 500 $ nets par journée de 24 min. Revente à 80 % du prix payé.
-- Le Grossiste : un investissement unique de 25 000 $, 50 000 $ de bénéfice possible. Plus de droit d'entrée.
+- Le Grossiste : un investissement unique de 25 000 $, 50 000 $ de bénéfice possible. S'il rate, la mise est rendue. Plus de droit d'entrée.
+- Les contacts de l'ombre : Ghost, Vince, Lenny et le petit grossiste.
 - Directeur : 600 $ par journée travaillée.
 - Pour le Grossiste par la voie classique : le petit grossiste à 100 %, deux autres contacts de l'ombre à 80 %, 25 missions au minimum.
 - Le petit grossiste se rencontre au niveau 9 et a cinq missions à lui.
 - Marcus propose un premier studio, au prix normal.
 - La confiance monte vite au début, puis de plus en plus lentement. Elle se gagne par des missions variées, des services et la réputation, jamais en répétant la même chose.
-- Les fausses fiches restent cachées jusqu'à 26 h. L'imprimeur demande le niveau 12, deux contacts de l'ombre à 60 % et 15 missions depuis le début.
+- Les fausses fiches restent cachées jusqu'à 26 h. L'imprimeur demande le niveau 12, deux contacts de l'ombre à 60 % et 15 missions depuis le début. Les objectifs s'affichent dès 26 h, lui n'apparaît que quand tout est rempli.
 - Trois véhicules gratuits et quatre récompenses de réseau, toujours en surprise, une seule fois, sans doublon. Rien n'est annoncé au joueur.
+- Les véhicules offerts : pas de parking à payer, pas de revente, pas de saisie. Pour la 206, seules comptent les courses avec un pari de Vince et ses exclusives.
 - L'ordre des voitures : camionnette, Twingo, 206, Golf, GT-R.
 - Ghost a les voitures et les parkings, Vince les courses et les garages. On réutilise ce qui existe.
 - Enzo garde les courses ordinaires, Vince a les courses exclusives et les paris.

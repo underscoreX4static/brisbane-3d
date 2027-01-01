@@ -115,19 +115,21 @@ Gaspard a tout validé. **Cases à cocher par son collègue s'il est d'accord.**
 - [ ] **B8 · Casse.** Ouverte à tous, point de revente avec Ghost.
 - [ ] **Montants.** Amar, penthouse, Grossiste et directeur.
 
-## Catégorie 5, à répondre par Gaspard
+## Catégorie 5, dernières réponses de Gaspard
 
-- [ ] **S1 à S4.** Vérifiés, sans contradiction. Dire oui ou non. ([catégorie 5](categorie-05-legendaires.md))
-- [ ] **R1.** Qui compte comme contact de l'ombre ?
-- [ ] **R2.** L'imprimeur : des objectifs visibles dès 26 h, ou tout caché jusqu'au bout ?
-- [ ] **R3.** Quelles courses comptent pour la 206 ?
-- [ ] **R4.** Que se passe-t-il si l'opération du Grossiste rate ?
+**Cases à cocher par son collègue s'il est d'accord.**
+
+- [ ] **S1 à S4 · Véhicules offerts.** 30 dates, seuil atteint une fois, pas de parking, ni revente ni saisie.
+- [ ] **R1 · Contacts de l'ombre.** Ghost, Vince, Lenny et le petit grossiste.
+- [ ] **R2 · Imprimeur.** Objectifs visibles dès 26 h, lui seulement quand tout est rempli.
+- [ ] **R3 · 206.** Les courses avec un pari de Vince et ses courses exclusives.
+- [ ] **R4 · Grossiste.** Opération ratée : mise rendue, sans bénéfice.
 
 R5 à R10 se règlent dans les catégories 6 à 11. Les propositions sont dans le [compte rendu](categorie-05-compte-rendu.md).
 
 ## Catégorie 6
 
-- [ ] Les huit questions F6-1 à F6-8 sont dans le [dossier des filons](categorie-06-filons.md).
+- [ ] Six questions restent ouvertes (F6-1, 3, 4, 6, 7 et 8) dans le [dossier des filons](categorie-06-filons.md).
 - [ ] Trier les [missions proposées](categorie-06-missions.md).
 
 ## Différences entre les documents

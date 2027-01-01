@@ -48,8 +48,8 @@ Les 88 jours restent une voie à part. À 26 h, il reste environ 91 dates : on p
 
 C'est faisable : un joueur de l'ombre atteint le niveau 12 vers 26 h. Il lui reste alors 9 h, soit 22 journées.
 
-- [ ] **Ce que le téléphone montre (R2).** *Proposition : la voie et les objectifs dès 26 h, l'imprimeur seulement quand tout est rempli.*
-- [ ] **Qui compte comme contact de l'ombre (R1).** *Proposition : Ghost, Vince, Lenny et le petit grossiste.* Ainsi, se fâcher avec l'un d'eux ne ferme pas la voie.
+- **Ce que le téléphone montre** (R2, validé par Gaspard). Les objectifs à partir de 26 h. L'imprimeur n'apparaît que quand tout est rempli.
+- **Les contacts de l'ombre** (R1, validé par Gaspard) : Ghost, Vince, Lenny et le petit grossiste. Ainsi, se fâcher avec l'un d'eux ne ferme pas la voie.
 - [ ] **Les missions du petit grossiste** ne sont pas écrites dans la liste plus haut. *Proposition : elles comptent comme activités du charbon.*
 - [ ] **Le prix (D5)** reste à fixer.
 

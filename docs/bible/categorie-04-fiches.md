@@ -601,7 +601,7 @@ Choisies par Gaspard, à valider à deux.
 - **Liens à lire :** Priya (lien 48)
 - **Contexte ou écho :** La double vie, Le baron, Le fantôme, Le revenant, Grillé, Attrapé
 - **Ajusté :** La voie des fausses fiches reste cachée jusqu’à 26 h. Un contact de l’ombre la révèle, puis le téléphone montre la progression (L13, [catégorie 9](categorie-09-ombre.md)).
-- **Ajusté :** À partir de 26 h, il faut le niveau 12, deux contacts de l’ombre à 60 % et 15 missions depuis le début (B5).
+- **Ajusté :** À partir de 26 h, il faut le niveau 12, deux contacts de l’ombre à 60 % et 15 missions depuis le début (B5). Il n’apparaît que quand tout est rempli (R2).
 
 ### 32 · Valou — La gravure à l’intérieur
 
