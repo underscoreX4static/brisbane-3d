@@ -133,10 +133,26 @@ Accord de son collègue à venir.
 - **Relations (P14).** Une présentation crée un lien entre deux personnages, pas forcément une amitié. Une rivalité ne pénalise pas le joueur d'office. Les conséquences se propagent seulement quand quelqu'un apprend vraiment ce qui s'est passé. Seuls les gens déjà rencontrés appellent. Certains deviennent de vrais amis, proposent des sorties et aident sans rien demander.
 - **Promesses (P16).** Refuser n'est pas trahir. Accepter et ne pas venir fait perdre de la confiance. Faute mineure : 30 jours de jeu avant de réparer. Faute importante : une mission de réparation. Chez Jack, une journée de travail bien faite suffit.
 
-## Gardé pour la catégorie 5
+### Le barème de confiance
+
+Plus on monte, plus c'est lent. (L15) Il vaut pour les contacts, les patrons et les légendaires. Les couples auront leur propre réglage.
+
+| Confiance du moment | Gain par mission importante | Missions pour finir le palier |
+| --- | ---: | ---: |
+| 0 à 19 | +20 | 1 |
+| 20 à 39 | +10 | 3 en tout |
+| 40 à 59 | +5 | 7 en tout |
+| 60 à 79 | +4 | 12 en tout |
+| 80 à 99 | +2 | 22 en tout |
+
+- Les petits services répétés rapportent moins. On ne doit pas pouvoir monter en refaisant toujours la même chose.
+- Une trahison peut coûter plus qu'une mission ne rapporte.
+- **Ce barème remplace** les anciens « +20 » écrits dans les fiches, par exemple chez Nico.
+
+## Réglé en catégorie 5
 
 - **Maya et le légendaire de l'immobilier.** Elle le présente seulement en couple, une fois toutes ses conditions remplies, et jamais avant 20 h. Les trois visites sans couple sont supprimées. (Gaspard, P8)
-- **Le Grossiste.** Pas pendant les 9 premiers mois. (Gaspard) Cela fait environ 26 h de jeu si l'année dure 35 h. La confiance demandée par la voie classique reste à fixer.
+- **Le Grossiste.** Identité en secret dès 15 h, commerce en 2e année seulement. C'est le petit grossiste qui le présente par la voie classique. (Gaspard, L1 et L2, voir la [catégorie 5](categorie-05-legendaires.md))
 
 ## Scène à compléter pour chaque rencontre
 

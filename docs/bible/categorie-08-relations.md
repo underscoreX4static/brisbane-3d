@@ -14,6 +14,10 @@ Validé par Gaspard, accord de son collègue à venir. Le texte complet est dans
 
 - [ ] Dire quels personnages peuvent devenir de vrais amis.
 
+- [ ] Régler le barème de confiance des couples. Celui des autres est dans la [fiche 4](categorie-04-personnages.md). (L15)
+
+Les missions de chaque partenaire et la règle après une séparation sont dans la [catégorie 5](categorie-05-legendaires.md).
+
 ## Fiche à remplir pour chaque cas
 
 | Situation et conditions | Choix ou refus | Effet immédiat | Suite possible et fin concernée | Statut |

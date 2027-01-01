@@ -54,8 +54,8 @@ Réponses de Gaspard du 1er janvier, à valider par son collègue. Le détail es
 - [ ] **P2 · Karen.** Aucun patron ne signe avant l'accident du niveau 13. La fiche 3 dit « un patron peut signer » au niveau 12, et la fin « Le sponsorisé » demande le niveau 12 : les deux passeraient à 13.
 - [ ] **P3 · Dylan raté.** Il vient au joueur. La fiche 3 indique « Fadi, Karen ou Talal », qui ne mènent pas à lui.
 - [ ] **P4 · Meubles de Maya refusés.** Une visite de chambre mène à Ghost.
-- [ ] **P5 · Le Grossiste avant la 2e année.** La fiche 3 permet la rencontre secrète dès 10 h, la règle validée dit « pas pendant la 1re année ». Gaspard propose « pas pendant les 9 premiers mois ». À traiter en catégorie 5.
-- [ ] **P6 · La voie classique du Grossiste.** La confiance maximale de plusieurs contacts de l'ombre est très dure à avoir vers 24 h. À traiter en catégorie 5.
+- [ ] **P5 · Le Grossiste avant la 2e année.** Réglé par Gaspard : secret dès 15 h, commerce en 2e année. Voir L1.
+- [ ] **P6 · La voie classique du Grossiste.** Réglé par Gaspard : niveau 14 et 35 h, présenté par le petit grossiste. Voir L2.
 
 ## Catégorie 4, réponses de Gaspard
 
@@ -69,17 +69,48 @@ Gaspard a tout validé. **Cases à cocher par son collègue s'il est d'accord.**
 - [ ] **P12 · Chemins de secours.** Sept chemins pour huit fins. *« Le patron » change une réponse de la catégorie 2.*
 - [ ] **P13 · Activités dans l'ombre.** La liste est en [catégorie 9](categorie-09-ombre.md).
 - [ ] **P14 · Relations.** Rivalités, appels et amitiés.
-- [ ] **P15 · Petit grossiste.** Distinct du légendaire. La suite en catégorie 5.
+- [ ] **P15 · Petit grossiste.** Distinct du légendaire. Depuis L2, c'est lui qui le présente.
 - [ ] **P16 · Promesses.** Refuser n'est pas trahir.
 - [ ] **Scène de Maya** au Prohibition.
 
 ## Catégorie 4, encore ouvert
 
 - [ ] **Charbon.** Une simple vente compte-t-elle comme une des quatre missions du « Baron » ?
-- [ ] **Talal.** Ses liens avec Mo, Nico, Fadi, Dylan et Dennis ne sont pas dans le manifeste. Les garde-t-on ?
+- [ ] **Talal.** Son lien avec Dennis n'est pas dans le manifeste. Le garde-t-on ? Les quatre autres sont validés (L5).
 - [ ] **Deux raccords de Maya** : le colis de Vince et le ruban jaune, dans la [fiche 4](categorie-04-personnages.md).
 - [ ] **Le premier filon de Maya.** Une chambre (catégories 1 et 4) ou une remise sur le lit en hostel ([décisions](decisions.md)) ?
 - [ ] **L'autre patron** du chemin de secours n'a pas encore de nom. À voir en [catégorie 7](categorie-07-carrieres.md).
+
+## Catégorie 5, réponses de Gaspard
+
+**Cases à cocher par son collègue s'il est d'accord.** Le détail est dans la [catégorie 5](categorie-05-legendaires.md).
+
+- [ ] **L1, L6 · Calendrier.** Les heures de chaque voie. *Touche la catégorie 3.*
+- [ ] **L2, L8 · Grossiste.** Le petit grossiste le présente.
+- [ ] **L3 · Recruteur et Fantôme.** Leurs voies classiques. *Touche la catégorie 3.*
+- [ ] **L4 · Séries.** 4, 6, puis 8. *Touche votre règle à deux.*
+- [ ] **L5 · Talal.** Les quatre recommandations.
+- [ ] **L7 · Amar.** Pronostics, grand cadeau, conseils à 50 %.
+- [ ] **L9 · Expérience.** 100 points en secret, 60 sinon. *Touche la catégorie 3.*
+- [ ] **L10 · Linh.** Toute mission dans l'ombre compte.
+- [ ] **L11 · Grands cadeaux.** À 100 %, en retournant le voir.
+- [ ] **L12 · Noms.** Aucun changement.
+- [ ] **L13 · Fausses fiches.** Cachées jusqu'à 26 h. *Touche la catégorie 1.*
+- [ ] **L14 · Ghost et Vince.** Voitures, parkings, courses et garages.
+- [ ] **L15 · Confiance.** Le nouveau barème.
+
+## Catégorie 5, encore bloqué
+
+Le détail et les propositions sont dans le [compte rendu](categorie-05-compte-rendu.md).
+
+- [ ] **B1.** Pas assez de missions pour atteindre 60, 80 ou 100 %.
+- [ ] **B2.** Trois contacts à 100 % font 66 missions, donc la règle des 25 ne sert à rien.
+- [ ] **B3.** Le petit grossiste n'a ni niveau ni missions.
+- [ ] **B4.** Qui vend le premier bien immobilier ?
+- [ ] **B5.** Les seuils des fausses fiches ne tiennent pas en 9 h.
+- [ ] **B6.** Enzo ou Vince pour les courses ?
+- [ ] **B7.** Les garages sont déjà ouverts à tous.
+- [ ] **B8.** La revente dans un parking n'existe pas encore.
 
 ## Différences entre les documents
 
@@ -87,5 +118,5 @@ Gaspard a tout validé. **Cases à cocher par son collègue s'il est d'accord.**
 - **« Chez toi » ou « Chez soi » ?** Les deux noms existent pour la même fin.
 - **Durée d'une année :** 30 h dans le tableau de prix, 35 h dans la bible, 146 h dans le jeu.
 - **Conditions des fins :** le tableau de prix et « Tes vies à Brisbane » datent d'avant les 15 réponses. La catégorie 2 l'emporte, et le tableau sera à recalculer.
-- **Trois fantômes :** le contact Ghost, le « Fantôme de l'immobilier » et la fin « Le fantôme ». Renommer au moins le légendaire.
-- **Deux grossistes :** ce sont deux personnages (P15). Les noms se choisissent en catégorie 5.
+- **Trois fantômes :** réglé, les noms restent. (L12)
+- **Deux grossistes :** réglé, deux personnages et les noms restent. (P15, L12)

@@ -106,7 +106,7 @@
 ### 20 · Linh × Le Grossiste · Fournisseur
 
 - **Base :** Linh rappelle le numéro déjà utilisé au food truck si les conditions de la présentation sont réunies.
-- **Conséquence possible :** Le fournisseur peut rester un professionnel ordinaire pendant un parcours légal. Horaire réservé à la catégorie 5.
+- **Conséquence possible :** Le fournisseur peut rester un professionnel ordinaire pendant un parcours légal. Voir la [catégorie 5](categorie-05-legendaires.md).
 
 ### 21 · Alice × Le Recruteur · Clientèle et portraits
 
@@ -171,7 +171,7 @@
 ### 33 · Talal × Le Grossiste · Connaissance privée
 
 - **Base :** Talal connaît le fournisseur. Les faits observés par Nico peuvent motiver sa parole.
-- **Conséquence possible :** Aucune fuite par Zack. La recommandation ne donne pas les avantages. Horaire réservé à la catégorie 5.
+- **Conséquence possible :** Aucune fuite par Zack. La recommandation ne donne pas les avantages. Voir la [catégorie 5](categorie-05-legendaires.md).
 
 ### 34 · Talal × Le Recruteur · Connaissance privée
 
@@ -236,7 +236,7 @@
 ### 46 · Le vendeur de rue × Lenny · Un surnom trompeur
 
 - **Proposé :** Lenny a entendu le vendeur s’attribuer un titre. Il peut demander au joueur de ne plus le répéter.
-- **Conséquence possible :** Aucun nom, adresse ou indice vers le Grossiste. Ce sont deux personnages distincts (P15).
+- **Conséquence possible :** Lenny ne donne aucun indice vers le Grossiste. Seul le petit grossiste le présente, à 100 % de confiance (L2).
 
 ### 47 · Dennis × Talal · Deux façons de rendre service
 

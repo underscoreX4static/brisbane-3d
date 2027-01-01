@@ -16,7 +16,7 @@ Choisies par Gaspard, à valider à deux.
 - **Séparation.** Si le couple a créé le contact avec un légendaire, on lit la confiance de ce légendaire. De 0 à 39, il faut reprendre contact par une autre voie. De 40 à 59, les services sont suspendus jusqu’à une mission de loyauté. De 60 à 79, ils sont conservés. Dès 80, le lien ne dépend plus du couple. Une rupture simple ne coûte aucun point. Les biens, les entreprises et les contrats signés restent acquis.
 - **Les six rencontres.** Jack 2, Maya 3, Ghost 5, Vince 7, Marcus 10, Dylan 12. L’ordre tient même si le joueur arrive tard. Rencontrer n’oblige jamais à accepter. (Déjà dans la catégorie 1)
 - **Les légendaires.** Découvrir une identité ne donne aucun service. Aucun GPS secret, aucun compteur. Les douze fins restent possibles sans eux.
-- **Talal.** Il connaît les quatre légendaires et garde ces liens privés. Il ne donne qu’une seule recommandation (proposé).
+- **Talal.** Il connaît les quatre légendaires et garde ces liens privés. Il peut les recommander tous les quatre, petit à petit (L5).
 
 **Règles de scène.** Une rencontre ne donne son expérience qu’une fois. Quand on recroise quelqu’un : d’abord une réaction à un fait vécu, sinon une promesse en cours ou une proposition, sinon un salut. Jamais un événement absent de la sauvegarde. Rien ne se transmet aux amis des amis.
 
@@ -149,6 +149,7 @@ Choisies par Gaspard, à valider à deux.
 - **Appui possible :** Chez soi, Par amour, Le fantôme
 - **Ajusté :** Sa scène est écrite dans la [fiche 4](categorie-04-personnages.md) et l’emporte. Les meubles et le colis arrivent au niveau 5. S’ils sont refusés, une visite de chambre mène à Ghost (P4).
 - **Ajusté :** Elle présente son légendaire seulement en couple, toutes conditions remplies (P8).
+- **Ajusté :** Présentation dès 36 h, après sa série de missions (L1, L4). Conditions, heures et missions : la [catégorie 5](categorie-05-legendaires.md) l’emporte sur les repères de cette fiche.
 
 ### 08 · Ghost — Le nom sur le carton
 
@@ -166,6 +167,7 @@ Choisies par Gaspard, à valider à deux.
 - **Autre chemin :** En refusant les missions, on peut quand même expliquer où le carton a été trouvé. Au N7, Ghost veut que Vince rende des comptes sur la livraison manquée.
 - **Liens à lire :** Maya (lien 11), Vince (lien 12), Nico (lien 18)
 - **Appui possible :** La double vie, Le baron
+- **Ajusté :** Contact des voitures volées et des parkings de revente. Niveau 5 : rencontre. Niveau 8 : première mission automobile à 20 %, parkings à 40 %. Niveau 11 : autres missions automobiles à 60 % (L14, voir l’[inventaire](inventaire-automobile.md)).
 
 ### 09 · Vince — Les deux minutes de trop
 
@@ -183,6 +185,7 @@ Choisies par Gaspard, à valider à deux.
 - **Autre chemin :** Après un refus, aider des invités à rentrer. Marcus vient chercher l’un d’eux. Pas besoin d’attendre la troisième mission de Vince ni de participer au pari.
 - **Liens à lire :** Ghost (lien 12), Marcus (lien 13), Enzo (lien 42)
 - **Appui possible :** La double vie, Le baron
+- **Ajusté :** Contact des courses et des garages partenaires. Niveau 7 : rencontre. Niveau 9 : première course à 20 %, garages à 40 %. Niveau 12 : courses exclusives à 60 % (L14, voir l’[inventaire](inventaire-automobile.md)).
 
 ### 10 · Marcus — La visite sans meubles
 
@@ -201,6 +204,7 @@ Choisies par Gaspard, à valider à deux.
 - **Liens à lire :** Vince (lien 13), Dylan (lien 14), Maya (lien 15)
 - **Contexte ou écho :** Chez soi, Le patron
 - **Ajusté :** Refus de la course : la réponse P3 de la [fiche 4](categorie-04-personnages.md) remplace la scène du hall.
+- **Ajusté :** Il présente le Fantôme de l’immobilier pendant une visite : trois filons terminés, 100 % de confiance, un premier bien, niveau 18 et 40 h (L3).
 
 ### 11 · Dylan — Le dernier couvert
 
@@ -239,7 +243,7 @@ Choisies par Gaspard, à valider à deux.
 - **Liens à lire :** Nico (lien 17), Le Grossiste (lien 20)
 - **Appui possible :** Par amour, Le patron, La double vie, Le fantôme
 - **Ajusté :** Ouvrir une entreprise demande le niveau 12 **et** le 11e mois, vers 29 h (catégorie 3, réponse à deux). Travailler avec elle reste possible avant.
-- **Ajusté :** L’horaire de 22 h pour le Grossiste dépend de P5, réservée à la catégorie 5.
+- **Ajusté :** Présentation du Grossiste dès 27 h, après sa série de missions. La mission dans l’ombre peut venir de toute la liste de la [catégorie 9](categorie-09-ombre.md) (L1, L4, L10). Conditions, heures et missions : la [catégorie 5](categorie-05-legendaires.md) l’emporte sur les repères de cette fiche.
 - **Ajusté :** Niveaux validés par Gaspard et ajoutés à la catégorie 3 (P10).
 - **Ajusté :** La présentation du légendaire demande d’être en couple à ce moment-là (P8).
 
@@ -261,6 +265,7 @@ Choisies par Gaspard, à valider à deux.
 - **Liens à lire :** Linh (lien 17), Ghost (lien 18), Le Grossiste (lien 19), Talal (lien 30)
 - **Contexte ou écho :** La double vie
 - **Ajusté :** Niveaux validés par Gaspard et ajoutés à la catégorie 3 (P10).
+- **Ajusté :** Avec le nouveau barème, 40 demande trois missions et 60 en demande sept. Ses scènes ne suffisent pas encore (B1, [compte rendu](categorie-05-compte-rendu.md)).
 
 ### 14 · Alice — Ceux qui restent sur le quai
 
@@ -283,6 +288,7 @@ Choisies par Gaspard, à valider à deux.
 - **Ajusté :** Niveaux validés par Gaspard et ajoutés à la catégorie 3 (P10).
 - **Ajusté :** La catégorie 1 a été mise à jour avec elle. Voir P9.
 - **Ajusté :** La présentation du légendaire demande d’être en couple à ce moment-là (P8).
+- **Ajusté :** Présentation dès 28 h, après sa série de missions (L1, L4). Conditions, heures et missions : la [catégorie 5](categorie-05-legendaires.md) l’emporte sur les repères de cette fiche.
 
 ### 15 · Karen — La signature de Mary Street
 
@@ -349,7 +355,7 @@ Choisies par Gaspard, à valider à deux.
 - **Geste reconnaissable :** Il pose deux cafés avant d’aborder une dette et n’en boit jamais le premier.
 - **Première réplique :** « Mo t’a dit que j’étais généreux ou il a dit que je comptais bien ? »
 - **Choix du joueur :** Accepter un essai rapide ou demander à l’avance quels services il attend. Plus tard il demande de remplacer un absent le soir d’une promesse personnelle.
-- **Ce qui revient plus tard :** Si tu le préviens, il peut appeler Mo et négocier. Si tu promets puis disparais, il peut raconter ce fait à Mo. Leur vieille dispute ne suffit pas à te rendre coupable. Après plusieurs engagements tenus, il te confie une seule recommandation.
+- **Ce qui revient plus tard :** Si tu le préviens, il peut appeler Mo et négocier. Si tu promets puis disparais, il peut raconter ce fait à Mo. Leur vieille dispute ne suffit pas à te rendre coupable. Après plusieurs engagements tenus, il peut recommander les légendaires, un par un.
 - **Salutation possible :** « T’as le temps d’un café ou tu vas me dire oui sans écouter ? »
 - **Souvenir si la scène a eu lieu :** « Mo m’a rendu la clé. J’attendais une explication. J’ai eu mieux, il est venu lui-même. »
 - **Autre chemin :** Refuser un service non convenu ouvre une discussion sur le contrat. Un autre employeur reste possible. L’amitié et le conflit avec Mo sont proposés, à valider ensemble.
@@ -357,8 +363,8 @@ Choisies par Gaspard, à valider à deux.
 - **Appui possible :** Le sponsorisé, La double vie, Le fantôme, Le revenant
 - **Contexte ou écho :** Le baron
 - **Ajusté :** Aucun patron ne signe avant l’accident du niveau 13 (P2, [fiche 4](categorie-04-personnages.md)).
-- **Ajusté :** Le chapitre « La parole de Talal », avec ses seuils, n’est pas dans le dossier reçu.
-- **Ajusté :** Le manifeste le décrit seulement comme « sponsor facile, puis des services à rendre ». Ses liens avec Mo, Nico, Fadi, Dylan et Dennis n’y figurent pas et restent PROPOSÉ.
+- **Ajusté :** Il recommande les quatre légendaires petit à petit, à 85, 90, 95 puis 100 % de confiance (L5). Conditions, heures et missions : la [catégorie 5](categorie-05-legendaires.md) l’emporte sur les repères de cette fiche.
+- **Ajusté :** Nico, Fadi, Dylan et Mo sont ses témoins (L5, validé par Gaspard). Son lien avec Dennis reste PROPOSÉ.
 
 ### 19 · Priya — Le banc du parvis
 
@@ -545,13 +551,14 @@ Choisies par Gaspard, à valider à deux.
 - **Geste reconnaissable :** Il attend que les autres le présentent avant d’ouvrir la bouche.
 - **Première réplique :** « Le patron ? C’est comme ça qu’ils m’appellent maintenant ? »
 - **Choix du joueur :** Laisser courir le surnom ou lui demander ce qu’il propose réellement. Il garde sa fonction de commerce de rue dans le jeu.
-- **Ce qui revient plus tard :** S’il a été humilié devant des témoins, il refuse les arrangements personnels. Il peut reconnaître plus tard qu’il a exagéré sans jamais identifier un autre fournisseur.
+- **Ce qui revient plus tard :** S’il a été humilié devant des témoins, il refuse les arrangements personnels. Il peut reconnaître plus tard qu’il a exagéré. À 100 % de confiance, il présente enfin son propre fournisseur.
 - **Salutation possible :** « Tu peux m’appeler comme la dernière fois. En moins fort. »
 - **Souvenir si la scène a eu lieu :** « T’as pas raconté mon cinéma. Je vais peut-être commencer par mon prénom. »
-- **Autre chemin :** Aucun lien avec le légendaire, et il ne révèle jamais son identité.
+- **Autre chemin :** Il ne parle du légendaire que si toute la voie classique est remplie.
 - **Liens à lire :** Lenny (lien 46)
 - **Contexte ou écho :** La double vie, Le baron
 - **Ajusté :** Il permet de progresser dans le charbon pendant la 1re année. Son nom, ses conditions et ses prix se règlent en catégorie 5 (P15).
+- **Ajusté :** C’est lui qui présente le Grossiste, son fournisseur (L2). Il lui faut un niveau de rencontre et des missions (B3, [compte rendu](categorie-05-compte-rendu.md)).
 
 ### 30 · Dennis — Les vendredis
 
@@ -586,6 +593,7 @@ Choisies par Gaspard, à valider à deux.
 - **Autre chemin :** Conserver les parcours de ferme, de sponsor et de couple. Une quête déjà achevée reste dans l’historique quand le joueur quitte l’ombre. Aucun résultat de recours n’est automatique.
 - **Liens à lire :** Priya (lien 48)
 - **Contexte ou écho :** La double vie, Le baron, Le fantôme, Le revenant, Grillé, Attrapé
+- **Ajusté :** La voie des fausses fiches reste cachée jusqu’à 26 h. Un contact de l’ombre la révèle, puis le téléphone montre la progression (L13, [catégorie 9](categorie-09-ombre.md)).
 
 ### 32 · Valou — La gravure à l’intérieur
 
@@ -691,7 +699,7 @@ Choisies par Gaspard, à valider à deux.
 
 ### 38 · Le Grossiste — Le patron de Nico
 
-- **Rencontre :** Réservée à la catégorie 5. Dossier : secret 10 h, Linh 22 h, classique vers 35 h
+- **Rencontre :** Secret 15 h · Linh 27 h · Talal 28 h · Petit grossiste, niveau 14 et 35 h
 - **Rôle de départ :** Fournisseur de restaurants et figure de l’ombre. La découverte révèle l’identité seulement. La voie classique demande la confiance maximale de plusieurs contacts de l’ombre.
 - **Personnalité proposée :** Posé, attentif aux dettes morales, exigeant au point d’en abuser.
 - **Passé :** Il a commencé en portant les commandes d’une société où personne ne savait son prénom. Il prend encore lui-même les appels de certains petits restaurants. Linh fait partie de ceux qui l’ont payé avant de se verser un salaire. Il respecte cette fidélité et s’en sert parfois pour demander trop.
@@ -703,14 +711,13 @@ Choisies par Gaspard, à valider à deux.
 - **Salutation possible :** « T’as trouvé quelqu’un qui accepte de dire du bien de toi ? »
 - **Souvenir si la scène a eu lieu :** « Nico m’a parlé du carton. Il m’a surtout raconté ce que t’as fait après. »
 - **Autre chemin :** La voie de Linh est facultative. Après une coupure, rétablir un contact indépendant sans rejouer la surprise. Ne jamais fermer une entreprise acquise à cause de la rupture.
-- **Repères chiffrés, à discuter :** Voies existantes. Cigarette dès 10 h, Linh dès 22 h, ou N14 et année 2 au plus tôt avec la confiance maximale de plusieurs contacts. Le nombre de contacts et les conditions commerciales restent ouverts. Voie Talal proposée dès N13 et 28 h, avec Nico. Elle exige un engagement concret dans l’ombre.
 - **Liens à lire :** Nico (lien 19), Linh (lien 20), Talal (lien 33)
 - **Contexte ou écho :** La double vie, Le baron
-- **Ajusté :** P5 et P6 sont réservées à la catégorie 5. Aucun horaire n’est retenu ici.
+- **Ajusté :** Horaires et voie classique fixés par Gaspard (L1, L2). Conditions, heures et missions : la [catégorie 5](categorie-05-legendaires.md) l’emporte sur les repères de cette fiche.
 
 ### 39 · Le Recruteur — Le portrait absent
 
-- **Rencontre :** Secret dès 10 h · Alice 28 h · Talal 33 h · Classique niveau 16, vers 32 h
+- **Rencontre :** Secret 10 h · Alice 28 h · Talal 30 h · Classique, niveau 16 et 32 h
 - **Rôle de départ :** Accès à des postes rares et possibilité de sponsor. L’entretien ne garantit aucune signature.
 - **Personnalité proposée :** Impeccable en public, embarrassé quand il faut reconnaître ses erreurs.
 - **Passé :** Il a accepté que sa photo illustre une campagne pour l’emploi. Le lendemain, son équipe a appris la fermeture du site sur lequel la photo avait été prise. Il refuse désormais de servir d’affiche. Il a pourtant lui-même promis le même poste à deux candidats.
@@ -722,14 +729,13 @@ Choisies par Gaspard, à valider à deux.
 - **Salutation possible :** « Tu te souviens du deuxième candidat ? »
 - **Souvenir si la scène a eu lieu :** « Tu m’as donné le nom de Rémi alors que tu pouvais garder le poste pour toi. Il a répondu. »
 - **Autre chemin :** On peut refuser le poste sans perdre les essais de Fadi, Karen ou Talal. Un entretien privé reste soumis aux compétences du métier.
-- **Repères chiffrés, à discuter :** Tester le cas où Rémi n’a jamais rencontré le joueur. Le deuxième candidat reste alors un inconnu. Voie Talal proposée dès N14 et 33 h, avec Fadi.
 - **Liens à lire :** Rémi (lien 05), Alice (lien 21), Talal (lien 34)
 - **Contexte ou écho :** Le sponsorisé
-- **Ajusté :** Horaires de la catégorie 3 : 32 h remplace 39 h, et le secret à 10 h est confirmé à deux.
+- **Ajusté :** Par la voie classique, il vient voir le joueur sur son lieu de travail (L3). Si le joueur n’a jamais rencontré Rémi, le deuxième candidat est un inconnu. Conditions, heures et missions : la [catégorie 5](categorie-05-legendaires.md) l’emporte sur les repères de cette fiche.
 
 ### 40 · Le Fantôme de l’immobilier — La clé sans adresse
 
-- **Rencontre :** Secret dès 20 h · Maya 35 h · Talal 40 h · Classique niveau 18, vers 40 h
+- **Rencontre :** Secret 20 h · Maya 36 h · Talal 38 h · Marcus, niveau 18 et 40 h
 - **Rôle de départ :** Logements hors marché. Visite de penthouse proposée, sans attribution automatique. Personnage distinct de la fin Le fantôme.
 - **Personnalité proposée :** Réservé, nostalgique, curieux de la manière dont les gens habitent un lieu.
 - **Passé :** Il a été gardien d’une résidence où les habitants changeaient plus vite que les étiquettes des boîtes aux lettres. Il conserve un album des repas de voisins. La dernière page est vide depuis qu’une famille est partie sans pouvoir reprendre ses affaires.
@@ -741,14 +747,13 @@ Choisies par Gaspard, à valider à deux.
 - **Salutation possible :** « T’as déjà rencontré les voisins du dessus ? »
 - **Souvenir si la scène a eu lieu :** « La clé de Maya avait encore son ruban. Je pensais qu’elle l’aurait jeté depuis longtemps. »
 - **Autre chemin :** La location ordinaire avec une promesse de quartier tenue suffit pour viser Chez soi. Un penthouse acheté reste acquis après une rupture.
-- **Repères chiffrés, à discuter :** Conserver le seuil secret corrigé de 20 h. Maya à 35 h, ou voie classique N18 vers 40 h. Placer la scène de Maya après le bilan si les deux coïncident et que la partie continue. Voie Talal proposée dès N16 et 40 h, avec Mo.
 - **Liens à lire :** Maya (lien 16), Talal (lien 35)
 - **Contexte ou écho :** Chez soi
-- **Ajusté :** Horaires de la catégorie 3 : 40 h remplace 46 h, et le secret à 20 h est confirmé à deux. Le penthouse arrive entre 45 et 52 h.
+- **Ajusté :** Marcus le présente par la voie classique (L3). Il devient le contact immobilier permanent (L11). Conditions, heures et missions : la [catégorie 5](categorie-05-legendaires.md) l’emporte sur les repères de cette fiche.
 
 ### 41 · Amar — Le couvert solitaire
 
-- **Rencontre :** Pompette · Secret dès 10 h, Sienna ou Talal
+- **Rencontre :** Pompette · Secret 10 h · Sienna 25 h · Talal 35 h
 - **Rôle de départ :** Trois voies possibles. Sienna peut le présenter après plusieurs sorties aux courses en couple. Aucune voie classique. Talal peut le présenter personnellement. Son filon concerne la Melbourne Cup fictive. Déclencheur ci-dessous proposé.
 - **Personnalité proposée :** Taquin, fidèle à ses rituels, discret sur ses amitiés.
 - **Passé :** Il vient seul et fait enlever le deuxième verre avant de commander. Il a longtemps partagé cette table avec un ami qui inventait chaque année une histoire différente sur le même cheval. Il veut entendre une histoire dont il ne connaît pas la chute.
@@ -760,10 +765,9 @@ Choisies par Gaspard, à valider à deux.
 - **Salutation possible :** « Tu t’assois ou tu comptes repartir avant le dessert ? »
 - **Souvenir si la scène a eu lieu :** « L’oreille sur le dessin, c’est Sienna qui m’a appris à la faire. Moi je la dessinais droite. »
 - **Autre chemin :** Aucun accès automatique au niveau 15. Ne pas annoncer sa présence par le téléphone. Si le joueur ne le trouve jamais, aucune des douze fins ne dépend de son conseil.
-- **Repères chiffrés, à discuter :** La consigne récente de Gaspard retire toute voie classique. Garder la découverte possible après 10 h même si la Cup est passée. Décider du report de l’événement avec la catégorie 5. Talal le connaît en privé. Talal peut présenter Amar en personne au Pompette. Proposition dès N15 et 35 h avec le témoignage de Dylan, ou par Sienna dès N12 et 25 h proposés. Aucune voie classique.
 - **Liens à lire :** Talal (lien 36), Sienna (lien 37)
 - **Contexte ou écho :** Le vétéran
-- **Ajusté :** Gaspard confirme : aucune rencontre classique. Par hasard au Pompette, par Sienna ou par Talal, une fois remplies toutes les conditions de celui qui présente. La catégorie 3 est corrigée sur ce point. Voir P7.
+- **Ajusté :** Aucune rencontre classique. Il garde des conseils à donner après son grand cadeau (L7). Conditions, heures et missions : la [catégorie 5](categorie-05-legendaires.md) l’emporte sur les repères de cette fiche.
 
 ### 42 · Sienna — La dernière des tribunes
 
@@ -786,3 +790,4 @@ Choisies par Gaspard, à valider à deux.
 - **Ajusté :** Niveaux validés par Gaspard et ajoutés à la catégorie 3 (P10).
 - **Ajusté :** La catégorie 1 a été mise à jour : la photographe est Alice. Voir P9.
 - **Ajusté :** La présentation du légendaire demande d’être en couple à ce moment-là (P8).
+- **Ajusté :** Présentation dès 25 h, après sa série de missions. Un pari perdu n’est jamais un échec (L1, L4). Conditions, heures et missions : la [catégorie 5](categorie-05-legendaires.md) l’emporte sur les repères de cette fiche.

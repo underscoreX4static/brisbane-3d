@@ -33,14 +33,14 @@ Quand il croise quelqu'un qu'il connaît, c'est varié : parfois un salut ou une
 | --- | ---: | --- | ---: | --- | ---: |
 | Une journée terminée | 25 | Une rencontre importante : six contacts, partenaires, patrons, légendaires (P11) | 60 | Un nouveau lieu | 20 |
 | Première journée dans un métier | 30 | Une promesse tenue | 35 | Une activité essayée pour la première fois | 40 |
-| Passer qualifié | 80 | Un filon, la première fois | 40 | Un secret trouvé | 100 |
+| Passer qualifié | 80 | Un filon, la première fois | 40 | Un secret trouvé, dont un légendaire (L9) | 100 |
 | Passer chef d'équipe | 150 | Un filon déjà fait | 15 | | |
 | | | Une mission de Mickey ou de Mo | 20 | | |
 | | | La rencontre d’un autre personnage (P11) | 20 | | |
 | | | Une grande étape : accident, sponsor, couple | 120 | | |
 
 - **Vendre en boucle ne donne presque rien.** (Cat. 1)
-- **Une rencontre ne paie qu’une fois par personnage**, même s’il est à la fois partenaire et patron. (P11, validé par Gaspard)
+- **Une rencontre ne paie qu’une fois par personnage**, même s’il est à la fois partenaire et patron. Un légendaire donne 100 points en secret **ou** 60 autrement, jamais les deux. (P11 et L9, validés par Gaspard)
 - **Celui qui ne fait qu'une chose avance quand même**, sans jamais être bloqué. Il rate seulement les très gros lots des légendaires. (Collègue)
 - **La courbe est douce** : rapide au début, puis un léger ralentissement, jamais un mur. (Collègue)
 
@@ -67,10 +67,10 @@ Quand il croise quelqu'un qu'il connaît, c'est varié : parfois un salut ou une
 | 11 | 3 460 | 16 h | Filon objet rare de Ghost | | Repère cat. 1 |
 | 12 | 3 990 | 20 h | **Dylan**, rendez-vous médical. Chef d'équipe, avec 10 journées. Un patron peut signer. Filons chauffeur de Marcus et marchandise de Vince. **Ouvrir une entreprise, à partir du 11e mois** (à deux) | Fadi, Karen ou Talal | Dylan, chef d'équipe : cat. 1 |
 | 13 | 4 550 | 22 h | L'accident de Mary Street, après quelques journées calmes | | PROPOSÉ |
-| 14 | 5 130 | 24 h | Filon palace de Dylan. **Le Grossiste, rencontre classique** | Rencontre secrète | PROPOSÉ |
+| 14 | 5 130 | 24 h | Filon palace de Dylan | | PROPOSÉ |
 | 15 · Presque du coin | 5 720 | 27 h | Filon collection de Marcus. Prescription | | PROPOSÉ |
 | 16 | 6 340 | 32 h | **Le Recruteur, rencontre classique**. Chef de chantier | Rencontre secrète | PROPOSÉ |
-| 17 | 6 970 | 35 h | Début de la 2e année : les gens te reconnaissent dans la rue. Filon mission privée de Dylan, le dernier des 18 | | Idée : collègue |
+| 17 | 6 970 | 35 h | Début de la 2e année : les gens te reconnaissent dans la rue. Filon mission privée de Dylan, le dernier des 18. **Le Grossiste, rencontre classique**, dès le niveau 14 et 35 h | | Idée : collègue |
 | 18 | 7 620 | 40 h | **Le Fantôme de l'immobilier, rencontre classique**. Le four | Rencontre secrète | PROPOSÉ |
 | 19 | 8 280 | 45 h | On te demande conseil : tu peux présenter un nouveau à un patron | | PROPOSÉ |
 | 20 · Local | 8 970 | 51 h | Planque haut niveau. 100 g par semaine. Pas avant la 2e année | | 2e année : OK au tableau |
@@ -88,26 +88,26 @@ Chacun a **trois portes d'entrée** : la classique et la secrète (Gaspard), et 
 
 | Légendaire | Rencontre classique | Rencontre secrète, sans niveau |
 | --- | --- | --- |
-| Le Grossiste | Niveau 14, vers 24 h | Dès 10 h de jeu |
-| Amar | Aucune : secret, ou présenté par Sienna ou Talal (Gaspard) | Dès 10 h |
-| Le Recruteur | Niveau 16, vers 32 h | Dès 10 h |
-| Le Fantôme de l'immobilier | Niveau 18, vers 40 h | Dès 20 h |
+| Le Grossiste | Niveau 14 et 35 h | Dès 15 h |
+| Amar | Aucune : secret, ou présenté par Sienna ou Talal | Dès 10 h |
+| Le Recruteur | Niveau 16 et 32 h | Dès 10 h |
+| Le Fantôme de l'immobilier | Niveau 18 et 40 h | Dès 20 h |
 
-Les heures des rencontres secrètes viennent de Gaspard, celles du Recruteur et du Fantôme sont confirmées à deux. Les niveaux des rencontres classiques restent PROPOSÉ. Les conditions secrètes s'écrivent dans la [catégorie 5](categorie-05-legendaires.md), avec Gaspard.
+Validé par Gaspard (L1 à L3), accord du collègue à venir. Toutes les conditions sont dans la [catégorie 5](categorie-05-legendaires.md).
 
 ### La troisième porte : la recommandation
 
 Un contact qui a confiance en toi te présente, parce que tu as été solide **plusieurs fois de suite**. (Collègue)
 
 1. Il faut une bonne confiance avec ce contact.
-2. Il faut réussir une **série** de missions consécutives pour lui, par exemple trois.
-3. À la troisième ou à la quatrième, il te fait rencontrer quelqu'un.
-4. Une seule ratée, et la série repart de zéro, **plus longue** : 3 devient 5, 5 devient 8. Il faut la réussir en entier pour débloquer la rencontre. (À deux, chiffres à régler)
+2. Il faut réussir une **série** de missions consécutives pour lui : **quatre** au premier essai. (L4)
+3. À la quatrième, et si tout le reste est rempli, il te fait rencontrer quelqu'un.
+4. Une seule ratée, et la série repart de zéro, **plus longue** : 4 devient 6, 6 devient 8, jamais plus. (Règle à deux, chiffres validés par Gaspard, L4)
 5. **Chaque série est différente** : on ne doit pas pouvoir appliquer la même recette partout.
 6. Elle mélange les jauges : confiance, niveau, réputation.
-7. **Elle arrive toujours après la rencontre secrète** : jamais avant 10 h, ou 20 h pour le Fantôme. (À deux)
+7. **Elle arrive toujours après la rencontre secrète** : jamais avant 10 h, 15 h pour le Grossiste ou 20 h pour le Fantôme. (À deux, et L1)
 
-**Qui présente qui :** Linh, Alice, Maya et Sienna, chacune son légendaire, et Talal pour les quatre. Validé par Gaspard (P8), voir la [catégorie 5](categorie-05-legendaires.md). Il reste à écrire la série de chacun. Cette fiche ne fixe que la règle.
+**Qui présente qui :** Linh, Alice, Maya et Sienna, chacune son légendaire, et Talal pour les quatre. Validé par Gaspard (P8), voir la [catégorie 5](categorie-05-legendaires.md). Les missions de chaque série y sont aussi. Cette fiche ne fixe que la règle.
 
 Des formes de séries pour varier, sans personnage attribué (PROPOSÉ) :
 
@@ -123,12 +123,12 @@ Le jeu ne dit jamais qu'une série est en cours. (PROPOSÉ, pour rester fidèle 
 1. Elle se gagne petit à petit. Rien n'est ouvert à fond dès la rencontre.
 2. On la gagne **en lui rendant service** ou **par sa réputation**. Un des deux suffit. Les deux ensemble débloquent plus, ou plus vite.
 3. Le maximum arrive **au plus tôt au tout début de la 2e année**, vers 35 h.
-4. Au maximum, un jour, **quelqu'un passe un filon énorme**, comme un penthouse. Rien ne l'annonce avant.
+4. Au maximum, un jour, **quelqu'un passe un filon énorme**, comme un penthouse. Rien ne l'annonce avant. Il faut **retourner le voir en personne** : ni hasard, ni SMS. (L11, validé par Gaspard)
 5. **Le penthouse arrive vers le milieu de la 2e année**, pas au tout début. (À deux) Repère PROPOSÉ : entre 45 et 52 h.
 
 Le Grossiste ne vend toujours rien avant la 2e année.
 
-**Ce que ça donne.** La rencontre secrète laisse 15 à 25 h pour gagner la confiance avant la 2e année. Par la voie classique, il ne reste que 3 à 11 h, et le Fantôme arrive après. **Être curieux est donc le meilleur moyen d'avoir le maximum tôt**, et personne n'est privé des légendaires.
+**Ce que ça donne.** La rencontre secrète laisse 15 à 25 h pour gagner la confiance avant la 2e année. Par la voie classique, il ne reste que 3 h pour le Recruteur, et les autres arrivent en 2e année. **Être curieux est donc le meilleur moyen d'avoir le maximum tôt**, et personne n'est privé des légendaires.
 
 ## Est-ce que ça marche ?
 
@@ -159,7 +159,8 @@ Pour un joueur qui fait un peu de tout, l'expérience de la 1re année vient à 
 | N° | Question | Recommandation |
 | --- | --- | --- |
 | N5 | Le tableau demande le niveau 25 pour « Le baron », pas la catégorie 2 | Suivre la catégorie 2 |
-| N9 | Si le joueur rate aussi la série rallongée, s'allonge-t-elle encore ? | Non, elle reste à 8 au maximum |
+
+**N9 est réglée :** une série ne dépasse jamais 8. (L4, validé par Gaspard)
 
 Le grand moment de la 1re année n'est pas choisi. Le collègue pense peut-être à l'accident du chantier.
 

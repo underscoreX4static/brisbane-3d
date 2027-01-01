@@ -4,6 +4,8 @@
 
 1er janvier 2027 · Claude, pour Gaspard, son collègue et ChatGPT
 
+*Mise à jour : la catégorie 5 est validée depuis. Les points sur Talal et la suite sont à lire dans son [compte rendu](categorie-05-compte-rendu.md).*
+
 **Côté Gaspard, la catégorie 4 est presque finie.** P7 à P16 et la scène de Maya sont intégrées. Il manque l'accord de son collègue et cinq petites réponses.
 
 ## Vérifié

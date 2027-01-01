@@ -184,7 +184,7 @@ Chaque légendaire apporte une petite histoire secrète liée à son domaine. Un
 | Le Recruteur | Des emplois rares | Un poste a été promis deux fois. L’autre candidat est le collègue qui t’a recommandé, si tu as utilisé cette faveur. |
 | Le Fantôme de l’immobilier | Des logements hors marché | Dans une chambre encore meublée, les anciens locataires ont laissé un album. En cherchant à le leur rendre, tu découvres pourquoi ils sont partis. |
 
-**Le secret du Grossiste.** L’homme demande une cigarette. Si le joueur reste environ dix secondes sans en donner, il révèle son identité. Il n’y a pas de bouton « Refuser ». Si le joueur lui donne la cigarette, l’occasion revient deux jours plus tard. La voie classique demande la confiance maximale de plusieurs contacts de l’ombre. Le niveau précis et les autres conditions restent à écrire.
+**Le secret du Grossiste.** L’homme demande une cigarette. Si le joueur reste environ dix secondes sans en donner, il révèle son identité. Il n’y a pas de bouton « Refuser ». Si le joueur lui donne la cigarette, l’occasion revient deux jours plus tard. La voie classique demande la confiance maximale de trois contacts de l’ombre. Le détail est dans la [catégorie 5](categorie-05-legendaires.md).
 
 **Zack** demeure un contact de l’ombre. Retirer toute indication qui mène de lui au Grossiste, y compris les dialogues, la position, les messages et les marqueurs. Pour les quatre, aucun GPS secret, portrait grisé ou compteur de collection. Les déclencheurs d’Amar, du Recruteur et du Fantôme seront détaillés dans leur catégorie.
 
@@ -230,7 +230,9 @@ Avec environ 105 jours devant soi et 88 jours à faire, il reste **environ 17 jo
 
 La conversation s’ouvre quand le joueur commence à s’inquiéter du temps qui lui reste. L’inquiétude peut venir du calendrier, d’une promesse ou d’un proche qui prépare son départ. Elle n’est pas liée à un niveau fixe.
 
-*Déclencheur proposé.* Quand le joueur consulte le temps restant et demande à un contact de l’ombre « Et si j’ai pas le temps de finir mes fermes ? », le contact lui parle de la piste des « fake payslips ». L’avertissement des trois mois et demi peut amener cette question. La conversation peut aussi avoir lieu plus tôt.
+*Déclencheur proposé.* Quand le joueur consulte le temps restant et demande à un contact de l’ombre « Et si j’ai pas le temps de finir mes fermes ? », le contact lui parle de la piste des « fake payslips ». L’avertissement des trois mois et demi peut amener cette question.
+
+**Pas avant 26 h de jeu.** Au début, le joueur croit que les 88 jours sont obligatoires, et même l’ombre lui conseille de les faire. Vers 26 h, environ trois mois avant la fin, un contact peut révéler cette voie. Le détail est dans la [catégorie 9](categorie-09-ombre.md). *(Validé par Gaspard le 1er janvier 2027, accord de son collègue à venir.)*
 
 Apprendre que cette voie existe et **terminer la quête** sont deux événements distincts. Pour pouvoir changer d’avis le dernier jour, il faut avoir terminé cette étape narrative pendant sa première année dans l’ombre. La conversation seule ne débloque rien au bilan.
 

@@ -33,14 +33,27 @@ Validé par Gaspard le 1er janvier 2027. **Il manque l'accord de son collègue.*
 - Une rencontre donne 60 points pour les personnages importants, 20 pour les autres, une seule fois.
 - Chaque fin a un chemin de secours, plus difficile que le chemin normal.
 - Une liste dit ce qui compte comme activité dans l'ombre.
-- Le petit grossiste de rue et le Grossiste légendaire sont deux personnages.
+- Le petit grossiste de rue et le Grossiste légendaire sont deux personnages. Le premier présente le second, tout à la fin.
 - Refuser n'est pas trahir. Ne pas venir après avoir dit oui fait perdre de la confiance.
 - La scène de Maya au Prohibition.
+
+## Les légendaires
+
+Validé par Gaspard le 1er janvier 2027. **Il manque l'accord de son collègue.** Le détail est dans la [catégorie 5](categorie-05-legendaires.md).
+
+- Un calendrier par légendaire, avec des heures minimums.
+- Des séries de 4, 6, puis 8 missions, avec cinq missions par personne.
+- Talal recommande les quatre, petit à petit.
+- Un seul grand cadeau chacun, à 100 % de confiance, en retournant le voir.
+- Aucun nom ne change.
+- La confiance monte vite au début, puis de plus en plus lentement : 22 missions pour 100 %.
+- Les fausses fiches restent cachées jusqu'à 26 h.
+- Ghost a les voitures et les parkings, Vince les courses et les garages. On réutilise ce qui existe.
 
 ## L'économie
 
 - Un prix par catégorie, pas par modèle : motos, voitures de base, supercars. La M4 et l'AMG sont des supercars.
-- Trois niveaux de logement : lit en hostel (dans tous les hostels), planque standard, planque haut niveau. Le penthouse sera vu plus tard.
+- Trois niveaux de logement : lit en hostel (dans tous les hostels), planque standard, planque haut niveau. Le penthouse est le grand cadeau du Fantôme de l'immobilier.
 - Maya garde ses trois filons, avec une remise sur le lit en hostel.
 - Le Grossiste et le niveau 20 arrivent à partir de la 2e année.
 - On peut ouvrir une première entreprise vers la fin de la 1re année si on a bien économisé, jamais au bout de quelques jours. La bible du 31 décembre dit autre chose : voir D3.

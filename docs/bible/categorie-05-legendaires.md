@@ -1,49 +1,177 @@
 # 5 · Les 4 légendaires
 
-[Sommaire](README.md) · **À répartir** · Prête à ouvrir
+[Sommaire](README.md) · [Compte rendu](categorie-05-compte-rendu.md) · [Les fiches 38 à 41](categorie-04-fiches.md)
 
-## Travail proposé
+**Validée par Gaspard le 1er janvier 2027.** Il manque l'accord de son collègue. Les règles sont validées, **les montants ne sont pas encore équilibrés**. Ce qui porte « À régler » est dans le [compte rendu](categorie-05-compte-rendu.md).
 
-- [ ] Reprendre les quatre fiches du répertoire et distinguer ce que le joueur peut observer de ce qui reste secret.
-- [ ] Décrire les conditions de découverte et la seconde chance si la rencontre est manquée.
-- [ ] Vérifier que Zack ne révèle pas le Grossiste.
+## Règles pour les quatre
 
-## Ce qui est déjà fixé
+- Découvrir un légendaire révèle **seulement son identité**. Ses avantages se gagnent ensuite.
+- Aucun n'est nécessaire pour les douze fins.
+- Aucun GPS secret, portrait grisé ou compteur de collection. (Cat. 1)
+- Les biens et contrats acquis restent acquis après une séparation.
+- Les noms ne changent pas : Ghost, le Fantôme de l'immobilier, le Grossiste et le petit grossiste.
 
-À ne pas redemander. « Gaspard » : validé par lui, accord de son collègue à venir.
+### Le calendrier
 
-| Légendaire | Par hasard | Classique | En couple avec | Témoin pour Talal |
-| --- | --- | --- | --- | --- |
-| Le Grossiste | La cigarette (cat. 1) | Voir P6 | Linh | Nico |
-| Le Recruteur | Dès 10 h | Niveau 16, proposé | Alice | Fadi |
-| Le Fantôme de l'immobilier | Dès 20 h | Niveau 18, proposé | Maya | Mo |
-| Amar | Dès 10 h, au Pompette | **Aucune** (Gaspard) | Sienna | Dylan |
+Ce sont des **minimums**. Toutes les autres conditions doivent aussi être remplies.
 
-- **Talal** connaît les quatre. Ses témoins sont proposés. (Gaspard, P8)
-- **Une partenaire** présente seulement si le joueur est en couple avec elle et si toutes ses conditions sont remplies. Une séparation ferme cette voie. (Gaspard, P8)
-- **Les séries :** une mission ratée remet le compteur à zéro et rallonge la série. (À deux, [catégorie 3](categorie-03-niveaux.md))
-- **Découvrir une identité ne donne aucun service.** Aucun GPS secret, aucun compteur. (Cat. 1)
-- **Aucune des douze fins ne demande un légendaire.** (Cat. 2)
-- **Zack et le petit grossiste** ne révèlent jamais le Grossiste. (Cat. 1, et Gaspard, P15)
+| Légendaire | Secret | Partenaire | Talal | Classique |
+| --- | ---: | ---: | ---: | ---: |
+| Le Grossiste | 15 h | Linh, 27 h | 28 h | 35 h |
+| Le Recruteur | 10 h | Alice, 28 h | 30 h | 32 h |
+| Le Fantôme de l'immobilier | 20 h | Maya, 36 h | 38 h | 40 h |
+| Amar | 10 h | Sienna, 25 h | 35 h | Impossible |
 
-## À traiter ici, dans cet ordre
+### L'expérience
 
-1. **P5.** Le Grossiste avant la 2e année : secret dès 10 h, ou pas pendant les 9 premiers mois ?
-2. **P6.** La voie classique du Grossiste et la confiance demandée.
-3. **Le petit grossiste (P15).** Son nom, ses conditions et ses prix. Il sert en 1re année, à côté de la filière médicale de Dylan. Dire aussi si Zack peut mener à lui.
-4. **Talal.** Vérifier ses seuils et ses épreuves. Il manque le chapitre « La parole de Talal ».
-5. **Les séries.** Dire, pour Talal et pour chaque partenaire, quelles missions forment la série. Les conditions actuelles s'additionnent sans jamais repartir de zéro.
-6. **Les noms.** Le Grossiste et le Fantôme de l'immobilier sont à renommer. Le Pompette sera sûrement remplacé, et Amar y est rattaché.
-7. **Les scènes secrètes** d'Amar, du Recruteur et du Fantôme. Des pistes existent dans les [fiches 38 à 41](categorie-04-fiches.md).
+**100 points** pour une découverte secrète, **60** par une partenaire, Talal ou la voie classique. Une seule fois par légendaire.
 
-## Fiche à remplir pour chaque cas
+### Le grand cadeau
 
-| Situation et conditions | Choix ou refus | Effet immédiat | Suite possible et fin concernée | Statut |
-| --- | --- | --- | --- | --- |
-| | | | | EN ATTENTE |
+Chaque légendaire en a un seul. Il se déclenche quand **tout** est vrai :
+
+1. la confiance est à 100 % ;
+2. ses missions sont terminées ;
+3. le niveau et l'heure sont atteints ;
+4. le joueur **retourne le voir en personne**.
+
+Pas de hasard, pas de SMS, pas d'attente en plus. Après le cadeau, chacun reste utile.
+
+## Le Grossiste
+
+**La rencontre secrète.** Il demande une cigarette. Attendre environ dix secondes sans la donner révèle qui il est. Si le joueur la donne, il revient deux jours plus tard.
+
+**La voie classique.** Il faut tout ça :
+
+- le niveau 14 et la 2e année, donc 35 h ;
+- trois contacts de l'ombre à 100 % de confiance, **dont le petit grossiste** ;
+- 25 missions de l'ombre réussies.
+
+C'est le **petit grossiste qui le présente**, parce que c'est son propre fournisseur. Zack ne le présente jamais.
+
+**Le petit grossiste** est accessible dès la 1re année. Son niveau et ses missions sont à régler.
+
+**Ce qu'il apporte.** Des services intermédiaires, des réductions qui augmentent, puis un accès permanent à son réseau. Il ne vend rien avant la 2e année.
+
+**Le grand cadeau.** Une opération exceptionnelle : 25 000 $ investis, 75 000 $ à la revente, donc 50 000 $ de gain possible. L'offre attend si le joueur n'a pas l'argent. « Le baron » et « La double vie » restent possibles sans elle.
+
+## Le Recruteur
+
+**La voie classique.** Il faut tout ça :
+
+- le niveau 16 et 32 h ;
+- être chef d'équipe ;
+- avoir formé une recrue jusqu'à son autonomie ;
+- 100 % de confiance avec son patron ;
+- dix missions à responsabilités réussies.
+
+Il vient rencontrer le joueur **sur son lieu de travail**.
+
+**Ce qu'il apporte.** Des essais privilégiés, des primes, des postes mieux payés, des recommandations et des occasions de sponsor. Aucun sponsor ne se signe avant l'accident du niveau 13, et le sponsor garde ses propres conditions.
+
+**Le grand cadeau.** La direction d'un établissement, avec une équipe à gérer. Salaire envisagé : 600 $ par journée travaillée.
+
+## Le Fantôme de l'immobilier
+
+**La voie classique.** Il faut tout ça :
+
+- le niveau 18 et 40 h ;
+- les trois filons de Marcus terminés ;
+- 100 % de confiance avec Marcus ;
+- un premier bien immobilier.
+
+**Marcus le présente** pendant une visite.
+
+**Ce qu'il apporte.** Il devient le contact immobilier permanent. Ses services s'ouvrent petit à petit : négocier un loyer, logements hors marché, achats à prix réduit, ventes urgentes, recherche de locataires, gestion, patrimoine et revenus des loyers.
+
+**Ses trois missions**
+
+1. **Une semaine pour souffler.** Sept nuits gratuites dans un studio.
+2. **La boîte aux lettres pleine.** L'accès à un premier investissement.
+3. **La clé sans numéro.** De la gestion, et un séjour temporaire au penthouse.
+
+**Le grand cadeau.** Pouvoir acheter le penthouse, au milieu de la 2e année.
+
+| Penthouse | Prix envisagé |
+| --- | ---: |
+| Pour y habiter | 35 000 $ |
+| Pour le louer | 50 000 $ |
+| Valeur normale | 150 000 $ |
+| Loyer net | 750 $ par jour |
+
+Le joueur y habite ou le loue. S'il l'achète pour y habiter puis veut le louer, il paie la différence.
+
+## Amar
+
+Trois voies : par hasard au Pompette, par Sienna ou par Talal. Jamais par une voie classique.
+
+| Confiance | Ce qu'il donne |
+| ---: | --- |
+| 40 % | Un premier pronostic |
+| 60 % | Une loge privée et un deuxième pronostic, plus intéressant |
+| 100 %, tout rempli, dès la 2e année | **Le grand cadeau :** un cheval gagnant garanti, cote de 15 |
+
+Si la Melbourne Cup est passée, c'est la prochaine édition, ou une autre grande course inventée.
+
+**Ensuite,** il donne régulièrement des conseils : roulette rouge, chevaux, chiens. Chacun a **50 % de chances**. Le joueur ne sait pas lequel est bon et mise s'il veut. Il n'y a plus jamais de pari garanti.
+
+## Les séries de missions
+
+Pour Linh, Alice, Maya, Sienna et Talal.
+
+| Essai | Réussites de suite |
+| --- | ---: |
+| Le premier | 4 |
+| Après un échec | 6 |
+| Après un autre échec, et ensuite | 8, jamais plus |
+
+Chaque échec remet la série à zéro. Chacun a cinq missions. **Les trois premières** tournent avec des variantes, **les deux autres** arrivent après le premier échec.
+
+| | 1 | 2 | 3 | 4, après un échec | 5, après un échec |
+| --- | --- | --- | --- | --- | --- |
+| **Linh** | Le coup de feu : aider pendant un service chargé | La livraison oubliée : récupérer une commande avant l'ouverture | La parole donnée : tenir un engagement malgré une offre qui paie plus | Le client difficile : gérer un client agressif sans abandonner | La confidence : protéger une information personnelle |
+| **Alice** | Brisbane en images : un reportage dans trois lieux | L'exposition : préparer le matériel avant l'ouverture | Le portrait refusé : respecter le retrait d'un portrait | Le dernier client : sauver une séance photo | Le mérite : finir une commande sans prendre le mérite d'un autre |
+| **Maya** | Le nouveau backpacker : accueillir un nouvel arrivant | La chambre abandonnée : la remettre en état | La visite : l'organiser et remettre les clés | La caution : rendre un objet oublié | Une nuit sans toit : loger quelqu'un en difficulté |
+| **Sienna** | Première journée aux courses | Le cheval oublié | Le mauvais pronostic | Les coulisses | La grande journée |
+| **Talal** | La fermeture : aider un commerçant de Felix Street | La clé de Mo : la rendre sans répéter ses confidences | Le remplacement : remplacer un commerçant | L'erreur de caisse : signaler une erreur en sa faveur | La parole de Talal : tenir un engagement malgré une meilleure offre |
+
+**Un pari perdu n'est jamais un échec de confiance.**
+
+Pour les partenaires, il faut toujours être en couple et remplir les autres conditions. Pour Linh, la mission dans l'ombre peut venir de **toute la liste de la [catégorie 9](categorie-09-ombre.md)**, pas seulement de Ghost ou Vince.
+
+## Talal et les quatre recommandations
+
+Il recommande les quatre, **petit à petit**. Ce n'est jamais un raccourci facile.
+
+| Légendaire | Dès | Confiance avec Talal | Série | Témoin |
+| --- | ---: | ---: | --- | --- |
+| Le Grossiste | 28 h | 85 % | 4 réussites | Nico, confiance 60 au moins |
+| Le Recruteur | 30 h | 90 % | 4 nouvelles | Fadi, après une recrue bien formée |
+| Amar | 35 h | 95 % | 4 nouvelles | Dylan, après ses extras |
+| Le Fantôme de l'immobilier | 38 h | 100 % | 4 nouvelles | Mo, pour des clés bien rendues |
+
+La règle 4, 6, 8 s'applique à chaque série. Il faut aussi :
+
+- connaître Talal depuis au moins 60 jours de jeu ;
+- n'avoir ni dette ni engagement non tenu envers lui ;
+- n'avoir aucun conflit ouvert avec ses partenaires ;
+- ne pas avoir trahi son réseau sans réparer ;
+- avoir une bonne réputation auprès de ses proches.
+
+**Un seul système.** Ces conditions remplacent les anciennes épreuves de « La parole de Talal ». On ne fait pas les deux.
+
+## Après une séparation
+
+On lit la confiance du légendaire, seulement si c'est le couple qui a créé le contact.
+
+| Confiance | Ce qui se passe |
+| --- | --- |
+| 0 à 39 | Contact coupé. Il faut le reprendre par une autre voie |
+| 40 à 59 | Services suspendus jusqu'à une mission de loyauté |
+| 60 à 79 | Services conservés |
+| 80 à 100 | Le lien ne dépend plus du couple |
 
 ## Relecture commune
 
-Indiquer la source de chaque règle et son statut (DÉCIDÉ, PROPOSÉ ou EN ATTENTE). Reporter les désaccords dans les [questions ouvertes](questions-ouvertes.md).
-
-[Personnages](personnages.md) · [Grille économique](prix-et-equilibrage.md) · [Fins](categorie-02-fins.md)
+[Personnages](personnages.md) · [Grille économique](prix-et-equilibrage.md) · [Fins](categorie-02-fins.md) · [Questions ouvertes](questions-ouvertes.md)

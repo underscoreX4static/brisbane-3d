@@ -8,6 +8,11 @@
 - [ ] Distinguer les parcours liés au travail, au sponsor et au couple.
 - [ ] Vérifier les conséquences d’un refus et la définition de la dernière année avec Q1.
 
+## Déjà fixé
+
+- **Fausses fiches :** cachées jusqu'à 26 h, terminées avant 35 h, jamais gratuites. Voir la [catégorie 9](categorie-09-ombre.md). (L13, validé par Gaspard)
+- **Sponsor :** aucune signature avant l'accident du niveau 13, même avec le Recruteur. (P2, L11)
+
 ## Fiche à remplir pour chaque cas
 
 | Situation et conditions | Choix ou refus | Effet immédiat | Suite possible et fin concernée | Statut |

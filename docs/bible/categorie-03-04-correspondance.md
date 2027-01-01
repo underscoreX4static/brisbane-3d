@@ -33,10 +33,10 @@ Les heures sont celles d'un joueur qui fait un peu de tout.
 | 11 | 16 h | Filon objet rare | Ghost |
 | 12 | 20 h | Chef d'équipe, médecin, chauffeur, marchandise, entreprise au 11e mois | **Dylan**. Karen promet. Zoé, si tu ouvres |
 | 13 | 22 h | L'accident de Mary Street | Sam, Karen, Priya. Puis la signature |
-| 14 | 24 h | Filon palace | Dylan. Le Grossiste : voir P5 et P6 |
+| 14 | 24 h | Filon palace | Dylan |
 | 15 | 27 h | Filon collection, vraie ordonnance | Marcus, Dylan |
 | 16 | 32 h | Chef de chantier | Le Recruteur |
-| 17 | 35 h | On te reconnaît dans la rue. Dernier filon | Dylan, et tous ceux que tu as aidés |
+| 17 | 35 h | On te reconnaît dans la rue. Dernier filon | Dylan, et tous ceux que tu as aidés. Le Grossiste, par le petit grossiste |
 | 18 | 40 h | Le four | Le Fantôme de l'immobilier |
 | 19 | 45 h | On te demande conseil | Personne pour l'instant |
 | 20 | 51 h | Planque haut niveau | Personne pour l'instant |
@@ -49,7 +49,7 @@ Les autres personnages se rencontrent par leur lieu, sans niveau : Mickey, Mo, L
 - **« Le jeu n'interdit pas, il montre les conséquences. »** (Collègue) Les personnages suivent la même idée : refuser n'est pas trahir, et chacun des 42 a un autre chemin.
 - **« Un salut, un souvenir, un plan. »** (Collègue) Les 42 fiches ont chacune une salutation et un souvenir prêts.
 - **« Fin de 1re année, il s'est construit une vie. »** (Collègue) Les quatre couples s'ouvrent entre les niveaux 5 et 8. Même le joueur le plus lent, niveau 9 à la fin de la 1re année, peut donc être en couple avant.
-- **Les présentations** par les partenaires et Talal arrivent toutes après la rencontre secrète, comme le demande la catégorie 3. Pour le Grossiste, cela dépend encore de P5.
+- **Les présentations** par les partenaires et Talal arrivent toutes après la rencontre secrète, comme le demande la catégorie 3.
 
 ## Les quatre points à accorder
 
