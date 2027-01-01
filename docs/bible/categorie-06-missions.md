@@ -156,7 +156,7 @@ Cinq missions originales, avec quatre situations chacune.
 | **4. Promis deux fois** | La même marchandise est promise à deux personnes | Le premier arrivé · le plus fidèle · le plus pressé · partager en deux |
 | **5. Son vrai prénom** | Devant quelqu'un qui compte pour lui, il ne veut plus de son surnom | Un ami d'avant · un client · un rival · quelqu'un de sa famille |
 
-**Chaque situation est un vrai rendez-vous, un soir à part.** (Validé par Gaspard) Elle a sa promesse, son choix et son risque de rater. Douze sont détaillées ici. Leur texte reste PROPOSÉ, et huit restent à écrire pour les missions 3 et 5.
+**Chaque situation est un vrai rendez-vous, un soir à part.** (Validé par Gaspard) Elle a sa promesse, son choix et son risque de rater. Douze sont détaillées ici, validées avec la catégorie 9. Huit restent à écrire pour les missions 3 et 5.
 
 | Mission | Rendez-vous 1 | Rendez-vous 2 | Rendez-vous 3 | Rendez-vous 4 |
 | --- | --- | --- | --- | --- |

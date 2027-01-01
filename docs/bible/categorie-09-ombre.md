@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les missions et les scènes](categorie-09-missions.md) · [Les filons](categorie-06-filons.md) · [Les légendaires](categorie-05-legendaires.md) · [Questions ouvertes](questions-ouvertes.md)
 
-**Version 3, 2 janvier 2027.** Écrite par Claude, corrigée après deux analyses de ChatGPT ([la dernière est archivée](archives/categorie-09-relecture-chatgpt.md)). **Règles VALIDÉES PAR GASPARD** le 2 janvier 2027, accord de son collègue à venir. Ce qui porte « à décider », « à trancher », « à tester » ou PROPOSÉ reste ouvert. Rien n'a été testé dans le jeu.
+**Version 3, 2 janvier 2027.** Écrite par Claude, corrigée après deux analyses de ChatGPT ([la dernière est archivée](archives/categorie-09-relecture-chatgpt.md)). **Règles et missions VALIDÉES PAR GASPARD** le 2 janvier 2027, après un contrôle de cohérence avec les catégories 1 à 8. Accord de son collègue à venir. Ce qui reste ouvert est listé en bas de page. Rien n'a été testé dans le jeu.
 
 ## L'idée
 
@@ -59,7 +59,7 @@ Trois portes. Aucune n'est obligatoire, et aucune ne se referme après un refus.
 | Porte | Dès | Comment |
 | --- | --- | --- |
 | **Ghost** | Niveau 5 | Un colis trouvé dans le canapé de Maya, **ou dans le placard** de la chambre si le joueur a refusé les meubles (P4) |
-| **La rue** | Niveau 9 | Le petit grossiste se présente. Avant, un vendeur sans nom reste une proposition (R6) |
+| **La rue** | Niveau 9 | Le petit grossiste se présente. Avant, c'est un vendeur sans nom, trouvé par Zack, sans confiance ni mission (R6) |
 | **La nuit** | Quand on veut | Zack à Chinatown, sans aucun indice sur le légendaire. Lenny près du Dépôt |
 
 **Rendre le premier colis à Ghost n'engage à rien.** La vraie entrée, c'est la première mission acceptée en sachant ce que c'est : [La première fois](categorie-09-missions.md). Refuser ne fait perdre ni la scène, ni le contact.
@@ -101,7 +101,7 @@ Trois systèmes séparés. Aucun compteur n'en remplit un autre en cachette.
 | **L'attention** | 30 dates | Deux affaires remarquées au même endroit, ou une arrestation retenue | 30 dates calmes |
 | **Le casier** | 120 dates | Une arrestation retenue | 120 dates sans nouvelle arrestation retenue |
 
-**Une arrestation retenue**, c'est une arrestation avec une marchandise illicite ou un objet volé. Cette définition est la même partout. Un excès de vitesse ou une bagarre ne compte pas et ne relance aucun délai. La fausse carte de Dylan tache le casier en [catégorie 4](categorie-04-personnages.md) : c'est un cas à part, à trancher.
+**Une arrestation retenue**, c'est une arrestation avec une marchandise illicite ou un objet volé. Cette définition est la même partout. Un excès de vitesse ou une bagarre ne compte pas et ne relance aucun délai. Se faire prendre avec la fausse carte de Dylan et ses boîtes en fait partie : la [catégorie 4](categorie-04-personnages.md) dit déjà que le casier est taché.
 
 **L'attention, en trois états**
 
@@ -157,6 +157,8 @@ Personne ne perd sa partie parce qu'il est seul ou sans argent. S'il manque quel
 - Partir à la ferme suspend le délai. Il reprend si le joueur s'arrête avant.
 - Si les deux courriers arrivent ensemble, une seule visite suffit.
 - Un courrier réglé n'efface ni le casier, ni les arrestations.
+- **Ne pas confondre** avec le courrier du « Fantôme » (P12). Celui-là apporte une occasion de retrouver un statut, et le refuser est un choix. Le téléphone leur donne deux titres différents.
+- **Ces courriers, les contrôles et les échéances passent toujours.** Ils ne comptent pas dans les deux messages personnels par journée de la [catégorie 8](categorie-08-relations.md).
 - **Ne rien faire, ou être refusé à la fin :** la décision devient définitive et mène à « Grillé ». Le moment exact reste ouvert avec F1, et le recours pendant un bilan avec F12.
 
 ## Les fausses fiches et le deuxième visa
@@ -212,7 +214,7 @@ L'alerte sur la ferme arrive vers 105 dates avant la fin, comme prévu. Elle ne 
 - Les parts d'épargne de la version 2 sont retirées : la [grille](prix-et-equilibrage.md) qui les donnait n'est plus à jour.
 - Les 21 journées de ferme sont du temps perdu en ville. Pour le métier, le contrat compte six récoltes.
 - **Aucun hasard.** Le risque vient d'un choix fait à la scène 3, et le jeu le dit avant.
-- **À décider :** si les 88 dates de ferme faites pour répondre au courrier comptent dans les 179 de la deuxième année. *Proposition : oui, une fois.*
+- Les 88 dates de ferme faites pour répondre au courrier **comptent aussi dans les 179** de la deuxième année, une seule fois.
 
 ## Sans papiers
 
@@ -236,11 +238,12 @@ L'alerte sur la ferme arrive vers 105 dates avant la fin, comme prévu. Elle ne 
 
 Le jeu garde un total, les **revenus reconnus**. Ce n'est pas une deuxième monnaie : c'est une preuve, utilisable une fois.
 
-| Elle accepte | Elle refuse | À décider |
-| --- | --- | --- |
-| Les salaires, livraisons, Uber, ferme, filons ordinaires | Les missions et les ventes de l'ombre | Les gains à l'hippodrome |
-| Le travail au noir : c'est du vrai travail | Les prêts de Dennis | |
-| Les loyers et les entreprises ordinaires | L'argent seulement déplacé d'une poche à l'autre | |
+| Elle accepte | Elle refuse |
+| --- | --- |
+| Les salaires, livraisons, Uber, ferme, filons ordinaires | Les missions et les ventes de l'ombre, et les paris de Vince |
+| Le travail au noir : c'est du vrai travail | Les prêts de Dennis |
+| Les loyers et les entreprises ordinaires | L'argent seulement déplacé d'une poche à l'autre |
+| Les gains à l'hippodrome, avec le ticket | |
 
 - Il faut **la preuve et la somme**. Avec 11 000 $ reconnus et 8 000 $ en poche, c'est oui, et il reste 3 000 $ de preuve. Avec 15 000 $ en poche et aucune preuve, c'est non.
 - Les dépenses de tous les jours ne baissent pas la preuve.
@@ -270,7 +273,7 @@ On peut raccrocher à tout moment.
 | **3. Tenir** | 30 dates, à partir du moment où tout est réglé |
 
 - **Aucune punition collective.** Seule la personne à qui on a vraiment manqué peut réagir, avec une seule perte : −4 pour un abandon, −6 pour un échec, −10 pour une absence sans prévenir.
-- **L'atelier et le four sont en pause**, sans revenus. Les vendre à moitié prix est un choix séparé, à confirmer.
+- **L'atelier et le four sont en pause**, sans revenus. Les vendre à moitié prix est un choix séparé, que le joueur confirme.
 - **On garde** l'argent, les biens, les amitiés et la quête de l'imprimeur si elle est terminée.
 - **On garde aussi** le casier et les courriers en cours.
 - **Revenir** est toujours possible. Rien n'est remis à zéro, et un bien vendu reste vendu.
@@ -319,12 +322,29 @@ Accord de son collègue à venir.
 - [x] **Le petit grossiste :** de vrais rendez-vous séparés.
 - [x] **94 dates** au lieu de 91.
 
+- [x] **Les autres missions, les quinze collisions et les scènes.** Les répliques peuvent encore être polies.
+- [x] **Trois précisions tirées du contrôle :** le vendeur sans nom avant le niveau 9, les gains à l'hippodrome, et les 88 dates comptées dans les 179.
+
+## Le contrôle avec les catégories 1 à 8
+
+| Catégorie | Ce qui a été comparé | Résultat |
+| --- | --- | --- |
+| 1 · Fondamentaux | Ordre des six contacts, accident, alertes, bilan du PVT, seule fin immédiate | Cohérent. L'alerte ferme arrive environ une heure avant la révélation de 26 h |
+| 2 · Fins | Conditions des six fins liées à l'ombre, scènes gardées | Cohérent. Aucune condition ajoutée. F1, F8 et F12 restent ouverts |
+| 3 · Niveaux | Niveaux 5, 9 et 12, joueur de l'ombre | Cohérent. Il atteint le niveau 12 vers 26 h. Raccord ajouté pour le vendeur d'avant le niveau 9 |
+| 4 · Personnages | P4, P12, P13, P14, P16 et les fiches de Lenny, Mickey, Mo, l'imprimeur et Priya | Cohérent. Raccords ajoutés pour la fausse carte et le courrier du « Fantôme » |
+| 5 · Légendaires | Conditions du Grossiste, contacts admis, véhicules offerts jamais saisis | Cohérent |
+| 6 · Filons | Barème, farming, pertes de confiance, missions qui comptent | Cohérent |
+| 7 · Carrières | Casier, Grace en secours, absences, sponsor après l'accident | Cohérent |
+| 8 · Relations | Aveux, absences, amis, visa du couple | Cohérent. Raccord ajouté pour les messages importants |
+
+C'est une comparaison des textes et des calculs, pas un essai dans le jeu.
+
 ### Encore ouvert
 
-- [ ] La police et la fausse carte de Dylan. *Touche la catégorie 4.*
-- [ ] Les gains à l'hippodrome, chez Priya.
-- [ ] Les 88 dates de ferme faites pour répondre au courrier comptent-elles dans les 179 ?
-- [ ] F1, F8 et le recours de F12, en [catégorie 2](categorie-02-fins.md).
+- [ ] F1 et F8, et le recours de F12, en [catégorie 2](categorie-02-fins.md).
+- [ ] Les 12 600 $ de la troisième année, à tester avec la [catégorie 11](categorie-11-economie.md).
+- [ ] Les huit derniers rendez-vous du petit grossiste, à écrire en [catégorie 6](categorie-06-missions.md).
 
 ## Relecture commune
 

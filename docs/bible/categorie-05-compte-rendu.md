@@ -51,7 +51,7 @@ Rien ici ne rouvre une décision. R1 à R4 sont réglés. Pour R5 à R10, les r�
 | N° | Le problème | Proposition |
 | --- | --- | --- |
 | R5 | **Le prix du studio de Marcus.** Le studio à 10 000 $ de la grille est celui du Fantôme, donc déjà réduit | Un prix normal au-dessus de 10 000 $, sinon l'offre du Fantôme ne vaut rien |
-| R6 | **La weed avant le niveau 9.** La grille permet 15 g par semaine dès le début, mais le petit grossiste se rencontre au niveau 9 | Avant, c'est un vendeur sans nom trouvé par Zack. Au niveau 9, il se présente et la confiance commence |
+| R6 | **La weed avant le niveau 9.** La grille permet 15 g par semaine dès le début, mais le petit grossiste se rencontre au niveau 9 | **Réglé par Gaspard (catégorie 9) :** avant, c'est un vendeur sans nom trouvé par Zack. Au niveau 9, il se présente et la confiance commence |
 | R7 | **Directeur et +20 %.** Un chef d'équipe à +20 % gagne déjà 576 $. Le directeur n'a que 24 $ de plus | Garder 600 $ et ne jamais ajouter le +20 %. L'intérêt est l'établissement à gérer |
 | R8 | **Mise de 1 000 $ chez Amar.** La grille propose 500 $ au maximum par partie pour les jeux | Écrire qu'Amar est une exception |
 | R9 | **Le patron à 100 %.** Le Recruteur le demande, mais aucun patron n'a assez de missions | Écrites en [catégorie 7](categorie-07-missions.md), à relire |

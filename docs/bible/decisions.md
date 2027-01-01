@@ -116,7 +116,8 @@ Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. Voir les [r
 - Comptent pour l'ombre : trois missions de Lenny et celles du petit grossiste, jouées comme de vrais rendez-vous. Pas celles de Mickey et Mo, ni une simple vente.
 - On peut sortir de l'ombre et y revenir, sans punition collective.
 - « Le baron » garde ses quatre missions.
-- Quatre nouvelles missions : Le dernier arrêt, Face B, Il manque quelqu'un, Fermé à neuf.
+- Les missions et les scènes sont validées, dont quatre nouvelles : Le dernier arrêt, Face B, Il manque quelqu'un, Fermé à neuf.
+- Avant le niveau 9, la weed vient d'un vendeur sans nom. Ensuite, le petit grossiste se présente.
 
 ## L'économie
 

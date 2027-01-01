@@ -168,11 +168,12 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 - [ ] **Les quatre nouvelles missions,** et trois missions de Lenny qui comptent pour l'ombre.
 - [ ] **Le petit grossiste** en vrais rendez-vous séparés. *Touche la catégorie 6.*
 - [ ] **94 dates** restantes à 26 h, au lieu de 91.
+- [ ] **Les autres missions et scènes** de la [catégorie 9](categorie-09-missions.md).
+- [ ] **Avant le niveau 9**, la weed vient d'un vendeur sans nom. *Touche la catégorie 3.*
 
 **Encore à faire :**
 
-- [ ] Quatre points ouverts à la fin de la [catégorie 9](categorie-09-ombre.md), dont la fausse carte de Dylan.
-- [ ] Trier les [autres scènes](categorie-09-missions.md).
+- [ ] Les trois points encore ouverts à la fin de la [catégorie 9](categorie-09-ombre.md).
 
 ## Différences entre les documents
 
