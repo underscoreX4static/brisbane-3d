@@ -119,6 +119,7 @@ Tests : `node tests/spawn.cjs` (on apparaît là où on était, une seule fois),
 | `server/index.js` | Monde partagé : WebSocket et sauvegarde (Durable Object) |
 | `public/loin.js` | Objets répétés (circulation, voitures garées, pergola, trottinettes) : seules les copies visibles sont dessinées, avec moins de triangles au loin quand l'écart est d'environ un pixel. Un nouvel objet répété et lourd s'ajoute avec `city.many.add(mesh)`. Choisit aussi, par carreau de 520 m, entre le vrai sol et un sol aux pentes un peu plus simples (`lay()` dans `main.js`) |
 | `public/invite.js` | Première visite : nom et look d'un invité. Drice, Gas et Mo appartiennent chacun à une personne (`kept()` dans `server/index.js`) ; tous les autres jouent un invité |
+| `public/v3.js`, `v3-passe.js`, `v3-filtre.js`, `v3-murs.js`, `v3-masque.js` | Essai, éteint sans `?v3=1` : ce qui est entièrement caché derrière un mur n’est pas dessiné (prototype V3.1 d’Astra). Deux boutons : « Sans V3 / Avec V3 », et « Mesurer » qui compare les deux dans six rues. Test : `node tests/v3.cjs` |
 | `public/essai.js` | Réglages > Tester mon appareil : dit où part le temps d'une image sur cet appareil, en coupant une chose à la fois. À lire avant toute optimisation |
 | `public/pace.js` | Qualité automatique : netteté et effets selon l'appareil. Reconnaît un téléphone bloqué à 30 images/s (économie d'énergie) et garde alors toute la qualité |
 | `public/kit.js` | Matières, façades, lumière |

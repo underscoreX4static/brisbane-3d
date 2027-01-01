@@ -16,7 +16,7 @@ export function extendRelief(R, z0 = -1580) {
 const board = (t, bg, fg, w, h, font = '800 {}px Figtree,"Arial Narrow",sans-serif', line = 0) => signMat(tex(w, h, x => { x.fillStyle = bg; x.fillRect(0, 0, w, h); if (line) { x.strokeStyle = fg; x.lineWidth = line; x.strokeRect(line * 2, line * 2, w - line * 4, h - line * 4); } x.fillStyle = fg; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = font.replace('{}', h * .62); x.fillText(t, w / 2, h * .54, w * .86); }));
 
 export function buildValley({ scene, D, mesh, walls }) {
-  const o = D.b.find(q => q.n === 'Prohibition' && q.fait); if (!o) return null; const { begin, wall, cap, flush, g } = maker({ scene, mesh }), G = o.g, y = v => G + v, mid = at(1252, -725); begin(...mid, 40);
+  const o = D.b.find(q => q.n === 'Prohibition' && q.fait); if (!o) return null; const { begin, wall, cap, flush, g } = maker({ scene, mesh }), G = o.g, y = v => G + v, mid = at(1252, -725); begin(...mid, 40, 'prohibition');
   const P = (u, v) => at(u, v), side = (a, b) => wall(...P(...a), ...P(...b), ...mid), CREAM = '#ecd3b6', BLUE = '#2456a0', RUST = '#b5532f', INK = '#17181c', GREEN = '#5f9a86';
   /* the front, left to right as seen from the street: red doors, a narrow door, the club, a corner shop */
   const w = side([CLUB[0], CLUB[3]], [CLUB[1], CLUB[3]]), L = w.L; w.box('stone', 0, L, y(-1), y(4.9), -1.2, -.9, INK); w.box('stone', 0, L, y(4.7), y(8.4), -.6, 0, CREAM);

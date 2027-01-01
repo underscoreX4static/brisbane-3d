@@ -54,7 +54,7 @@ export function buildMary({ scene, D, mesh }) {
   const area2 = p => { let a = 0; for (let i = 0; i < p.length; i += 2) { const j = (i + 2) % p.length; a += p[i] * p[j + 1] - p[j] * p[i + 1]; } return a; };
   // sides: the walls that face a street get `f(front, i)`, the others plain masonry. The roof sits at H.
   function house(key, H, side, roof, fronts, ridge = 0, twin = 1) {
-    const o = find(D, MARY[key]); if (!o) return; const p = o.p, n = p.length / 2; let mx = 0, mz = 0, G = 0, lo = 1e9; for (let i = 0; i < n; i++) { mx += p[i * 2] / n; mz += p[i * 2 + 1] / n; const y = groundY(p[i * 2], p[i * 2 + 1]); lo = min(lo, y); } begin(mx, mz, 24);
+    const o = find(D, MARY[key]); if (!o) return; const p = o.p, n = p.length / 2; let mx = 0, mz = 0, G = 0, lo = 1e9; for (let i = 0; i < n; i++) { mx += p[i * 2] / n; mz += p[i * 2 + 1] / n; const y = groundY(p[i * 2], p[i * 2 + 1]); lo = min(lo, y); } begin(mx, mz, 24, key);
     const at = i => [p[i * 2 % p.length], p[(i * 2 + 1) % p.length]], cw = area2(p) > 0;
     for (let i = 0; i < n; i++) {
       const [ax, az] = at(i), [bx, bz] = at(i + 1), L = hypot(bx - ax, bz - az); if (L < .1) continue; const nx = (cw ? 1 : -1) * (bz - az) / L, nz = (cw ? -1 : 1) * (bx - ax) / L, w = wall(ax, az, bx, bz, (ax + bx) / 2 - nx * 5, (az + bz) / 2 - nz * 5);
