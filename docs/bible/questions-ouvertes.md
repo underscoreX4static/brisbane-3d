@@ -2,10 +2,10 @@
 
 Les recommandations sont des propositions de Claude. Rien ici n'est décidé.
 
-## Ce qui manque
+## Documents retrouvés
 
-- [ ] Le texte d'origine de la catégorie 1 (`Brisbane_Bible_Histoire.md`).
-- [ ] La liste des 12 catégories, faite avec ChatGPT. Sans elle, on ne peut pas commencer la 3.
+- [x] [Texte d’origine de la catégorie 1](categorie-01.md)
+- [x] [Sommaire des douze catégories](README.md)
 
 ## En premier, dans cet ordre
 

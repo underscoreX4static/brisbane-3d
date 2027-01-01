@@ -6,11 +6,26 @@ Toute l'histoire du jeu, réunie au même endroit le 1er janvier 2027. Gaspard e
 
 ## Où en est-on
 
-| Catégorie | État | Fichier |
+| Catégorie | État ou responsable | Fichier |
 | --- | --- | --- |
-| 1. Arrivée, contacts et première année (titre provisoire) | **Texte d'origine manquant.** On a son analyse et ce qu'on en sait | [categorie-01.md](categorie-01.md), [compte rendu](categorie-01-compte-rendu.md) |
+| 1. Les fondamentaux | Original retrouvé · points ouverts | [categorie-01.md](categorie-01.md), [compte rendu](categorie-01-compte-rendu.md) |
 | 2. Les fins | Validée sous réserve | [categorie-02-fins.md](categorie-02-fins.md) |
-| 3 à 12 | Thèmes inconnus : la liste est dans ChatGPT | à ajouter |
+| 3. Les 30 niveaux | Collègue de Gaspard | [Fiche de travail](categorie-03-niveaux.md) |
+| 4. Les personnages | Gaspard | [Fiche de travail](categorie-04-personnages.md) |
+| 5. Les 4 légendaires | À répartir | [Fiche de travail](categorie-05-legendaires.md) |
+| 6. Les 18 filons | À répartir | [Fiche de travail](categorie-06-filons.md) |
+| 7. Les carrières | À répartir | [Fiche de travail](categorie-07-carrieres.md) |
+| 8. Les relations | À répartir | [Fiche de travail](categorie-08-relations.md) |
+| 9. Le monde de l’ombre | À répartir | [Fiche de travail](categorie-09-ombre.md) |
+| 10. Les visas | À répartir | [Fiche de travail](categorie-10-visas.md) |
+| 11. L’économie | À répartir | [Fiche de travail](categorie-11-economie.md) |
+| 12. Simulation finale | À répartir | [Fiche de travail](categorie-12-simulation.md) |
+
+## Mise en commun des catégories 3 et 4
+
+Chacun complète sa fiche. Pour chaque personnage, comparer le niveau, le lieu, les conditions de rencontre et la possibilité de revenir après un refus. Vérifier qu’aucun personnage n’est nécessaire pour atteindre le niveau qui le débloque. Si les deux fiches divergent, noter la question dans [questions-ouvertes.md](questions-ouvertes.md) puis corriger les deux fiches après accord.
+
+Le sommaire reprend le découpage initial de la discussion « Résumé du jeu en catégories ». Les listes de travail sont des propositions. L’[ancienne synthèse de la catégorie 1](archives/categorie-01-reconstitution.md) est conservée pour mémoire.
 
 ## Les autres fichiers
 
@@ -28,7 +43,7 @@ Toute l'histoire du jeu, réunie au même endroit le 1er janvier 2027. Gaspard e
 Le plus récent l'emporte, dans cet ordre :
 
 1. Les réponses de Gaspard dans la catégorie 2 (31 décembre).
-2. Le texte d'origine de la catégorie 1, quand il sera ajouté (31 décembre).
+2. Le texte d'origine de la catégorie 1 (31 décembre).
 3. Les lignes « OK » du tableau de prix (30 décembre).
 4. Le manifeste et « Tes vies à Brisbane » (archives).
 

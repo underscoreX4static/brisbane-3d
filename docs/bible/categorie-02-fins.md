@@ -4,7 +4,7 @@
 
 **Catégorie 2 validée sous réserve.** Les 15 réponses de Gaspard sont intégrées telles quelles, avec les nouvelles règles. La réserve porte sur les points en attente et sur les failles listées plus bas, en premier « Grillé » (F1) et la fin par défaut (F4).
 
-**Il manque encore** la liste des 12 catégories, nécessaire pour préparer la catégorie 3.
+[Sommaire des douze catégories](README.md)
 
 **Statuts utilisés.** DÉCIDÉ : tranché par Gaspard. PROPOSÉ : idée de Claude à relire. EN ATTENTE : question ouverte.
 
@@ -249,7 +249,7 @@ Aucun filon ne bloque une fin, ce qui respecte R8. Le tableau montre vers quoi i
 
 ## Préparation de la catégorie 3
 
-EN ATTENTE. Le thème de la catégorie 3 figure dans le découpage initial fait avec ChatGPT, que Claude n’a pas reçu. Aucun thème n’est supposé ici.
+La [catégorie 3](categorie-03-niveaux.md) traite des 30 niveaux.
 
 **Ce que la catégorie 3 devra respecter, quel que soit son thème :**
 
@@ -268,7 +268,7 @@ EN ATTENTE. Le thème de la catégorie 3 figure dans le découpage initial fait 
 - [ ] Répondre aux autres failles, de F5 à F12.
 - [ ] Répondre aux autres questions, de Q2 à Q8.
 - [ ] Choisir une version pour chacune des cinq cinématiques.
-- [ ] Envoyer la liste des 12 catégories.
+- [x] Ajouter la liste des 12 catégories au sommaire.
 - [ ] Répondre à D1 jusqu’à D5, de la catégorie 1.
 
 ## Annexe : les 12 scènes et tes avis
