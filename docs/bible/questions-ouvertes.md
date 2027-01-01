@@ -149,10 +149,10 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 
 ## Catégorie 8
 
-Première version de Claude, à analyser par ChatGPT puis à relire à deux.
+Version 2 : l'analyse de ChatGPT est intégrée. À valider par Gaspard, puis par son collègue.
 
-- [ ] Les huit questions C8-1 à C8-8 sont dans la [catégorie 8](categorie-08-relations.md).
-- [ ] Trier les [scènes de couple et d'amitié](categorie-08-scenes.md).
+- [ ] Les neuf questions C8-1 à C8-9 sont dans la [catégorie 8](categorie-08-relations.md).
+- [ ] Trier les [scènes](categorie-08-scenes.md) et [la vie des personnages](categorie-08-vie-des-personnages.md).
 
 ## Différences entre les documents
 
