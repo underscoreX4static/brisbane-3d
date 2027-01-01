@@ -760,7 +760,7 @@ Choisies par Gaspard, à valider à deux.
 - **Repères chiffrés, à discuter :** La consigne récente de Gaspard retire toute voie classique. Garder la découverte possible après 10 h même si la Cup est passée. Décider du report de l’événement avec la catégorie 5. Talal le connaît en privé. Talal peut présenter Amar en personne au Pompette. Proposition dès N15 et 35 h avec le témoignage de Dylan, ou par Sienna dès N12 et 25 h proposés. Aucune voie classique.
 - **Liens à lire :** Talal (lien 36), Sienna (lien 37)
 - **Contexte ou écho :** Le vétéran
-- **Ajusté :** La catégorie 3 propose une rencontre classique au niveau 15, le dossier l’exclut. Voir P7.
+- **Ajusté :** Gaspard confirme : aucune rencontre classique. Par hasard au Pompette, par Sienna ou par Talal, une fois remplies toutes les conditions de celui qui présente. La catégorie 3 reste à corriger avec son collègue. Voir P7.
 
 ### 42 · Sienna — La dernière des tribunes
 

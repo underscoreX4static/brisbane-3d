@@ -186,7 +186,7 @@
 ### 36 · Talal × Amar · Amitié discrète
 
 - **Base :** Talal peut présenter Amar en personne après le témoignage de Dylan.
-- **Conséquence possible :** Rencontre classique en désaccord avec la catégorie 3 : voir P7.
+- **Conséquence possible :** Aucune rencontre classique (P7). Talal présente Amar seulement si toutes ses conditions sont remplies.
 
 ### 37 · Sienna × Amar · Ami de la famille
 
