@@ -162,7 +162,7 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 
 ## Catégorie 9
 
-Première version de Claude, à analyser par ChatGPT puis à relire à deux.
+Version 2 : les dix remarques de ChatGPT sont intégrées. À valider par Gaspard, puis par son collègue.
 
 - [ ] Les neuf questions C9-1 à C9-9 sont dans la [catégorie 9](categorie-09-ombre.md). Elles touchent D5, F1 et F8.
 - [ ] Trier les [missions et les scènes](categorie-09-missions.md).

@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les missions et les scènes](categorie-09-missions.md) · [Les filons](categorie-06-filons.md) · [Les légendaires](categorie-05-legendaires.md) · [Questions ouvertes](questions-ouvertes.md)
 
-**Première version, 2 janvier 2027.** Écrite par Claude à la demande de Gaspard, à partir de ce qui existe déjà. À faire analyser par ChatGPT, puis à relire à deux. **Seules les deux parties marquées VALIDÉ PAR GASPARD sont décidées. Le reste est PROPOSÉ.**
+**Version 2, 2 janvier 2027.** Écrite par Claude, puis corrigée avec les dix remarques de ChatGPT. À valider par Gaspard, puis à relire à deux. **Seules les deux parties marquées VALIDÉ PAR GASPARD sont décidées. Le reste est PROPOSÉ.**
 
 ## L'idée
 
@@ -31,6 +31,18 @@ Trois règles de ton :
 Si Ghost et Vince sont fâchés, Lenny, l'imprimeur et le charbon restent possibles. Aucune fin ne se ferme, et le Grossiste n'est jamais obligatoire.
 
 Cette liste sert aussi pour la mission demandée par Linh (L10) et pour les 25 missions du Grossiste (L2).
+
+## Les unités de temps
+
+Les mêmes partout dans cette catégorie, comme décidé en [catégorie 5](categorie-05-legendaires.md).
+
+| Unité | Durée de jeu | Sert ici à compter |
+| --- | ---: | --- |
+| **Une date** | 5 min 45 s | Les délais, le casier, les courriers, la ferme, la sortie |
+| **Une journée** | 24 min | Le travail, et le temps pour réagir à un contrôle |
+| **Une année** | 365 dates, 35 h | Les visas et les bilans |
+
+Les mots « jours » et « mois » restent seulement dans les règles déjà validées et dans la bouche des personnages.
 
 ## Entrer
 
@@ -65,13 +77,13 @@ Ces chiffres reprennent ceux déjà validés. Ils ne créent aucun nouveau seuil
 
 ## Le risque
 
-Trois choses différentes, pour que le joueur comprenne toujours pourquoi ça arrive.
+Trois systèmes séparés, pour que le joueur comprenne toujours pourquoi ça arrive. L'un ne remplit jamais l'autre en cachette.
 
 | | Durée | Comment ça monte | Comment ça redescend |
 | --- | --- | --- | --- |
 | **Les étoiles** | Quelques minutes | Ce qu'on a vu le joueur faire | Se cacher ou se rendre. Déjà dans le jeu |
-| **L'attention** | Des semaines | Une arrestation, ou trop d'affaires au même endroit | 30 dates calmes |
-| **Le casier** | Des mois | Une arrestation **avec** de la marchandise ou un objet volé | 120 dates sans arrestation |
+| **L'attention** | 30 dates | Une arrestation, ou trop d'affaires au même endroit | Le temps, sans nouvelle affaire |
+| **Le casier** | 120 dates | Une arrestation **avec** de la marchandise ou un objet volé | 120 dates sans arrestation |
 
 ### L'attention, en trois états
 
@@ -91,6 +103,18 @@ Le joueur le comprend par les gens et les rues. Le téléphone dit seulement « 
 - Un excès de vitesse ou une bagarre ne salit pas le casier.
 
 **Casier propre** veut dire : aucune arrestation avec marchandise depuis 120 dates. C'est ce que demandent Karen, Fadi et Grace en [catégorie 7](categorie-07-carrieres.md).
+
+### Toujours prévenu avant
+
+| Conséquence | L'avertissement | Le temps pour réagir |
+| --- | --- | --- |
+| Être surveillé | Une voiture repasse, un contact le dit | 30 dates pour se calmer |
+| Perdre son casier propre | La première arrestation l'explique clairement | Avant la suivante |
+| Le courrier | À la deuxième arrestation avec marchandise | Jusqu'à la troisième |
+| La décision définitive | Le courrier, puis trois rappels | 60 dates |
+| Le contrôle sans papiers | Une alerte avec un lieu et une heure | Une journée au moins |
+
+**Aucune conséquence importante ne vient d'un tirage.**
 
 ### Le courrier
 
@@ -134,14 +158,27 @@ C'est faisable : un joueur de l'ombre atteint le niveau 12 vers 26 h. Il lui res
 
 **Proposition : 6 300 $ en tout, en trois paiements de 2 100 $.** C'est le prix du jeu actuel, neuf fiches à 700 $.
 
-| | La ferme | Les fausses fiches |
-| --- | --- | --- |
-| Temps | 88 dates, soit 21 journées | Trois rendez-vous, au moins 21 dates |
-| Argent | Rapporte 2 640 $ dans la grille | Coûte 6 300 $ |
-| Ce qu'on ne gagne pas ailleurs | 8 200 à 10 100 $ de salaire de chantier | Rien |
-| Coût réel | 5 600 à 7 500 $ | 6 300 $, et un risque |
+Vérifié avec la [grille](prix-et-equilibrage.md). Ses montants sont encore à discuter.
 
-Les deux voies se valent donc en argent. La ferme est sûre et donne des souvenirs. L'ombre va plus vite et laisse une trace. *Si D2 raccourcit la ferme, ce prix sera à revoir.*
+| | 1re année : 88 dates de ferme | 2e année : 179 dates |
+| --- | ---: | ---: |
+| Journées prises par la ferme | 21 | 43 |
+| Ce que la ferme coûte vraiment à un ouvrier qualifié | 2 900 $ | 5 800 $ |
+| Ce qu'elle coûte à un chef d'équipe | 4 800 $ | 9 700 $ |
+| **Prix de l'imprimeur** | **6 300 $** | **12 600 $** |
+| Part de l'épargne du « baron » à ce moment-là | 34 % | 41 % |
+
+Le coût de la ferme, c'est le salaire perdu, moins ce qu'elle paie et moins les dépenses de ville évitées, environ 129 $ par journée. La ligne des 179 dates prolonge la paie des 88 dates.
+
+**La première version de cette page oubliait ces dépenses.** Elle disait que les deux voies se valaient. C'est faux : **l'imprimeur coûte plus cher que la ferme**, de 1 500 à 3 400 $ la première année.
+
+**Les deux prix tiennent quand même, et c'est mieux ainsi :**
+
+- La ferme reste la voie la moins chère et la plus sûre. Elle garde donc son intérêt, comme le demande D5.
+- L'imprimeur fait gagner 21 journées en ville, contre de l'argent et un risque.
+- Un joueur de l'ombre peut payer sans se ruiner.
+
+*Si D2 raccourcit la ferme, ou si la catégorie 11 change les salaires, ces prix seront à recalculer.*
 
 **Pas de hasard.** Aujourd'hui, chaque fiche a 10 % de chances d'échouer. Sur neuf fiches, 61 % des joueurs en rateraient au moins une sans avoir rien fait de mal. À la place, le risque vient d'un choix fait pendant la quête.
 
@@ -149,7 +186,7 @@ Les deux voies se valent donc en argent. La ferme est sûre et donne des souveni
 
 Ceux qui sont passés par l'imprimeur peuvent recevoir **un courrier de vérification**, une seule fois. Il n'arrive que si leur casier n'est pas propre ou s'ils ont laissé quelqu'un d'autre payer à leur place.
 
-- **Faire la ferme cette année-là :** le dossier est réglé, sans discussion.
+- **Faire 88 dates de ferme pendant la 2e année :** le dossier est réglé, sans discussion. Le délai s'arrête dès le départ à la ferme.
 - **Dire la vérité à Priya :** le recours, avec ses honoraires.
 - **Ne rien faire pendant 60 dates :** décision définitive.
 
@@ -172,26 +209,42 @@ Ceux qui sont passés par l'imprimeur peuvent recevoir **un courrier de vérific
 
 **Une arrestation dans la rue** quand on est sans papiers donne une amende, et avance le prochain contrôle annoncé. Rien de plus.
 
-## L'argent
+## L'argent légal
 
-Le jeu a déjà deux poches : l'argent sur soi ou en planque, et la banque.
+**Priya est la seule à demander de l'argent gagné légalement.** La première version l'imposait aussi aux visas et à l'immobilier. Cela aurait ajouté une condition au Partner Visa, au studio de Marcus et au penthouse, déjà validés. C'est donc retiré.
 
-- **Priya, les dossiers de visa et l'immobilier** ne prennent que de l'argent gagné légalement.
-- **Comment le jeu le sait :** il compte ce que le joueur a gagné par son travail depuis son arrivée. Il faut avoir gagné ainsi au moins le prix demandé, sans compter ce qui a déjà servi à un autre dossier.
-- L'argent de l'ombre paie le reste : voitures, logement, sorties, atelier.
+**Comment ça marche.** Le jeu tient un seul compteur, l'**argent gagné au travail** depuis l'arrivée. Ce n'est pas une troisième poche : c'est une preuve.
 
-Il n'y a pas de système de blanchiment. Une activité légale à côté suffit, et c'est exactement ce qui crée la double vie.
+| Ça compte | Ça ne compte pas |
+| --- | --- |
+| Les salaires, les services, les livraisons, Uber, la ferme | Les missions et les ventes de l'ombre |
+| Le travail au noir, car c'est du vrai travail | Les paris de Vince |
+| Les filons qui ne comptent pas pour l'ombre | Un prêt de Dennis |
+| Les loyers et les bénéfices d'une entreprise légale | L'investissement du Grossiste |
+| Les gains à l'hippodrome | L'atelier et le four |
+
+**Et l'argent déjà dépensé ?**
+
+- Les dépenses de tous les jours **ne baissent pas** le compteur : lit, repas, voiture, sorties.
+- **Seuls les paiements faits à Priya** le baissent. On ne prouve pas deux fois avec le même argent.
+- Il faut aussi **avoir la somme** au moment de payer.
+
+**Exemple.** Le joueur a gagné 11 000 $ au travail. Il en a dépensé 9 000, mais il a 15 000 $ grâce à l'ombre. Priya demande 8 000 $ : sa preuve suffit, il peut payer. Il lui reste 3 000 $ de preuve pour plus tard.
+
+**S'il n'a pas assez travaillé,** Priya ne le met pas dehors. Le premier rendez-vous est gratuit, et elle accepte un acompte après quatre journées de travail. Le délai du courrier s'arrête alors jusqu'au paiement, 60 dates au plus. Sans cela, un joueur qui n'a vécu que de l'ombre ne pourrait jamais se défendre.
+
+Il n'y a aucun système de blanchiment.
 
 ## La double vie
 
 Le but est que le joueur la **sente**, pas qu'il coche deux cases.
 
-- **Les deux milieux prennent des rendez-vous.** Au moins une fois par mois, deux promesses tombent le même soir.
+- **Les deux milieux prennent des rendez-vous.** Une collision toutes les 30 dates au plus, et seulement entre deux promesses acceptées.
 - **Trois sorties à chaque fois :** prévenir l'un des deux, se faire remplacer, ou décevoir quelqu'un.
 - **Le patron n'apprend rien par magie.** Il faut un témoin qui le connaît. (P14)
 - **Un patron qui l'apprend** ne renvoie pas tout de suite. Il demande. Mentir coûte 30 points, dire la vérité 10.
 
-Cinq collisions sont écrites dans [les scènes](categorie-09-missions.md).
+Cinq collisions, avec trois variantes chacune, sont écrites dans [les scènes](categorie-09-missions.md). La même variante ne revient jamais.
 
 ## Sortir
 
@@ -217,12 +270,26 @@ On peut raccrocher à tout moment.
 
 | Fin | Ce que la catégorie 9 apporte |
 | --- | --- |
-| Le baron | Quatre missions qui comptent, dont **une pendant la dernière année** (réponse proposée à F8) |
-| La double vie | Une promesse tenue dans chaque milieu, et un mois d'emploi gardé |
-| Le fantôme | Une année sans papiers, avec des contrôles évités et un vrai refus |
+| Le baron | Quatre missions qui comptent, comme décidé, dont **une pendant la dernière année** (réponse proposée à F8) |
+| La double vie | Une promesse tenue dans chaque milieu, et l'emploi gardé pendant 30 dates |
+| Le fantôme | 365 dates sans papiers, avec des contrôles évités et un vrai refus |
 | Le revenant | Sortir, régulariser, puis reprendre là où on avait perdu sa place |
 | Grillé | Le courrier laissé sans réponse, ou le recours refusé |
 | Attrapé | Un contrôle annoncé, et la décision de rester quand même |
+
+### Le baron : quatre missions, est-ce trop peu ?
+
+ChatGPT propose de revoir ce seuil, sans toucher aux fins validées. Or **le nombre quatre est la réponse 8 de Gaspard**, déjà décidée. Il ne change donc pas.
+
+À la place, c'est **la scène de fin qui s'adapte** à ce que le joueur a vraiment vécu :
+
+| Missions réussies | La cinématique du baron |
+| ---: | --- |
+| 4 à 14 | Il a le titre, pas encore les épaules. Quelqu'un lui demande son nom |
+| 15 à 24 | On lui garde une place. Il connaît tout le monde, et personne ne reste longtemps |
+| 25 et plus | On se tait quand il entre. Il cherche quelqu'un qui lui parlerait normalement |
+
+La vraie difficulté est ailleurs : aucun travail classique dans les six dernières activités importantes. Cette règle ne bouge pas non plus.
 
 **Aucune de ces fins ne demande le Grossiste, Ghost ou Vince.** Avec Lenny et le petit grossiste seuls, il existe 28 missions qui comptent, pour 15 demandées par l'imprimeur.
 
@@ -232,7 +299,7 @@ On peut raccrocher à tout moment.
 2. **« Grillé » n'avait pas de cause précise.** Le courrier lui en donne une, avec un avertissement et un délai.
 3. **Les fiches ratées au hasard** punissaient plus de la moitié des joueurs.
 4. **Mickey et Mo** ont six missions dans le jeu, mais aucune n'est dans la liste validée de ce qui compte.
-5. **« Priya refuse l'argent sale »** était écrit dans la grille, sans dire comment le jeu le saurait.
+5. **« Priya refuse l'argent sale »** était écrit dans la grille, sans dire comment le jeu le saurait. Le compteur d'argent gagné au travail répond.
 6. **Le jeu actuel laisse faire les fausses fiches dès le début.** Il faudra le changer, quand le code sera modifié.
 
 ## Ce qu'il reste à décider
@@ -240,12 +307,12 @@ On peut raccrocher à tout moment.
 - [ ] **C9-1. Les trois risques.** Étoiles, attention, casier ?
 - [ ] **C9-2. Le casier propre.** 120 dates sans arrestation avec marchandise ?
 - [ ] **C9-3. Le courrier.** À la troisième arrestation, 60 dates pour répondre ?
-- [ ] **C9-4. Le prix des fausses fiches.** 6 300 $, et 12 600 $ pour la troisième année ?
+- [ ] **C9-4. Le prix des fausses fiches.** 6 300 $, et 12 600 $ pour la troisième année, donc plus cher que la ferme ?
 - [ ] **C9-5. Le contrôle annoncé.** Une journée pour réagir, et un toutes les 60 dates au plus ?
-- [ ] **C9-6. L'argent légal** pour Priya, les visas et l'immobilier ?
+- [ ] **C9-6. L'argent gagné au travail,** demandé seulement par Priya ?
 - [ ] **C9-7. Mickey et Mo.** *Proposition : « La tournée » et « Le gros coup » comptent pour l'ombre, pas les quatre autres.*
-- [ ] **C9-8. Sortir.** Les trois étapes et les 30 dates ?
-- [ ] **C9-9. Le baron.** Une mission pendant la dernière année, et jamais une simple vente ?
+- [ ] **C9-8. Sortir et revenir.** Les trois étapes, les 30 dates, et un retour toujours possible ?
+- [ ] **C9-9. Le baron.** Toujours quatre missions, dont une pendant la dernière année, jamais une simple vente, et trois versions de la scène ?
 
 ## Relecture commune
 
