@@ -40,6 +40,7 @@ import { bakeMaterials, bakeHeights, bakeLight, skyMaterial, Probe } from './sur
 import { buildCarDecks, carDeck, HIGH } from './decks.js';
 import { murs } from './v3.js';
 import { lazy, slim, settle, freed, SMALL, sharpest, release } from './leger.js';
+import { Shadows } from './ombres.js';
 import { FINE as FAR, Many } from './loin.js';
 import { Details } from './details.js';
 import { Squares } from './carres.js';
@@ -718,6 +719,7 @@ async function main(saved) {
     window.city = { textures, sharp, walls, homes, portrait, setFast, look: () => look, rest: () => { release(scene, avatar); shadowAt.x = 1e9; }, shown: () => { shadowAt.x = 1e9; cut.t = 0; foot.d = 1; }, flow, tyres, peds, street, glare, set, helper, snd, rails, unstick, play, signs, drag, groundY, setCam, toggleAuto, wander, jump, cam, avatar, cine, studio, enterCar, leaveCar, nearCar, journal, drive, garage, pedal, keys, stick, front, cars, chase, me, view, route, places, ways, update, go, setSky, setLook, setAuto, tryMove, plan, solidAt: (x, z) => !!solidAt(x, z), wet: (x, z) => wet(x, z), render: paint, info: renderer.info, pass, sky: () => sky, ville, docks, tryPush: tryMove };
     { const town = startTown({ scene, small, D, me, view, snd, nearest, docks, sky: () => sky, look: () => look, wet: (x, z) => wet(x, z), solidAt: (x, z) => !!solidAt(x, z), afar: (o, x, z, d) => afar.push([o, x, z, d]) }); hooks.push(dt => { if (!window.city.room) town(dt, T); }); window.city.town = town; window.city.beach = beach; if (beach) hooks.push(startSwim(window.city, me)); } window.city.small = small;
     { const many = window.city.many = new Many(scene, sun, lands, details); many.grass = grass; for (const o of [...scene.children]) if (o.isInstancedMesh && (!o.frustumCulled || o.userData.many) && (o.userData.many || o.geometry.attributes.position.count / 3 * o.instanceMatrix.count > 6000)) many.add(o); }      // drawn where they can be seen, simpler from far away
+    if (!/[?&]ombres=0/.test(location.search)) window.city.shadows = window.city.many.shadows = new Shadows(renderer, scene, sun);
     window.city.carres = squares_; squares_.start(details, window.city.many); window.city.begin = begin; window.city.many.squares = squares_;
     window.city.wharf = window.star_; delete window.star_;
     Object.assign(window.city, { finish, scene, renderer, tip, nearest, height: roadY, hooks, room: null });      // for online.js
