@@ -147,6 +147,13 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 - [ ] Tester les chemins de secours Karen/Fadi/Grace, les témoins, les responsabilités, le changement de sponsor et la finale du directeur. Les simulations sur papier ne remplacent pas un test dans le jeu.
 - [ ] Catégorie 11 : vérifier les salaires, les seuils de cumul et les revenus réels. Catégorie 3 : répercuter P2 par son responsable. Les questions déjà ouvertes D3 et F9 restent inchangées.
 
+## Catégorie 8
+
+Première version de Claude, à analyser par ChatGPT puis à relire à deux.
+
+- [ ] Les huit questions C8-1 à C8-8 sont dans la [catégorie 8](categorie-08-relations.md).
+- [ ] Trier les [scènes de couple et d'amitié](categorie-08-scenes.md).
+
 ## Différences entre les documents
 
 - **« L'ombre »** (sans papiers et trafic) est la 13e fin dans « Tes vies à Brisbane » et dans le tableau de prix. La catégorie 2 n'en a que 12. La retire-t-on pour de bon ? Un trafiquant sans papiers peut déjà être « Le baron ».
