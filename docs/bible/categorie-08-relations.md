@@ -8,10 +8,10 @@
 
 | Règle | D'où ça vient |
 | --- | --- |
-| Quatre partenaires : Maya, Linh, Sienna, Alice. Le personnage joué est un homme | Gaspard, P9 |
+| On joue un homme ou une femme. Quatre partenaires écrites : Maya, Linh, Sienna, Alice. Quatre hommes sont [proposés](jouer-une-femme.md) | Les deux, P9 |
 | Une seule relation à la fois. On peut changer avant le Partner Visa | Gaspard, catégorie 4 |
 | Couple possible : Maya niveau 5, Linh 6, Sienna 7, Alice 8. Le niveau ne suffit jamais | Gaspard, P10 |
-| Une partenaire présente son légendaire seulement en couple, toutes conditions remplies | Gaspard, P8 |
+| Une partenaire présente son légendaire seulement en couple, toutes conditions remplies. Sinon, Talal. Un simple ami ne le fait jamais | Les deux, P8 |
 | Séries de 4, 6, puis 8 réussites, avec cinq missions par partenaire | Gaspard, L4 |
 | Refuser n'est pas trahir. Accepter et ne pas venir coûte de la confiance | Gaspard, P16 |
 | Une séparation simple ne coûte aucun point. Les biens, entreprises et contrats restent acquis | Gaspard, catégorie 4 |

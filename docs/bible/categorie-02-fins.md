@@ -23,7 +23,7 @@
 | R9 | Les priorités des réponses 13, 14 et 15 ne changent pas. | DÉCIDÉ |
 | R10 | « Grillé » arrive dès que la décision est définitive, même en 1re ou 2e année. Le joueur peut ensuite reprendre juste avant le courrier (F1). | VALIDÉ PAR GASPARD, accord du collègue à venir |
 
-## Les 12 fins et leur moment
+## Les 13 fins et leur moment
 
 Les conditions sont les réponses 1 à 12, DÉCIDÉ. Le moment vient des règles ci-dessus.
 
@@ -32,7 +32,7 @@ Les conditions sont les réponses 1 à 12, DÉCIDÉ. Le moment vient des règles
 | 1. Le retour | C. Seulement à la fin de ton PVT, quand tu n’as ouvert aucune autre voie. | Fin de l’année 1 ou 2 | Validée |
 | 2. Le vétéran | A. Finir trois années de PVT et rentrer, quel que soit le chemin des renouvellements. | Fin de la 3e année de PVT | À revoir |
 | 3. Le sponsorisé | C. Après une dernière mission à responsabilités, contrat toujours actif. | Dernière année | À revoir |
-| 4. Chez soi | B. Un logement stable et une promesse tenue envers ton quartier. | Dernière année | Validée |
+| 4. Chez soi | B. Un logement stable et une promesse tenue envers ton quartier. **Et un visa en règle** (F10, les deux). | Dernière année | Validée |
 | 5. Par amour | B. Les deux partenaires ont obtenu le Partner Visa dans le jeu. | Dernière année | Validée |
 | 6. Le patron | C. Quand tu formes ta première recrue et que l’équipe finit un service sans toi. | Dernière année | Validée |
 | 7. La double vie | B. Pendant un mois, tu gardes ton emploi et tu tiens une promesse dans chaque milieu. | Dernière année | Validée |
@@ -41,6 +41,9 @@ Les conditions sont les réponses 1 à 12, DÉCIDÉ. Le moment vient des règles
 | 10. Le revenant | C. Il faut aussi réussir une nouvelle chance dans un lieu où tu avais perdu un poste. | Dernière année | Sans avis |
 | 11. Grillé | B. Quand la décision devient définitive, y compris si un recours a été tenté puis refusé. | Dès que la décision est définitive, voir F1 | Sans avis |
 | 12. Attrapé | A. Une alerte claire au téléphone et un délai visible avant le contrôle. | Tout de suite | Validée |
+| **13. La fin boss** | Presque toutes les fins en même temps : la résidence, une entreprise, quelqu’un dans ta vie et une ombre qui tourne fort. | À un bilan, avant toutes les autres fins | À écrire |
+
+**La fin boss est ajoutée, les deux, 2 janvier 2027.** L’idée vient de Drice. Ses conditions précises sont PROPOSÉES dans la page [Jouer une femme](jouer-une-femme.md). Comme elle demande la résidence, elle arrive au plus tôt au troisième bilan, vers 105 h. Son nom et sa scène restent à écrire.
 
 ### Les priorités
 
@@ -89,7 +92,7 @@ Son collègue a répondu que la partie s'arrête dès que le départ est défini
 
 **F9. « Le revenant » peut être impossible.** Il faut avoir perdu un poste. Un joueur qui n’en a jamais perdu ne peut pas l’obtenir. *Proposition :* la fin du visa fait toujours perdre un poste ou une offre.
 
-**F10. « Chez soi » ne demande aucun statut.** Un joueur sans papiers, avec un logement stable et une promesse tenue, peut l’obtenir. À confirmer : est-ce voulu ?
+**F10. « Chez soi » ne demande aucun statut.** Un joueur sans papiers, avec un logement stable et une promesse tenue, pouvait l’obtenir. **Réglé à deux le 2 janvier 2027 :** il faut un statut en règle au bilan.
 
 **F11. Partir, puis continuer.** La réponse 15 permet de poursuivre sa vie, mais un départ définitif reste un départ. Pour « Le retour » et « Le vétéran », il faut dire si la sauvegarde du bilan permet de changer d’avis et de rester.
 
@@ -106,7 +109,7 @@ PROPOSÉ. Les réponses 13 et 14 sont appliquées sans changement.
 1. Un contrôle annoncé vient d’aboutir : « Attrapé », tout de suite.
 2. Un départ imposé est définitif : « Grillé », selon l’option choisie en F1.
 3. Le joueur est à un bilan et choisit de conclure, ou l’année est la dernière. Sinon, la partie continue.
-4. Le jeu liste toutes les fins dont les conditions sont vraies.
+4. Le jeu liste toutes les fins dont les conditions sont vraies. Si la fin boss est remplie, elle passe devant.
 5. Couple et contrat ensemble : réponse 13.
 6. Plusieurs parcours encore possibles : réponse 14.
 7. Aucune fin ne correspond : la fin par défaut (F4).
@@ -300,7 +303,7 @@ La [catégorie 3](categorie-03-niveaux.md) traite des 30 niveaux.
 
 - [x] Envoyer les 15 réponses de la catégorie 2.
 - [x] Q1, la dernière année : terminer ou continuer à chaque bilan (C10-9, les deux).
-- [x] « Grillé » (F1) : réponse de Gaspard, accord du collègue à venir sur la reprise.
+- [ ] « Grillé » (F1) : **à trancher.** Gaspard veut une reprise avant le courrier, Drice dit que la partie est finie.
 - [x] La fin par défaut (F4) : « Le retour » (C10-13, les deux).
 - [x] F8 : réponse de Gaspard. F12 : 60 dates au plus, les deux.
 - [ ] Répondre aux autres failles : F5 à F7, F9 à F11.

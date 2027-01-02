@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les réponses du collègue](reponses-collegue-cat-1-a-8.md) · [Les relations](categorie-08-relations.md)
 
-2 janvier 2027. Demandé par le collègue de Gaspard : une joueuse dès le début, aucune occasion perdue pour qui ne fait pas le Partner Visa, et une fin boss. **Les règles viennent de lui. Tout le détail est PROPOSÉ par Claude.** Cela change P9, que Gaspard avait validé : il doit donner son accord.
+2 janvier 2027. Demandé par le collègue de Gaspard : une joueuse dès le début, aucune occasion perdue pour qui ne fait pas le Partner Visa, et une fin boss. **Gaspard a donné sa réponse le même soir.** Oui pour jouer un homme ou une femme, et oui pour la fin boss. **Non pour le pote de confiance :** seuls une partenaire ou Talal présentent un légendaire. Le détail, dont les quatre partenaires hommes, reste PROPOSÉ par Claude.
 
 ## Jouer une femme
 
@@ -100,30 +100,21 @@ Nico, Rémi et Enzo restent aussi des amis possibles. Marcus et Nico gardent une
 | Ce que le couple donne | La même chose sans couple |
 | --- | --- |
 | Rester après trois ans | Un sponsor : Karen, Fadi, Talal ou Grace |
-| Rencontrer les légendaires | **Un pote de confiance**, ou Talal pour les quatre |
+| Rencontrer les légendaires | Talal, pour les quatre |
 | Le grand cadeau de chaque légendaire | Le même, à 100 % de confiance |
 | 120 points d'expérience | Les mêmes 120 points avec son premier meilleur ami. Une seule fois, l'un ou l'autre |
 | La moitié du loyer | Une coloc avec un ami |
 | Quelqu'un qui t'épaule | Trois meilleurs amis au plus |
-| La fin « Par amour » | Onze autres fins |
+| La fin « Par amour » | Toutes les autres fins |
 | La partie « vie perso » de la fin boss | Un couple solide, **ou** trois meilleurs amis |
 
 ### Le pote de confiance
 
-**Décidé par le collègue :** un pote de confiance peut présenter un légendaire, sans être en couple.
-
-Détail PROPOSÉ :
-
-- **Ce sont les huit mêmes personnes.** Nico ou Linh pour le Grossiste, Rémi ou Alice pour le Recruteur, Marcus ou Maya pour le Fantôme, Enzo ou Sienna pour Amar. En couple ou en amitié, c'est au joueur de voir.
-- **Il faut être très proche :** 80 % de confiance, ou le stade « meilleur ami » pour ceux qui n'ont pas de pourcentage.
-- **Puis la même série :** 4 missions réussies de suite, puis 6, puis 8 après un échec.
-- **Aux mêmes heures qu'un couple :** 27 h, 28 h, 36 h et 25 h. Le niveau normal du légendaire reste demandé.
-
-La catégorie 8 dit qu'un ami « ne dévoile jamais un légendaire ». Il faudra y ajouter cette exception.
+**Pas gardé** (les deux, 2 janvier 2027). Un ami ne présente jamais un légendaire. Sans couple, c'est Talal.
 
 ### Talal, le chemin le plus dur
 
-**Décidé par le collègue :** Talal connaît les quatre légendaires et peut tous les présenter, mais il faut être au maximum avec lui **et avec tous ceux qui le connaissent**.
+**Proposition de Drice, pas encore tranchée.** La règle en vigueur reste celle de Gaspard (L5) : de 85 à 100 % avec Talal, et un témoin par légendaire. Dans la version de Drice, Talal connaît les quatre légendaires et peut tous les présenter, mais il faut être au maximum avec lui **et avec tous ceux qui le connaissent**.
 
 - **Le niveau :** le niveau normal du légendaire.
 - **La confiance :** 100 % avec Talal, et le maximum avec Mo, Nico, Fadi, Dylan et Dennis. Cela remplace les paliers de 85 à 100 % et le témoin unique (L5).
@@ -135,13 +126,13 @@ La catégorie 8 dit qu'un ami « ne dévoile jamais un légendaire ». Il faudra
 
 ## La fin boss
 
-**Décidé par le collègue :** presque toutes les fins **en même temps**. Un couple, une entreprise, la résidence permanente, et de l'illégal qui tourne fort.
+**Décidé par les deux :** presque toutes les fins **en même temps**. Un couple, une entreprise, la résidence permanente, et de l'illégal qui tourne fort.
 
 Conditions PROPOSÉES, toutes vraies au même bilan :
 
 | Il faut | Concrètement |
 | --- | --- |
-| **La résidence permanente** | Obtenue. Comment l'avoir se règle en catégorie 10 |
+| **La résidence permanente** | Obtenue, avec les règles de la [catégorie 10](categorie-10-visas.md) : 730 dates et le niveau 20 |
 | **Une entreprise qui tourne sans toi** | Une recrue autonome et un service fini sans le joueur, comme « Le patron » |
 | **Quelqu'un dans ta vie** | Un couple à 80 %, ou trois meilleurs amis |
 | **L'ombre qui tourne fort** | Au moins quatre missions illégales pendant l'année, et 100 % de confiance avec deux contacts de l'ombre |
@@ -155,13 +146,13 @@ Conditions PROPOSÉES, toutes vraies au même bilan :
 
 ## Ce que ça change dans la bible
 
-| Page | À changer, après l'accord de Gaspard |
+| Page | À changer |
 | --- | --- |
 | Catégories 1 et 4 (P9) | « Le personnage joué est un homme » et « pas d'autre partenaire » |
 | Catégorie 4 | Les fiches de Nico, Rémi, Marcus et Enzo, et le lien Enzo × Amar |
-| Catégorie 2 | La fin boss, treizième fin |
-| Catégorie 5 | Le calendrier : huit partenaires, le pote de confiance, les nouvelles conditions de Talal. Les séries des quatre hommes |
-| Catégorie 8 | « Elle » devient « elle ou il ». Les 120 points du meilleur ami. Un ami peut présenter un légendaire |
+| Catégorie 2 | La fin boss, treizième fin. **Fait** |
+| Catégorie 5 | Le calendrier : les huit partenaires, s'ils sont gardés, et les séries des quatre hommes |
+| Catégorie 8 | « Elle » devient « elle ou il ». Les 120 points du meilleur ami. |
 | Catégorie 10 | Le sponsor après trois ans, avec autant de chances que le couple |
 
 **Encore à écrire :** les six moments à deux de chaque homme, leurs petites attentions et la vie qu'ils mènent sans le joueur. **Dans le jeu**, il faudra une vraie silhouette de femme. Ce sera pour après les 12 catégories.

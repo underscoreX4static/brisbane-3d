@@ -216,6 +216,6 @@ Réponse : oui.
 
 Réponse : oui.
 
-## Ce qui reste ouvert entre vous
+## Réglé ensuite, le même soir
 
-La durée réelle de la ferme (D2), l'argent de départ (D4), « Chez soi » sans papiers (F10), et jouer une femme (P9).
+La durée réelle de la ferme (D2, 8 h 26), l'argent de départ (D4, 2 200 $), « Chez soi » avec un visa en règle (F10), et jouer un homme ou une femme (P9).

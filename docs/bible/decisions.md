@@ -18,8 +18,11 @@ Seulement ce que Gaspard a tranché. Les décisions sur les fins sont résumées
 - Une seule fin principale, et des scènes secondaires pour les autres choix vécus.
 - Couple ou contrat : la dernière décision importante départage.
 - Plusieurs fins possibles : le parcours le plus présent dans les 6 dernières actions importantes. En cas d'égalité, la dernière action décisive.
-- Après la cinématique, une sauvegarde reste au bilan. « Attrapé » et un départ définitif restent définitifs. Exception pour « Grillé » : on peut reprendre juste avant le courrier. (Validé par Gaspard le 2 janvier 2027, accord de son collègue à venir)
+- Après la cinématique, une sauvegarde reste au bilan. « Attrapé » et un départ définitif restent définitifs. Exception pour « Grillé » : on peut reprendre juste avant le courrier. *(Gaspard. Drice dit que la partie est finie : à trancher)*
 - Les quatre légendaires sont facultatifs pour toutes les fins.
+- Une treizième fin, la fin boss, passe avant les autres. (Les deux)
+- « Chez soi » demande un visa en règle. (Les deux)
+- La ferme dure 8 h 26, sans saut dans le temps. (Les deux)
 - Sept cinématiques gardées : Le retour, Chez soi, Par amour, Le patron, La double vie, Le baron, Attrapé.
 
 ## Les personnages
@@ -27,8 +30,8 @@ Seulement ce que Gaspard a tranché. Les décisions sur les fins sont résumées
 Validé par Gaspard le 1er janvier 2027. **Il manque l'accord de son collègue.** Le détail est dans la [fiche 4](categorie-04-personnages.md).
 
 - Amar : aucune rencontre classique. Par hasard au Pompette, par Sienna ou par Talal.
-- Une partenaire présente son légendaire seulement en couple. Talal peut présenter les quatre.
-- Quatre partenaires : Maya, Linh, Sienna, Alice. Le personnage joué est un homme.
+- Une partenaire présente son légendaire seulement en couple. Talal peut présenter les quatre. Un simple ami, jamais. (Les deux)
+- Quatre partenaires : Maya, Linh, Sienna, Alice. On joue un homme ou une femme, au choix. (Les deux)
 - Rencontres : Linh 4, Sienna 5, Alice 6, Nico 8. Couples : Maya 5, Linh 6, Sienna 7, Alice 8.
 - Une rencontre donne 60 points pour les personnages importants, 20 pour les autres, une seule fois.
 - Chaque fin a un chemin de secours, plus difficile que le chemin normal.
@@ -71,7 +74,7 @@ Validé par Gaspard le 1er janvier 2027, accord du collègue à venir. Voir les 
 - Un service ou une bonne réputation rapporte environ la moitié d'une mission.
 - Pour l'ombre comptent le pari et la marchandise de Vince, et la mission privée de Dylan. Pas la livraison de Vince, ni la fausse carte.
 - Pour la camionnette, toutes les journées de chantier comptent, une fois Jack rencontré.
-- Abandonner un filon coûte 4 points de confiance, le rater 6. Refuser ne coûte rien.
+- Rater un filon coûte 4 points de confiance, l'abandonner 6, prévenir trop tard 2. Refuser ne coûte rien. (Les deux)
 - À 40 % : 20 % de remise dans les garages avec Vince, 25 % de plus à la revente avec Ghost.
 
 ## Les carrières (catégorie 7)
@@ -106,7 +109,7 @@ Validé par Gaspard le 2 janvier 2027, après vérification de la cohérence. Ac
 
 ## Le monde de l'ombre (catégorie 9)
 
-Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. Voir les [règles](categorie-09-ombre.md).
+Validé par les deux le 2 janvier 2027, sauf la reprise après « Grillé ». Voir les [règles](categorie-09-ombre.md).
 
 - Trois risques séparés : les étoiles, l'attention et le casier. Casier propre après 120 dates sans arrestation avec marchandise illicite ou objet volé.
 - À la troisième arrestation de ce type en 365 dates, un courrier. 60 dates pour répondre, avec une voie gratuite.
@@ -143,9 +146,9 @@ Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. Voir les [r
 
 ## L'argent (catégorie 11)
 
-Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. Voir les [règles](categorie-11-economie.md).
+Validé par les deux le 2 janvier 2027. Voir les [règles](categorie-11-economie.md).
 
-- Départ à 3 500 $. Son collègue propose 2 200 $.
+- Départ à 2 200 $.
 - Loyers toutes les sept journées de 24 min. Studio de Marcus à 12 500 $. Pourboires jusqu'à 60 $ par journée.
 - Deux extras par journée, 480 $ cumulés, hors récompenses uniques. Les livraisons après une journée complète comptent.
 - Petits contrats de ferme limités, sans jamais bloquer les 88 dates.

@@ -63,10 +63,10 @@ Un visa, c'est une date qui avance pendant que le joueur vit autre chose. La que
 | Priya demande 8 000 $ et les preuves de revenus reconnues par C9-6, en quatre versements de 2 000 $ | Gaspard, C9-6 et catégorie 11 |
 | Le premier versement déclenche une protection de 60 dates, une seule fois | Les deux, C10-11 |
 | Un recours en cours au bilan : le jeu attend la réponse, 60 dates au plus. Drice avait dit 30, il accepte 60 | Gaspard, F12 |
-| Départ avec 3 500 $. Drice propose 2 200 $ | Gaspard, catégorie 11 |
+| Départ avec 2 200 $ | Les deux, D4 |
 | « Grillé » : la fin se joue, puis on peut reprendre juste avant le courrier | Gaspard, F1 |
 
-L'accord de Drice manque encore sur les catégories 9 et 11. Il avait accepté les règles C7 et C8 de ce tableau, et P2, en laissant Claude choisir.
+Drice a aussi accepté les catégories 9 et 11, sauf la reprise après « Grillé » (F1). Il avait accepté les règles C7 et C8 de ce tableau, et P2, en laissant Claude choisir.
 
 ## Trois règles importantes
 
@@ -200,7 +200,7 @@ Devenir chef de culture est un vrai gain : c'est un rang 3, et Grace en demande 
 
 Un contrat court trouvé par Jack compte dans son année, et sa récolte compte pour le métier.
 
-**Durée retenue pour les essais (D2).** Une saison de 88 dates dure 8 h 26 sans saut automatique. Avec six missions, cela donne un intervalle moyen d'environ 1 h 24. Vérifier le rythme avant validation.
+**LES DEUX (D2).** Une saison de 88 dates dure 8 h 26 sans saut automatique. Avec six missions, cela donne un intervalle moyen d'environ 1 h 24. Vérifier le rythme avant validation.
 
 ### La prime
 
@@ -546,7 +546,7 @@ Cette page n'ajoute aucune condition. Elle montre où les visas comptent.
 | Le retour | Départ volontaire sans autre fin applicable, quelle que soit l'année |
 | Le vétéran | Trois années complètes de PVT, puis le départ |
 | Le sponsorisé | Sponsor obtenu, contrat toujours actif, mission finale chez ce patron. Voir aussi le cas du résident |
-| Chez soi | Hypothèse F10 pour les essais, logement stable et promesse au quartier. Drice propose d'exiger un statut en règle. Tester aussi le cas sans papiers |
+| Chez soi | Un statut en règle au bilan, un logement stable et une promesse au quartier (F10, les deux) |
 | Par amour | Visa obtenu avec la partenaire actuelle et couple toujours ensemble. Voir aussi le cas du résident |
 | Le patron | Résidence acquise et critères de l'entreprise remplis. L'ouverture de l'entreprise peut précéder la résidence |
 | La double vie | Aucun demandé. Il faut garder un emploi un mois |
@@ -586,9 +586,9 @@ Une page **Visa**, avec quatre lignes : mon statut, ma date de fin, mes voies en
 
 La [catégorie 12](categorie-12-simulation.md) rejoue les douze parcours avec ces règles.
 
-### Les hypothèses utilisées ici
+### Décidé depuis, les deux
 
-Elles servent aux calculs et **ne sont pas décidées à deux** : 3 500 $ au départ (Drice dit 2 200 $), 8 h 26 par ferme sans saut dans le temps, les quatre partenaires déjà écrites, et « Chez soi » avec ses conditions actuelles.
+2 200 $ au départ (D4), 8 h 26 par ferme sans saut dans le temps (D2), un homme ou une femme à l'arrivée (P9), et « Chez soi » seulement avec un visa en règle (F10).
 
 ## Des parcours à vérifier
 
@@ -658,7 +658,7 @@ Les numéros 1 à 13 gardent leur sens. **Tout est validé à deux.** Le détail
 | P-1 | L'accident se vit sur le chantier à partir du niveau 13 | **Oui** | Oui |
 | P-2 à P-7 | Les précisions | **Oui** | Oui |
 
-**Toujours ouvertes ailleurs :** la durée réelle de la ferme (D2), l'argent de départ (D4), « Chez soi » sans papiers (F10), et jouer une femme (P9).
+**Toujours ouvert ailleurs :** la reprise après « Grillé » (F1), et les partenaires hommes, qui sont proposés.
 
 ## Relecture commune
 

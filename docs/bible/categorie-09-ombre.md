@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les missions et les scènes](categorie-09-missions.md) · [Les filons](categorie-06-filons.md) · [Les légendaires](categorie-05-legendaires.md) · [Questions ouvertes](questions-ouvertes.md)
 
-**Version 3, 2 janvier 2027.** Écrite par Claude, corrigée après deux analyses de ChatGPT ([la dernière est archivée](archives/categorie-09-relecture-chatgpt.md)). **Règles et missions VALIDÉES PAR GASPARD** le 2 janvier 2027, après un contrôle de cohérence avec les catégories 1 à 8. Accord de son collègue à venir. Ce qui reste ouvert est listé en bas de page. Rien n'a été testé dans le jeu.
+**Version 3, 2 janvier 2027.** Écrite par Claude, corrigée après deux analyses de ChatGPT ([la dernière est archivée](archives/categorie-09-relecture-chatgpt.md)). **Règles et missions VALIDÉES PAR LES DEUX** le 2 janvier 2027. Un seul désaccord reste : la reprise après « Grillé » (F1). Ce qui reste ouvert est listé en bas de page. Rien n'a été testé dans le jeu.
 
 ## L'idée
 
@@ -14,7 +14,7 @@ L'ombre rapporte vite, mais elle prend de la place. Elle ne punit pas le joueur 
 
 ## Ce qui compte pour « Le baron » et « La double vie »
 
-**VALIDÉ PAR GASPARD** (P13). Accord de son collègue à venir.
+**VALIDÉ PAR LES DEUX** (P13).
 
 | Compte | Ne compte pas |
 | --- | --- |
@@ -159,12 +159,12 @@ Personne ne perd sa partie parce qu'il est seul ou sans argent. S'il manque quel
 - Un courrier réglé n'efface ni le casier, ni les arrestations.
 - **Ne pas confondre** avec le courrier du « Fantôme » (P12). Celui-là apporte une occasion de retrouver un statut, et le refuser est un choix. Le téléphone leur donne deux titres différents.
 - **Ces courriers, les contrôles et les échéances passent toujours.** Ils ne comptent pas dans les deux messages personnels par journée de la [catégorie 8](categorie-08-relations.md).
-- **Ne rien faire, ou être refusé à la fin :** la décision devient définitive et mène à « Grillé » tout de suite, même en 1re ou 2e année. Le joueur peut ensuite reprendre juste avant l'arrivée du courrier. (F1, validé par Gaspard le 2 janvier 2027, accord de son collègue à venir) Si le bilan tombe pendant ce délai, le jeu attend la réponse : 60 dates au plus. (F12, les deux)
-- **Effacer le casier avec Priya.** Une mission de réparation l'efface tout de suite, une seule fois par partie. (Validé par Gaspard le 2 janvier 2027, accord de son collègue à venir) Sinon, il faut 120 dates, comme en C9-2. Les arrestations déjà comptées pour le courrier restent comptées. La scène est dans [les missions](categorie-09-missions.md).
+- **Ne rien faire, ou être refusé à la fin :** la décision devient définitive et mène à « Grillé » tout de suite, même en 1re ou 2e année. Le joueur peut ensuite reprendre juste avant l'arrivée du courrier. (F1, Gaspard. **Drice n'est pas d'accord :** pour lui, la partie est finie. À trancher) Si le bilan tombe pendant ce délai, le jeu attend la réponse : 60 dates au plus. (F12, les deux)
+- **Effacer le casier avec Priya.** Une mission de réparation l'efface tout de suite, une seule fois par partie. (Validé par les deux) Sinon, il faut 120 dates, comme en C9-2. Les arrestations déjà comptées pour le courrier restent comptées. La scène est dans [les missions](categorie-09-missions.md).
 
 ## Les fausses fiches et le deuxième visa
 
-**VALIDÉ PAR GASPARD**, accord de son collègue à venir. (L13)
+**VALIDÉ PAR LES DEUX.** (L13)
 
 1. **Au début,** le joueur croit que les 88 jours sont obligatoires. Même l'ombre lui conseille de les faire.
 2. **À partir de 26 h,** environ trois mois avant la fin de la 1re année, un contact de l'ombre peut révéler la voie de l'imprimeur.
@@ -273,7 +273,7 @@ On peut raccrocher à tout moment.
 | **2. Régler ses promesses** | Une par une : la tenir, ou la confier à quelqu'un qui accepte |
 | **3. Tenir** | 30 dates, à partir du moment où tout est réglé |
 
-- **Aucune punition collective.** Seule la personne à qui on a vraiment manqué peut réagir, avec une seule perte : −4 pour un abandon, −6 pour un échec, −10 pour une absence sans prévenir.
+- **Aucune punition collective.** Seule la personne à qui on a vraiment manqué peut réagir, avec une seule perte : −6 pour un abandon, −4 pour un échec, −10 pour une absence sans prévenir.
 - **L'atelier et le four sont en pause**, sans revenus. Les vendre à moitié prix est un choix séparé, que le joueur confirme.
 - **On garde** l'argent, les biens, les amitiés et la quête de l'imprimeur si elle est terminée.
 - **On garde aussi** le casier et les courriers en cours.
@@ -304,11 +304,9 @@ Les conditions sont celles de la [catégorie 2](categorie-02-fins.md). Cette pag
 | 15 à 24 | Quelqu'un avait gardé sa chaise au joueur. Il la pousse vers le nouveau |
 | 25 et plus | Le bruit tombe à son entrée. Le nouveau est le seul à continuer de parler. Le joueur se penche pour mieux l'entendre |
 
-**Au moins une des quatre missions** se fait pendant la dernière année. (F8, Gaspard, 2 janvier 2027, accord de son collègue à venir) Pour ne bloquer personne, le jeu garde toujours une mission de l'ombre disponible, même si le joueur a réussi toutes les autres.
+**Au moins une des quatre missions** se fait pendant la dernière année. (F8, les deux) Pour ne bloquer personne, le jeu garde toujours une mission de l'ombre disponible, même si le joueur a réussi toutes les autres.
 
-## Ce que Gaspard a validé
-
-Accord de son collègue à venir.
+## Ce qui est validé par les deux
 
 - [x] **C9-1. Les trois risques.** Étoiles, attention et casier, séparés.
 - [x] **C9-2. Le casier propre.** 120 dates sans arrestation retenue.
@@ -349,6 +347,7 @@ C'est une comparaison des textes et des calculs, pas un essai dans le jeu.
 
 - [x] L'attente d'un recours au bilan : 60 dates au plus (F12, les deux).
 - [x] La troisième année : 88 dates de ferme, ou 6 300 $ et trois missions (les deux).
+- [ ] **La reprise après « Grillé » (F1) :** oui pour Gaspard, non pour Drice.
 - [ ] Écrire les trois missions inédites de l'imprimeur.
 
 ## Relecture commune

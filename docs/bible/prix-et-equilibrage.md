@@ -9,7 +9,7 @@ Tableau « Brisbane 3D, prix et équilibrage », commencé le 30 décembre 2026 
 | Élément | Avant | Maintenant |
 | --- | --- | --- |
 | Année | 30 h, 75 journées | 35 h, 87,5 journées |
-| Argent de départ | 1 000 $ | 3 500 $. Son collègue propose 2 200 $ |
+| Argent de départ | 1 000 $ | 2 200 $, décidé à deux |
 | Le Grossiste, entrée | 25 000 $ | **Gratuit.** Investissement unique de 25 000 $ à part, 50 000 $ de bénéfice possible |
 | Amar | Cote 2,5, deux conseils sur trois | Cote 15, 3 000 $ au maximum. Puis 50 %, cote 2, 1 000 $ au maximum |
 | Le Recruteur | Pas de grosse somme | Directeur à 600 $ par journée travaillée |
@@ -138,7 +138,7 @@ Les lignes « La double vie » et « Le baron » ne comptent plus les 25 000 $ d
 | Moto, location par jour | 120 | 70 | -0.42 | À discuter |  | Suit la baisse des revenus. | Voitures | roues.js |
 | Voiture de base, location par jour | 220 à 480 | 150 | regroupé | À discuter |  | Même prix pour toutes. | Voitures | roues.js |
 | Supercar, location par jour | 1 800 à 3 500 | 700 | regroupé | À discuter |  | Même prix pour toutes. | Voitures | roues.js |
-| Argent de départ | 1000 | 3500 | 2.5 | À discuter |  | Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. Le collègue propose 2 200 $. | Départ | à créer |
+| Argent de départ | 1000 | 2200 | 1.2 | À discuter |  | Décidé à deux le 2 janvier 2027 : 2 200 $. | Départ | à créer |
 | Studio de Marcus, achat | 0 | 12500 | nouveau | À discuter |  | Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. | Immobilier | à créer |
 | Pourboires en restauration, maximum par jour | 0 | 60 | nouveau | À discuter |  | Selon les actions, jamais au hasard. Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. | Travail légal | à créer |
 | Extras, maximum par jour | 0 | 480 | nouveau | À discuter |  | Deux extras au plus, hors récompenses uniques. Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. | Carrières | à créer |
@@ -193,23 +193,23 @@ Les lignes « La double vie » et « Le baron » ne comptent plus les 25 000 $ d
 - Dépenses par jour, planque haut niveau ($) : 397.86
 - Journées de 24 min dans une année de visa de 35 h : 87.5
 - Part des gains de la rue qui reste après la police (estimation) : 0.8
-- Argent de départ ($) : 3500
+- Argent de départ ($) : 2200
 
 | Fin | Argent fin année 1 ($) | Argent fin année 2 ($) | Argent fin année 3 ($) | Gains par jour, année 1 | Gains par jour, année 2 | Gains par jour, année 3 | Dépenses par jour, année 1 | Dépenses par jour, année 2 | Dépenses par jour, année 3 | Gros achats, année 1 | Gros achats, année 2 | Gros achats, année 3 | Ce qui est compté |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Le retour | 27100 |  |  | 399 |  |  | 129.29 |  |  | 0 |  |  | Travail légal, puis l’avion. |
-| Le vétéran | 27100 | 54887.5 | 82675 | 399 | 480 | 480 | 129.29 | 155 | 155 | 0 | 650 | 650 | Chef d’équipe, 2 renouvellements de visa. La ferme rapporte presque autant qu’une journée de chantier. |
-| Le sponsorisé | 27100 | 53537.5 | 81975 | 399 | 480 | 480 | 129.29 | 155 | 155 | 0 | 2000 | 0 | Chef d’équipe, dossier de sponsor. |
-| Chez toi | 27100 | 53537.5 | 76975 | 399 | 480 | 480 | 129.29 | 155 | 155 | 0 | 2000 | 5000 | Sponsor, puis PR. |
-| Par amour | 27100 | 50537.5 | 73975 | 399 | 480 | 480 | 129.29 | 155 | 155 | 0 | 5000 | 5000 | Dossier de couple, puis PR. |
-| Le patron | 7100 | 55412.5 | 71850 | 399 | 730 | 1100 | 129.29 | 155 | 397.86 | 20000 | 2000 | 45000 | 1re entreprise à la fin de la 1re année, puis sponsor, puis PR et 2e entreprise. |
-| La double vie | 30500 | 97874.83 | 172642.33 | 437.86 | 1039.28 | 1252.34 | 129.29 | 155 | 397.86 | 0 | 10000 | 0 | Chef d’équipe, weed, une mission par jour, puis dossier de sponsor (2 000 $) et four (8 000 $). L’accès au Grossiste est gratuit. |
-| Le baron | 23960.83 | 68885.67 | 119203.17 | 363.12 | 767.28 | 980.34 | 129.29 | 155 | 397.86 | 0 | 8650 | 650 | Petits boulots jusqu’au niveau 10, puis la rue seulement. |
-| Grillé | 30500 | 0 |  | 437.86 |  |  | 129.29 |  |  | 0 |  |  | Exemple d’un départ définitif en 2e année : cette vie s’arrête. La planque n’est jamais saisie (catégorie 9). |
-| Le fantôme | 27100 | 38737.5 | 50375 | 399 | 288 | 288 | 129.29 | 155 | 155 | 0 | 0 | 0 | Travail au noir, 40 % de moins. |
-| L’ombre | 27100 | 54737.5 | 82375 | 399 | 470.86 | 470.86 | 129.29 | 155 | 155 | 0 | 0 | 0 | Sans papiers : weed et missions, cash seulement. |
-| Le revenant | 27100 | 38737.5 | 37375 | 399 | 288 | 288 | 129.29 | 155 | 155 | 0 | 0 | 13000 | Travail au noir, puis Priya (8 000 $) et PR (5 000 $). |
-| Attrapé | 27100 | 0 |  | 399 |  |  | 129.29 |  |  | 0 |  |  | Exemple d’un contrôle raté en 2e année : fin du jeu. |
+| Le retour | 25800 |  |  | 399 |  |  | 129.29 |  |  | 0 |  |  | Travail légal, puis l’avion. |
+| Le vétéran | 25800 | 53587.5 | 81375 | 399 | 480 | 480 | 129.29 | 155 | 155 | 0 | 650 | 650 | Chef d’équipe, 2 renouvellements de visa. La ferme rapporte presque autant qu’une journée de chantier. |
+| Le sponsorisé | 25800 | 52237.5 | 80675 | 399 | 480 | 480 | 129.29 | 155 | 155 | 0 | 2000 | 0 | Chef d’équipe, dossier de sponsor. |
+| Chez toi | 25800 | 52237.5 | 75675 | 399 | 480 | 480 | 129.29 | 155 | 155 | 0 | 2000 | 5000 | Sponsor, puis PR. |
+| Par amour | 25800 | 49237.5 | 72675 | 399 | 480 | 480 | 129.29 | 155 | 155 | 0 | 5000 | 5000 | Dossier de couple, puis PR. |
+| Le patron | 5800 | 54112.5 | 70550 | 399 | 730 | 1100 | 129.29 | 155 | 397.86 | 20000 | 2000 | 45000 | 1re entreprise à la fin de la 1re année, puis sponsor, puis PR et 2e entreprise. |
+| La double vie | 29200 | 96574.83 | 171342.33 | 437.86 | 1039.28 | 1252.34 | 129.29 | 155 | 397.86 | 0 | 10000 | 0 | Chef d’équipe, weed, une mission par jour, puis dossier de sponsor (2 000 $) et four (8 000 $). L’accès au Grossiste est gratuit. |
+| Le baron | 22660.83 | 67585.67 | 117903.17 | 363.12 | 767.28 | 980.34 | 129.29 | 155 | 397.86 | 0 | 8650 | 650 | Petits boulots jusqu’au niveau 10, puis la rue seulement. |
+| Grillé | 29200 | 0 |  | 437.86 |  |  | 129.29 |  |  | 0 |  |  | Exemple d’un départ définitif en 2e année : cette vie s’arrête. La planque n’est jamais saisie (catégorie 9). |
+| Le fantôme | 25800 | 37437.5 | 49075 | 399 | 288 | 288 | 129.29 | 155 | 155 | 0 | 0 | 0 | Travail au noir, 40 % de moins. |
+| L’ombre | 25800 | 53437.5 | 81075 | 399 | 470.86 | 470.86 | 129.29 | 155 | 155 | 0 | 0 | 0 | Sans papiers : weed et missions, cash seulement. |
+| Le revenant | 25800 | 37437.5 | 36075 | 399 | 288 | 288 | 129.29 | 155 | 155 | 0 | 0 | 13000 | Travail au noir, puis Priya (8 000 $) et PR (5 000 $). |
+| Attrapé | 25800 | 0 |  | 399 |  |  | 129.29 |  |  | 0 |  |  | Exemple d’un contrôle raté en 2e année : fin du jeu. |
 
 ## Gains par jour
 
@@ -253,33 +253,33 @@ Les lignes « La double vie » et « Le baron » ne comptent plus les 25 000 $ d
 
 | Niveau | Atteint vers (h de jeu) | Épargne par jour, légal ($) | Argent en poche, légal ($) | Travail retenu | Logement retenu | Ce qui s’ouvre | Gros achat déduit ($) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 0 | 170.71 | 3500 | Plonge | Lit en hostel | Plonge, livraison, ferme, chantier. 15 g par semaine | 0 |
-| 4 | 3 | 320.71 | 4780.36 | Chantier, qualifié | Lit en hostel | Uber | 0 |
-| 8 | 9 | 235 | 9591.07 | Chantier, qualifié | Planque standard | Planque standard | 0 |
-| 10 | 14 | 235 | 12528.57 | Chantier, qualifié | Planque standard | 40 g par semaine | 0 |
-| 12 | 22 | 325 | 17228.57 | Chef d’équipe | Planque standard | Chef d’équipe, premières équipes à envoyer, sponsor possible. 1re entreprise à partir du 11e mois (29 h 10) | 0 |
-| 14 | 32 | 575 | 4703.57 | Chef d’équipe, 1 entreprise | Planque standard | 2e année. Le Grossiste, l’atelier clandestin. Achats déduits : 1re entreprise et visa | 20650 |
-| 15 | 35 | 575 | 9016.07 | Chef d’équipe, 1 entreprise | Planque standard | Amar. Prescription | 0 |
-| 16 | 39 | 575 | 14766.07 | Chef d’équipe, 1 entreprise | Planque standard | Le Recruteur. Chef de chantier | 0 |
-| 18 | 46 | 575 | 24828.57 | Chef d’équipe, 1 entreprise | Planque standard | Fantôme immobilier. Le four | 0 |
-| 20 | 52 | 477.14 | 33453.57 | Chef d’équipe, 1 entreprise, 3 équipes | Planque haut niveau | 2e année. Planque haut niveau. 100 g par semaine | 0 |
-| 25 | 75 | 927.14 | 20889.29 | Idem, 2 entreprises | Planque haut niveau | 3e année. 2e entreprise. Tous les produits | 40000 |
-| 30 | 100 | 927.14 | 78835.71 | Idem, 2 entreprises | Planque haut niveau | Figure de Brisbane | 0 |
+| 1 | 0 | 170.71 | 2200 | Plonge | Lit en hostel | Plonge, livraison, ferme, chantier. 15 g par semaine | 0 |
+| 4 | 3 | 320.71 | 3480.36 | Chantier, qualifié | Lit en hostel | Uber | 0 |
+| 8 | 9 | 235 | 8291.07 | Chantier, qualifié | Planque standard | Planque standard | 0 |
+| 10 | 14 | 235 | 11228.57 | Chantier, qualifié | Planque standard | 40 g par semaine | 0 |
+| 12 | 22 | 325 | 15928.57 | Chef d’équipe | Planque standard | Chef d’équipe, premières équipes à envoyer, sponsor possible. 1re entreprise à partir du 11e mois (29 h 10) | 0 |
+| 14 | 32 | 575 | 3403.57 | Chef d’équipe, 1 entreprise | Planque standard | 2e année. Le Grossiste, l’atelier clandestin. Achats déduits : 1re entreprise et visa | 20650 |
+| 15 | 35 | 575 | 7716.07 | Chef d’équipe, 1 entreprise | Planque standard | Amar. Prescription | 0 |
+| 16 | 39 | 575 | 13466.07 | Chef d’équipe, 1 entreprise | Planque standard | Le Recruteur. Chef de chantier | 0 |
+| 18 | 46 | 575 | 23528.57 | Chef d’équipe, 1 entreprise | Planque standard | Fantôme immobilier. Le four | 0 |
+| 20 | 52 | 477.14 | 32153.57 | Chef d’équipe, 1 entreprise, 3 équipes | Planque haut niveau | 2e année. Planque haut niveau. 100 g par semaine | 0 |
+| 25 | 75 | 927.14 | 19589.29 | Idem, 2 entreprises | Planque haut niveau | 3e année. 2e entreprise. Tous les produits | 40000 |
+| 30 | 100 | 927.14 | 77535.71 | Idem, 2 entreprises | Planque haut niveau | Figure de Brisbane | 0 |
 
 ## Fins
 
 | Fin | Niveau mini | Heures de jeu mini | Coût proposé ($) | Argent en poche à la fin, achats payés ($) | Payable ? | Ce qu’il faut | Point à surveiller |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Le retour | 1 | 35 | 0 | 27100 | Oui | Fin de la 1re année, tu rentres. | Doit rester possible même fauché. |
-| Le vétéran | 1 | 105 | 1300 | 82675 | Oui | 3 ans de PVT et la ferme deux fois. 2 renouvellements à 650 $. | La ferme doit rester payée assez pour vivre. |
-| Le sponsorisé | 12 | 35 | 2000 | 53537.5 | Oui | Chef d’équipe et dossier de sponsor. | Niveau 12 vers 22 h, avant la fin de la 1re année : ça passe. |
-| Chez toi | 12 | 70 | 7000 | 76975 | Oui | Sponsor, puis PR après 2 ans (5 000 $). | L’audit économique l’appelle « Chez soi ». |
-| Par amour | 1 | 70 | 10000 | 73975 | Oui | Dossier de couple (5 000 $), puis PR (5 000 $). | La confiance doit compter plus que l’argent. |
-| Le patron | 12 | 70 | 27000 | 71850 | Oui | 1re entreprise (20 000 $) dès la fin de la 1re année, puis sponsor et PR. | L’argent en poche est bas, car il est dans les entreprises. La 2e entreprise (40 000 $) est déjà déduite. |
-| La double vie | 12 | 70 | 10000 | 172642.33 | Oui | Sponsor, four (8 000 $), casier propre. Grossiste facultatif et gratuit. | La plus rentable, donc elle doit être la plus stressante. |
-| Le baron | 25 | 87.5 | 9300 | 119203.17 | Oui | Four (8 000 $), 2 visas, tous les produits. Grossiste facultatif et gratuit. | Vendre doit donner une réputation de rue, sinon le niveau 25 est hors de portée. |
+| Le retour | 1 | 35 | 0 | 25800 | Oui | Fin de la 1re année, tu rentres. | Doit rester possible même fauché. |
+| Le vétéran | 1 | 105 | 1300 | 81375 | Oui | 3 ans de PVT et la ferme deux fois. 2 renouvellements à 650 $. | La ferme doit rester payée assez pour vivre. |
+| Le sponsorisé | 12 | 35 | 2000 | 52237.5 | Oui | Chef d’équipe et dossier de sponsor. | Niveau 12 vers 22 h, avant la fin de la 1re année : ça passe. |
+| Chez toi | 12 | 70 | 7000 | 75675 | Oui | Sponsor, puis PR après 2 ans (5 000 $). | L’audit économique l’appelle « Chez soi ». |
+| Par amour | 1 | 70 | 10000 | 72675 | Oui | Dossier de couple (5 000 $), puis PR (5 000 $). | La confiance doit compter plus que l’argent. |
+| Le patron | 12 | 70 | 27000 | 70550 | Oui | 1re entreprise (20 000 $) dès la fin de la 1re année, puis sponsor et PR. | L’argent en poche est bas, car il est dans les entreprises. La 2e entreprise (40 000 $) est déjà déduite. |
+| La double vie | 12 | 70 | 10000 | 171342.33 | Oui | Sponsor, four (8 000 $), casier propre. Grossiste facultatif et gratuit. | La plus rentable, donc elle doit être la plus stressante. |
+| Le baron | 25 | 87.5 | 9300 | 117903.17 | Oui | Four (8 000 $), 2 visas, tous les produits. Grossiste facultatif et gratuit. | Vendre doit donner une réputation de rue, sinon le niveau 25 est hors de portée. |
 | Grillé | 1 | 0 | 0 | 0 | Saisi | Une arrestation de trop, avec des papiers. | Prévenir avant la dernière arrestation. |
-| Le fantôme | 1 | 36.2 | 0 | 50375 | Oui | Visa fini, travail au noir, jamais contrôlé. | Au noir, −40 % : 288 $ par jour en plonge, ça couvre le dortoir. |
-| L’ombre | 10 | 36.2 | 0 | 82375 | Oui | Sans papiers, trafic, cash seulement. | Absente de l’audit économique, à rajouter. |
-| Le revenant | 1 | 87.5 | 13000 | 37375 | Oui | Priya (8 000 $ en quatre versements), puis PR (5 000 $). | Priya refuse l’argent sale : prévoir comment le jeu le compte. |
+| Le fantôme | 1 | 36.2 | 0 | 49075 | Oui | Visa fini, travail au noir, jamais contrôlé. | Au noir, −40 % : 288 $ par jour en plonge, ça couvre le dortoir. |
+| L’ombre | 10 | 36.2 | 0 | 81075 | Oui | Sans papiers, trafic, cash seulement. | Absente de l’audit économique, à rajouter. |
+| Le revenant | 1 | 87.5 | 13000 | 36075 | Oui | Priya (8 000 $ en quatre versements), puis PR (5 000 $). | Priya refuse l’argent sale : prévoir comment le jeu le compte. |
 | Attrapé | 1 | 35 | 0 | 0 | Saisi | Sans papiers, un contrôle raté. | Le risque doit être affiché avant. |

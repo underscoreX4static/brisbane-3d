@@ -2,11 +2,11 @@
 
 [Sommaire](README.md) · [Les scènes d'argent](categorie-11-scenes.md) · [La grille d'origine](prix-et-equilibrage.md) · [Les carrières](categorie-07-carrieres.md) · [L'ombre](categorie-09-ombre.md)
 
-**Version 2, 2 janvier 2027.** Écrite par Claude, analysée par ChatGPT, puis **validée par Gaspard sur les points marqués VALIDÉ**. Son collègue doit encore donner son accord. Ce sont des calculs sur papier, pas un essai dans le jeu.
+**Version 2, 2 janvier 2027.** Écrite par Claude, analysée par ChatGPT, puis **validée par les deux sur les points marqués VALIDÉ**. Ce sont des calculs sur papier, pas un essai dans le jeu.
 
 | Marque | Ce que ça veut dire |
 | --- | --- |
-| **VALIDÉ** | Décidé par Gaspard, accord de son collègue à venir |
+| **VALIDÉ** | Décidé par les deux |
 | **À TESTER** | Chiffre ou détail proposé par Claude, à régler dans le jeu |
 
 ## L'idée
@@ -33,13 +33,11 @@ L'argent n'achète jamais la confiance, l'amour ou une fin.
 - [x] **Fausses fiches :** 6 300 $, en trois paiements de 2 100 $ (C9-4). Pour la troisième année, 6 300 $ et trois missions inédites, car la ferme passe à 88 dates (C10-3, les deux).
 - [x] **Priya** n'accepte que l'argent gagné au travail (C9-6).
 
-## Ce que Gaspard a validé le 2 janvier
-
-Accord de son collègue à venir sur tout ce tableau.
+## Ce que les deux ont validé le 2 janvier
 
 | N° | Décision |
 | --- | --- |
-| 1 | **Départ :** 3 500 $ |
+| 1 | **Départ :** 2 200 $, le choix de Drice |
 | 2 | **Ferme :** les petits contrats dépendent des besoins des exploitations. Les 88 dates ne sont jamais bloquées |
 | 3 | **Extras :** deux par journée, 480 $ cumulés, hors récompenses uniques. Les livraisons faites après une journée complète comptent |
 | 4 | **Empire :** téléphone, visites, événements, délégation contre 10 %. Suspendu après trois journées sans gestion, sans rattrapage |
@@ -83,13 +81,13 @@ La [grille](prix-et-equilibrage.md) est recalculée avec 87,5 journées par an, 
 
 ## L'argent de départ
 
-**3 500 $. VALIDÉ.** Son collègue propose 2 200 $ : c'est à régler à deux (D4).
+**2 200 $. VALIDÉ** (D4).
 
-Après la SIM (30 $), une nuit (40 $) et le RSA (35 $), il reste 3 395 $, comme dans l'exemple de la catégorie 1.
+Après la SIM (30 $), une nuit (40 $) et le RSA (35 $), il reste 2 095 $, comme dans l'exemple de la catégorie 1.
 
-- On peut vivre 49 journées en hostel sans travailler, soit 19 h 36. C'est un départ confortable.
-- La moto coûte exactement 3 500 $. L'acheter en arrivant reste possible, et c'est une vraie bêtise, comme le raconte la [catégorie 3](categorie-03-niveaux.md).
-- **À TESTER :** le premier choix chez Bruno, 72 $ ce soir ou 120 $ plus tard, pèse peu avec 3 395 $ en poche. Ce sont donc la faveur de Rémi et la référence qui doivent le rendre intéressant, pas l'argent.
+- On peut vivre 30 journées en hostel sans travailler, soit 12 h. C'est un peu plus serré, mais personne n'est bloqué.
+- La moto coûte 3 500 $ : il faut donc travailler avant de l'acheter. Les bêtises restent possibles, comme louer une supercar trois journées, dans la [catégorie 3](categorie-03-niveaux.md).
+- **À TESTER :** le premier choix chez Bruno, 72 $ ce soir ou 120 $ plus tard, pèse encore peu avec 2 095 $ en poche. Ce sont donc la faveur de Rémi et la référence qui doivent le rendre intéressant, pas l'argent.
 
 ## Ce que coûte une journée
 
@@ -140,17 +138,17 @@ Comment ça marche, **À TESTER :**
 
 ### Trois années, recalculées
 
-Départ à 3 500 $, moins 65 $ de SIM et de RSA. Le premier lit est compté avec les autres nuits. Hostel jusqu'à la journée 22, puis une planque. 650 $ de papiers par an, aucun gros achat. Ces calculs sont dans la feuille « Simulation 3 ans » du fichier Excel.
+Départ à 2 200 $, moins 65 $ de SIM et de RSA. Le premier lit est compté avec les autres nuits. Hostel jusqu'à la journée 22, puis une planque. 650 $ de papiers par an, aucun gros achat. Ces calculs sont dans la feuille « Simulation 3 ans » du fichier Excel.
 
 | Profil | Fin année 1 | Fin année 2 | Fin année 3 |
 | --- | ---: | ---: | ---: |
-| Plonge, une journée sur deux, en hostel | 7 900 $ | 11 700 $ | 15 400 $ |
-| Restauration, deux journées sur trois, 30 $ de pourboires | 12 800 $ | 22 800 $ | 32 700 $ |
-| **Chantier, deux journées sur trois** | **15 900 $** | **29 700 $** | **43 500 $** |
-| Le même, avec 88 dates de ferme | 15 100 $ | 28 800 $ | 42 600 $ |
-| Chantier, toutes les journées, presque rien d'autre | 24 800 $ | 52 600 $ | 80 400 $ |
-| Chantier, deux journées sur trois, et 240 $ d'extras | 34 000 $ | 68 800 $ | 103 600 $ |
-| Chantier toutes les journées, extras au maximum | 64 200 $ | 134 000 $ | 203 800 $ |
+| Plonge, une journée sur deux, en hostel | 6 600 $ | 10 400 $ | 14 100 $ |
+| Restauration, deux journées sur trois, 30 $ de pourboires | 11 500 $ | 21 500 $ | 31 400 $ |
+| **Chantier, deux journées sur trois** | **14 600 $** | **28 400 $** | **42 200 $** |
+| Le même, avec 88 dates de ferme | 13 800 $ | 27 500 $ | 41 300 $ |
+| Chantier, toutes les journées, presque rien d'autre | 23 500 $ | 51 300 $ | 79 100 $ |
+| Chantier, deux journées sur trois, et 240 $ d'extras | 32 700 $ | 67 500 $ | 102 300 $ |
+| Chantier toutes les journées, extras au maximum | 62 900 $ | 132 700 $ | 202 500 $ |
 
 Celui qui ne fait presque que travailler devient chef d'équipe vers 34 h, pas vers 20 h : c'est le calcul de la [catégorie 3](categorie-03-niveaux.md). Les autres profils font aussi des rencontres et des missions.
 
@@ -222,9 +220,9 @@ Un joueur parfait, qui travaille tous les jours, fait 200 $ d'extras et achète 
 
 | | Argent en poche | Revenu par journée sans travailler |
 | --- | ---: | ---: |
-| Fin de la 1re année | 20 300 $ | 495 $ |
-| Fin de la 2e année | 189 400 $ | 1 891 $ |
-| Fin de la 3e année | 393 700 $ | 2 341 $ |
+| Fin de la 1re année | 19 000 $ | 495 $ |
+| Fin de la 2e année | 188 100 $ | 1 891 $ |
+| Fin de la 3e année | 392 400 $ | 2 341 $ |
 
 C'est un maximum, avant la délégation, les risques du four et la police. Sans atelier ni four, l'empire légal rapporte 1 635 $ par journée. Ensuite, la fortune continue de monter : **c'est voulu et validé.**
 
@@ -331,7 +329,7 @@ C'est un maximum, avant la délégation, les risques du four et la police. Sans 
 - En 60 dates, un chef d'équipe au noir gagne environ 3 150 $. Il ne finit donc pas pendant la protection. Il peut continuer à payer après, sans être protégé.
 - Un versement n'est jamais perdu.
 
-**L'ombre peut payer l'imprimeur.** Un joueur qui travaille une journée sur trois et vit de petites missions a environ 10 400 $ vers 26 h. Il lui reste 6 900 $ à la fin de l'année, après les 6 300 $.
+**L'ombre peut payer l'imprimeur.** Un joueur qui travaille une journée sur trois et vit de petites missions a environ 9 100 $ vers 26 h. Il lui reste 5 600 $ à la fin de l'année, après les 6 300 $.
 
 ## Les prix à fixer
 
@@ -339,7 +337,7 @@ C'est un maximum, avant la délégation, les risques du four et la police. Sans 
 
 | Élément | Grille | Ici | Pourquoi |
 | --- | ---: | ---: | --- |
-| Argent de départ | 1 000 $ | 3 500 $ | **VALIDÉ** |
+| Argent de départ | 1 000 $ | 2 200 $ | **VALIDÉ** |
 | Lit en hostel | 40 $ | 40 $ | |
 | Planque, haut niveau, par semaine | 800 $, 2 500 $ | Pareil | |
 | Moto, voiture, supercar | 3 500, 12 000, 60 000 $ | Pareil | |
@@ -391,7 +389,7 @@ Une page **Argent** : ce que j'ai, ce que je dois, la prochaine échéance, ce q
 
 | Catégorie | Résultat |
 | --- | --- |
-| 1 · Fondamentaux | Cohérent. 3 500 $ et l'exemple à 3 395 $ tombent juste |
+| 1 · Fondamentaux | Cohérent. 2 200 $ et l'exemple à 2 095 $ tombent juste |
 | 2 · Fins | Cohérent. Aucun achat n'est une condition nouvelle |
 | 3 · Niveaux | Cohérent. Le calcul des niveaux n'est pas refait ici |
 | 4 · Personnages | Cohérent. Mo peut refuser, comme le dit sa fiche |
@@ -406,10 +404,10 @@ Une page **Argent** : ce que j'ai, ce que je dois, la prochaine échéance, ce q
 
 **À régler avec son collègue**
 
-- [ ] **L'argent de départ :** 3 500 $ pour Gaspard, 2 200 $ pour lui.
+- [x] **L'argent de départ :** 2 200 $ (les deux).
 - [x] **La protection de Priya :** 60 dates (les deux).
 - [x] **La ferme de la 3e année :** 88 dates. L'imprimeur coûte 6 300 $ (les deux).
-- [ ] Son accord sur les quinze décisions de Gaspard.
+- [x] Son accord sur les autres décisions (les deux).
 
 **À tester dans le jeu**
 
@@ -417,7 +415,7 @@ Une page **Argent** : ce que j'ai, ce que je dois, la prochaine échéance, ce q
 - [ ] Les prix des six projets et des achats de prestige.
 - [ ] Le rythme des petits contrats de ferme, et les dates d'appoint à 30 $.
 - [ ] La revente d'objets dans le plafond des extras.
-- [ ] Le choix chez Bruno, qui pèse moins avec 3 500 $.
+- [ ] Le choix chez Bruno, avec 2 200 $ au départ.
 - [ ] Huit repas ou six courses en 24 min (C7-2).
 
 ## Relecture commune

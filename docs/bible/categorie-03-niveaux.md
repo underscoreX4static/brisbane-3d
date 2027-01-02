@@ -10,7 +10,7 @@
 
 **Le joueur fait les choix qu'il veut. Le jeu n'interdit pas, il montre les conséquences.** (Collègue)
 
-Exemple : il arrive avec 3 500 $ et achète une moto avant d'avoir un lit. C'est permis. Ensuite il dort dehors, il n'a plus d'énergie, et il s'en sort en demandant de l'argent, en faisant la manche, ou parce que quelqu'un l'aide.
+Exemple : il arrive avec 2 200 $ et loue une supercar trois journées, à 700 $ la journée, avant d'avoir un lit. C'est permis. Ensuite il dort dehors, il n'a plus d'énergie, et il s'en sort en demandant de l'argent, en faisant la manche, ou parce que quelqu'un l'aide.
 
 **Le premier lit :** la réception avance l'argent **une seule fois**. Après, c'est la galère. (À deux)
 
@@ -107,7 +107,7 @@ Un contact qui a confiance en toi te présente, parce que tu as été solide **p
 6. Elle mélange les jauges : confiance, niveau, réputation.
 7. **Elle arrive toujours après la rencontre secrète** : jamais avant 10 h, 15 h pour le Grossiste ou 20 h pour le Fantôme. (À deux, et L1)
 
-**Qui présente qui :** Linh, Alice, Maya et Sienna, chacune son légendaire, et Talal pour les quatre. Validé par Gaspard (P8), voir la [catégorie 5](categorie-05-legendaires.md). Les missions de chaque série y sont aussi. Cette fiche ne fixe que la règle.
+**Qui présente qui :** Linh, Alice, Maya et Sienna, chacune son légendaire, et Talal pour les quatre. Validé par les deux (P8), voir la [catégorie 5](categorie-05-legendaires.md). Les missions de chaque série y sont aussi. Cette fiche ne fixe que la règle.
 
 Des formes de séries pour varier, sans personnage attribué (PROPOSÉ) :
 

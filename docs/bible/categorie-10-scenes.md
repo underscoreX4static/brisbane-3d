@@ -225,7 +225,7 @@ Le joueur l'accompagne dans un projet important **et** tient un engagement au tr
 
 **Ce qui reste.** Maya note deux prénoms sur une seule clé. La mère de Linh déplace elle-même son tabouret. Sienna reste jusqu'à ce que le van disparaisse. Alice accroche un cadre vide, avec son nom dessous.
 
-*Si Gaspard accepte les huit partenaires de Drice (P9), il faudra écrire Nico, Rémi, Marcus et Enzo.*
+*On peut jouer un homme ou une femme (P9, les deux). Si les quatre partenaires hommes proposés sont gardés, il faudra écrire Nico, Rémi, Marcus et Enzo.*
 
 ### Acte 3 · Le dossier
 
@@ -299,6 +299,6 @@ Une seule fois par personne, et seulement si elle connaît la date de fin.
 - [ ] Une partie sans couple, sans légendaire et sans Priya peut finir « Ceux qui restent » avec un sponsor et deux autres personnes à 60 % ou au stade « ami » selon P-5.
 - [ ] Le témoin raconte un fait de la sauvegarde. Sans expérience du chantier, le témoignage de Sam sur l'accident reste absent.
 - [ ] Une première ferme faite en 2e année ne lance aucune des six missions.
-- [ ] Les six missions tiennent dans la durée de la ferme, une fois D2 tranchée.
+- [ ] Les six missions tiennent dans les 8 h 26 de la ferme.
 - [ ] Après le départ de Théo, le premier bilan n'a pas besoin de lui : il est encore là aux deux premiers.
 - [ ] Les textes marchent pour un joueur ou une joueuse, si ce choix est retenu.

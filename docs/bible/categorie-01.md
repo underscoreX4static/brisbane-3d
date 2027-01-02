@@ -15,7 +15,7 @@ Les numéros **Q01 à Q29** renvoient au questionnaire rempli. Les dialogues, le
 
 ### Tu descends à Roma Street
 
-**Niveau 1.** PVT d’un an, 3 500 $ australiens, aucun travail, aucun contact et aucun lit réservé. Le premier objectif est simple. **Trouve un hostel.** Le joueur choisit librement. Le Tequila Sunrise fait partie des possibilités.
+**Niveau 1.** PVT d’un an, 2 200 $ australiens, aucun travail, aucun contact et aucun lit réservé. Le premier objectif est simple. **Trouve un hostel.** Le joueur choisit librement. Le Tequila Sunrise fait partie des possibilités.
 
 ### Dans le premier hostel choisi
 
@@ -62,7 +62,7 @@ Pour deux services de même qualité au rang initial, le premier dilemme oppose 
 | Attendre le TFN et prendre le service déclaré | **120 $** sur le compte | Une référence professionnelle. Si l’essai chez Fadi tombe pendant un autre service, Fadi accepte de te recevoir avant l’ouverture. |
 | Refuser la plonge après avoir écouté Bruno | Aucune paie chez Bruno | Tu cherches sur les affiches une offre compatible avec tes papiers. Le niveau 2 reste accessible. |
 
-**Exemple de budget.** Avec une SIM à 30 $, une nuit à 40 $ et un RSA à 35 $ réussi du premier coup, il reste **3 395 $** avant de travailler. Après la plonge, le solde atteint **3 467 $** au black ou **3 515 $** en déclaré, hors frais d’attente, autres dépenses et bonus. Les 48 $ d’écart ne sont qu’une partie du choix.
+**Exemple de budget.** Avec une SIM à 30 $, une nuit à 40 $ et un RSA à 35 $ réussi du premier coup, il reste **2 095 $** avant de travailler. Après la plonge, le solde atteint **2 167 $** au black ou **2 215 $** en déclaré, hors frais d’attente, autres dépenses et bonus. Les 48 $ d’écart ne sont qu’une partie du choix.
 
 Le collègue ne prend pas ton service à ta place. Sa recommandation t’ouvre une porte, sans garantir l’embauche. La référence et la faveur se suivent séparément. Si tu as travaillé lors des deux occasions, chacune peut avoir sa suite.
 
@@ -253,7 +253,7 @@ Les chapitres suivent les événements. Un premier emploi ouvre la vie de backpa
 ### Repartir de zéro en année 2 · Q24, Q25
 
 - **Chercher un sponsor.** Se présenter directement pour un essai au café de Fadi, au chantier de Karen ou au magasin de Talal. Travailler, faire ses preuves et gagner la confiance du patron jusqu’à une éventuelle signature. Un conflit ancien garde ses conséquences chez la personne concernée.
-- **Construire une relation.** Quatre partenaires adultes sont possibles, une seule à la fois : **Maya** au Prohibition, **Linh** à son food truck, **Alice**, la photographe, à un événement, et **Sienna**, passionnée de chevaux, à l’hippodrome. Si le joueur manque la rencontre, un événement public offre une autre occasion. Par exemple, Alice peut recroiser le joueur à une exposition de quartier. Une rencontre manquée et une rupture sont deux situations différentes. Le personnage joué est un homme. Le détail est dans les [fiches des personnages](categorie-04-fiches.md). *(Mis à jour par Gaspard le 1er janvier 2027, PROPOSÉ jusqu’à l’accord de son collègue.)*
+- **Construire une relation.** Quatre partenaires adultes sont possibles, une seule à la fois : **Maya** au Prohibition, **Linh** à son food truck, **Alice**, la photographe, à un événement, et **Sienna**, passionnée de chevaux, à l’hippodrome. Si le joueur manque la rencontre, un événement public offre une autre occasion. Par exemple, Alice peut recroiser le joueur à une exposition de quartier. Une rencontre manquée et une rupture sont deux situations différentes. On choisit à l’arrivée de jouer un homme ou une femme. *(Les deux, 2 janvier 2027.)* Le détail est dans les [fiches des personnages](categorie-04-fiches.md). *(Mis à jour par Gaspard le 1er janvier 2027, PROPOSÉ jusqu’à l’accord de son collègue.)*
 - **Viser le Partner Visa.** Deux personnages adultes peuvent se rencontrer en année 2, apprendre à se connaître, tenir leurs promesses et choisir ensemble leur projet de vie dans cette même année de jeu. Le calendrier du couple devra rendre ce parcours possible, même si le joueur termine l’année 1 sans avoir rencontré personne.
 
 ### Le samedi où tout tombe en même temps · Q03, Q04, Q26

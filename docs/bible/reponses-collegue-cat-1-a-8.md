@@ -10,15 +10,15 @@
 
 | N° | Question | Réponse du collègue | Par rapport à Gaspard |
 | --- | --- | --- | --- |
-| P8 | Qui présente un légendaire | La personne avec qui on est en couple, **un pote de confiance**, ou Talal. **Talal demande le maximum avec lui et avec tous ceux qui le connaissent** | **Différent.** Gaspard : en couple ou Talal, avec un seul témoin |
-| P9 | Qui on joue | **Un homme ou une femme dès le début.** Le détail est dans la page [Jouer une femme](jouer-une-femme.md) | **Différent.** Gaspard : un homme |
+| P8 | Qui présente un légendaire | La personne avec qui on est en couple, **un pote de confiance**, ou Talal. **Talal demande le maximum avec lui et avec tous ceux qui le connaissent** | **Réglé le 2 janvier au soir :** en couple ou Talal, pas un pote. Les conditions de Talal restent à trancher |
+| P9 | Qui on joue | **Un homme ou une femme dès le début.** Le détail est dans la page [Jouer une femme](jouer-une-femme.md) | **D'accord,** le 2 janvier au soir |
 | Nouveau | Sans Partner Visa | **On ne doit rater aucune occasion** si on ne fait pas le visa de couple | Nouveau |
-| D2 | Les 88 jours de ferme | **En temps complet**, « équivalent du vrai temps ». Soit 8 h 26 de jeu, à 5 min 45 s par date | Pas encore tranché par lui |
+| D2 | Les 88 jours de ferme | **En temps complet**, « équivalent du vrai temps ». Soit 8 h 26 de jeu, à 5 min 45 s par date | **D'accord,** le 2 janvier au soir |
 | Q1 | La fin de la partie | **Elle ne s'arrête jamais tant qu'on est en règle.** Seule une expulsion l'arrête | Change les règles de la catégorie 2, qui parlent de « dernière année » |
 | Q1 | Les 12 fins | **On les garde toutes**, et la vie continue après | Va avec la réponse 15 de la catégorie 2 |
 | Nouveau | La fin boss | **Presque toutes les fins en même temps :** un couple, une entreprise, la résidence permanente et de l'illégal qui tourne fort | Nouveau. Conditions proposées dans la page [Jouer une femme](jouer-une-femme.md) |
 | Q1 | Après 3 ans | Plus de PVT : il faut un sponsor ou un visa de couple. Sinon on part, ou on reste sans papiers | Compatible |
-| D4 | L'argent de départ | **2 200 $**, confirmé le 2 janvier au soir | **Différent.** Gaspard : 3 500 $ |
+| D4 | L'argent de départ | **2 200 $**, confirmé le 2 janvier au soir | **D'accord,** le 2 janvier au soir |
 | F6-1 | Un petit service | La moitié d'une mission | Pareil |
 
 **Ce que ça entraîne, à régler :**
@@ -97,7 +97,7 @@ Accord aussi avec les propositions R5 à R10 : studio de Marcus au-dessus de 10 
 | F6-3 | Le pari et la marchandise de Vince comptent comme illégaux | Collègue, comme Gaspard |
 | F6-4 | L'enveloppe de Dylan compte, pas la fausse carte | Délégué, réponse de Gaspard. Le collègue avait d'abord coché la fausse carte |
 | F6-6 | Toutes les journées de chantier, une fois Jack rencontré | Collègue, comme Gaspard |
-| F6-7 | Prévenir trop tard −2, rater −4, abandonner −6, ne pas venir −10 | Collègue pour l'ordre, confirmé le 2 janvier. Délégué pour les chiffres. **Gaspard avait validé l'inverse : abandonner −4, rater −6** |
+| F6-7 | Prévenir trop tard −2, rater −4, abandonner −6, ne pas venir −10 | Collègue pour l'ordre, confirmé le 2 janvier. Délégué pour les chiffres. **Gaspard est d'accord,** le 2 janvier au soir |
 | F6-8 | 20 % de remise chez Vince, 25 % de plus chez Ghost | Délégué, réponse de Gaspard. Le collègue avait dit 15 % et 20 % |
 | Missions | Toutes les situations proposées sont gardées. Il en faut beaucoup pour monter la confiance | Délégué |
 | Rendez-vous | Deux sortes de missions, rappel 5 min avant, annulation par SMS, 3 au maximum | Collègue. Détail plus bas |
@@ -137,9 +137,9 @@ Le collègue a choisi un mélange : les grandes durées suivent la réalité, le
 
 **Le collègue accepte les décisions 2 à 15 de Gaspard**, dans la [catégorie 11](categorie-11-economie.md). (Collègue, 2 janvier au soir) Les chiffres marqués À TESTER restent à tester.
 
-**La décision 1 reste à régler à deux : il veut 2 200 $ au départ, pas 3 500 $.** Ce que cela change :
+**La décision 1 est réglée à deux : 2 200 $ au départ.** Ce que cela change :
 
 - Après la SIM (30 $), le RSA (35 $) et la première nuit (40 $), il reste 2 095 $.
 - On vit 30 journées en hostel sans travailler, soit 12 h de jeu, au lieu de 49 journées.
 - La moto à 3 500 $ n'est plus possible dès l'arrivée. L'exemple de la catégorie 3 est à changer.
-- Les trois années de la catégorie 11 et la simulation de la catégorie 12 sont à refaire avec 2 200 $, soit environ 1 300 $ de moins.
+- Les trois années de la catégorie 11 et la simulation de la catégorie 12 sont refaites avec 2 200 $, soit 1 300 $ de moins.

@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les règles](categorie-11-economie.md) · [Les 42 fiches](categorie-04-fiches.md)
 
-**Version 2. Les huit scènes sont gardées, VALIDÉ PAR GASPARD** le 2 janvier 2027, accord de son collègue à venir. Les conséquences « Plus tard » sont nouvelles et restent à relire. Une somme n'est pas une scène. Ce qui compte, c'est à qui on la doit, à qui on la cache, ou pour qui on la dépense.
+**Version 2. Les huit scènes sont gardées, VALIDÉ PAR LES DEUX** le 2 janvier 2027. Les conséquences « Plus tard » sont nouvelles et restent à relire. Une somme n'est pas une scène. Ce qui compte, c'est à qui on la doit, à qui on la cache, ou pour qui on la dépense.
 
 | Scène | Quand | Avec |
 | --- | --- | --- |

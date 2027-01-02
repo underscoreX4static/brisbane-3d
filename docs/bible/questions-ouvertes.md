@@ -23,9 +23,9 @@ Les recommandations sont des propositions de Claude. Rien ici n'est décidé.
 
 | N° | Question | Recommandation |
 | --- | --- | --- |
-| D2 | Les 88 jours de ferme durent-ils vraiment 8 h 26 de jeu ? | 1 à 2 h de scènes, puis un saut dans le temps |
+| D2 | Les 88 jours de ferme durent-ils vraiment 8 h 26 de jeu ? | **Réglé à deux :** oui, sans saut dans le temps |
 | D3 | Première entreprise : dès le 11e mois (30 décembre) ou après la résidence (bible) ? | Petite entreprise dès le 11e mois, et la fin « Le patron » demande la résidence |
-| D4 | Argent de départ : 3 500 $ ou 1 000 $ ? | Entre 1 500 et 2 000 $ |
+| D4 | Argent de départ | **Réglé à deux :** 2 200 $ |
 | D5 | Que coûte la voie des fausses fiches ? | **Réglé par Gaspard, accord du collègue à venir :** 6 300 $, et un risque choisi, jamais tiré au hasard (C9-4) |
 
 Les dix incohérences de l'histoire sont dans le [compte rendu](categorie-01-compte-rendu.md).
@@ -37,7 +37,7 @@ Le détail et les options sont dans [categorie-02-fins.md](categorie-02-fins.md)
 - [ ] F5 : couple, contrat et entreprise en même temps.
 - [ ] F7 et Q5 : ce qu'est une action importante, et une action décisive.
 - [ ] F9 : « Le revenant » impossible pour qui n'a jamais perdu de poste.
-- [ ] F10 : « Chez soi » possible sans papiers, est-ce voulu ?
+- [x] F10 : « Chez soi » demande un visa en règle. (Les deux)
 - [ ] F11 : partir, puis changer d'avis.
 - [x] F12 : le bilan attend un recours 60 dates au plus, et un dossier de couple 30. (Les deux)
 - [x] Le prix de la 3e année : 6 300 $ et trois missions inédites, pour 88 dates de ferme. (Les deux)
@@ -63,8 +63,8 @@ Réponses de Gaspard du 1er janvier, à valider par son collègue. Le détail es
 Gaspard a tout validé. **Cases à cocher par son collègue s'il est d'accord.** Le détail est dans la [fiche 4](categorie-04-personnages.md).
 
 - [ ] **P7 · Amar.** Aucune rencontre classique. *Touche la catégorie 3.*
-- [ ] **P8 · Présentations.** En couple seulement, ou par Talal. Les séries gardent votre règle à deux.
-- [ ] **P9 · Partenaires.** Maya, Linh, Sienna, Alice. Le personnage joué est un homme. *Touche la catégorie 1.*
+- [x] **P8 · Présentations.** En couple seulement, ou par Talal. (Les deux) Les séries gardent votre règle à deux.
+- [x] **P9 · Personnage.** Un homme ou une femme, au choix. (Les deux) Les quatre partenaires hommes sont à relire. *Touche la catégorie 1.*
 - [ ] **P10 · Niveaux.** Rencontres : Linh 4, Sienna 5, Alice 6, Nico 8. Couples : Maya 5, Linh 6, Sienna 7, Alice 8. *Touche la catégorie 3.*
 - [ ] **P11 · Expérience.** 60 points ou 20 points, une fois par personnage. *Touche la catégorie 3.*
 - [ ] **P12 · Chemins de secours.** Sept chemins pour huit fins. *« Le patron » change une réponse de la catégorie 2.*
@@ -165,14 +165,15 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 
 **Réponses de Gaspard, à cocher par son collègue s'il est d'accord.** Le détail est dans la [catégorie 9](categorie-09-ombre.md).
 
-- [ ] **C9-1 à C9-9.** Risques, casier, courriers, prix, contrôles, Priya, Mickey et Mo, sortie et baron.
-- [ ] **Les quatre nouvelles missions,** et trois missions de Lenny qui comptent pour l'ombre.
-- [ ] **Le petit grossiste** en vrais rendez-vous séparés. *Touche la catégorie 6.*
-- [ ] **94 dates** restantes à 26 h, au lieu de 91.
-- [ ] **« Grillé » :** reprise juste avant le courrier, et la mission de Priya qui efface le casier une fois.
-- [ ] **Les huit derniers rendez-vous** du petit grossiste. *Touche la catégorie 6.*
-- [ ] **Les autres missions et scènes** de la [catégorie 9](categorie-09-missions.md).
-- [ ] **Avant le niveau 9**, la weed vient d'un vendeur sans nom. *Touche la catégorie 3.*
+- [x] **C9-1 à C9-9.** (Les deux) Risques, casier, courriers, prix, contrôles, Priya, Mickey et Mo, sortie et baron.
+- [x] **Les quatre nouvelles missions,** et trois missions de Lenny qui comptent pour l'ombre.
+- [x] **Le petit grossiste** en vrais rendez-vous séparés. *Touche la catégorie 6.*
+- [x] **94 dates** restantes à 26 h, au lieu de 91.
+- [x] **La mission de Priya** qui efface le casier une fois. (Les deux)
+- [ ] **« Grillé » (F1) : à trancher.** Gaspard veut pouvoir reprendre juste avant le courrier. Pour Drice, la partie est finie.
+- [x] **Les huit derniers rendez-vous** du petit grossiste. *Touche la catégorie 6.*
+- [x] **Les autres missions et scènes** de la [catégorie 9](categorie-09-missions.md).
+- [x] **Avant le niveau 9**, la weed vient d'un vendeur sans nom. *Touche la catégorie 3.*
 
 **Encore à faire :**
 
@@ -191,9 +192,15 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 
 **Réponses de Gaspard, à cocher par son collègue s'il est d'accord.** Le détail est dans la [catégorie 11](categorie-11-economie.md).
 
-- [ ] **Les quinze décisions** du 2 janvier : ferme, extras, empire, four, Priya, projets, prestige, loyers, studio, pourboires et Dennis.
-- [ ] **D4, l'argent de départ :** 3 500 $ pour Gaspard, 2 200 $ pour son collègue.
+- [x] **Les quinze décisions** du 2 janvier, les deux : ferme, extras, empire, four, Priya, projets, prestige, loyers, studio, pourboires et Dennis.
+- [x] **D4, l'argent de départ :** 2 200 $. (Les deux)
 - [x] **La durée de la protection de Priya :** 60 dates. (Les deux)
+
+## Après les réponses du 2 janvier au soir
+
+- [ ] **La fin boss :** son nom, sa scène, et relire ses conditions.
+- [ ] **Jouer une femme :** garder ou non les quatre partenaires hommes, puis les écrire.
+- [ ] **Talal (L5) :** un témoin par légendaire (Gaspard), ou le maximum avec tous ses proches (Drice).
 
 ## Catégorie 12 · La simulation finale
 

@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les règles](categorie-09-ombre.md) · [Les missions des filons](categorie-06-missions.md) · [Les 42 fiches](categorie-04-fiches.md)
 
-**Version 3, VALIDÉE PAR GASPARD** le 2 janvier 2027, après un contrôle avec les catégories 1 à 8. Accord de son collègue à venir. Les répliques peuvent encore être polies. ChatGPT a relu les dix-huit missions une par une : six gardées, huit améliorées, quatre remplacées. Celles de Ghost et de Vince sont en [catégorie 6](categorie-06-missions.md).
+**Version 3, VALIDÉE PAR LES DEUX** le 2 janvier 2027. Les répliques peuvent encore être polies. ChatGPT a relu les dix-huit missions une par une : six gardées, huit améliorées, quatre remplacées. Celles de Ghost et de Vince sont en [catégorie 6](categorie-06-missions.md).
 
 Chaque mission repose sur un choix, pas sur une technique. « Ombre » sert à l'écriture : le joueur ne voit jamais ce mot.
 

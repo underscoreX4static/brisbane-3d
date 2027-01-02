@@ -40,13 +40,14 @@ Le joueur gagne des points de trois façons. Ces chiffres sont **validés par Ga
 - **Service personnel :** un petit coup de main, court et non payé.
 - **Réputation :** quelqu'un que le contact connaît lui raconte ce que le joueur a fait. Il faut qu'il l'ait vraiment vu.
 
-**Ce qui fait perdre des points** (F6-7, validé par Gaspard)
+**Ce qui fait perdre des points** (F6-7, les deux, 2 janvier 2027)
 
 | Ce que fait le joueur | Confiance |
 | --- | ---: |
 | Refuser un filon dès le départ | 0 |
-| L'abandonner en route | −4 |
-| Le rater | −6 |
+| Prévenir trop tard | −2 |
+| Le rater | −4 |
+| L'abandonner en route | −6 |
 
 Accepter puis ne pas venir sans prévenir reste une faute mineure, à −10. Une trahison suit aussi les [règles communes](categorie-04-fiches.md).
 
@@ -159,7 +160,7 @@ Accord de son collègue à venir.
 - [x] **F6-4. Dylan.** Sa mission privée compte pour l'ombre, pas la fausse carte.
 - [x] **F6-5. La 206.** Les courses avec un pari de Vince, et ses courses exclusives.
 - [x] **F6-6. La camionnette.** Toutes les journées de chantier comptent, une fois Jack rencontré.
-- [x] **F6-7. Abandonner ou rater.** −4 et −6. Refuser ne coûte rien.
+- [x] **F6-7. Abandonner ou rater.** −6 et −4, comme le voulait Drice : rater en essayant est moins grave qu'abandonner. Refuser ne coûte rien.
 - [x] **F6-8. Avantages à 40 %.** 20 % de remise dans les garages avec Vince, 25 % de plus à la revente avec Ghost.
 
 ## Par où continuer

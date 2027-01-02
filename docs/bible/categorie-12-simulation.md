@@ -4,12 +4,7 @@
 
 **Version 2, 2 janvier 2027.** Les douze parcours sont rejoués avec la [catégorie 10](categorie-10-visas.md) et ses 730 dates. Simulation de ChatGPT, calculs vérifiés en grande partie et mise en page par Claude. **Tout est PROPOSÉ.** Cette page ne décide rien, et rien n'a été testé dans le jeu.
 
-**Les règles des visas sont validées par les deux** depuis le 2 janvier 2027. Il reste deux hypothèses :
-
-| Point | La simulation suppose | Où on en est |
-| --- | --- | --- |
-| L'argent de départ (D4) | 3 500 $ | Drice avait dit 2 200 $ |
-| La ferme (D2) | 8 h 26, sans saut dans le temps | Demandé par Drice, retenu par Gaspard pour les essais |
+**Les règles utilisées sont validées par les deux** depuis le 2 janvier 2027 : les visas, 2 200 $ au départ et 8 h 26 par ferme. Les sommes ci-dessous sont recalculées avec 2 200 $.
 
 ## Le but
 
@@ -34,11 +29,11 @@ Niveaux de la [catégorie 3](categorie-03-niveaux.md), argent de la [catégorie 
 
 | Joueur | Niveau 12 vers | Niveau, fin année 1 | Argent, fin année 1 |
 | --- | ---: | ---: | ---: |
-| **Un peu de tout** | 20 h | 17 | 15 900 $ |
-| Un peu de tout, avec la ferme | 24 h | 15 | 15 000 $ |
-| L'ombre | 26 h | 14 | 6 800 $, imprimeur payé |
-| Surtout le travail | 34 h | 12 | 24 800 $ |
-| Tranquille, une journée sur deux | 43 h | 10 | 7 800 $ |
+| **Un peu de tout** | 20 h | 17 | 14 600 $ |
+| Un peu de tout, avec la ferme | 24 h | 15 | 13 800 $ |
+| L'ombre | 26 h | 14 | 5 500 $, imprimeur payé |
+| Surtout le travail | 34 h | 12 | 23 500 $ |
+| Tranquille, une journée sur deux | 43 h | 10 | 6 600 $ |
 
 Le calcul des niveaux date d'avant les nouveaux points des rencontres (P11), des légendaires (L9), du couple (C8-8) et du travail (C7-8). **Il est à refaire.**
 
@@ -61,6 +56,8 @@ Le calcul des niveaux date d'avant les nouveaux points des rencontres (P11), des
 | **Grillé** | Trois arrestations retenues, puis 60 dates | Quelques heures | 0 $ | Oui |
 | **Attrapé** | Être sans papiers, puis un contrôle annoncé | 35 h 23 | 0 $ | Oui |
 
+**La treizième : la fin boss.** Elle demande la résidence, une entreprise autonome, un couple ou trois meilleurs amis, et une ombre qui tourne fort. Au plus tôt **105 h**. Ses conditions précises sont proposées dans la page [Jouer une femme](jouer-une-femme.md), et son parcours reste à simuler.
+
 ### La date qui compte pour « Le patron »
 
 Il faut 30 dates pour le premier dossier, 730 dates admissibles, puis 30 dates pour la réponse : **790 dates, soit 75 h 42**, sans compter la mission finale.
@@ -81,8 +78,8 @@ Budgets par journée : 69 $ en hostel, 155 $ en planque, 98 $ à deux. Les traje
 
 ### P1 · Le retour · vers 35 h
 
-- **Le chemin.** 3 500 $, puis 3 395 $ après la SIM, le RSA et le lit. Premier service à 72 $, niveau 2. Il essaie plusieurs métiers, puis choisit de rentrer.
-- **Au bilan.** Niveau 17, environ 15 900 $.
+- **Le chemin.** 2 200 $, puis 2 095 $ après la SIM, le RSA et le lit. Premier service à 72 $, niveau 2. Il essaie plusieurs métiers, puis choisit de rentrer.
+- **Au bilan.** Niveau 17, environ 14 600 $.
 - **Ce qu'on vérifie.** Ça marche aussi s'il a ouvert une voie, puis l'a abandonnée.
 
 ### P2 · Le vétéran · vers 105 h
@@ -103,7 +100,7 @@ Budgets par journée : 69 $ en hostel, 155 $ en planque, 98 $ à deux. Les traje
 
 - **Le chemin.** Une facture en retard à D80, payée à D88. Une planque au niveau 8. De D90 à D180, 90 dates stables. Une promesse tenue au quartier.
 - **L'argent.** Ces 90 dates coûtent environ 3 342 $.
-- **Ce qu'on vérifie.** Un loyer payé dans les trois journées de délai ne casse pas les 90 dates. Rejouer aussi avec une entrée à D275, et sans papiers (F10).
+- **Ce qu'on vérifie.** Un loyer payé dans les trois journées de délai ne casse pas les 90 dates. Rejouer aussi avec une entrée à D275. Sans papiers, cette fin est fermée (F10).
 
 ### P5 · Par amour · cinq dates après le deuxième bilan
 
@@ -122,17 +119,19 @@ Budgets par journée : 69 $ en hostel, 155 $ en planque, 98 $ à deux. Les traje
 
 ### P6 · Le patron · vers 105 ou 140 h
 
-Dossier chez Fadi à 20 h, entreprise à 30 h.
+Dossier chez Fadi à 20 h, entreprise à **30 h 24**. Avec 2 200 $ au départ, il manque 462 $ à 30 h : il lui faut une journée de plus.
 
 | Compte à 30 h | Montant |
 | --- | ---: |
-| Départ | 3 500 $ |
+| Départ | 2 200 $ |
 | 9 journées à 240 $, 24 à 312 $, 17 à 384 $ | + 16 176 $ |
 | 54 extras à 240 $ | + 12 960 $ |
 | 22 journées en hostel, 53 en planque | − 9 733 $ |
 | SIM, RSA, premier sponsor | − 2 065 $ |
-| **Avant l'achat** | **20 838 $** |
-| **Après l'achat** | **838 $** |
+| À 30 h | 19 538 $ |
+| Une journée de plus, avec un extra | + 469 $ |
+| **Avant l'achat** | **20 007 $** |
+| **Après l'achat** | **7 $** |
 
 - **Le moment difficile.** Sa première recrue s'en va. Il en forme une autre, qui finit un service sans lui.
 - **La suite.** Résidence vers 96 h 07, puis la fin à 105 h. Avec un dossier déposé à 34 h, c'est 110 h, puis 140 h.
@@ -148,13 +147,13 @@ Dossier chez Fadi à 20 h, entreprise à 30 h.
 ### P8 · Le baron · vers 35 h
 
 - **Le chemin.** Fâché avec Ghost et Vince. Lenny donne trois missions, le petit grossiste la quatrième. Ses six dernières activités sont dans l'ombre, de D310 à D345.
-- **L'argent.** 10 400 $ à 26 h, environ 6 900 $ au bilan.
+- **L'argent.** 9 100 $ à 26 h, environ 5 600 $ au bilan.
 - **Ce qu'on vérifie.** Un seul travail classique important à D360 ferme cette fin.
 
 ### P9 · Le fantôme · vers 70 h
 
-- **Le chemin.** Sans statut après son premier PVT, avec 15 900 $. À A2 D60, Priya lui propose une vraie solution. Il dit non, et confirme.
-- **L'argent.** Même sans travailler, il lui reste environ 9 900 $ au bout de l'année en hostel.
+- **Le chemin.** Sans statut après son premier PVT, avec 14 600 $. À A2 D60, Priya lui propose une vraie solution. Il dit non, et confirme.
+- **L'argent.** Même sans travailler, il lui reste environ 8 600 $ au bout de l'année en hostel.
 - **Ce qu'on vérifie.** Reporter ou rater le message ne compte jamais comme un refus.
 
 ### P10 · Le revenant · statut vers 55 h 27, fin vers 70 h
@@ -175,12 +174,12 @@ Chef d'équipe au noir, 0 $, 219 $ de côté par journée travaillée.
 ### P11 · Grillé · vers 26 h 21, puis reprise
 
 - **Le chemin.** Arrestations retenues à D70, D85 et D215. Courrier à D215. Il le range. Décision définitive à D275.
-- **La reprise.** Il repart juste avant le courrier, et répond cette fois à la permanence gratuite. S'il rentre ensuite, c'est « Le retour ».
+- **La reprise, si elle est gardée (F1).** Drice veut que la partie soit finie. Avec la reprise, il repart juste avant le courrier, et répond cette fois à la permanence gratuite. S'il rentre ensuite, c'est « Le retour ».
 - **Ce qu'on vérifie.** Un casier redevenu propre n'efface pas les arrestations déjà comptées. Rien n'est payé ou gagné deux fois.
 
 ### P12 · Attrapé · vers 35 h 23
 
-- **Le chemin.** Sans papiers au premier bilan, environ 7 900 $. Il reçoit l'alerte, retourne au café, et confirme.
+- **Le chemin.** Sans papiers au premier bilan, environ 6 600 $. Il reçoit l'alerte, retourne au café, et confirme.
 - **Ce qu'on vérifie.** Il faut 24 minutes de jeu actif entre l'alerte et le contrôle. Une notification seule ne suffit jamais.
 
 ## Quand plusieurs fins sont prêtes
@@ -189,11 +188,12 @@ Le jeu suit cet ordre.
 
 1. **Les fins immédiates :** « Attrapé », puis « Grillé », puis « Le fantôme ». Un recours en cours empêche « Grillé ».
 2. **L'attente.** Un dossier en cours garde son temps restant. Un visa refusé n'est jamais « Grillé ».
-3. **Un départ choisi.** Trois PVT complets donnent « Le vétéran ». Sinon, sans autre fin prête, c'est « Le retour ».
-4. **Il veut finir sur place, sans fin prête ?** Le jeu lui propose de continuer. Il ne le fait jamais partir d'office.
-5. **Couple contre contrat :** la dernière décision importante **du joueur**. Le courrier de réponse n'est pas une décision du joueur.
-6. **Les autres cas :** le parcours le plus présent dans les six dernières actions importantes. À égalité, la dernière action décisive.
-7. **Toujours à égalité ?** Une dernière scène où il choisit. Exemple : quelqu'un l'attend à la maison, et l'équipe attend les clés du restaurant.
+3. **La fin boss,** si toutes ses conditions sont remplies. Elle passe avant les fins suivantes.
+4. **Un départ choisi.** Trois PVT complets donnent « Le vétéran ». Sinon, sans autre fin prête, c'est « Le retour ».
+5. **Il veut finir sur place, sans fin prête ?** Le jeu lui propose de continuer. Il ne le fait jamais partir d'office.
+6. **Couple contre contrat :** la dernière décision importante **du joueur**. Le courrier de réponse n'est pas une décision du joueur.
+7. **Les autres cas :** le parcours le plus présent dans les six dernières actions importantes. À égalité, la dernière action décisive.
+8. **Toujours à égalité ?** Une dernière scène où il choisit. Exemple : quelqu'un l'attend à la maison, et l'équipe attend les clés du restaurant.
 
 | Cas | Les six dernières actions | Résultat |
 | --- | --- | --- |
@@ -221,7 +221,7 @@ Le jeu suit cet ordre.
 | **L9** | 42 000 $ d'Amar à 36 h | Plus d'argent, mais aucune fin achetée | Bon |
 | **L10** | Empire abandonné pendant 88 dates | Suspendu, sans dette | Bon |
 | **L11** | Sort de l'ombre à la dernière date | La quête de l'imprimeur reste acquise | Bon |
-| **L12** | Reprise après « Grillé », en ligne | Un échange avec un autre joueur pourrait se répéter | **À corriger** |
+| **L12** | Reprise après « Grillé », en ligne. Seulement si la reprise est gardée (F1) | Un échange avec un autre joueur pourrait se répéter | **À corriger** |
 | **L13** | Ne fait que travailler | Même avec un dossier à 34 h, il n'a plus le temps de faire la mission finale | **À corriger** |
 | **L14** | Deux PVT, un sponsor perdu, puis il part | « Le retour » (C10-13) | Réglé |
 
