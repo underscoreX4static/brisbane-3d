@@ -10,6 +10,7 @@ Ouvrir `histoires.html` dans un navigateur : on choisit sa vie année par année
 | `textes.json` | Les textes des fins, des rencontres et des légendaires |
 | `choix.json` | Les questions de la page « À décider », voir aussi [la liste](../choix-a-faire.md) |
 | `gabarit.html`, `construire.py` | Fabriquent la page |
+| `package.json` | Permet de lancer `tester.js` ici. Ne touche pas au jeu |
 
 **Quand une règle change :** modifier `moteur.js` ou `textes.json`, puis, dans ce dossier, lancer `node tester.js` (environ 16 secondes) et `python3 construire.py`.
 
