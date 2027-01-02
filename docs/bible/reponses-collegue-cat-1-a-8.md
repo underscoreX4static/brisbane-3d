@@ -43,7 +43,7 @@
 
 | N° | Réponse | Source |
 | --- | --- | --- |
-| F1 | « Grillé » arrive dès que le départ imposé est définitif, et la partie s'arrête | Délégué, revu après Q1 |
+| F1 | « Grillé » arrive dès que le départ imposé est définitif. **La partie est finie, sans reprise avant le courrier** | Collègue, 2 janvier au soir. **Différent.** Gaspard : on peut reprendre juste avant le courrier |
 | F4, Q7 | « Le retour » est la fin par défaut. Seules les voies encore actives au bilan comptent | Délégué |
 | F5 | On départage d'abord couple et contrat, puis le gagnant affronte l'entreprise | Délégué |
 | F6 | « Le vétéran » et « Le fantôme » seulement si aucun autre parcours n'est rempli | Délégué |
@@ -122,6 +122,12 @@ Accord sur C7-1 et C7-3 à C7-7. (Délégué) C7-2 et C7-8 restent à tester dan
 ## Catégorie 8 · Les relations
 
 Accord sur C8-1 à C8-10. (Délégué) C8-10 est remplacée par C10-18 et C10-19, d'accord à deux. Les couples sont à adapter pour une joueuse, voir P9 plus haut. Les scènes et la vie des personnages sont gardées, à relire au moment d'écrire les dialogues. Les 5 000 $ du dossier se vérifient en catégorie 11.
+
+## Catégorie 9 · L'ombre
+
+Accord sur C9-1 à C9-9, les missions, les scènes et la mission de Priya qui efface le casier. (Délégué)
+
+**Un seul désaccord : une expulsion définitive termine la partie.** (Collègue) On ne peut pas reprendre juste avant le courrier. Les avertissements, les 60 dates pour répondre et la voie gratuite restent : personne n'est expulsé par surprise.
 
 ## Catégorie 10 · Les visas
 
