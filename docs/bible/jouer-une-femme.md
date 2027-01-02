@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les réponses du collègue](reponses-collegue-cat-1-a-8.md) · [Les relations](categorie-08-relations.md)
 
-2 janvier 2027. Demandé par le collègue de Gaspard : une joueuse dès le début, aucune occasion perdue pour qui ne fait pas le Partner Visa, et une fin boss. **Gaspard a donné sa réponse le même soir.** Oui pour jouer un homme ou une femme, et oui pour la fin boss. **Non pour le pote de confiance :** seuls une partenaire ou Talal présentent un légendaire. Pour les partenaires, Gaspard a changé d'avis ensuite : voir plus bas.
+2 janvier 2027. Demandé par le collègue de Gaspard : une joueuse dès le début, aucune occasion perdue pour qui ne fait pas le Partner Visa, et une fin boss. **Gaspard a donné sa réponse le même soir.** Oui pour jouer un homme ou une femme, et oui pour la fin boss. **Non pour le pote de confiance :** seuls une partenaire ou Talal présentent un légendaire. Pour les partenaires, la règle a changé ensuite, à deux : voir plus bas.
 
 ## Jouer une femme
 
@@ -15,14 +15,14 @@
 
 ## Quatre partenaires, et leur version homme
 
-**Demandé par les deux, 2 janvier 2027.** Cette règle remplace les huit partenaires décidés plus tôt le même jour.
+**Décidé à deux, 2 janvier 2027.** Cette règle remplace les huit partenaires décidés plus tôt le même jour.
 
 - **On joue un homme :** Maya, Linh, Sienna et Alice sont des femmes.
 - **On joue une femme :** les quatre mêmes personnages sont des hommes, pendant toute la partie.
 - **Rien d'autre ne change :** mêmes lieux, mêmes niveaux, même histoire, mêmes scènes, mêmes missions, même légendaire et mêmes heures. On change le prénom, l'apparence, la voix et les accords.
 - **Nico, Rémi, Marcus et Enzo ne sont pas des partenaires.** Ils gardent leur rôle dans le jeu. Nico, Rémi et Enzo restent des amis possibles, et Marcus garde ses missions.
 
-| Si on joue un homme | Si on joue une femme (prénom PROPOSÉ par Claude) | Légendaire | Rencontre | Couple | Présentation dès |
+| Si on joue un homme | Si on joue une femme (prénoms décidés à deux) | Légendaire | Rencontre | Couple | Présentation dès |
 | --- | --- | --- | ---: | ---: | ---: |
 | Maya | Milo | Le Fantôme de l'immobilier | 3 | 5 | 36 h |
 | Linh | Minh | Le Grossiste | 4 | 6 | 27 h |

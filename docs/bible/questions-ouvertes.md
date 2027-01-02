@@ -202,8 +202,8 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 - [x] **Les sept conditions de la fin boss.** (Les deux) [La liste](categorie-02-cinematiques.md).
 - [x] **Lenny dans la fin boss.** (Les deux) Il compte à 80 %, seulement si le petit grossiste est à 100 %.
 - [x] **120 points pour le premier meilleur ami.** (Les deux) Une seule fois par partie, pour le premier couple ou le premier meilleur ami.
-- [ ] **Quatre partenaires au lieu de huit.** **Demandé par Gaspard, à cocher par Drice s'il est d'accord.** Si on joue une femme, Maya, Linh, Sienna et Alice deviennent des hommes. Nico, Rémi, Marcus et Enzo ne sont plus des partenaires.
-- [ ] **Les quatre prénoms d'hommes :** Milo, Minh, Sandro et Alec, [proposés par Claude](jouer-une-femme.md).
+- [x] **Quatre partenaires au lieu de huit.** (Les deux) Si on joue une femme, Maya, Linh, Sienna et Alice deviennent des hommes. Nico, Rémi, Marcus et Enzo ne sont plus des partenaires.
+- [x] **Les quatre prénoms d'hommes.** (Les deux) Maya devient Milo, Linh devient Minh, Sienna devient Sandro et Alice devient Alec.
 - [x] **Présenter un légendaire, pour Nico, Rémi, Marcus et Enzo.** Ne sert plus : ils ne sont plus des partenaires.
 - [x] **Relire les histoires d'amour de Nico, Rémi, Marcus et Enzo.** Ne sert plus, elles sont [gardées pour mémoire](categorie-08-scenes-hommes.md).
 - [x] **Le dernier filon dès la 1re année.** (Les deux) Possible vers 29 h pour un joueur qui fait de tout.

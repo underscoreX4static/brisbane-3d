@@ -39,7 +39,7 @@ Validé par Gaspard le 1er janvier 2027. **Il manque l'accord de son collègue.*
 - Amar : aucune rencontre classique. Par hasard au Pompette, par Sienna ou par Talal.
 - Une partenaire présente son légendaire seulement en couple. Talal peut présenter les quatre. Un simple ami, jamais. (Les deux)
 - On joue un homme ou une femme, au choix. (Les deux)
-- Quatre partenaires, Maya, Linh, Sienna et Alice : des femmes si on joue un homme, des hommes si on joue une femme. (les deux, 2 janvier 2027) *Remplace les huit partenaires, décidés à deux plus tôt le même jour.*
+- Quatre partenaires, Maya, Linh, Sienna et Alice : des femmes si on joue un homme, des hommes si on joue une femme, appelés Milo, Minh, Sandro et Alec. (les deux, 2 janvier 2027) *Remplace les huit partenaires, décidés plus tôt le même jour.*
 - Rencontres : Linh 4, Sienna 5, Alice 6, Nico 8. Couples : Maya 5, Linh 6, Sienna 7, Alice 8.
 - Une rencontre donne 60 points pour les personnages importants, 20 pour les autres, une seule fois.
 - Chaque fin a un chemin de secours, plus difficile que le chemin normal.
