@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les règles](categorie-10-visas.md) · [Les 42 fiches](categorie-04-fiches.md)
 
-**Version 4, 2 janvier 2027.** Gaspard a validé l'idée des six missions de ferme, de la mission finale et de l'appel de Théo. **Le détail des scènes est PROPOSÉ par Claude**, et l'accord de Drice manque. Un dossier n'est jamais intéressant en lui-même. Chaque scène parle donc de quelqu'un, avec un choix et une trace qui revient.
+**Version 5, 2 janvier 2027.** Gaspard a validé l'idée des six missions de ferme, de la mission finale et de l'appel de Théo. **Le détail des scènes est PROPOSÉ par Claude**, et l'accord de Drice manque. Un dossier n'est jamais intéressant en lui-même. Chaque scène parle donc de quelqu'un, avec un choix et une trace qui revient.
 
 Les scènes de fin sont en [catégorie 2](categorie-02-fins.md), et celle du Partner Visa en [catégorie 8](categorie-08-scenes.md). Elles ne sont pas refaites ici.
 
@@ -107,7 +107,7 @@ Chaque patron remplit la ligne à sa façon.
 
 ## La deuxième ferme · six missions
 
-**Pour qui :** un joueur qui a déjà fait une première ferme. Celui qui n'en a jamais fait joue la première. 200 $ par mission réussie, 1 200 $ au plus.
+**Pour qui :** un joueur qui a terminé une première saison de 88 dates, même en plusieurs fois. Les autres jouent la première ferme. 200 $ par mission réussie, 1 200 $ au plus.
 
 **À l'arrivée.** Le car s'arrête au même endroit. Cette fois, c'est au joueur qu'on demande où sont les toilettes.
 
@@ -142,7 +142,7 @@ Chaque mission peut être ratée sans perdre une seule date signée.
 
 ### 4 · La tempête
 
-Le joueur a maintenant dix récoltes. S'il est au niveau 12, il la joue comme chef de culture.
+Le joueur a maintenant au moins dix récoltes. S'il est au niveau 12, il la joue comme chef de culture.
 
 - **L'action.** Le ciel tourne. Répartir l'équipe entre la bâche, le matériel et les caisses déjà pleines.
 - **L'imprévu.** Quelqu'un manque à l'appel. Il est retourné chercher son carnet de dates.
@@ -214,7 +214,7 @@ Le joueur passe par trois endroits, dans l'ordre qu'il veut. Il apporte une chos
 
 #### Par le couple · son projet à elle
 
-Le joueur l'accompagne dans un projet important **et** tient un engagement au travail. Deux sorties existent toujours : trouver un relais qui accepte, ou déplacer une des deux heures avec l'accord de la personne.
+Le joueur l'accompagne dans un projet important **et** tient un engagement au travail. **Sans emploi,** l'engagement se prend envers le quartier. Deux sorties existent toujours : trouver un relais qui accepte, ou déplacer une des deux heures avec l'accord de la personne.
 
 | | Son projet | L'imprévu | Le choix |
 | --- | --- | --- | --- |
@@ -274,7 +274,7 @@ On rate la mission en abandonnant l'acte 2, ou en mentant à l'acte 3. **Rien n'
 
 *La caméra montre Brisbane. La partie continue.*
 
-**Deux raccords à valider. CLAUDE.**
+**Deux raccords. GASPARD.**
 
 - **Théo peut déjà être rentré en France,** en 3e année. L'appel marche dans les deux cas : il appelle du salon de l'hostel, ou de sa chambre, avec la prise à côté du lit.
 - **« Par amour » finit sur la même question.** Si l'appel a déjà eu lieu, le couple écoute toujours son vieux message. Mais il ne répond plus « combien de temps » : il répond **« avec qui »**.

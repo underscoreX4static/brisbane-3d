@@ -133,7 +133,12 @@ Validé par Gaspard le 2 janvier 2027. Accord du collègue à venir, sauf pour l
 - Changer de sponsor : 500 $ et 10 dates dans le même métier, 1 000 $ et 20 dates dans un nouveau.
 - Un deuxième Partner Visa devient possible : 40 dates de vie commune, 2 500 $, 15 dates. *Change C8-10, qui reste en vigueur jusqu'à la réponse de son collègue.*
 - Six missions à la deuxième ferme, prime de 1 200 $ au plus, à tester.
-- Résidence : niveau 20, et une voie par le travail ou par le couple. Le nombre d'années reste à trancher à deux.
+- Résidence : niveau 20, 548 dates sous sponsor ou visa de couple, et une voie par le travail ou par le couple. *Drice dit 730 dates.*
+- Sponsor perdu : 180 dates pour déposer un nouveau dossier. (Les deux)
+- Séparation pendant un visa de couple : le même délai. *Drice dit que le joueur garde son visa.*
+- Aucune limite commune de 120 dates par affaire. (Les deux)
+- « Le retour » est la fin par défaut de tout départ choisi. (Les deux)
+- Fausses fiches de la 3e année : 6 300 $ et trois missions inédites. (Les deux)
 - La mission finale « Ceux qui restent », et l'appel de Théo.
 
 ## L'argent (catégorie 11)

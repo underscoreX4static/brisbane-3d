@@ -180,14 +180,15 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 
 ## Catégorie 10 · Les visas
 
-Version 4 : la version 3 de Drice, plus ce que Gaspard a validé. **Drice répond dans [sa fiche](VALIDATION-DRICE-CATEGORIE-10.md).** Le tableau complet est à la fin des [règles](categorie-10-visas.md).
+Version 5 : la version 3 de Drice, plus les choix de Gaspard. **Drice répond dans [sa fiche](VALIDATION-DRICE-CATEGORIE-10.md).** Le tableau complet est à la fin des [règles](categorie-10-visas.md).
 
 **À trancher à deux :**
 
-- [ ] **Le temps avant la résidence :** 1 an pour Gaspard, 2 ans pour Drice.
-- [ ] **Sponsor perdu :** 90 ou 120 dates pour Gaspard, 180 pour Drice.
-- [ ] **Une limite de 120 dates par affaire :** oui pour Gaspard, non pour Drice.
-- [ ] **Le premier visa de couple après une séparation :** gardé, ou un délai.
+- [ ] **Le temps avant la résidence :** 548 dates pour Gaspard, 730 pour Drice.
+- [ ] **Une séparation pendant un visa de couple :** 180 dates pour Gaspard, visa gardé pour Drice.
+- [ ] **L'accident vécu sur le chantier (P-1) :** proposé.
+
+**Réglé à deux :** 180 dates après la perte d'un sponsor, et aucune limite commune de 120 dates.
 
 **Changent une règle déjà validée, si Drice est d'accord :** P2 (sponsor et accident) et C8-10 (deuxième Partner Visa).
 

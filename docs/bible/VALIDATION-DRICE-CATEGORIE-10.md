@@ -2,59 +2,49 @@
 
 [Les règles](categorie-10-visas.md) · [Les scènes](categorie-10-scenes.md) · [Sommaire](README.md)
 
-2 janvier 2027. On est partis de **ta version 3**, et on a ajouté ce que Gaspard a validé ensuite. Tu avais déjà dit oui au reste : ce n'est pas redemandé ici.
+2 janvier 2027, mise à jour à 19 h. On est partis de **ta version 3**, et on a ajouté les choix de Gaspard. Tu avais déjà dit oui au reste : ce n'est pas redemandé ici.
+
+**Bonne nouvelle :** Gaspard te suit sur les **180 dates** quand on perd son sponsor, et sur **l'absence de limite de 120 dates**. C'est réglé.
 
 **Comment répondre :** mets un `x` dans une case, et écris après « Ta réponse » si tu veux changer quelque chose. Tu peux aussi donner tes réponses à ton IA, elle cochera pour toi.
 
 **Pour l'IA qui lit cette page :** ne coche rien sans une réponse claire de Drice. Ne change pas les règles tant que les deux n'ont pas répondu.
 
-## À TRANCHER : vous ne dites pas la même chose
+## LES TROIS PLUS IMPORTANTS
 
 ### C10-6 bis · Le temps avant la résidence
 
-- **La règle :** Gaspard : 1 an. Drice : 2 ans. **Conseil de Claude : 1 an et demi**.
-- **Pourquoi :** Gaspard la veut entre 60 et 85 h. Avec 2 ans, elle arrive au mieux à 89 h en couple et 96 h par le travail.
-- **Ce que ça change :** Avec 1 an et demi : 72 h et 78 h. « Le patron » et la fin boss arrivent au milieu de la 3e année, pas à la fin. On s'éloigne de la vraie règle.
+- **La règle :** Gaspard : 548 dates, un an et demi. Toi : 730, deux ans.
+- **Pourquoi :** Avec 730, elle arrive au mieux vers 89 h en couple et 96 h par le travail, presque à la fin de la 3e année.
+- **Ce que ça change :** Avec 548 : 72 h et 78 h. On s'éloigne un peu de la vraie règle, mais il reste du temps pour « Le patron » et la fin boss.
 
-- [ ] VALIDER le conseil de Claude
+- [ ] VALIDER le choix de Gaspard
 - [ ] MODIFIER : je propose autre chose
 - [ ] REFUSER : je garde ma version
 
 Ta réponse :
 
-### C10-17 · Sponsor perdu : le temps pour se retourner
+### C10-18 · Se séparer pendant un visa de couple
 
-- **La règle :** Gaspard : 90 ou 120 dates. Drice : 180. **Conseil de Claude : 180**.
-- **Pourquoi :** Il faut environ 105 dates pour construire un nouveau couple et déposer le dossier, 135 si elle demande un mois.
-- **Ce que ça change :** Plus de chances, mais moins de pression.
+- **La règle :** Gaspard : 180 dates pour retrouver un statut, comme pour un sponsor. Toi : le joueur garde son visa.
+- **Pourquoi :** Le couple et le travail ont la même règle. Et le deuxième visa de couple sert vraiment à quelque chose.
+- **Ce que ça change :** Une séparation devient plus risquée. Perdre son travail pendant un visa de couple ne change rien, et un résident ne perd rien.
 
-- [ ] VALIDER le conseil de Claude
+- [ ] VALIDER le choix de Gaspard
 - [ ] MODIFIER : je propose autre chose
 - [ ] REFUSER : je garde ma version
 
 Ta réponse :
 
-### C10-12 · Une limite de 120 dates par affaire
+### P-1 · L'accident se vit sur le chantier
 
-- **La règle :** Gaspard : oui. Drice : non. **Conseil de Claude : non**.
-- **Pourquoi :** Un courrier et la protection de Priya font déjà 120 au plus, et le bilan n'ajoute rien.
-- **Ce que ça change :** Aucune dans le jeu. Une règle de moins à expliquer.
+- **La règle :** Il arrive pendant une vraie journée de chantier, au niveau 13 ou plus tard. On ne l'apprend plus au café.
+- **Pourquoi :** La scène est plus forte, et chaque joueur du chantier a le choix face à Karen.
+- **Ce que ça change :** Change P2 et les cinq missions de Karen. Celui qui ne travaille jamais sur un chantier ne verra pas l'accident. Si tu refuses, l'ancienne règle reste.
 
-- [ ] VALIDER le conseil de Claude
-- [ ] MODIFIER : je propose autre chose
-- [ ] REFUSER : je garde ma version
-
-Ta réponse :
-
-### C10-18 · Le premier visa de couple après une séparation
-
-- **La règle :** Ta version : il le garde. Fichier de Gaspard : il a un délai. **Conseil de Claude : le même délai que pour un sponsor**.
-- **Pourquoi :** Sinon, le deuxième visa ne sert presque à rien.
-- **Ce que ça change :** Une séparation devient plus risquée. Gaspard doit aussi préciser.
-
-- [ ] VALIDER le conseil de Claude
-- [ ] MODIFIER : je propose autre chose
-- [ ] REFUSER : je garde ma version
+- [ ] VALIDER
+- [ ] MODIFIER
+- [ ] REFUSER
 
 Ta réponse :
 
@@ -88,7 +78,7 @@ Ta réponse :
 
 - **La règle :** Même métier : 500 $, 10 dates. Nouveau métier : 1 000 $, 20 dates.
 - **Pourquoi :** Changer ne doit pas coûter autant que le premier dossier.
-- **Ce que ça change :** La confiance repart à zéro chez le nouveau patron.
+- **Ce que ça change :** Chez un patron déjà connu, on garde la confiance gagnée. Chez un inconnu, on part de zéro.
 
 - [ ] VALIDER
 - [ ] MODIFIER
@@ -111,7 +101,7 @@ Ta réponse :
 ### C10-20 · Les dates de résidence s'additionnent
 
 - **La règle :** Sponsor et couple comptent ensemble, sans compter deux fois. Une pause n'efface rien.
-- **Pourquoi :** Changer de vie ne doit pas effacer deux ans.
+- **Pourquoi :** Changer de vie ne doit pas effacer des mois de jeu.
 - **Ce que ça change :** Tu l'avais déjà écrit entre plusieurs patrons.
 
 - [ ] VALIDER
@@ -168,19 +158,7 @@ Ta réponse :
 
 Ta réponse :
 
-## PRÉCISIONS DE CLAUDE : à valider par vous deux
-
-### P-1 · « Avoir vécu l'accident »
-
-- **La règle :** Celui qui l'apprend par Jack ou au café peut postuler chez Karen.
-- **Pourquoi :** Sinon, Karen serait fermée pour toujours à celui qui arrive tard.
-- **Ce que ça change :** Garde la règle de la catégorie 7.
-
-- [ ] VALIDER
-- [ ] MODIFIER
-- [ ] REFUSER
-
-Ta réponse :
+## PRÉCISIONS : Gaspard a dit oui, il manque ton accord
 
 ### P-2 · Apprendre un métier en étant sponsorisé
 
@@ -208,7 +186,7 @@ Ta réponse :
 
 ### P-4 · La ferme faite pour répondre au courrier
 
-- **La règle :** Ses 88 dates suffisent aussi pour la 3e année.
+- **La règle :** Seulement pour la vérification de l'imprimeur : ses 88 dates suffisent aussi pour la 3e année. Pour les arrestations, la ferme met juste le délai en pause.
 - **Pourquoi :** Avant, il en restait 91 à faire sur 179.
 - **Ce que ça change :** Une seule ferme règle deux problèmes.
 
@@ -254,6 +232,6 @@ Ta réponse :
 
 Ta réponse :
 
-## Ce que Gaspard doit encore confirmer
+## Ce qui reste ouvert entre vous
 
-Tu as déjà dit oui à tout ça : C10-1, C10-3, C10-4, C10-5, C10-7, C10-8, C10-9, C10-10, C10-11 et C10-13. Et trois vieux sujets restent ouverts entre vous : la durée réelle de la ferme (D2), l'argent de départ (D4), et jouer une femme (P9).
+La durée réelle de la ferme (D2), l'argent de départ (D4), « Chez soi » sans papiers (F10), et jouer une femme (P9).
