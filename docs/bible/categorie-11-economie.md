@@ -140,17 +140,17 @@ Comment ça marche, **À TESTER :**
 
 ### Trois années, recalculées
 
-Départ à 3 500 $, hostel jusqu'à la journée 22, puis une planque. 650 $ de papiers par an, aucun gros achat. Ces calculs sont dans la feuille « Simulation 3 ans » du fichier Excel.
+Départ à 3 500 $, moins 65 $ de SIM et de RSA. Le premier lit est compté avec les autres nuits. Hostel jusqu'à la journée 22, puis une planque. 650 $ de papiers par an, aucun gros achat. Ces calculs sont dans la feuille « Simulation 3 ans » du fichier Excel.
 
 | Profil | Fin année 1 | Fin année 2 | Fin année 3 |
 | --- | ---: | ---: | ---: |
-| Plonge, une journée sur deux, en hostel | 7 800 $ | 11 600 $ | 15 400 $ |
-| Restauration, deux journées sur trois, 30 $ de pourboires | 12 800 $ | 22 700 $ | 32 700 $ |
-| **Chantier, deux journées sur trois** | **15 900 $** | **29 600 $** | **43 400 $** |
-| Le même, avec 88 dates de ferme | 15 000 $ | 28 800 $ | 42 600 $ |
-| Chantier, toutes les journées, presque rien d'autre | 24 800 $ | 52 500 $ | 80 300 $ |
+| Plonge, une journée sur deux, en hostel | 7 900 $ | 11 700 $ | 15 400 $ |
+| Restauration, deux journées sur trois, 30 $ de pourboires | 12 800 $ | 22 800 $ | 32 700 $ |
+| **Chantier, deux journées sur trois** | **15 900 $** | **29 700 $** | **43 500 $** |
+| Le même, avec 88 dates de ferme | 15 100 $ | 28 800 $ | 42 600 $ |
+| Chantier, toutes les journées, presque rien d'autre | 24 800 $ | 52 600 $ | 80 400 $ |
 | Chantier, deux journées sur trois, et 240 $ d'extras | 34 000 $ | 68 800 $ | 103 600 $ |
-| Chantier toutes les journées, extras au maximum | 64 200 $ | 133 900 $ | 203 700 $ |
+| Chantier toutes les journées, extras au maximum | 64 200 $ | 134 000 $ | 203 800 $ |
 
 Celui qui ne fait presque que travailler devient chef d'équipe vers 34 h, pas vers 20 h : c'est le calcul de la [catégorie 3](categorie-03-niveaux.md). Les autres profils font aussi des rencontres et des missions.
 
@@ -223,8 +223,8 @@ Un joueur parfait, qui travaille tous les jours, fait 200 $ d'extras et achète 
 | | Argent en poche | Revenu par journée sans travailler |
 | --- | ---: | ---: |
 | Fin de la 1re année | 20 300 $ | 495 $ |
-| Fin de la 2e année | 189 300 $ | 1 891 $ |
-| Fin de la 3e année | 393 600 $ | 2 341 $ |
+| Fin de la 2e année | 189 400 $ | 1 891 $ |
+| Fin de la 3e année | 393 700 $ | 2 341 $ |
 
 C'est un maximum, avant la délégation, les risques du four et la police. Sans atelier ni four, l'empire légal rapporte 1 635 $ par journée. Ensuite, la fortune continue de monter : **c'est voulu et validé.**
 
@@ -322,15 +322,16 @@ C'est un maximum, avant la délégation, les risques du four et la police. Sans 
 
 | Au noir, en hostel | Ce qui reste par journée | Un versement | Les quatre |
 | --- | ---: | ---: | ---: |
-| Plongeur, 144 $ | 75 $ | 27 journées, 10 h 42 | 107 journées, 43 h |
-| Chef d'équipe, 288 $ | 219 $ | 9 journées, 3 h 39 | 37 journées, 15 h |
+| Plongeur, 144 $ | 75 $ | 27 journées, 10 h 48 | **108 journées, 43 h 12** |
+| Chef d'équipe, 288 $ | 219 $ | 10 journées, 4 h | **37 journées, 14 h 48** |
 
+- Les durées sont arrondies à la journée complète supérieure.
 - Chaque versement demande 2 000 $ **et** 2 000 $ de revenus reconnus, comme en [catégorie 9](categorie-09-ombre.md).
 - **Durée de la protection : à fixer avec la catégorie 10.** La catégorie 9 dit déjà qu'un acompte arrête le délai du courrier 60 dates au plus. Garder 60 dates partout serait le plus simple.
 - En 60 dates, un chef d'équipe au noir gagne environ 3 150 $. Il ne finit donc pas pendant la protection. Il peut continuer à payer après, sans être protégé.
 - Un versement n'est jamais perdu.
 
-**L'ombre peut payer l'imprimeur.** Un joueur qui travaille une journée sur trois et vit de petites missions a environ 10 400 $ vers 26 h. Il lui reste 6 800 $ à la fin de l'année, après les 6 300 $.
+**L'ombre peut payer l'imprimeur.** Un joueur qui travaille une journée sur trois et vit de petites missions a environ 10 400 $ vers 26 h. Il lui reste 6 900 $ à la fin de l'année, après les 6 300 $.
 
 ## Les prix à fixer
 
