@@ -2,13 +2,31 @@
 
 [Sommaire](README.md) · [Les scènes](categorie-10-scenes.md) · [Les fins](categorie-02-fins.md) · [Les carrières](categorie-07-carrieres.md) · [Les relations](categorie-08-relations.md) · [L'ombre](categorie-09-ombre.md)
 
-**Version 2, 2 janvier 2027.** Écrite par Claude et mise à jour avec la [catégorie 11](categorie-11-economie.md), à analyser par ChatGPT, puis à valider par Gaspard et son collègue. Si son collègue publie sa propre version, on comparera les deux. **Seule la partie « Déjà fixé » est décidée. Tout le reste est PROPOSÉ.** Rien n'a été testé dans le jeu.
+**Version 3, 2 janvier 2027.** Mélange de la version de Gaspard et de celle de son collègue, demandé par le collègue. **Gaspard doit encore le confirmer.** Seule la partie « Déjà fixé » est décidée. Le reste est PROPOSÉ. Rien n'a été testé dans le jeu.
+
+## Le mélange en bref
+
+**La règle :** ce que le joueur doit vivre suit la réalité. Les attentes de courrier sont courtes.
+
+| Sujet | Gaspard | Collègue, règles réelles | **Le mélange** |
+| --- | --- | --- | --- |
+| Ferme, 2e année | 88 dates | 88 | **88** |
+| Ferme, 3e année | 88 | 179 | **88**, avec des scènes différentes |
+| Réponse du sponsor | 30 dates | 69 | **30** |
+| Réponse du couple | 30 dates | 18 mois | **30** |
+| Sponsor perdu | 60 dates | 180 | **180** |
+| Résidence | 1 an | 2 ans | **2 ans** |
+| Réponse de la résidence | 30 dates | 10 mois | **30** |
+| Résidence au plus tôt | 63 h | 113 à 129 h | **Vers 87 h en couple, 98 h par le travail** |
+| Extras, une fois sponsorisé | Permis | Au noir | **Permis** |
+| Recours au bilan | 60 dates | 30 | **60** |
+| Bilan | « Je termine » ou « Je continue » | La partie ne s'arrête pas | **Le joueur choisit** |
 
 ## L'idée
 
 Un visa, c'est une date qui avance pendant que le joueur vit autre chose. La question n'est pas « quel papier choisir ? », mais **« qui est-ce que je deviens pour avoir le droit de rester ? »**
 
-- Ce sont des règles inventées pour le jeu, pas les vraies règles australiennes.
+- Les grandes durées viennent des vraies règles australiennes. Les délais de réponse sont raccourcis pour le jeu.
 - Aucune voie n'est la bonne. Chacune demande quelque chose : du temps, un patron, un couple ou un risque.
 - Le joueur n'apprend jamais une échéance le jour même.
 
@@ -30,8 +48,8 @@ Un visa, c'est une date qui avance pendant que le joueur vit autre chose. La que
 | Trois arrestations retenues en 365 dates : un courrier, 60 dates pour répondre, une voie gratuite | Gaspard, C9-3 |
 | Sans papiers : contrôle toujours annoncé, 24 min pour réagir, 60 dates entre deux | Gaspard, C9-5 |
 | Priya demande 8 000 $ gagnés au travail, en quatre versements de 2 000 $ | Gaspard, C9-6 et catégorie 11 |
-| Une protection temporaire, une seule fois, après le premier versement. **Sa durée se décide ici** | Gaspard, catégorie 11 |
-| Un recours en cours au bilan : le jeu attend la réponse, 60 dates au plus. Son collègue a dit 30 | Gaspard, F12 |
+| Une protection temporaire, une seule fois, après le premier versement. Durée proposée plus bas : 60 dates | Gaspard, catégorie 11 |
+| Un recours en cours au bilan : le jeu attend la réponse, 60 dates au plus. Son collègue avait dit 30, il accepte 60 | Gaspard, F12 |
 | Départ avec 3 500 $. Son collègue propose 2 200 $ | Gaspard, catégorie 11 |
 | « Grillé » : la fin se joue, puis on peut reprendre juste avant le courrier | Gaspard, F1 |
 
@@ -53,7 +71,7 @@ L'accord de son collègue manque encore sur les catégories 9 et 11. Il a accept
 | **En attente** | Un dossier déposé avant la fin du statut | Jusqu'à la réponse | Oui | Non |
 | **Sponsorisé** | Un patron signe et le dossier est accepté | Tant que le contrat est actif | Oui, chez ce patron. Les extras restent possibles | Non |
 | **Partner Visa** | Les deux l'obtiennent ensemble | Sans limite | Oui | Non |
-| **Résident** | Après une année sponsorisé ou avec le Partner Visa | Sans limite | Oui | Non |
+| **Résident** | Après deux ans sponsorisé ou en couple | Sans limite | Oui | Non |
 | **Sans papiers** | Aucune voie prête, et le joueur choisit de rester | Jusqu'à une solution | Non. Au noir, 40 % de moins | Non |
 
 Le niveau, l'argent, les amis, les métiers et les promesses traversent tous les changements.
@@ -73,7 +91,7 @@ Le niveau, l'argent, les amis, les métiers et les promesses traversent tous les
 
 **La ferme peut se faire en plusieurs fois.** Le compteur garde les dates déjà signées. Billie, ou le chef d'une autre équipe, ne signe que ce qui a vraiment été fait.
 
-**Les frais du renouvellement** sont de 650 $ dans la grille. Un joueur qui a fait sa ferme mais n'a pas l'argent peut payer dans les 30 dates. Il ne perd pas 8 h 26 de ferme pour 650 $.
+**Les frais du renouvellement** sont de 650 $ dans la grille. Un joueur qui a fait sa ferme mais n'a pas l'argent peut payer dans les 30 dates, en plusieurs fois s'il est ruiné. Il ne perd pas 8 h 26 de ferme pour 650 $.
 
 ## Le bilan de fin d'année
 
@@ -89,28 +107,20 @@ Partir reste toujours possible. Rester sans papiers aussi, après une confirmati
 
 **Un dossier déposé à temps protège.** Si la réponse n'est pas encore arrivée au bilan, le joueur passe « En attente ».
 
-### La ferme de la troisième année : 88 ou 179 dates ?
+### La ferme de la troisième année : 88 dates
 
-**Gaspard et son collègue doivent choisir.** Le jeu actuel demande 179. Le collègue veut 88. Gaspard n'a pas encore répondu.
+La vraie règle demande 179 jours. Le jeu en garde 88 : avec 179, la moitié de la deuxième année se passerait loin de Brisbane, au moment où arrivent les légendaires, l'entreprise et la vie de couple.
 
-| | 88 dates | 179 dates |
-| --- | ---: | ---: |
-| Temps de jeu à la ferme | 8 h 26 | 17 h 09 |
-| Part de l'année | 24 % | 49 % |
-| Temps qui reste en ville | 26 h 33 | 17 h 50 |
-| Dernière alerte utile | 105 dates avant la fin | 196 dates avant, donc avant la moitié de l'année |
-| Fausses fiches, pour garder un intérêt à la ferme | 6 300 $ | 12 600 $ |
-
-*Recommandé : 88.* Avec 179, la moitié de la deuxième année se passe loin de Brisbane, au moment où arrivent les légendaires, l'entreprise et la vie de couple. Pour que la deuxième ferme ne soit pas une copie, elle aurait ses propres scènes : le joueur y est l'ancien, et c'est lui qui forme les nouveaux.
-
-Le collègue veut aussi que les 88 dates durent vraiment 8 h 26, sans saut dans le temps. Gaspard n'a pas répondu à cette question (D2).
+- **Elle dure vraiment 8 h 26**, sans saut dans le temps, comme la première. (Collègue, D2. Gaspard n'a pas encore répondu)
+- **Elle n'est pas une copie.** Le joueur est l'ancien : il a plus de responsabilités et il forme les nouveaux. (Idée de Gaspard)
+- L'alerte arrive 105 dates avant la fin, comme la première année.
 
 ### Les fausses fiches pour la troisième année
 
 - Il faut retourner voir l'imprimeur. Ses quatre conditions restent acquises.
 - **Trois nouvelles missions de l'ombre** pendant la 2e année, pour que ce ne soit pas un simple achat.
 - Ouvert à partir de la date 270 de la 2e année, comme la première fois.
-- Le prix suit la ferme : 12 600 $ si elle dure 179 dates, comme l'a choisi Gaspard. À revoir si c'est 88.
+- Le prix suit la ferme. Gaspard avait choisi 12 600 $ pour 179 dates. Avec 88 dates, *proposé :* **6 300 $**, comme la première fois. C'est à lui de confirmer.
 - Pas de deuxième vérification : elle n'arrive qu'une fois. (C9-3)
 
 ## Le sponsor
@@ -124,7 +134,7 @@ Les conditions sont en [catégorie 7](categorie-07-carrieres.md). Ici, seulement
 
 **Le sponsor remplace le PVT.** Les dates de PVT qui restent sont perdues, et « Le vétéran » se ferme, car il demande trois années complètes. Le jeu le dit avant la signature. Le joueur peut aussi demander au patron d'attendre la fin de son PVT.
 
-**Si le contrat s'arrête,** le joueur a **60 dates** pour trouver un autre patron, déposer un dossier de couple ou partir. Pendant ce temps, il garde le droit de travailler. Le téléphone le rappelle à 30 dates, à 10 dates et la veille. Après, il choisit : partir ou rester sans papiers.
+**Si le contrat s'arrête,** le joueur a **180 dates, soit 17 h 15**, pour trouver un autre patron, déposer un dossier de couple ou partir. C'est la vraie durée. Pendant ce temps, il garde le droit de travailler. Le téléphone le rappelle à 90 dates, à 30 dates, à 10 dates et la veille. Après, il choisit : partir ou rester sans papiers.
 
 ## Le Partner Visa
 
@@ -134,11 +144,11 @@ Tout est validé en [catégorie 8](categorie-08-relations.md). Il manque une seu
 
 ## La résidence permanente
 
-Elle est nécessaire pour « Le patron » (D3) et pour la fin boss proposée par le collègue. Personne n'a encore écrit comment l'obtenir.
+Elle est nécessaire pour « Le patron » (D3) et pour la fin boss proposée par le collègue.
 
 | Condition | Par le travail | Par le couple |
 | --- | --- | --- |
-| **Une année** | 365 dates sponsorisé, même en changeant de patron sans coupure | 365 dates après le Partner Visa |
+| **Deux ans, soit 70 h** | 730 dates sponsorisé. Les périodes chez plusieurs patrons s'additionnent | 730 dates après le dépôt du dossier de couple |
 | **Quelqu'un répond de toi** | Le patron à 80 % | La partenaire à 80 % |
 | **Être d'ici** | Une promesse tenue envers le quartier | La même |
 | **Aucune affaire en cours** | Ni courrier ouvert, ni casier taché | La même |
@@ -147,9 +157,18 @@ Elle est nécessaire pour « Le patron » (D3) et pour la fin boss proposée par
 - Réponse 30 dates plus tard.
 - **Après une séparation honnête,** le joueur peut continuer seul : un patron ou un meilleur ami répond de lui. Sinon, C8-10 lui laisserait un visa sans avenir.
 - **Une fois obtenue, la résidence ne se perd plus** en changeant de travail ou en se séparant. Seule une décision définitive après le courrier mène encore à « Grillé ».
-- La grille parle de deux ans de sponsor. Cela ferait 70 h de jeu après la signature, au lieu de 35. *Recommandé : une année.*
+- **Les deux ans sont la vraie règle**, et la grille les donnait déjà. Seule l'attente de la réponse est raccourcie.
 
-**Est-ce que ça tient ?** Le niveau 13 arrive après 22 h environ, soit la date 230. Avec la réponse à la date 260, puis 365 dates et encore 30, la résidence arrive au mieux à la date 655, vers **63 h de jeu**, pendant la 2e année. Pour un couple, c'est 535 dates après la rencontre, soit environ 51 h. C'est un calcul au plus court, pas un essai.
+**Est-ce que ça tient ?** C'est un calcul au plus court, pas un essai.
+
+| | Par le travail | Par le couple |
+| --- | ---: | ---: |
+| Dossier déposé | Date 230, vers 22 h | 110 dates après la rencontre, vers 14 h 30 |
+| Visa accordé | Date 260, vers 25 h | Vers 17 h 30 |
+| Les deux ans sont faits | Date 990, vers 95 h | Vers 84 h 30 |
+| **Résidence** | **Vers 98 h** | **Vers 87 h** |
+
+**Elle arrive donc pendant la 3e année.** « Le patron » et la fin boss ne peuvent pas venir avant.
 
 ## Quand un dossier est refusé
 
@@ -201,9 +220,9 @@ Elle commence au premier versement de 2 000 $. **Une seule fois par partie, 60 d
 - Le deuxième versement demande 10 journées à un chef d'équipe et 27 à un plongeur. 60 dates font 14 journées. **Le plongeur n'aura donc pas fini son deuxième versement.** Il garde ce qu'il a payé et continue sans protection.
 - Le téléphone prévient 10 dates avant la fin, puis la veille.
 
-### Les délais ne s'ajoutent pas sans fin
+### Les délais
 
-Un courrier (60 dates), la protection (60) et l'attente au bilan (60) pourraient faire 180 dates, soit 17 h. *Proposé :* **120 dates au total pour une même affaire**. L'attente au bilan utilise ce qui reste, sans rien ajouter.
+Chaque délai garde sa propre durée : 60 dates pour un courrier, 60 pour la protection, 60 au plus au bilan. **Pas de plafond commun de 120 dates** : il pénaliserait un joueur parti à la ferme. (Recommandé par Gaspard)
 
 ### « Le fantôme »
 
@@ -217,9 +236,7 @@ Il faut une année complète sans statut **et** dire non à une vraie chance. Si
 
 ## La « dernière année »
 
-**Gaspard et son collègue doivent choisir.** Gaspard avait décidé qu'une fin se joue pendant la dernière année (R1). Son collègue veut que la partie continue tant qu'on est en règle.
-
-*Proposition qui garde les deux :* à chaque bilan, le joueur choisit.
+Gaspard avait décidé qu'une fin se joue pendant la dernière année (R1). Son collègue veut que la partie continue tant qu'on est en règle. **Le mélange garde les deux :** à chaque bilan, le joueur choisit.
 
 - **« Je termine cette histoire. »** L'année qui finit devient la dernière. Le jeu cherche la fin qui correspond et la joue.
 - **« Je continue. »** Rien ne se ferme, et la vie reprend.
@@ -239,8 +256,8 @@ Le collègue demande que celui qui ne fait pas le visa de couple ne rate rien.
 | Au plus tôt | Niveau 13, vers 22 h, puis 30 dates | 140 dates après la rencontre, soit 13 h 25 |
 | Prix | 2 000 $ | 5 000 $ |
 | Ce qui peut le casser | Perdre le contrat | Se séparer **avant** la réponse |
-| Après l'avoir obtenu | Il faut garder un patron, avec 60 dates pour se retourner | On garde le visa, même séparé |
-| Résidence | Après 365 dates | Après 365 dates |
+| Après l'avoir obtenu | Il faut garder un patron, avec 180 dates pour se retourner | On garde le visa, même séparé |
+| Résidence | Après 730 dates | Après 730 dates |
 
 Le couple donne un visa plus solide, le patron coûte moins cher. **Le joueur qui ne fait presque que travailler** atteint le niveau 12 vers 34 h : il n'aura pas de sponsor la première année. Il doit donc faire sa ferme. C'est un problème de la catégorie 3, à garder en tête ici.
 
@@ -284,27 +301,28 @@ Une page **Visa**, avec quatre lignes : mon statut, ma date de fin, mes voies en
 | Trois PVT, ni patron ni couple | Partir avec « Le vétéran », ou rester sans papiers |
 | Sans papiers, 2 000 $ versés puis plus rien | 60 dates de protection, puis les contrôles reprennent. L'argent versé reste compté |
 | Sans papiers, les quatre versements faits | Réponse 30 dates plus tard, puis visa de retour. Une seule fois |
-| Courrier, acompte chez Priya et bilan en même temps | 120 dates au plus, puis une réponse |
+| Courrier, acompte chez Priya et bilan en même temps | Chaque délai garde sa durée, puis une réponse |
+| Sponsor perdu, puis un nouveau patron après 150 dates | Le visa tient, et les deux périodes comptent pour la résidence |
 | Deux PVT, un sponsor perdu en 3e année, puis un départ | Une fin existe, selon C10-13 |
 | Séparation après le Partner Visa | Il garde son visa, et la résidence reste possible autrement |
 | Résident, puis troisième arrestation retenue | Le courrier arrive comme pour tout le monde |
 
 ## Les questions pour Gaspard
 
-Tout est à valider, puis à relire avec son collègue.
+**Le collègue est d'accord avec tout le mélange.** Une case cochée voudra dire que Gaspard l'est aussi.
 
 - [ ] **C10-1. Les six situations.** Un seul statut, et un seul dossier en attente.
-- [ ] **C10-2. La ferme de la 3e année.** 88 ou 179 dates. *Le prix des fausses fiches en dépend.*
-- [ ] **C10-3. Les fausses fiches de la 3e année.** Trois nouvelles missions, pas de deuxième vérification.
-- [ ] **C10-4. Le dossier de sponsor.** Réponse après 30 dates, et 60 dates pour se retourner si le contrat s'arrête.
+- [ ] **C10-2. La ferme de la 3e année.** 88 dates, en temps complet.
+- [ ] **C10-3. Les fausses fiches de la 3e année.** Trois nouvelles missions, pas de deuxième vérification, et 6 300 $ au lieu de 12 600 $.
+- [ ] **C10-4. Le sponsor.** Réponse après 30 dates, et **180 dates** pour se retourner si le contrat s'arrête.
 - [ ] **C10-5. Le couple sans papiers.** Il peut déposer le dossier.
-- [ ] **C10-6. La résidence.** Une année, quelqu'un qui répond de toi, une promesse au quartier, 5 000 $.
+- [ ] **C10-6. La résidence.** **Deux ans**, quelqu'un qui répond de toi, une promesse au quartier, 5 000 $, réponse après 30 dates.
 - [ ] **C10-7. Un refus.** Jamais au hasard, une correction possible en 30 dates.
 - [ ] **C10-8. Le visa de retour.** Une année, une seule fois, après les quatre versements à Priya.
 - [ ] **C10-9. La dernière année.** Le joueur choisit à chaque bilan de terminer ou de continuer.
-- [ ] **C10-10. Les 650 $.** Payables dans les 30 dates.
+- [ ] **C10-10. Les 650 $.** Payables dans les 30 dates, en plusieurs fois pour un joueur ruiné.
 - [ ] **C10-11. La protection de Priya.** 60 dates, une seule fois.
-- [ ] **C10-12. Les délais.** 120 dates au plus pour une même affaire.
+- [ ] **C10-12. Les délais.** Pas de plafond commun.
 - [ ] **C10-13. Partir sans fin.** « Le retour » par défaut, quelle que soit l'année.
 
 ## Relecture commune

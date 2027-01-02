@@ -52,7 +52,7 @@
 | F9 | La fin du visa fait toujours perdre un poste ou une offre, donc « Le revenant » reste possible | Délégué |
 | F10 | « Chez soi » demande un statut en règle au bilan. Sinon, c'est « Le fantôme » | Délégué |
 | F11 | Le jeu demande confirmation avant un départ. Après, on peut reprendre la sauvegarde du bilan seulement si un renouvellement était prêt | Délégué |
-| F12 | Le bilan attend la réponse d'un recours, 30 dates au plus, comme pour le couple | Délégué |
+| F12 | Le bilan attend la réponse : 60 dates au plus pour un recours, 30 pour le couple | Collègue, d'accord avec Gaspard |
 | Q2 | Logement stable : la même adresse depuis 90 dates, sans facture en retard | Délégué |
 | Q3 | Promesse tenue : acceptée, notée dans le téléphone, remplie avant sa date | Délégué |
 | Q6 | « Le fantôme » : dire non à une vraie chance de retrouver un statut. Rater le message ne compte pas | Délégué |
@@ -123,6 +123,6 @@ Accord sur C7-1 et C7-3 à C7-7. (Délégué) C7-2 et C7-8 restent à tester dan
 
 Accord sur C8-1 à C8-10. (Délégué) Les couples sont à adapter pour une joueuse, voir P9 plus haut. Les scènes et la vie des personnages sont gardées, à relire au moment d'écrire les dialogues. Les 5 000 $ du dossier se vérifient en catégorie 11.
 
-## Catégorie 10 · Les visas, déjà réglé
+## Catégorie 10 · Les visas
 
-La 3e année demande 88 jours de ferme, comme la 2e, et non 179. (Délégué)
+Le collègue a choisi un mélange : les grandes durées suivent la réalité, les attentes de courrier sont courtes. 88 dates de ferme pour la 2e et la 3e année, deux ans pour la résidence. Tout est dans la [catégorie 10](categorie-10-visas.md).
