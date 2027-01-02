@@ -11,7 +11,7 @@
 3. **Huit partenaires possibles, quatre femmes et quatre hommes, pour tout le monde.** Le jeu ne demande pas qui attire le joueur : il le montre en choisissant avec qui il sort.
 4. **Les mêmes règles de couple pour les huit :** une seule relation à la fois, l'accord de l'autre, les étapes et la confiance de la [catégorie 8](categorie-08-relations.md).
 5. **Les dialogues s'adaptent.** La plupart marchent déjà, car on dit « tu » au joueur. Il reste les accords, comme « prêt » et « prête », et des phrases comme « celui qui rappelle ». La fin « Le vétéran » a [ses répliques pour une joueuse](categorie-02-cinematiques.md#si-on-joue-une-femme), à relire.
-6. **Le nom des fins s'accorde :** « La vétérane », « La patronne », et [les autres](categorie-02-cinematiques.md). (Gaspard, 2 janvier 2027, accord de Drice à venir)
+6. **Le nom des fins s'accorde :** « La vétérane », « La patronne », et [les autres](categorie-02-cinematiques.md). (les deux, 2 janvier 2027)
 
 ## Les huit partenaires
 
@@ -105,7 +105,7 @@ Nico, Rémi et Enzo restent aussi des amis possibles. Marcus et Nico gardent une
 | Rester après trois ans | Un sponsor : Karen, Fadi, Talal ou Grace |
 | Rencontrer les légendaires | Talal, pour les quatre |
 | Le grand cadeau de chaque légendaire | Le même, à 100 % de confiance |
-| 120 points d'expérience | Les mêmes 120 points avec son premier meilleur ami. Une seule fois, l'un ou l'autre (Gaspard, 2 janvier 2027, accord de Drice à venir) |
+| 120 points d'expérience | Les mêmes 120 points avec son premier meilleur ami. Une seule fois, l'un ou l'autre (les deux, 2 janvier 2027) |
 | La moitié du loyer | Une coloc avec un ami |
 | Quelqu'un qui t'épaule | Trois meilleurs amis au plus |
 | La fin « Par amour » | Toutes les autres fins |
@@ -134,9 +134,9 @@ Conditions PROPOSÉES, toutes vraies au même bilan :
 | **La résidence permanente** | Obtenue, avec les règles de la [catégorie 10](categorie-10-visas.md) : 730 dates en règle, dont 365 sous sponsor ou en couple, et le niveau 20 |
 | **Une entreprise qui tourne sans toi** | Une recrue autonome et un service fini sans le joueur, comme « Le patron » |
 | **Quelqu'un dans ta vie** | Un couple à 80 %, ou trois meilleurs amis |
-| **L'ombre qui tourne fort** | Au moins quatre missions illégales pendant l'année, et 100 % de confiance avec deux contacts de l'ombre. Lenny compte à 80 %, seulement si l'autre est le petit grossiste à 100 % (Gaspard, 2 janvier 2027, accord de Drice à venir) |
+| **L'ombre qui tourne fort** | Au moins quatre missions illégales pendant l'année, et 100 % de confiance avec deux contacts de l'ombre. Lenny compte à 80 %, seulement si l'autre est le petit grossiste à 100 % (les deux, 2 janvier 2027) |
 | **Un vrai chez-soi** | La même adresse depuis 90 dates, sans facture en retard |
-| **Aucune affaire en cours** | Avec la police, au moment du bilan. Une vieille arrestation déjà réglée ne compte pas (Gaspard, 2 janvier 2027, accord de Drice à venir) |
+| **Aucune affaire en cours** | Avec la police, au moment du bilan. Une vieille arrestation déjà réglée ne compte pas (les deux, 2 janvier 2027) |
 
 - **Elle passe avant toutes les autres fins.** La règle du « Baron », sans aucun travail classique, ne s'applique pas ici.
 - **Les légendaires aident beaucoup, mais ne sont pas obligatoires.** C'est déjà la règle pour toutes les fins.

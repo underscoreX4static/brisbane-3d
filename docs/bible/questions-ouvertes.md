@@ -199,17 +199,17 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 ## Après les réponses du 2 janvier au soir
 
 - [ ] **La fin boss :** relire [sa scène et ses conditions](categorie-02-cinematiques.md).
-- [ ] **Lenny dans la fin boss.** **Oui de Gaspard, à cocher par Drice s'il est d'accord.** Il compte à 80 %, seulement si le petit grossiste est à 100 %.
-- [ ] **120 points pour le premier meilleur ami.** **Oui de Gaspard, à cocher par Drice s'il est d'accord.** Une seule fois par partie, pour le premier couple ou le premier meilleur ami.
+- [x] **Lenny dans la fin boss.** (Les deux) Il compte à 80 %, seulement si le petit grossiste est à 100 %.
+- [x] **120 points pour le premier meilleur ami.** (Les deux) Une seule fois par partie, pour le premier couple ou le premier meilleur ami.
 - [x] **Les quatre partenaires hommes** sont gardés. (Les deux)
-- [ ] **Présenter un légendaire, pour Nico, Rémi, Marcus et Enzo.** **Oui de Gaspard, à cocher par Drice s'il est d'accord.** [Leurs conditions](categorie-05-legendaires.md).
+- [x] **Présenter un légendaire, pour Nico, Rémi, Marcus et Enzo.** (Les deux) [Leurs conditions](categorie-05-legendaires.md).
 - [ ] **Nico, Rémi, Marcus et Enzo :** relire [leurs histoires](categorie-08-scenes-hommes.md).
-- [ ] **Le dernier filon dès la 1re année.** **Oui de Gaspard, à cocher par Drice s'il est d'accord.** Possible vers 29 h pour un joueur qui fait de tout.
+- [x] **Le dernier filon dès la 1re année.** (Les deux) Possible vers 29 h pour un joueur qui fait de tout.
 - [x] **Talal (L5) :** un témoin par légendaire. (Les deux)
 
 ## Dossier « Cinq chantiers », relu le 2 janvier
 
-Le dossier est intégré. **Son contenu est à relire.** Gaspard a répondu à huit points, ici et juste au-dessus, et rien n'est encore validé à deux. Le [calcul des niveaux](categorie-03-calcul-niveaux.md), les [scènes de fin](categorie-02-cinematiques.md), les [quatre hommes](categorie-08-scenes-hommes.md), l'[imprimeur](categorie-09-imprimeur-suite.md) et les [tests](categorie-12-simulation.md).
+Le dossier est intégré. **Son contenu est à relire.** Huit points sont réglés à deux, ici et juste au-dessus. Les textes et les calculs restent à relire. Le [calcul des niveaux](categorie-03-calcul-niveaux.md), les [scènes de fin](categorie-02-cinematiques.md), les [quatre hommes](categorie-08-scenes-hommes.md), l'[imprimeur](categorie-09-imprimeur-suite.md) et les [tests](categorie-12-simulation.md).
 
 **Ce qui avait changé depuis, et qu'on a gardé**
 
@@ -217,15 +217,15 @@ Le dossier est intégré. **Son contenu est à relire.** Gaspard a répondu à h
 
 **Ce qui se contredit**
 
-- [ ] **Trois scènes de fin.** **Oui de Gaspard, à cocher par Drice s'il est d'accord.** L'étiquette, la signature et la porte du personnel, au lieu du vieux rappel, de la question de Théo et du trottoir.
-- [ ] **La marge de la fin boss.** Environ 200 dates dans un calcul, quelques dates dans l'autre. Compter les points des filons avant de trancher.
-- [ ] **Le déménagement de Marcus.** **Oui de Gaspard, à cocher par Drice s'il est d'accord.** Une semaine d'essai avant l'année 3, puis le vrai déménagement en année 3.
-- [ ] **« Jamais attrapé » dans la fin boss.** **Oui de Gaspard, à cocher par Drice s'il est d'accord.** On écrit « Aucune affaire en cours ».
+- [x] **Trois scènes de fin.** (Les deux) L'étiquette, la signature et la porte du personnel, au lieu du vieux rappel, de la question de Théo et du trottoir.
+- [ ] **La marge de la fin boss.** [Recalculée](categorie-02-cinematiques.md) avec les filons : environ 100 dates, à relire et à tester. Sans les 60 points de métier (C7-8), la fin glisse au quatrième bilan.
+- [x] **Le déménagement de Marcus.** (Les deux) Une semaine d'essai avant l'année 3, puis le vrai déménagement en année 3.
+- [x] **« Jamais attrapé » dans la fin boss.** (Les deux) On écrit « Aucune affaire en cours ».
 
 **Ce qui manquait**
 
 - [ ] **Les trois engagements après le visa** pour Maya, Linh, Sienna et Alice : [écrits](categorie-08-scenes.md), à relire à deux.
-- [ ] **Le nom des fins pour une joueuse.** **Oui de Gaspard, à cocher par Drice s'il est d'accord.** [La liste](categorie-02-cinematiques.md).
+- [x] **Le nom des fins pour une joueuse.** (Les deux) [La liste](categorie-02-cinematiques.md).
 
 ## Catégorie 12 · La simulation finale
 

@@ -6,9 +6,9 @@
 
 **Pour une joueuse,** les répliques du Vétéran sont [écrites sous la scène](#si-on-joue-une-femme), à relire. Dans les quatre autres scènes et la fin boss, aucune réplique ne change : on y dit « tu » au joueur.
 
-> **Les versions choisies.** (Gaspard, 2 janvier 2027, accord de Drice à venir) Pour Le sponsorisé, l'étiquette. Pour Le fantôme, la signature. Pour Le revenant, la porte du personnel. Le 2 janvier, Claude en avait choisi trois autres [à la demande de Drice](reponses-collegue-cat-1-a-8.md) : « le vieux rappel », « la question de Théo » et « le trottoir ». **Drice doit donc dire s'il est d'accord.** Le détail des textes reste à relire.
+> **Les versions choisies.** (les deux, 2 janvier 2027) Pour Le sponsorisé, l'étiquette. Pour Le fantôme, la signature. Pour Le revenant, la porte du personnel. Le 2 janvier, Claude en avait choisi trois autres [à la demande de Drice](reponses-collegue-cat-1-a-8.md) : « le vieux rappel », « la question de Théo » et « le trottoir ». Drice est d'accord avec ce changement. Le détail des textes reste à relire.
 
-**Le nom des fins pour une joueuse.** (Gaspard, 2 janvier 2027, accord de Drice à venir)
+**Le nom des fins pour une joueuse.** (les deux, 2 janvier 2027)
 
 | Joueur | Joueuse |
 | --- | --- |
@@ -213,7 +213,7 @@ Après le titre, le téléphone affiche le prénom du nouveau. Le joueur retrouv
 | Chez soi | 90 dates de suite à la même adresse principale admissible et aucune facture en retard. Une nuit passée ailleurs pour récupérer de l’énergie n’interrompt rien. |
 | Police | Aucune affaire ouverte au bilan. La résidence a déjà exigé un casier propre. Une arrestation ancienne réglée ne condamne pas la partie à vie. |
 
-**Deux arbitrages de cohérence proposés.** Le texte provisoire « Jamais attrapé » devient « Aucune affaire en cours », comme le précise déjà la colonne de droite. (Gaspard, 2 janvier 2027, accord de Drice à venir) Pour le second contact de l’ombre, Ghost, Vince et le petit grossiste montent à 100 %. Lenny plafonne à 80 %. La version stricte à deux fois 100 % fonctionne avec Ghost et Vince, mais enferme celui qui s’est fâché avec les deux. Je propose une exception limitée à cette fin si le duo est le petit grossiste à 100 % et Lenny à 80 % avec ses huit missions, ses six services et ses deux témoignages. Aucune augmentation de sa jauge, aucune modification des autres fins. **Exception acceptée** (Gaspard, 2 janvier 2027, accord de Drice à venir). Le parcours ci-dessous réussit même avec la règle stricte.
+**Deux arbitrages de cohérence proposés.** Le texte provisoire « Jamais attrapé » devient « Aucune affaire en cours », comme le précise déjà la colonne de droite. (les deux, 2 janvier 2027) Pour le second contact de l’ombre, Ghost, Vince et le petit grossiste montent à 100 %. Lenny plafonne à 80 %. La version stricte à deux fois 100 % fonctionne avec Ghost et Vince, mais enferme celui qui s’est fâché avec les deux. Je propose une exception limitée à cette fin si le duo est le petit grossiste à 100 % et Lenny à 80 % avec ses huit missions, ses six services et ses deux témoignages. Aucune augmentation de sa jauge, aucune modification des autres fins. **Exception acceptée** (les deux, 2 janvier 2027). Le parcours ci-dessous réussit même avec la règle stricte.
 
 **Ordre.** Résoudre d’abord « Attrapé », « Grillé » si la décision est définitive, puis « Le fantôme ». Respecter un recours ou dossier en attente. Au bilan éligible, la fin 13 passe avant le départ choisi et les autres fins ordinaires. Aucun compteur visible, aucun trophée annoncé avant la scène. Les dernières activités peuvent inclure du travail légal. Aucun des quatre légendaires n’est requis. Les autres vies apparaissent en échos dans la scène, sans seconde cinématique. Enregistrer la fin déjà vue pour éviter son redéclenchement à chaque bilan.
 
@@ -224,12 +224,37 @@ Après le titre, le téléphone affiche le prénom du nouveau. Le joueur retrouv
 1. **D297–D327.** Dépôt puis accord suivant le profil travail. Le joueur termine sa finale chez Fadi, garde son contrat et prend au moins quatre responsabilités différentes après les huit moments du café. Douze missions importantes réussies portent Fadi à 80 %. Il faut trois responsabilités différentes pour la résidence.
 2. **Année 2.** Acheter à 20 000 $ après le onzième mois. Exemple prudent avec le solde de 16 212 $ au créneau 71, puis 30 journées à 384 $ sur 36 en hostel. Au créneau 107, il reste 16 212 + 11 520 − 2 484 − 20 000 = **5 248 $** après achat, avant déplacements et dépenses facultatives. La recrue de l’entreprise apprend, fait seule, puis finit un service entier sans le joueur. Respecter les services promis à Fadi. Fixer la résidence principale hors hostel suffisamment tôt.
 3. **Années 2 et 3.** Nadia a déjà été aidée. Rémi et Enzo traversent chacun le moment où ils ont besoin du joueur. Prévoir cinq moments distincts par ami, dont cet appel à l’aide, puis choisir ces trois meilleurs amis. Rencontrer Ghost puis Vince par le parcours normal. Pour chacun, répartir les 18 situations importantes, cinq services et trois témoins réellement disponibles. Garder au moins quatre missions illégales admissibles en année 3. Une même scène reprise ne fournit pas un nouveau gain de confiance. Échelonner les missions sur plusieurs mois. Le joueur peut conserver un emploi.
-4. **Le niveau 20, vers D852.** Avec l'accord de Fadi à D327, l'année sous sponsor est finie à D692 et les 730 dates en règle à D730. Chez ce joueur, c'est donc le niveau 20 qui décide, vers 81 h 36. L'adresse est stable depuis 90 dates, sans impayé. Deux promesses au quartier sont tenues. Deux autres personnes que Fadi sont à 60 % ou au stade ami. Casier propre et aucune affaire ouverte.
-5. **La résidence, vers D888.** « Ceux qui restent », six dates pour la mission si tout va bien, 5 000 $, puis 30 dates de réponse. Cela fait environ **85 h**. Le troisième bilan est à D1095, soit **104 h 56**. Il reste environ **200 dates de marge**.
+4. **Le niveau 20, vers D962.** Avec l'accord de Fadi à D327, l'année sous sponsor est finie à D692 et les 730 dates en règle à D730. Chez ce joueur, c'est donc le niveau 20 qui décide, vers 92 h 11. L'adresse est stable depuis 90 dates, sans impayé. Deux promesses au quartier sont tenues. Deux autres personnes que Fadi sont à 60 % ou au stade ami. Casier propre et aucune affaire ouverte.
+5. **La résidence, vers D998.** « Ceux qui restent », six dates pour la mission si tout va bien, 5 000 $, puis 30 dates de réponse. Cela fait environ **95 h 38**. Le troisième bilan est à D1095, soit **104 h 56**. Il reste environ **100 dates de marge**, soit 9 h de jeu. Le calcul est juste en dessous.
 6. **Si le joueur est en retard.** Un sponsor trouvé en 2e année laisse encore la fin possible au troisième bilan, s'il est déposé un peu avant la date 305 de cette année-là. Sinon, elle glisse au quatrième bilan, vers 140 h. Il garde ses acquis, mais doit refaire quatre missions de l'ombre dans l'année du nouveau bilan.
 
 *Étapes 4 à 6 recalculées par Claude avec la nouvelle règle de résidence. L'ancienne ne laissait que deux dates de marge.*
 
-> **À vérifier avant de croire aux 200 dates de marge. À RELIRE.** Les 81 h 36 viennent du profil « surtout le travail », qui travaille presque toutes les journées. Or ce parcours-ci passe aussi beaucoup de temps avec ses amis et dans l'ombre. Le dossier d'origine le calcule à part : 5 390 points en fin de 1re année, puis 110 journées à 25, deux contacts à 60, treize promesses à 35, huit lieux à 20 et quatre activités à 40. Cela fait **9 035 points à D1057**, sans les points des filons, pour un niveau 20 à 8 970. À ce rythme, le niveau 20 arrive **juste avant D1057**, et il ne reste que quelques dates de marge. La fin au troisième bilan reste possible, mais la vraie marge est quelque part entre ces deux calculs. Il faut compter les filons pour savoir.
+#### La marge, recalculée avec les filons
+
+**À RELIRE, à tester dans le jeu.** Calcul de Claude, 2 janvier 2027. Il remplace les « 200 dates », qui venaient d'un joueur qui travaille presque toutes les journées.
+
+| D'où viennent les points | Points |
+| --- | ---: |
+| Fin de la 1re année, avec l'accord de Fadi | 5 390 |
+| 110 journées à 25 | 2 750 |
+| Ghost et Vince rencontrés, à 60 | 120 |
+| Treize promesses à 35 | 455 |
+| Huit lieux à 20, quatre activités à 40 | 320 |
+| **Filons de Ghost et Vince :** 6 nouveaux à 40, puis 18 autres situations à 15 | **510** |
+| **Total à D1057** | **9 545** |
+
+Le niveau 20 demande 8 970 points. Les 24 situations de filon sont obligatoires ici, car il faut 100 % avec Ghost et Vince. Leurs 12 missions personnelles ne sont pas comptées : aucune règle ne leur donne de points.
+
+| Si le joueur… | Niveau 20 | Résidence | Marge |
+| --- | ---: | ---: | ---: |
+| **Étale tout régulièrement** | D962 | D998 | **97 dates** |
+| Fait tous ces filons en 3e année | D973 | D1009 | 86 dates |
+| Étale tout, mais sans les 120 points du premier meilleur ami | D982 | D1018 | 77 dates |
+| Garde tous ces filons pour après le niveau 20 | D1045 | D1081 | 14 dates |
+| Étale tout, mais sans les 60 points des situations de métier | Après D1095 | Après le bilan | **Trop tard : quatrième bilan** |
+
+- **Ce qu'on suppose :** les points arrivent régulièrement entre D365 et D1057, et la mission finale prend six dates. Les trajets et les échecs ne sont pas comptés.
+- **Ce que ça montre :** la fin boss tient au troisième bilan, avec une vraie marge, si on garde les 60 points de métier (C7-8).
 
 **Budget de fin à éprouver.** À partir du créneau 108, 80 autres journées à 384 $ couvrent 146 journées à 155 $ et le dossier de résidence. Avec les 5 248 $ conservés, il reste 8 338 $ avant frais variables, sans compter le revenu de l’entreprise. Le calcul réserve les journées d’activité, sans promettre que tous les engagements et trajets tiennent dans chaque créneau. Vérifier les soirées, l’énergie, le coût des missions et les obligations envers Fadi dans le jeu.

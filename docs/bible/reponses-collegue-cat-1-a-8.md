@@ -62,7 +62,7 @@
 
 **Cinématiques (délégué) :** Le vétéran, la photo. Le sponsorisé, le vieux rappel. Le fantôme, la question de Théo. Le revenant, le trottoir. Grillé, l'agenda.
 
-*Depuis, Gaspard a choisi l'étiquette, la signature et la porte du personnel pour Le sponsorisé, Le fantôme et Le revenant. Accord de Drice à venir.*
+*Depuis, les deux ont choisi l'étiquette, la signature et la porte du personnel pour Le sponsorisé, Le fantôme et Le revenant. 2 janvier 2027.*
 
 ## Catégorie 3 · Les niveaux
 

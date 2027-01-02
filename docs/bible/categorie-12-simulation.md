@@ -56,7 +56,7 @@ Niveaux [recalculés](categorie-03-calcul-niveaux.md) avec les 60 points, à tes
 | **Grillé** | Trois arrestations retenues, puis 60 dates | Quelques heures | 0 $ | Oui |
 | **Attrapé** | Être sans papiers, puis un contrôle annoncé | 35 h 23 | 0 $ | Oui |
 
-**La treizième : la fin boss, « La ville a ton numéro ».** Au plus tôt **105 h**. Sa scène, ses conditions et un [parcours complet](categorie-02-cinematiques.md) sont rédigés, à relire. Dans cet exemple, la résidence arrive vers 85 h, avec environ 200 dates de marge avant le bilan. **Cette marge est peut-être trop belle :** voir la note du parcours.
+**La treizième : la fin boss, « La ville a ton numéro ».** Au plus tôt **105 h**. Sa scène, ses conditions et un [parcours complet](categorie-02-cinematiques.md) sont rédigés, à relire. Dans cet exemple, la résidence arrive vers 95 h 38, avec environ 100 dates de marge avant le bilan.
 
 ### La date qui compte pour « Le patron »
 

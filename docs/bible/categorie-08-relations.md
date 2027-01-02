@@ -243,7 +243,7 @@ Pour Jack et Vince, qui ont une confiance jusqu'à 100 %, il faut aussi 60 % pou
 
 Une page **Relations** montre les gens rencontrés, la confiance, les promesses et leurs dates, et l'étape du couple. Elle ne montre ni les récompenses secrètes, ni ce qu'il manque pour qu'une personne dise oui.
 
-**L'expérience :** le premier couple donne 120 points, une seule fois par partie. Le premier meilleur ami peut les donner à la place, jamais en plus. (Gaspard, 2 janvier 2027, accord de Drice à venir) Sinon, changer quatre fois de partenaire en rapporterait 480.
+**L'expérience :** le premier couple donne 120 points, une seule fois par partie. Le premier meilleur ami peut les donner à la place, jamais en plus. (les deux, 2 janvier 2027) Sinon, changer quatre fois de partenaire en rapporterait 480.
 
 ## Les dix règles validées
 

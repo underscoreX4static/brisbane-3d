@@ -178,7 +178,7 @@ La réponse 15 permet déjà de poursuivre. Il reste seulement à dire si une no
 
 ## Cinématiques à relire
 
-**Une version est retenue pour chacune** (Gaspard, 2 janvier 2027, accord de Drice à venir) dans [les nouvelles scènes](categorie-02-cinematiques.md) : la photo, l'étiquette, la signature, la version de la catégorie 1 pour Le revenant, et l'agenda. Les versions ci-dessous sont gardées pour mémoire. Les sept cinématiques validées ne sont pas touchées.
+**Une version est retenue pour chacune** (les deux, 2 janvier 2027) dans [les nouvelles scènes](categorie-02-cinematiques.md) : la photo, l'étiquette, la signature, la version de la catégorie 1 pour Le revenant, et l'agenda. Les versions ci-dessous sont gardées pour mémoire. Les sept cinématiques validées ne sont pas touchées.
 
 ### Le vétéran
 

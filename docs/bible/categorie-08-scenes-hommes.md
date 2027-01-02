@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les règles des relations](categorie-08-relations.md) · [Maya, Linh, Sienna et Alice](categorie-08-scenes.md) · [Jouer une femme](jouer-une-femme.md) · [Les 42 fiches](categorie-04-fiches.md)
 
-**2 janvier 2027. Rédigé, À RELIRE À DEUX.** Textes du dossier « Cinq chantiers ». Les huit partenaires et les règles de couple sont décidés à deux. **Les scènes et les dialogues sont PROPOSÉS.** Les conditions de présentation des légendaires : oui de Gaspard, accord de Drice à venir.
+**2 janvier 2027. Rédigé, À RELIRE À DEUX.** Textes du dossier « Cinq chantiers ». Les huit partenaires et les règles de couple sont décidés à deux. **Les scènes et les dialogues sont PROPOSÉS.** Les conditions de présentation des légendaires : décidées à deux, 2 janvier 2027.
 
 Tout le monde peut sortir avec eux, un joueur comme une joueuse. On peut aussi rester célibataire. Chaque histoire doit rester intéressante même si personne ne présente jamais de légendaire.
 
@@ -182,7 +182,7 @@ La scène ne déclenche aucun achat du joueur. Si le défaut de la première vis
 
 L’aider à s’installer, lui demander une semaine d’essai ou garder deux adresses. Marcus choisit d’occuper l’appartement. Toi, tu choisis où tu vis. Si vous avez déjà une adresse commune, l’écran affiche les conséquences d’un déménagement pour les 90 dates de résidence avant toute validation. Il peut aussi garder ce lieu comme bureau de quartier et rester vivre avec toi. Le premier soir, l’ascenseur cogne deux fois et quelqu’un répond en frappant doucement à la porte.
 
-**Si le couple arrive avant l'année 3.** (Gaspard, 2 janvier 2027, accord de Drice à venir) Marcus essaie d'abord l'appartement pendant une semaine, soit sept dates. C'est cette même scène, et elle **compte comme son grand tournant** pour le visa de couple. L'adresse principale ne change pas. À la fin de la semaine, il rend les clés et garde l'envie de revenir. Le vrai déménagement arrive en année 3, sans donner de points une deuxième fois. *Le texte est à relire.*
+**Si le couple arrive avant l'année 3.** (les deux, 2 janvier 2027) Marcus essaie d'abord l'appartement pendant une semaine, soit sept dates. C'est cette même scène, et elle **compte comme son grand tournant** pour le visa de couple. L'adresse principale ne change pas. À la fin de la semaine, il rend les clés et garde l'envie de revenir. Le vrai déménagement arrive en année 3, sans donner de points une deuxième fois. *Le texte est à relire.*
 
 **Ce qui change au quotidien.** De la ferme, tu lui envoies dix secondes du dortoir. Il reconnaît le ventilateur avant ta voix. À la maison, il laisse deux verres sur la table le soir. Cinq attentions possibles — lui faire écouter un son familier, garder la marque du crayon, rapporter un couvert dépareillé, choisir avec lui la place d’une photo, proposer un repas sans visite derrière.
 
@@ -309,5 +309,5 @@ Garder le premier et le troisième acte existants. Dans chaque variante, le joue
 
 ## À décider à deux
 
-- [ ] **Les conditions de présentation** de chacun : niveau, confiance, dates de couple et série. **Oui de Gaspard, à cocher par Drice s'il est d'accord.** Les heures sont celles déjà prévues.
+- [x] **Les conditions de présentation** de chacun : niveau, confiance, dates de couple et série. (Les deux) Les heures sont celles déjà prévues.
 - [ ] **Nico au-delà de 60 %.** Son travail seul s'arrête à 60 %. C'est l'histoire d'amour qui permet de monter plus haut.
