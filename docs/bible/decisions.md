@@ -122,6 +122,20 @@ Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. Voir les [r
 - Les missions et les scènes sont validées, dont quatre nouvelles : Le dernier arrêt, Face B, Il manque quelqu'un, Fermé à neuf.
 - Avant le niveau 9, la weed vient d'un vendeur sans nom. Ensuite, le petit grossiste se présente.
 
+## L'argent (catégorie 11)
+
+Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. Voir les [règles](categorie-11-economie.md).
+
+- Départ à 3 500 $. Son collègue propose 2 200 $.
+- Loyers toutes les sept journées de 24 min. Studio de Marcus à 12 500 $. Pourboires jusqu'à 60 $ par journée.
+- Deux extras par journée, 480 $ cumulés, hors récompenses uniques. Les livraisons après une journée complète comptent.
+- Petits contrats de ferme limités, sans jamais bloquer les 88 dates.
+- Empire géré au téléphone, délégation contre 10 %, suspension après trois journées sans gestion, sans rattrapage.
+- Four à 8 000 $, même rentabilité, frais et risques annoncés.
+- Priya : quatre versements de 2 000 $, une protection temporaire unique.
+- Six projets pour la ville, sans aucun gain. Achats de prestige, sans limite de fortune. Aucun achat ne débloque une fin.
+- Dennis : 20 %, jamais plus du double. Une sortie existe toujours pour un joueur ruiné.
+
 ## L'économie
 
 - Un prix par catégorie, pas par modèle : motos, voitures de base, supercars. La M4 et l'AMG sont des supercars.

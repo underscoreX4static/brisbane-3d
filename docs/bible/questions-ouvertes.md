@@ -184,7 +184,11 @@ Version 1 écrite par Claude, à analyser par ChatGPT. Les dix questions C10-1 �
 
 ## Catégorie 11 · L'économie
 
-Version 1 écrite par Claude, à analyser par ChatGPT. Les dix questions C11-1 à C11-10 sont à la fin de la [fiche](categorie-11-economie.md). L'argent de départ (D4) est à choisir à deux.
+**Réponses de Gaspard, à cocher par son collègue s'il est d'accord.** Le détail est dans la [catégorie 11](categorie-11-economie.md).
+
+- [ ] **Les quinze décisions** du 2 janvier : ferme, extras, empire, four, Priya, projets, prestige, loyers, studio, pourboires et Dennis.
+- [ ] **D4, l'argent de départ :** 3 500 $ pour Gaspard, 2 200 $ pour son collègue.
+- [ ] **La durée de la protection de Priya,** avec la catégorie 10.
 
 ## Différences entre les documents
 
