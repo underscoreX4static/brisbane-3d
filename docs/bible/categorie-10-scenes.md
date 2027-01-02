@@ -225,7 +225,7 @@ Le joueur l'accompagne dans un projet important **et** tient un engagement au tr
 
 **Ce qui reste.** Maya note deux prénoms sur une seule clé. La mère de Linh déplace elle-même son tabouret. Sienna reste jusqu'à ce que le van disparaisse. Alice accroche un cadre vide, avec son nom dessous.
 
-*On peut jouer un homme ou une femme (P9, les deux). Si on joue une femme, l'acte 2 est le même, avec un partenaire homme (Gaspard, 2 janvier 2027, accord de Drice à venir).*
+*On peut jouer un homme ou une femme (P9, les deux). Si on joue une femme, l'acte 2 est le même, avec un partenaire homme (les deux, 2 janvier 2027).*
 
 ### Acte 3 · Le dossier
 

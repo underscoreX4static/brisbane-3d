@@ -27,7 +27,7 @@
 - **« Le retour » et « Le vétéran »** sont des départs choisis par le joueur.
 - **La fin boss** a ses propres conditions et passe avant toutes les autres fins. La règle du « Baron », sans aucun travail classique, ne s'y applique pas.
 - **La ferme à 8 h 26 :** c'est presque un quart de l'année. Le calcul des niveaux l'avait déjà prévue : niveau 15 à la fin de la 1re année, contre 17 sans ferme.
-- **Une joueuse :** décidé à deux. Les partenaires ont changé ensuite : quatre partenaires, Maya, Linh, Sienna et Alice : des femmes si on joue un homme, des hommes si on joue une femme. (Gaspard, 2 janvier 2027, accord de Drice à venir)
+- **Une joueuse :** décidé à deux. Les partenaires ont changé ensuite : quatre partenaires, Maya, Linh, Sienna et Alice : des femmes si on joue un homme, des hommes si on joue une femme. (les deux, 2 janvier 2027)
 - **2 200 $ :** l'exemple de la moto à 3 500 $ dans la catégorie 3 ne marche plus dès l'arrivée.
 
 ## Catégorie 1 · Les fondamentaux

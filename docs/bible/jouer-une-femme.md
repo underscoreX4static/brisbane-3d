@@ -8,14 +8,14 @@
 
 1. **À l'arrivée, on choisit** un homme ou une femme, puis son visage, ses cheveux et son prénom.
 2. **Tout le reste est pareil :** mêmes métiers, mêmes paies, mêmes niveaux, mêmes filons, mêmes dangers, mêmes fins. Personne ne la traite moins bien et aucune mission ne lui est fermée.
-3. **Quatre partenaires.** Les mêmes personnages, femmes si on joue un homme, hommes si on joue une femme. (Gaspard, 2 janvier 2027, accord de Drice à venir)
+3. **Quatre partenaires.** Les mêmes personnages, femmes si on joue un homme, hommes si on joue une femme. (les deux, 2 janvier 2027)
 4. **Les mêmes règles de couple pour les quatre :** une seule relation à la fois, l'accord de l'autre, les étapes et la confiance de la [catégorie 8](categorie-08-relations.md).
 5. **Les dialogues s'adaptent.** La plupart marchent déjà, car on dit « tu » au joueur. Il reste les accords, comme « prêt » et « prête », et des phrases comme « celui qui rappelle ». La fin « Le vétéran » a [ses répliques pour une joueuse](categorie-02-cinematiques.md#si-on-joue-une-femme).
 6. **Le nom des fins s'accorde :** « La vétérane », « La patronne », et [les autres](categorie-02-cinematiques.md). (les deux, 2 janvier 2027)
 
 ## Quatre partenaires, et leur version homme
 
-**Demandé par Gaspard, 2 janvier 2027, accord de Drice à venir.** Cette règle remplace les huit partenaires décidés plus tôt le même jour.
+**Demandé par les deux, 2 janvier 2027.** Cette règle remplace les huit partenaires décidés plus tôt le même jour.
 
 - **On joue un homme :** Maya, Linh, Sienna et Alice sont des femmes.
 - **On joue une femme :** les quatre mêmes personnages sont des hommes, pendant toute la partie.

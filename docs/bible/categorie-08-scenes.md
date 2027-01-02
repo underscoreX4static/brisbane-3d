@@ -177,7 +177,7 @@ Les scènes restent simples : un lieu, une phrase, un choix. **Le joueur n'a jam
 
 **Si ça s'arrête.** Elle lui donne le tirage raté. « Celui-là, il est à toi depuis le début. »
 
-**Si on joue une femme,** ces quatre histoires se jouent avec un homme. Seuls le prénom et les accords changent. (Gaspard, 2 janvier 2027, accord de Drice à venir)
+**Si on joue une femme,** ces quatre histoires se jouent avec un homme. Seuls le prénom et les accords changent. (les deux, 2 janvier 2027)
 
 ## Le Partner Visa · la table de la cuisine
 

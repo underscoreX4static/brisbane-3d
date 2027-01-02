@@ -34,7 +34,7 @@ Ce sont des **minimums**. Toutes les autres conditions doivent aussi être rempl
 | Le Fantôme de l'immobilier | 20 h | Maya, 36 h | 38 h | 40 h |
 | Amar | 10 h | Sienna, 25 h | 35 h | Impossible |
 
-**Si on joue une femme,** ces quatre partenaires sont des hommes. Mêmes conditions, mêmes missions, mêmes heures. (Gaspard, 2 janvier 2027, accord de Drice à venir)
+**Si on joue une femme,** ces quatre partenaires sont des hommes. Mêmes conditions, mêmes missions, mêmes heures. (les deux, 2 janvier 2027)
 
 Marcus garde la voie classique, ouverte à tous : niveau 18 et 40 h.
 
