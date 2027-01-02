@@ -190,6 +190,10 @@ Version 1 écrite par Claude, à analyser par ChatGPT. Les dix questions C10-1 �
 - [ ] **D4, l'argent de départ :** 3 500 $ pour Gaspard, 2 200 $ pour son collègue.
 - [ ] **La durée de la protection de Priya,** avec la catégorie 10.
 
+## Catégorie 12 · La simulation finale
+
+Version 1 écrite par Claude, à analyser par ChatGPT. Elle liste sept problèmes et les désaccords qui bloquent la simulation. Voir la [fiche](categorie-12-simulation.md).
+
 ## Différences entre les documents
 
 - **« L'ombre »** (sans papiers et trafic) est la 13e fin dans « Tes vies à Brisbane » et dans le tableau de prix. La catégorie 2 n'en a que 12. La retire-t-on pour de bon ? Un trafiquant sans papiers peut déjà être « Le baron ».

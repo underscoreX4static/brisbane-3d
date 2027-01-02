@@ -20,7 +20,7 @@ Toute l'histoire du jeu, réunie au même endroit le 1er janvier 2027. Gaspard e
 | 9. Le monde de l’ombre | Validée par Gaspard · à relire à deux | [Les règles](categorie-09-ombre.md), [les missions et les scènes](categorie-09-missions.md) |
 | 10. Les visas | **Le collègue de Gaspard s'en occupe.** Une version 1 de Claude peut lui servir de base | [Règles](categorie-10-visas.md) · [Scènes](categorie-10-scenes.md) |
 | 11. L’économie | Validée par Gaspard · prix à tester, à relire à deux | [Règles](categorie-11-economie.md) · [Scènes](categorie-11-scenes.md) |
-| 12. Simulation finale | À répartir | [Fiche de travail](categorie-12-simulation.md) |
+| 12. Simulation finale | Version 1 · à analyser par ChatGPT, rien de validé | [Simulation](categorie-12-simulation.md) |
 
 ## Mise en commun des catégories 3 et 4
 
