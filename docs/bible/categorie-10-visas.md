@@ -2,9 +2,7 @@
 
 [Sommaire](README.md) · [Les scènes](categorie-10-scenes.md) · [Les fins](categorie-02-fins.md) · [Les carrières](categorie-07-carrieres.md) · [Les relations](categorie-08-relations.md) · [L'ombre](categorie-09-ombre.md)
 
-**Le collègue de Gaspard s'occupe de cette catégorie.** Ce texte est une base de départ : il peut le garder, le changer ou le remplacer.
-
-**Version 1, 2 janvier 2027.** Écrite par Claude. **Seule la partie « Déjà fixé » est décidée. Tout le reste est PROPOSÉ.** Rien n'a été testé dans le jeu.
+**Version 2, 2 janvier 2027.** Écrite par Claude et mise à jour avec la [catégorie 11](categorie-11-economie.md), à analyser par ChatGPT, puis à valider par Gaspard et son collègue. Si son collègue publie sa propre version, on comparera les deux. **Seule la partie « Déjà fixé » est décidée. Tout le reste est PROPOSÉ.** Rien n'a été testé dans le jeu.
 
 ## L'idée
 
@@ -31,10 +29,13 @@ Un visa, c'est une date qui avance pendant que le joueur vit autre chose. La que
 | Séparation après le Partner Visa : le joueur garde son visa, « Par amour » se ferme, pas de deuxième Partner Visa | Gaspard, C8-10 |
 | Trois arrestations retenues en 365 dates : un courrier, 60 dates pour répondre, une voie gratuite | Gaspard, C9-3 |
 | Sans papiers : contrôle toujours annoncé, 24 min pour réagir, 60 dates entre deux | Gaspard, C9-5 |
-| Priya demande 8 000 $ gagnés au travail | Grille, et Gaspard pour l'origine de l'argent, C9-6 |
+| Priya demande 8 000 $ gagnés au travail, en quatre versements de 2 000 $ | Gaspard, C9-6 et catégorie 11 |
+| Une protection temporaire, une seule fois, après le premier versement. **Sa durée se décide ici** | Gaspard, catégorie 11 |
+| Un recours en cours au bilan : le jeu attend la réponse, 60 dates au plus. Son collègue a dit 30 | Gaspard, F12 |
+| Départ avec 3 500 $. Son collègue propose 2 200 $ | Gaspard, catégorie 11 |
 | « Grillé » : la fin se joue, puis on peut reprendre juste avant le courrier | Gaspard, F1 |
 
-L'accord de son collègue manque encore sur la catégorie 9. Il a accepté les règles C7 et C8 de ce tableau.
+L'accord de son collègue manque encore sur les catégories 9 et 11. Il a accepté les règles C7 et C8 de ce tableau.
 
 ## Les unités de temps
 
@@ -177,14 +178,32 @@ Ce n'est pas une punition. C'est une autre vie, plus petite et plus tendue.
 
 | Voie | Ce qu'il faut | Ce qu'on obtient |
 | --- | --- | --- |
-| **Priya** | 8 000 $ gagnés au travail, et dire toute la vérité | Un **visa de retour** d'une année |
+| **Priya** | Quatre versements de 2 000 $ gagnés au travail, et dire toute la vérité | Un **visa de retour** d'une année, 30 dates après le dernier versement |
 | **Un patron** | Grace, ou un autre patron aux conditions habituelles | Le sponsor, après 30 dates |
 | **La partenaire** | Les conditions du Partner Visa | Le Partner Visa, après 30 dates |
 
 - **Le visa de retour** dure 365 dates et ne se renouvelle pas. Il laisse le temps de trouver un patron, de construire un couple ou de tenter la nouvelle chance du « Revenant ».
-- **Il ne s'obtient qu'une fois par partie.**
+- **Il ne s'obtient qu'une fois par partie.** Après, il reste le patron ou la partenaire.
 - **Un dossier déposé arrête les nouveaux contrôles** jusqu'à la réponse. Un contrôle déjà annoncé reste annoncé.
-- **Est-ce faisable ?** Au noir, un chef d'équipe touche 288 $ au lieu de 480. Il lui faut 28 journées, soit environ 11 h. Un plongeur touche 144 $ : 56 journées, soit 22 h 30, sans compter ce qu'il dépense. C'est long, mais Priya accepte aussi l'argent gagné avant.
+- **Est-ce faisable ?** En hostel et sans économies, un chef d'équipe au noir réunit 8 000 $ en 37 journées, soit 14 h 48. Un plongeur met 108 journées, soit 43 h 12, **plus d'une année**. Priya accepte aussi l'argent gagné avant.
+
+### La protection de Priya
+
+Elle commence au premier versement de 2 000 $. **Une seule fois par partie, 60 dates au plus**, soit 5 h 45.
+
+| Pendant ces 60 dates | |
+| --- | --- |
+| Aucun **nouveau** contrôle n'est annoncé | Un contrôle déjà annoncé reste annoncé |
+| Le délai d'un courrier s'arrête | Il reprend à la fin, là où il en était |
+| Le joueur n'a pas encore de statut | Il travaille toujours au noir |
+
+- *Pourquoi 60 :* la [catégorie 9](categorie-09-ombre.md) arrête déjà le courrier 60 dates au plus après un acompte. Un seul chiffre est plus simple à retenir.
+- Le deuxième versement demande 10 journées à un chef d'équipe et 27 à un plongeur. 60 dates font 14 journées. **Le plongeur n'aura donc pas fini son deuxième versement.** Il garde ce qu'il a payé et continue sans protection.
+- Le téléphone prévient 10 dates avant la fin, puis la veille.
+
+### Les délais ne s'ajoutent pas sans fin
+
+Un courrier (60 dates), la protection (60) et l'attente au bilan (60) pourraient faire 180 dates, soit 17 h. *Proposé :* **120 dates au total pour une même affaire**. L'attente au bilan utilise ce qui reste, sans rien ajouter.
 
 ### « Le fantôme »
 
@@ -208,6 +227,22 @@ Il faut une année complète sans statut **et** dire non à une vraie chance. Si
 Après une fin, on peut reprendre la sauvegarde du bilan, comme l'a décidé Gaspard (réponse 15). Les sponsorisés, les couples et les résidents n'ont plus de fin de visa. Ils ont quand même un bilan toutes les 365 dates.
 
 Les fins immédiates ne changent pas : « Attrapé », « Grillé », et « Le fantôme » dès que ses conditions sont remplies.
+
+**Et celui qui part sans aucune fin ?** Un joueur qui a fait deux PVT, perd son sponsor en 3e année puis rentre n'a droit ni au « Retour », ni au « Vétéran ». *Proposé :* « Le retour » devient la fin par défaut de tout départ choisi, comme l'a déjà répondu le collègue (F4). La condition de Gaspard, « seulement en année 1 ou 2 », serait donc élargie : **c'est à lui de le dire.**
+
+## Autant de chances avec ou sans couple
+
+Le collègue demande que celui qui ne fait pas le visa de couple ne rate rien.
+
+| | Par un patron | Par le couple |
+| --- | --- | --- |
+| Au plus tôt | Niveau 13, vers 22 h, puis 30 dates | 140 dates après la rencontre, soit 13 h 25 |
+| Prix | 2 000 $ | 5 000 $ |
+| Ce qui peut le casser | Perdre le contrat | Se séparer **avant** la réponse |
+| Après l'avoir obtenu | Il faut garder un patron, avec 60 dates pour se retourner | On garde le visa, même séparé |
+| Résidence | Après 365 dates | Après 365 dates |
+
+Le couple donne un visa plus solide, le patron coûte moins cher. **Le joueur qui ne fait presque que travailler** atteint le niveau 12 vers 34 h : il n'aura pas de sponsor la première année. Il doit donc faire sa ferme. C'est un problème de la catégorie 3, à garder en tête ici.
 
 ## Quel statut pour quelle fin ?
 
@@ -247,7 +282,10 @@ Une page **Visa**, avec quatre lignes : mon statut, ma date de fin, mes voies en
 | Le joueur quitte son patron pendant l'attente | Dossier refusé, 30 dates pour corriger |
 | Sponsor et couple prêts en même temps | Un seul dossier à la fois. La dernière décision importante départage la fin |
 | Trois PVT, ni patron ni couple | Partir avec « Le vétéran », ou rester sans papiers |
-| Sans papiers, 8 000 $ gagnés au noir | Visa de retour. Une seule fois |
+| Sans papiers, 2 000 $ versés puis plus rien | 60 dates de protection, puis les contrôles reprennent. L'argent versé reste compté |
+| Sans papiers, les quatre versements faits | Réponse 30 dates plus tard, puis visa de retour. Une seule fois |
+| Courrier, acompte chez Priya et bilan en même temps | 120 dates au plus, puis une réponse |
+| Deux PVT, un sponsor perdu en 3e année, puis un départ | Une fin existe, selon C10-13 |
 | Séparation après le Partner Visa | Il garde son visa, et la résidence reste possible autrement |
 | Résident, puis troisième arrestation retenue | Le courrier arrive comme pour tout le monde |
 
@@ -262,9 +300,12 @@ Tout est à valider, puis à relire avec son collègue.
 - [ ] **C10-5. Le couple sans papiers.** Il peut déposer le dossier.
 - [ ] **C10-6. La résidence.** Une année, quelqu'un qui répond de toi, une promesse au quartier, 5 000 $.
 - [ ] **C10-7. Un refus.** Jamais au hasard, une correction possible en 30 dates.
-- [ ] **C10-8. Le visa de retour.** Une année, une seule fois, avec Priya.
+- [ ] **C10-8. Le visa de retour.** Une année, une seule fois, après les quatre versements à Priya.
 - [ ] **C10-9. La dernière année.** Le joueur choisit à chaque bilan de terminer ou de continuer.
 - [ ] **C10-10. Les 650 $.** Payables dans les 30 dates.
+- [ ] **C10-11. La protection de Priya.** 60 dates, une seule fois.
+- [ ] **C10-12. Les délais.** 120 dates au plus pour une même affaire.
+- [ ] **C10-13. Partir sans fin.** « Le retour » par défaut, quelle que soit l'année.
 
 ## Relecture commune
 

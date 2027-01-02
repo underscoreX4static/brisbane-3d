@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les règles](categorie-10-visas.md) · [Les 42 fiches](categorie-04-fiches.md)
 
-**Version 1, tout est PROPOSÉ.** Un dossier n'est jamais intéressant en lui-même. Chaque scène parle donc de quelqu'un, avec un choix et une trace qui revient.
+**Version 2, tout est PROPOSÉ.** Un dossier n'est jamais intéressant en lui-même. Chaque scène parle donc de quelqu'un, avec un choix et une trace qui revient.
 
 Les scènes de fin sont en [catégorie 2](categorie-02-fins.md), et celle du Partner Visa en [catégorie 8](categorie-08-scenes.md). Elles ne sont pas refaites ici.
 

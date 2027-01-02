@@ -180,7 +180,7 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 
 ## Catégorie 10 · Les visas
 
-Version 1 écrite par Claude, à analyser par ChatGPT. Les dix questions C10-1 à C10-10 sont à la fin de la [fiche](categorie-10-visas.md). Rien n'est validé.
+Version 2 écrite par Claude, à analyser par ChatGPT. Les treize questions C10-1 à C10-13 sont à la fin de la [fiche](categorie-10-visas.md). Rien n'est validé.
 
 ## Catégorie 11 · L'économie
 
