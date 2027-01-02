@@ -64,9 +64,9 @@ Un visa, c'est une date qui avance pendant que le joueur vit autre chose. La que
 | Le premier versement déclenche une protection de 60 dates, une seule fois | Les deux, C10-11 |
 | Un recours en cours au bilan : le jeu attend la réponse, 60 dates au plus. Drice avait dit 30, il accepte 60 | Gaspard, F12 |
 | Départ avec 2 200 $ | Les deux, D4 |
-| « Grillé » : la fin se joue, puis on peut reprendre juste avant le courrier | Gaspard, F1 |
+| « Grillé » : la fin se joue et la partie est finie | Les deux, F1 |
 
-Drice a aussi accepté les catégories 9 et 11, sauf la reprise après « Grillé » (F1). Il avait accepté les règles C7 et C8 de ce tableau, et P2, en laissant Claude choisir.
+Drice a aussi accepté les catégories 9 et 11. Il avait accepté les règles C7 et C8 de ce tableau, et P2, en laissant Claude choisir.
 
 ## Trois règles importantes
 
@@ -658,7 +658,7 @@ Les numéros 1 à 13 gardent leur sens. **Tout est validé à deux.** Le détail
 | P-1 | L'accident se vit sur le chantier à partir du niveau 13 | **Oui** | Oui |
 | P-2 à P-7 | Les précisions | **Oui** | Oui |
 
-**Toujours ouvert ailleurs :** la reprise après « Grillé » (F1), et les partenaires hommes, qui sont proposés.
+**À écrire ailleurs :** les scènes des quatre partenaires hommes.
 
 ## Relecture commune
 

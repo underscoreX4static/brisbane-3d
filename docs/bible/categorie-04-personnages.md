@@ -129,7 +129,7 @@ Texte de Claude, gardé par Gaspard.
 Accord de son collègue à venir.
 
 - **Présentations (P8).** *Validé par les deux.* Une partenaire présente son légendaire seulement si le joueur est en couple avec elle à ce moment-là et si toutes ses conditions sont remplies. Une séparation ferme cette voie. Talal peut présenter les quatre.
-- **Personnage joué (P9).** Un homme **ou** une femme, au choix à l'arrivée. (Les deux, 2 janvier 2027) Maya, Linh, Sienna et Alice sont les partenaires déjà écrites. Quatre hommes sont PROPOSÉS dans la page [Jouer une femme](jouer-une-femme.md).
+- **Personnage joué (P9).** Un homme **ou** une femme, au choix à l'arrivée. (Les deux, 2 janvier 2027) Huit partenaires pour tout le monde : Maya, Linh, Sienna, Alice, et Nico, Rémi, Marcus, Enzo. Les quatre hommes sont dans la page [Jouer une femme](jouer-une-femme.md).
 - **Relations (P14).** Une présentation crée un lien entre deux personnages, pas forcément une amitié. Une rivalité ne pénalise pas le joueur d'office. Les conséquences se propagent seulement quand quelqu'un apprend vraiment ce qui s'est passé. Seuls les gens déjà rencontrés appellent. Certains deviennent de vrais amis, proposent des sorties et aident sans rien demander.
 - **Promesses (P16).** Refuser n'est pas trahir. Accepter et ne pas venir fait perdre de la confiance. Faute mineure : 30 jours de jeu avant de réparer. Faute importante : une mission de réparation. Chez Jack, une journée de travail bien faite suffit.
 

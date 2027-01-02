@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les réponses du collègue](reponses-collegue-cat-1-a-8.md) · [Les relations](categorie-08-relations.md)
 
-2 janvier 2027. Demandé par le collègue de Gaspard : une joueuse dès le début, aucune occasion perdue pour qui ne fait pas le Partner Visa, et une fin boss. **Gaspard a donné sa réponse le même soir.** Oui pour jouer un homme ou une femme, et oui pour la fin boss. **Non pour le pote de confiance :** seuls une partenaire ou Talal présentent un légendaire. Le détail, dont les quatre partenaires hommes, reste PROPOSÉ par Claude.
+2 janvier 2027. Demandé par le collègue de Gaspard : une joueuse dès le début, aucune occasion perdue pour qui ne fait pas le Partner Visa, et une fin boss. **Gaspard a donné sa réponse le même soir.** Oui pour jouer un homme ou une femme, et oui pour la fin boss. **Non pour le pote de confiance :** seuls une partenaire ou Talal présentent un légendaire. Oui aussi pour les huit partenaires. Le détail de leurs histoires reste PROPOSÉ par Claude.
 
 ## Jouer une femme
 
@@ -112,17 +112,11 @@ Nico, Rémi et Enzo restent aussi des amis possibles. Marcus et Nico gardent une
 
 **Pas gardé** (les deux, 2 janvier 2027). Un ami ne présente jamais un légendaire. Sans couple, c'est Talal.
 
-### Talal, le chemin le plus dur
+### Talal, pour les quatre
 
-**Proposition de Drice, pas encore tranchée.** La règle en vigueur reste celle de Gaspard (L5) : de 85 à 100 % avec Talal, et un témoin par légendaire. Dans la version de Drice, Talal connaît les quatre légendaires et peut tous les présenter, mais il faut être au maximum avec lui **et avec tous ceux qui le connaissent**.
+**Décidé par les deux :** la règle de Gaspard (L5), dans la [catégorie 5](categorie-05-legendaires.md). Talal présente les quatre légendaires petit à petit, de 85 à 100 % de confiance, avec **un seul témoin** pour chacun. C'est le chemin de celui qui n'est pas en couple.
 
-- **Le niveau :** le niveau normal du légendaire.
-- **La confiance :** 100 % avec Talal, et le maximum avec Mo, Nico, Fadi, Dylan et Dennis. Cela remplace les paliers de 85 à 100 % et le témoin unique (L5).
-- **Les heures :** 28 h le Grossiste, 30 h le Recruteur, **32 h Amar** au lieu de 35 h, et 38 h le Fantôme. Ce sont des minimums.
-
-**En vrai, ce sera bien plus tard.** Il faut environ 22 missions par personne pour arriver à 100 %. Avec six personnes, cela prend une grande partie des deux premières années. C'est le chemin de celui que tout le quartier respecte, et il ouvre les quatre d'un coup.
-
-**À écrire :** assez de missions pour Mo et Dennis. Nico s'arrête aujourd'hui à 60 %.
+L'autre idée, le maximum avec tous ses proches, n'est pas gardée : elle demandait environ 22 missions par personne, pour six personnes.
 
 ## La fin boss
 
@@ -151,7 +145,7 @@ Conditions PROPOSÉES, toutes vraies au même bilan :
 | Catégories 1 et 4 (P9) | « Le personnage joué est un homme » et « pas d'autre partenaire » |
 | Catégorie 4 | Les fiches de Nico, Rémi, Marcus et Enzo, et le lien Enzo × Amar |
 | Catégorie 2 | La fin boss, treizième fin. **Fait** |
-| Catégorie 5 | Le calendrier : les huit partenaires, s'ils sont gardés, et les séries des quatre hommes |
+| Catégorie 5 | Le calendrier : les huit partenaires, et les séries des quatre hommes |
 | Catégorie 8 | « Elle » devient « elle ou il ». Les 120 points du meilleur ami. |
 | Catégorie 10 | Le sponsor après trois ans, avec autant de chances que le couple |
 

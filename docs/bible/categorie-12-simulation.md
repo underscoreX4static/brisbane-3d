@@ -171,11 +171,11 @@ Chef d'équipe au noir, 0 $, 219 $ de côté par journée travaillée.
 - **La suite.** Il attend 30 dates, reçoit son visa de retour, puis retourne **au même endroit** réussir sa nouvelle chance.
 - **Ce qu'on vérifie.** Sans poste perdu, cette fin est impossible.
 
-### P11 · Grillé · vers 26 h 21, puis reprise
+### P11 · Grillé · vers 26 h 21
 
 - **Le chemin.** Arrestations retenues à D70, D85 et D215. Courrier à D215. Il le range. Décision définitive à D275.
-- **La reprise, si elle est gardée (F1).** Drice veut que la partie soit finie. Avec la reprise, il repart juste avant le courrier, et répond cette fois à la permanence gratuite. S'il rentre ensuite, c'est « Le retour ».
-- **Ce qu'on vérifie.** Un casier redevenu propre n'efface pas les arrestations déjà comptées. Rien n'est payé ou gagné deux fois.
+- **La suite.** La partie est finie, sans reprise (F1, les deux). Rejouer la même partie en répondant au courrier par la permanence gratuite : il reste, et aucune fin ne tombe.
+- **Ce qu'on vérifie.** Un casier redevenu propre n'efface pas les arrestations déjà comptées.
 
 ### P12 · Attrapé · vers 35 h 23
 
@@ -221,7 +221,7 @@ Le jeu suit cet ordre.
 | **L9** | 42 000 $ d'Amar à 36 h | Plus d'argent, mais aucune fin achetée | Bon |
 | **L10** | Empire abandonné pendant 88 dates | Suspendu, sans dette | Bon |
 | **L11** | Sort de l'ombre à la dernière date | La quête de l'imprimeur reste acquise | Bon |
-| **L12** | Reprise après « Grillé », en ligne. Seulement si la reprise est gardée (F1) | Un échange avec un autre joueur pourrait se répéter | **À corriger** |
+| **L12** | Recharger ou se reconnecter pour éviter « Grillé » | La décision reste enregistrée. Aucun échange avec un autre joueur ne se répète | À tester |
 | **L13** | Ne fait que travailler | Même avec un dossier à 34 h, il n'a plus le temps de faire la mission finale | **À corriger** |
 | **L14** | Deux PVT, un sponsor perdu, puis il part | « Le retour » (C10-13) | Réglé |
 
@@ -229,7 +229,7 @@ Le jeu suit cet ordre.
 
 - **L2.** Grace, les annonces et le quartier restent toujours ouverts à celui qui est seul. Celui qui refuse tout le monde jusqu'au bout perd ces voies, et c'est normal.
 - **L5.** Prévenir du **dernier départ utile**. Trois dates prennent 17 minutes, plus le trajet.
-- **L12.** Revenir en arrière dans l'histoire seulement. Les échanges déjà faits avec d'autres joueurs restent faits.
+- **L12.** Il n'y a plus de reprise après « Grillé » (F1). Il faut seulement empêcher de tricher en rechargeant.
 - **L13.** Lui montrer assez tôt ce qu'il faut pour renouveler son visa, et refaire le calcul des niveaux.
 
 ### Les cas ajoutés par les 730 dates

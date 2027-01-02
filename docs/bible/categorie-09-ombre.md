@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les missions et les scènes](categorie-09-missions.md) · [Les filons](categorie-06-filons.md) · [Les légendaires](categorie-05-legendaires.md) · [Questions ouvertes](questions-ouvertes.md)
 
-**Version 3, 2 janvier 2027.** Écrite par Claude, corrigée après deux analyses de ChatGPT ([la dernière est archivée](archives/categorie-09-relecture-chatgpt.md)). **Règles et missions VALIDÉES PAR LES DEUX** le 2 janvier 2027. Un seul désaccord reste : la reprise après « Grillé » (F1). Ce qui reste ouvert est listé en bas de page. Rien n'a été testé dans le jeu.
+**Version 3, 2 janvier 2027.** Écrite par Claude, corrigée après deux analyses de ChatGPT ([la dernière est archivée](archives/categorie-09-relecture-chatgpt.md)). **Règles et missions VALIDÉES PAR LES DEUX** le 2 janvier 2027. Ce qui reste ouvert est listé en bas de page. Rien n'a été testé dans le jeu.
 
 ## L'idée
 
@@ -159,7 +159,7 @@ Personne ne perd sa partie parce qu'il est seul ou sans argent. S'il manque quel
 - Un courrier réglé n'efface ni le casier, ni les arrestations.
 - **Ne pas confondre** avec le courrier du « Fantôme » (P12). Celui-là apporte une occasion de retrouver un statut, et le refuser est un choix. Le téléphone leur donne deux titres différents.
 - **Ces courriers, les contrôles et les échéances passent toujours.** Ils ne comptent pas dans les deux messages personnels par journée de la [catégorie 8](categorie-08-relations.md).
-- **Ne rien faire, ou être refusé à la fin :** la décision devient définitive et mène à « Grillé » tout de suite, même en 1re ou 2e année. Le joueur peut ensuite reprendre juste avant l'arrivée du courrier. (F1, Gaspard. **Drice n'est pas d'accord :** pour lui, la partie est finie. À trancher) Si le bilan tombe pendant ce délai, le jeu attend la réponse : 60 dates au plus. (F12, les deux)
+- **Ne rien faire, ou être refusé à la fin :** la décision devient définitive et mène à « Grillé » tout de suite, même en 1re ou 2e année. **La partie est finie, sans reprise.** (F1, les deux) Personne n'est surpris : il y a un avertissement à la deuxième arrestation, 60 dates pour répondre, des rappels et une réponse gratuite. Si le bilan tombe pendant ce délai, le jeu attend la réponse : 60 dates au plus. (F12, les deux)
 - **Effacer le casier avec Priya.** Une mission de réparation l'efface tout de suite, une seule fois par partie. (Validé par les deux) Sinon, il faut 120 dates, comme en C9-2. Les arrestations déjà comptées pour le courrier restent comptées. La scène est dans [les missions](categorie-09-missions.md).
 
 ## Les fausses fiches et le deuxième visa
@@ -291,7 +291,7 @@ Les conditions sont celles de la [catégorie 2](categorie-02-fins.md). Cette pag
 | La double vie | L'emploi gardé un mois, et deux promesses différentes tenues, une dans chaque milieu |
 | Le fantôme | Une année complète sans statut, et le refus volontaire d'une vraie occasion. Éviter des contrôles n'est pas demandé |
 | Le revenant | Retrouver un statut, puis réussir une nouvelle chance là où il avait perdu un poste. Avoir été dans l'ombre n'est pas demandé |
-| Grillé | Une décision définitive. On peut reprendre juste avant le courrier (F1) |
+| Grillé | Une décision définitive. La partie est finie (F1) |
 | Attrapé | Un contrôle annoncé qui aboutit |
 
 ### Le baron
@@ -339,7 +339,7 @@ Les conditions sont celles de la [catégorie 2](categorie-02-fins.md). Cette pag
 
 C'est une comparaison des textes et des calculs, pas un essai dans le jeu.
 
-- [x] **« Grillé » en deux niveaux,** avec une reprise juste avant le courrier.
+- [x] **« Grillé » en deux niveaux :** le courrier, où l'on peut encore se rattraper, puis la décision définitive, sans reprise.
 - [x] **La mission de Priya** qui efface le casier, une seule fois par partie.
 - [x] **Les vingt rendez-vous du petit grossiste** sont tous écrits.
 
@@ -347,7 +347,6 @@ C'est une comparaison des textes et des calculs, pas un essai dans le jeu.
 
 - [x] L'attente d'un recours au bilan : 60 dates au plus (F12, les deux).
 - [x] La troisième année : 88 dates de ferme, ou 6 300 $ et trois missions (les deux).
-- [ ] **La reprise après « Grillé » (F1) :** oui pour Gaspard, non pour Drice.
 - [ ] Écrire les trois missions inédites de l'imprimeur.
 
 ## Relecture commune

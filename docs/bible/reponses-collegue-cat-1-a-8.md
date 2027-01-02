@@ -10,7 +10,7 @@
 
 | N° | Question | Réponse du collègue | Par rapport à Gaspard |
 | --- | --- | --- | --- |
-| P8 | Qui présente un légendaire | La personne avec qui on est en couple, **un pote de confiance**, ou Talal. **Talal demande le maximum avec lui et avec tous ceux qui le connaissent** | **Réglé le 2 janvier au soir :** en couple ou Talal, pas un pote. Les conditions de Talal restent à trancher |
+| P8 | Qui présente un légendaire | La personne avec qui on est en couple, **un pote de confiance**, ou Talal. **Talal demande le maximum avec lui et avec tous ceux qui le connaissent** | **Réglé le 2 janvier au soir :** en couple ou Talal, pas un pote. Pour Talal, la règle de Gaspard (L5) : un témoin par légendaire |
 | P9 | Qui on joue | **Un homme ou une femme dès le début.** Le détail est dans la page [Jouer une femme](jouer-une-femme.md) | **D'accord,** le 2 janvier au soir |
 | Nouveau | Sans Partner Visa | **On ne doit rater aucune occasion** si on ne fait pas le visa de couple | Nouveau |
 | D2 | Les 88 jours de ferme | **En temps complet**, « équivalent du vrai temps ». Soit 8 h 26 de jeu, à 5 min 45 s par date | **D'accord,** le 2 janvier au soir |
@@ -27,7 +27,7 @@
 - **« Le retour » et « Le vétéran »** sont des départs choisis par le joueur.
 - **La fin boss** a ses propres conditions et passe avant toutes les autres fins. La règle du « Baron », sans aucun travail classique, ne s'y applique pas.
 - **La ferme à 8 h 26 :** c'est presque un quart de l'année. Le calcul des niveaux l'avait déjà prévue : niveau 15 à la fin de la 1re année, contre 17 sans ferme.
-- **Une joueuse :** PROPOSÉ, huit partenaires pour tout le monde, quatre femmes et quatre hommes (Nico, Rémi, Marcus, Enzo).
+- **Une joueuse :** décidé à deux, huit partenaires pour tout le monde, quatre femmes et quatre hommes (Nico, Rémi, Marcus, Enzo).
 - **2 200 $ :** l'exemple de la moto à 3 500 $ dans la catégorie 3 ne marche plus dès l'arrivée.
 
 ## Catégorie 1 · Les fondamentaux
@@ -43,7 +43,7 @@
 
 | N° | Réponse | Source |
 | --- | --- | --- |
-| F1 | « Grillé » arrive dès que le départ imposé est définitif. **La partie est finie, sans reprise avant le courrier** | Collègue, 2 janvier au soir. **Différent.** Gaspard : on peut reprendre juste avant le courrier |
+| F1 | « Grillé » arrive dès que le départ imposé est définitif. **La partie est finie, sans reprise avant le courrier** | Collègue, 2 janvier au soir. **Gaspard est d'accord,** le 2 janvier au soir |
 | F4, Q7 | « Le retour » est la fin par défaut. Seules les voies encore actives au bilan comptent | Délégué |
 | F5 | On départage d'abord couple et contrat, puis le gagnant affronte l'entreprise | Délégué |
 | F6 | « Le vétéran » et « Le fantôme » seulement si aucun autre parcours n'est rempli | Délégué |
@@ -86,7 +86,7 @@ Accord sur P1, P3 à P7, P10 à P16 et la scène de Maya. (Délégué)
 
 ## Catégorie 5 · Les légendaires
 
-Accord sur L1 à L17, B1 à B8, S1 à S4, R1 à R4 et les montants. (Délégué) Sauf L5, les conditions de Talal, et P8 : voir plus haut. Talal présente Amar dès 32 h au lieu de 35 h. (Collègue)
+Accord sur L1 à L17, B1 à B8, S1 à S4, R1 à R4 et les montants. (Délégué) Le 2 janvier au soir, accord aussi sur L5 et P8, avec les règles de Gaspard : un témoin par légendaire, et Amar par Talal dès 35 h.
 
 Accord aussi avec les propositions R5 à R10 : studio de Marcus au-dessus de 10 000 $, vendeur sans nom avant le niveau 9, directeur à 600 $ sans bonus, mise de 1 000 $ chez Amar en exception, missions des patrons en catégorie 7, quatre jours de ferme comptés en dates.
 
@@ -127,7 +127,7 @@ Accord sur C8-1 à C8-10. (Délégué) C8-10 est remplacée par C10-18 et C10-19
 
 Accord sur C9-1 à C9-9, les missions, les scènes et la mission de Priya qui efface le casier. (Délégué)
 
-**Un seul désaccord : une expulsion définitive termine la partie.** (Collègue) On ne peut pas reprendre juste avant le courrier. Les avertissements, les 60 dates pour répondre et la voie gratuite restent : personne n'est expulsé par surprise.
+**Réglé à deux : une expulsion définitive termine la partie.** On ne peut pas reprendre juste avant le courrier. Les avertissements, les 60 dates pour répondre et la voie gratuite restent : personne n'est expulsé par surprise.
 
 ## Catégorie 10 · Les visas
 

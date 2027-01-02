@@ -225,7 +225,7 @@ Le joueur l'accompagne dans un projet important **et** tient un engagement au tr
 
 **Ce qui reste.** Maya note deux prénoms sur une seule clé. La mère de Linh déplace elle-même son tabouret. Sienna reste jusqu'à ce que le van disparaisse. Alice accroche un cadre vide, avec son nom dessous.
 
-*On peut jouer un homme ou une femme (P9, les deux). Si les quatre partenaires hommes proposés sont gardés, il faudra écrire Nico, Rémi, Marcus et Enzo.*
+*On peut jouer un homme ou une femme (P9, les deux). Les quatre partenaires hommes sont gardés : il reste à écrire ici Nico, Rémi, Marcus et Enzo.*
 
 ### Acte 3 · Le dossier
 

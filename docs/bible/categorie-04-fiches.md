@@ -12,7 +12,7 @@ Choisies par Gaspard, à valider à deux.
 
 - **Ce que savent les personnages.** Chacun a sa propre histoire et retient les choix importants. Pour agir contre le joueur, il doit avoir subi un tort ou appris la trahison d’un proche. On précise toujours le témoin et la conversation. Une rivalité ancienne ne suffit pas.
 - **Réparer.** Faute mineure : −10, réconciliation possible après 30 dates. Trahison importante : −30 et une mission de réparation. Trahison grave : confiance à zéro, réparation exceptionnelle, pertes permanentes possibles. Une occasion peut disparaître, jamais une des douze fins par ce seul mécanisme.
-- **Couple.** Quatre partenaires adultes, une seule relation à la fois. On peut changer avant le Partner Visa.
+- **Couple.** Huit partenaires adultes, quatre femmes et quatre hommes (les deux, 2 janvier 2027), une seule relation à la fois. On peut changer avant le Partner Visa.
 - **Séparation.** Si le couple a créé le contact avec un légendaire, on lit la confiance de ce légendaire. De 0 à 39, il faut reprendre contact par une autre voie. De 40 à 59, les services sont suspendus jusqu’à une mission de loyauté. De 60 à 79, ils sont conservés. Dès 80, le lien ne dépend plus du couple. Une rupture simple ne coûte aucun point. Les biens, les entreprises et les contrats signés restent acquis.
 - **Les six rencontres.** Jack 2, Maya 3, Ghost 5, Vince 7, Marcus 10, Dylan 12. L’ordre tient même si le joueur arrive tard. Rencontrer n’oblige jamais à accepter. (Déjà dans la catégorie 1)
 - **Les légendaires.** Découvrir une identité ne donne aucun service. Aucun GPS secret, aucun compteur. Les douze fins restent possibles sans eux.
@@ -370,7 +370,7 @@ Choisies par Gaspard, à valider à deux.
 - **Contexte ou écho :** Le baron
 - **Ajusté :** Peut signer dès le niveau 12, si ses conditions sont remplies. L’accident ne concerne que la construction (C10-14, les deux).
 - **Ajusté :** Il recommande les quatre légendaires petit à petit, à 85, 90, 95 puis 100 % de confiance (L5). Conditions, heures et missions : la [catégorie 5](categorie-05-legendaires.md) l’emporte sur les repères de cette fiche.
-- **Ajusté :** Nico, Fadi, Dylan et Mo sont ses témoins (L5, validé par Gaspard). Son lien avec Dennis reste PROPOSÉ.
+- **Ajusté :** Nico, Fadi, Dylan et Mo sont ses témoins (L5, validé par les deux). Son lien avec Dennis reste PROPOSÉ.
 
 ### 19 · Priya — Le banc du parvis
 

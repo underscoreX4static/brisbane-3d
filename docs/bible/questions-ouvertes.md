@@ -13,7 +13,7 @@ Les recommandations sont des propositions de Claude. Rien ici n'est décidé.
 | --- | --- | --- |
 | D1 | Combien dure un jour : 5 min 45 s (bible) ou 24 min (jeu) ? | **Réglé par Gaspard, accord du collègue à venir :** deux mesures. La date (5 min 45 s) et la journée (24 min) |
 | Q1 | Quelle est la dernière année ? | **Réglé à deux :** terminer ou continuer à chaque bilan (C10-9) |
-| F1 | « Grillé » peut tomber avant la dernière année, ce que la règle interdit | **Réponse de Gaspard, accord du collègue à venir :** la fin tombe tout de suite, puis on peut reprendre juste avant le courrier |
+| F1 | « Grillé » peut tomber avant la dernière année, ce que la règle interdit | **Réglé à deux :** la fin tombe tout de suite et la partie est finie, sans reprise |
 | Q7 | « Le retour » demande « aucune autre voie ouverte », presque impossible | Ne compter que les voies encore actives au bilan |
 | F4 | Certains joueurs n'ont aucune fin | **Réglé à deux :** « Le retour » par défaut (C10-13) |
 | F6 | « Le vétéran » et « Le fantôme » perdent toujours contre les autres | Les donner seulement si aucun autre parcours n'est rempli |
@@ -64,7 +64,7 @@ Gaspard a tout validé. **Cases à cocher par son collègue s'il est d'accord.**
 
 - [ ] **P7 · Amar.** Aucune rencontre classique. *Touche la catégorie 3.*
 - [x] **P8 · Présentations.** En couple seulement, ou par Talal. (Les deux) Les séries gardent votre règle à deux.
-- [x] **P9 · Personnage.** Un homme ou une femme, au choix. (Les deux) Les quatre partenaires hommes sont à relire. *Touche la catégorie 1.*
+- [x] **P9 · Personnage.** Un homme ou une femme, au choix. (Les deux) Huit partenaires, quatre femmes et quatre hommes. *Touche la catégorie 1.*
 - [ ] **P10 · Niveaux.** Rencontres : Linh 4, Sienna 5, Alice 6, Nico 8. Couples : Maya 5, Linh 6, Sienna 7, Alice 8. *Touche la catégorie 3.*
 - [ ] **P11 · Expérience.** 60 points ou 20 points, une fois par personnage. *Touche la catégorie 3.*
 - [ ] **P12 · Chemins de secours.** Sept chemins pour huit fins. *« Le patron » change une réponse de la catégorie 2.*
@@ -90,7 +90,7 @@ Gaspard a tout validé. **Cases à cocher par son collègue s'il est d'accord.**
 - [ ] **L2, L8 · Grossiste.** Le petit grossiste le présente.
 - [ ] **L3 · Recruteur et Fantôme.** Leurs voies classiques. *Touche la catégorie 3.*
 - [ ] **L4 · Séries.** 4, 6, puis 8. *Touche votre règle à deux.*
-- [ ] **L5 · Talal.** Les quatre recommandations.
+- [x] **L5 · Talal.** Les quatre recommandations, avec un témoin par légendaire. (Les deux)
 - [ ] **L7 · Amar.** Pronostics, grand cadeau, conseils à 50 %.
 - [ ] **L9 · Expérience.** 100 points en secret, 60 sinon. *Touche la catégorie 3.*
 - [ ] **L10 · Linh.** Toute mission dans l'ombre compte.
@@ -170,7 +170,7 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 - [x] **Le petit grossiste** en vrais rendez-vous séparés. *Touche la catégorie 6.*
 - [x] **94 dates** restantes à 26 h, au lieu de 91.
 - [x] **La mission de Priya** qui efface le casier une fois. (Les deux)
-- [ ] **« Grillé » (F1) : à trancher.** Gaspard veut pouvoir reprendre juste avant le courrier. Pour Drice, la partie est finie.
+- [x] **« Grillé » (F1).** La partie est finie, sans reprise. (Les deux)
 - [x] **Les huit derniers rendez-vous** du petit grossiste. *Touche la catégorie 6.*
 - [x] **Les autres missions et scènes** de la [catégorie 9](categorie-09-missions.md).
 - [x] **Avant le niveau 9**, la weed vient d'un vendeur sans nom. *Touche la catégorie 3.*
@@ -199,8 +199,9 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 ## Après les réponses du 2 janvier au soir
 
 - [ ] **La fin boss :** son nom, sa scène, et relire ses conditions.
-- [ ] **Jouer une femme :** garder ou non les quatre partenaires hommes, puis les écrire.
-- [ ] **Talal (L5) :** un témoin par légendaire (Gaspard), ou le maximum avec tous ses proches (Drice).
+- [x] **Les quatre partenaires hommes** sont gardés. (Les deux)
+- [ ] **Les écrire :** six moments à deux chacun, leurs attentions, leur acte 2 de « Ceux qui restent », et assez de missions pour que Nico dépasse 60 %.
+- [x] **Talal (L5) :** un témoin par légendaire. (Les deux)
 
 ## Catégorie 12 · La simulation finale
 
