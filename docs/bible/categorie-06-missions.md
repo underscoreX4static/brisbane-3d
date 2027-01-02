@@ -156,7 +156,7 @@ Cinq missions originales, avec quatre situations chacune.
 | **4. Promis deux fois** | La même marchandise est promise à deux personnes | Le premier arrivé · le plus fidèle · le plus pressé · partager en deux |
 | **5. Son vrai prénom** | Devant quelqu'un qui compte pour lui, il ne veut plus de son surnom | Un ami d'avant · un client · un rival · quelqu'un de sa famille |
 
-**Chaque situation est un vrai rendez-vous, un soir à part.** (Validé par Gaspard) Elle a sa promesse, son choix et son risque de rater. Les douze du tableau sont validées avec la catégorie 9. Les huit des missions 3 et 5 sont écrites juste après, et PROPOSÉES.
+**Chaque situation est un vrai rendez-vous, un soir à part.** (Validé par Gaspard) Elle a sa promesse, son choix et son risque de rater. Les douze du tableau sont validées avec la catégorie 9. Les huit des missions 3 et 5 sont écrites juste après, et validées aussi.
 
 | Mission | Rendez-vous 1 | Rendez-vous 2 | Rendez-vous 3 | Rendez-vous 4 |
 | --- | --- | --- | --- | --- |
@@ -166,7 +166,7 @@ Cinq missions originales, avec quatre situations chacune.
 
 #### Ce qu'on dit de lui · quatre rendez-vous
 
-**PROPOSÉ, à relire par Gaspard.** Il demande au joueur d'écouter, puis de tout lui raconter. Le joueur sait toujours qui a parlé, et peut ne pas donner le nom.
+**Validé par Gaspard le 2 janvier 2027, accord de son collègue à venir.** Il demande au joueur d'écouter, puis de tout lui raconter. Le joueur sait toujours qui a parlé, et peut ne pas donner le nom.
 
 | Rendez-vous | Ce qui se passe | Le choix | Comment on peut rater | Ce qui reste |
 | --- | --- | --- | --- | --- |
@@ -183,7 +183,7 @@ Cinq missions originales, avec quatre situations chacune.
 
 #### Son vrai prénom · quatre rendez-vous
 
-**PROPOSÉ, à relire par Gaspard.** Devant certaines personnes, il ne veut plus du surnom. Le joueur ne dit jamais le prénom sans son accord.
+**Validé par Gaspard le 2 janvier 2027, accord de son collègue à venir.** Devant certaines personnes, il ne veut plus du surnom. Le joueur ne dit jamais le prénom sans son accord.
 
 | Rendez-vous | Ce qui se passe | Le choix | Comment on peut rater | Ce qui reste |
 | --- | --- | --- | --- | --- |

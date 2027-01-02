@@ -168,6 +168,15 @@ Ses cinq missions et ses douze premiers rendez-vous sont en [catégorie 6](categ
 | Il va à la permanence gratuite | On ne répond pas à sa place. On reste assis à côté pendant qu'il écrit |
 | Il range l'enveloppe | Rappels à 30 dates, à 10 dates, puis la veille |
 
+### Les deux versions · effacer le casier
+
+**Le principe est validé par Gaspard :** une mission de réparation avec Priya, une seule fois par partie. **La scène est PROPOSÉE.** Elle est gratuite, et s'ouvre dès que le casier est taché.
+
+- **L'action.** Priya demande toujours deux versions des faits. Le joueur écrit la sienne, puis va écouter quelqu'un à qui cette affaire a coûté quelque chose.
+- **L'imprévu.** La personne raconte un détail que le joueur avait laissé de côté.
+- **Le choix.** Corriger sa version et rendre service à cette personne. Ou garder sa version et repartir : le casier reste, et la mission attend.
+- **Ce qui reste.** Priya range les deux feuilles ensemble. « Là, j'ai une histoire. Avant, j'avais une excuse. »
+
 ## Le contrôle annoncé · sans papiers
 
 > **Un ami** — Demain, 7 heures, au café. Je sais pas comment ils savent. Viens pas.

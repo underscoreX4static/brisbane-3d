@@ -160,7 +160,7 @@ Personne ne perd sa partie parce qu'il est seul ou sans argent. S'il manque quel
 - **Ne pas confondre** avec le courrier du « Fantôme » (P12). Celui-là apporte une occasion de retrouver un statut, et le refuser est un choix. Le téléphone leur donne deux titres différents.
 - **Ces courriers, les contrôles et les échéances passent toujours.** Ils ne comptent pas dans les deux messages personnels par journée de la [catégorie 8](categorie-08-relations.md).
 - **Ne rien faire, ou être refusé à la fin :** la décision devient définitive et mène à « Grillé » tout de suite, même en 1re ou 2e année. Le joueur peut ensuite reprendre juste avant l'arrivée du courrier. (F1, validé par Gaspard le 2 janvier 2027, accord de son collègue à venir) Si le bilan tombe pendant ce délai, le jeu attend la réponse : 60 dates au plus pour Gaspard, 30 pour son collègue. (F12)
-- **PROPOSÉ, à confirmer par Gaspard :** une mission de réparation avec Priya efface le casier, une seule fois par partie. Sans elle, il faut 120 dates, comme validé en C9-2.
+- **Effacer le casier avec Priya.** Une mission de réparation l'efface tout de suite, une seule fois par partie. (Validé par Gaspard le 2 janvier 2027, accord de son collègue à venir) Sinon, il faut 120 dates, comme en C9-2. Les arrestations déjà comptées pour le courrier restent comptées. La scène est dans [les missions](categorie-09-missions.md).
 
 ## Les fausses fiches et le deuxième visa
 
@@ -341,12 +341,14 @@ Accord de son collègue à venir.
 
 C'est une comparaison des textes et des calculs, pas un essai dans le jeu.
 
+- [x] **« Grillé » en deux niveaux,** avec une reprise juste avant le courrier.
+- [x] **La mission de Priya** qui efface le casier, une seule fois par partie.
+- [x] **Les vingt rendez-vous du petit grossiste** sont tous écrits.
+
 ### Encore ouvert
 
 - [ ] L'attente d'un recours au bilan : 60 ou 30 dates, à voir à deux (F12).
-- [ ] La mission de Priya qui efface le casier.
 - [ ] Les 12 600 $ de la troisième année : 179 ou 88 dates de ferme à choisir à deux, puis à tester avec la [catégorie 11](categorie-11-economie.md).
-- [ ] Les huit derniers rendez-vous du petit grossiste, écrits en [catégorie 6](categorie-06-missions.md), à relire par Gaspard.
 
 ## Relecture commune
 

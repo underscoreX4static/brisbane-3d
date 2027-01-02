@@ -169,6 +169,8 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 - [ ] **Les quatre nouvelles missions,** et trois missions de Lenny qui comptent pour l'ombre.
 - [ ] **Le petit grossiste** en vrais rendez-vous séparés. *Touche la catégorie 6.*
 - [ ] **94 dates** restantes à 26 h, au lieu de 91.
+- [ ] **« Grillé » :** reprise juste avant le courrier, et la mission de Priya qui efface le casier une fois.
+- [ ] **Les huit derniers rendez-vous** du petit grossiste. *Touche la catégorie 6.*
 - [ ] **Les autres missions et scènes** de la [catégorie 9](categorie-09-missions.md).
 - [ ] **Avant le niveau 9**, la weed vient d'un vendeur sans nom. *Touche la catégorie 3.*
 
