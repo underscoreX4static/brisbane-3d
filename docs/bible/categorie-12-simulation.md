@@ -369,7 +369,7 @@ Jouer aussi **une vraie année entière**. Pour les longues durées, préparer d
 
 **L'imprimeur, la suite**
 
-- [ ] Déjà connu, jamais rencontré en 2e année, 88 dates déjà faites, paiements interrompus, départ tardif, portrait refusé, diffusion refusée.
+- [ ] Déjà connu, jamais rencontré en 2e année, 88 dates déjà faites, paiements interrompus, départ tardif, chaque mission ratée puis reprise, et les deux choix de chacune.
 - [ ] Recharger à chaque étape : trois paiements au plus, une seule confirmation, aucun deuxième courrier de l'imprimeur.
 
 **Les scènes de fin**

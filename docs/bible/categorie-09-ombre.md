@@ -347,7 +347,7 @@ C'est une comparaison des textes et des calculs, pas un essai dans le jeu.
 
 - [x] L'attente d'un recours au bilan : 60 dates au plus (F12, les deux).
 - [x] La troisième année : 88 dates de ferme, ou 6 300 $ et trois missions (les deux).
-- [ ] Relire à deux les [trois missions de l'imprimeur](categorie-09-imprimeur-suite.md), pour la 3e année.
+- [ ] Les [trois nouvelles missions de l'imprimeur](categorie-09-imprimeur-suite.md), pour la 3e année. (Gaspard, 2 janvier 2027, accord de Drice à venir)
 
 ## Relecture commune
 

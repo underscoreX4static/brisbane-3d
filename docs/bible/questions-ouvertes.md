@@ -185,7 +185,8 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 
 **Encore à faire :**
 
-- [ ] Relire à deux les [trois missions de l'imprimeur](categorie-09-imprimeur-suite.md), et leur rythme de sept dates.
+- [ ] **Les [trois missions de l'imprimeur](categorie-09-imprimeur-suite.md) :** Le carton, Le client qui panique, On vide la boutique. **Demandé par Gaspard, à cocher par Drice s'il est d'accord.**
+- [ ] Relire leurs répliques, et le rythme de sept dates.
 - [ ] Relire à deux le détail des [scènes](categorie-10-scenes.md).
 
 ## Catégorie 11 · L'économie

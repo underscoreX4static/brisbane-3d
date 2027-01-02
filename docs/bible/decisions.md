@@ -67,6 +67,7 @@ Validé par Gaspard le 1er janvier 2027. **Il manque l'accord de son collègue.*
 - Marcus propose un premier studio, au prix normal.
 - La confiance monte vite au début, puis de plus en plus lentement. Elle se gagne par des missions variées, des services et la réputation, jamais en répétant la même chose.
 - Les fausses fiches restent cachées jusqu'à 26 h. L'imprimeur demande le niveau 12, deux contacts de l'ombre à 60 % et 15 missions depuis le début. Les objectifs s'affichent dès 26 h, lui n'apparaît que quand tout est rempli.
+- L'imprimeur, pour la 3e année : trois missions, Le carton, Le client qui panique, On vide la boutique. (Gaspard, 2 janvier 2027, accord de Drice à venir)
 - Trois véhicules gratuits et quatre récompenses de réseau, toujours en surprise, une seule fois, sans doublon. Rien n'est annoncé au joueur.
 - Les véhicules offerts : pas de parking à payer, pas de revente, pas de saisie. Pour la 206, seules comptent les courses avec un pari de Vince et ses exclusives.
 - L'ordre des voitures : camionnette, Twingo, 206, Golf, GT-R.
