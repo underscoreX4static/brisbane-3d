@@ -80,7 +80,7 @@ Validé par Gaspard le 1er janvier 2027, accord du collègue à venir. Voir les 
 
 - C7-1 : cinq métiers, seuils 4 journées + niveau 6 puis 10 journées + niveau 12. Expérience et niveau acquis conservés. Compteur propre au magasin de Talal.
 - C7-3 : chef de chantier 540 $, directeur 600 $ par journée travaillée, plafond de 600 $ pour les salaires, aucune majoration cumulée sur le poste de directeur.
-- C7-4 : Karen 60 %, Fadi 60 %, Talal 40 %, Grace 80 %. Conditions corrigées dans la catégorie 7, respect de P2. Candidature indépendante chez Grace.
+- C7-4 : Karen 60 %, Fadi 60 %, Talal 40 %, Grace 80 %. Conditions corrigées dans la catégorie 7, signature selon C10-14. Candidature indépendante chez Grace.
 - C7-5 : nouveau sponsor signé avant départ de l'ancien, sans signature garantie par le Recruteur.
 - C7-6 : trois paliers d'anglais, sans condition supplémentaire aux promotions du chantier.
 - C7-7 : trois absences non annoncées chez un employeur, avertissement et possibilité de réparation.
@@ -94,8 +94,8 @@ C7-2 (huit repas, six courses) et C7-8 (60 XP) sont retenus pour test, pas encor
 Validé par Gaspard le 2 janvier 2027, après vérification de la cohérence. Accord du collègue à venir. Voir les [relations](categorie-08-relations.md).
 
 - En couple, un grand moment rapporte 8, puis 5, puis 3 points de confiance.
-- Partner Visa : 80 %, ses deux grandes scènes vécues, 60 dates sous le même toit, deux promesses tenues, aucun conflit grave, et l'accord des deux. Réponse après 30 dates. Le joueur peut rester en attendant.
-- Séparation après le visa : le joueur le garde, mais « Par amour » se ferme. Pas de deuxième Partner Visa.
+- Partner Visa : 80 %, ses deux grandes scènes vécues, 60 dates à la même adresse principale, deux promesses tenues, aucun conflit grave, et l'accord des deux. Réponse après 30 dates. Le joueur peut rester en attendant.
+- Séparation après le visa : remplacé par la règle de la catégorie 10, plus bas.
 - Habiter ensemble : après 30 dates de couple, loyer partagé.
 - Un rendez-vous caché découvert coûte 30 points. Une vraie liaison met fin au couple.
 - Elle peut partir après 60 dates de silence ou sous 20 %, avec un avertissement.
@@ -112,9 +112,9 @@ Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. Voir les [r
 - À la troisième arrestation de ce type en 365 dates, un courrier. 60 dates pour répondre, avec une voie gratuite.
 - Sans papiers, un contrôle est toujours annoncé : 24 min pour réagir, 60 dates entre deux.
 - Une mission de réparation avec Priya efface le casier, une seule fois par partie.
-- Fausses fiches : 6 300 $ en trois fois, sans hasard. 12 600 $ pour la troisième année, à tester et à revoir si la ferme passe à 88 dates.
+- Fausses fiches : 6 300 $ en trois fois, sans hasard. Pareil pour la troisième année, avec trois missions inédites.
 - « Le baron » demande au moins une mission de l'ombre pendant la dernière année. Une mission reste toujours disponible (F8).
-- Un recours en cours au bilan : le jeu attend la réponse. 60 dates au plus pour Gaspard, 30 pour son collègue (F12).
+- Un recours en cours au bilan : le jeu attend la réponse, 60 dates au plus (F12, les deux).
 - Seule Priya demande de l'argent gagné au travail.
 - Comptent pour l'ombre : trois missions de Lenny et celles du petit grossiste, jouées comme de vrais rendez-vous. Pas celles de Mickey et Mo, ni une simple vente.
 - On peut sortir de l'ombre et y revenir, sans punition collective.
@@ -124,18 +124,18 @@ Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. Voir les [r
 
 ## Les visas (catégorie 10)
 
-**2 janvier 2027 · Version 6.** Les accords communs figurent dans les [règles](categorie-10-visas.md). Les deux auteurs ont retenu 730 dates. Le début du décompte et le passage du travail au couple restent à valider avec Drice.
+**Validé par les deux le 2 janvier 2027.** Voir les [règles](categorie-10-visas.md).
 
 - Ferme de la 3e année : 88 dates, avec des missions et des responsabilités différentes. (Les deux)
 - Un recours au bilan : 60 dates au plus. (Les deux)
-- **Choix retenu côté Gaspard, en attente de Drice** (P-1 et C10-14). À partir du niveau 13, le joueur vit l'accident pendant une vraie journée de chantier, même s'il débute plus tard. Tout sponsor en construction attend la scène. Les autres métiers peuvent signer dès le niveau 12 si leurs conditions sont remplies.
+- L'accident se vit pendant une vraie journée de chantier, au niveau 13 ou plus tard. Tout sponsor dans la construction l'attend. Ailleurs, un patron peut signer dès le niveau 12. *Remplace P2.*
 - La vie commune se compte à l'adresse principale. Dormir ailleurs de temps en temps ne casse rien.
 - Changer de sponsor : 500 $ et 10 dates dans le même métier, 1 000 $ et 20 dates dans un nouveau.
-- Un deuxième Partner Visa devient possible : 40 dates de vie commune, 2 500 $, 15 dates. *Change C8-10, qui reste en vigueur jusqu'à la réponse de son collègue.*
+- Un deuxième Partner Visa est possible : 40 dates de vie commune, 2 500 $, 15 dates. *Remplace C8-10.*
 - Six missions à la deuxième ferme, prime de 1 200 $ au plus, à tester.
-- **Résidence permanente · 730 dates, soit deux années de jeu** (C10-6 bis, accord des deux). Niveau 20 et autres preuves selon C10-6 côté Gaspard. Pour les essais, cumuler les dates admissibles à partir de l'accord du sponsor ou du visa de couple, sans double compte ni perte en cas de pause (P-6, C10-20).
+- **Résidence permanente : 730 dates, soit deux années de jeu.** Niveau 20, et les autres preuves de C10-6. On compte à partir de l'accord. Les dates sous sponsor et sous visa de couple s'additionnent, et une pause n'efface rien.
 - Sponsor perdu : 180 dates pour déposer un nouveau dossier. (Les deux)
-- Séparation avant la résidence, si le séjour repose sur le couple (C10-18) · choix retenu côté Gaspard de 180 dates pour déposer un dossier recevable. Drice avait proposé de conserver le visa. C8-10 reste en vigueur dans l'attente de sa réponse.
+- Séparation pendant un visa de couple : 180 dates pour déposer un autre dossier.
 - Aucune limite commune de 120 dates par affaire. (Les deux)
 - « Le retour » couvre un départ choisi sans autre fin applicable. Après trois PVT complets, le départ donne « Le vétéran ». (Les deux)
 - Fausses fiches de la 3e année : 6 300 $ et trois missions inédites. (Les deux)

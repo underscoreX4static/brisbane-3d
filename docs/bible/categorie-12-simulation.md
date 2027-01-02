@@ -2,17 +2,14 @@
 
 [Sommaire](README.md) · [Les visas](categorie-10-visas.md) · [Les fins](categorie-02-fins.md) · [Les niveaux](categorie-03-niveaux.md) · [L'économie](categorie-11-economie.md) · [Questions ouvertes](questions-ouvertes.md)
 
-**Version 2, 2 janvier 2027.** Les douze parcours sont rejoués avec la [catégorie 10, version 6](categorie-10-visas.md) et ses 730 dates. Simulation de ChatGPT, calculs vérifiés en grande partie et mise en page par Claude. **Tout est PROPOSÉ.** Cette page ne décide rien, et rien n'a été testé dans le jeu.
+**Version 2, 2 janvier 2027.** Les douze parcours sont rejoués avec la [catégorie 10](categorie-10-visas.md) et ses 730 dates. Simulation de ChatGPT, calculs vérifiés en grande partie et mise en page par Claude. **Tout est PROPOSÉ.** Cette page ne décide rien, et rien n'a été testé dans le jeu.
 
-**Ça dépend encore de Drice.** La simulation suit les choix de Gaspard. Si Drice répond autrement, il faut rejouer les parcours concernés :
+**Les règles des visas sont validées par les deux** depuis le 2 janvier 2027. Il reste deux hypothèses :
 
-| Point | La simulation suppose | La règle en vigueur aujourd'hui |
+| Point | La simulation suppose | Où on en est |
 | --- | --- | --- |
-| Séparation pendant un visa de couple (C10-18) | 180 dates pour déposer un dossier | Il garde son visa (C8-10) |
-| L'accident (P-1) | Vécu sur le chantier, au niveau 13 ou plus tard | Au niveau 13 pour tout le monde |
-| Début du compteur de résidence (P-6) | À l'accord, pour les deux voies | À confirmer. Drice comptait le couple dès le dépôt |
-| L'argent de départ (D4) | 3 500 $ | Drice dit 2 200 $ |
-| La ferme (D2) | 8 h 26, sans saut dans le temps | Drice est d'accord. Gaspard la retient pour les essais |
+| L'argent de départ (D4) | 3 500 $ | Drice avait dit 2 200 $ |
+| La ferme (D2) | 8 h 26, sans saut dans le temps | Demandé par Drice, retenu par Gaspard pour les essais |
 
 ## Le but
 
@@ -220,7 +217,7 @@ Le jeu suit cet ordre.
 | **L5** | 85 dates de ferme à D364 | Il en manque trois, et il reste une date | **À corriger** |
 | **L6** | Courrier et ferme en même temps | Le délai est en pause pendant la ferme | Bon |
 | **L7** | Dossier de couple déposé dix dates avant la fin | Le jeu attend la réponse | Bon |
-| **L8** | Se sépare après le visa | Dépend de C10-18 | **Attend Drice** |
+| **L8** | Se sépare pendant le visa de couple | 180 dates pour déposer un autre dossier (C10-18) | Bon |
 | **L9** | 42 000 $ d'Amar à 36 h | Plus d'argent, mais aucune fin achetée | Bon |
 | **L10** | Empire abandonné pendant 88 dates | Suspendu, sans dette | Bon |
 | **L11** | Sort de l'ombre à la dernière date | La quête de l'imprimeur reste acquise | Bon |
@@ -298,10 +295,10 @@ Jouer aussi **une vraie année entière**. Pour les longues durées, préparer d
 
 | Catégories | Quoi | Quand |
 | --- | --- | --- |
-| 1, 3, 4, 5, 7 | L'accident, la promesse de Karen, K1 à K5, le Recruteur | Après la réponse de Drice |
-| 2, 8 | La séparation et le deuxième visa | Après la réponse de Drice |
+| 1, 3, 4, 5, 7 | L'accident, la promesse de Karen, K1 à K5, le Recruteur | **Fait le 2 janvier** |
+| 2, 8 | La séparation et le deuxième visa | **Fait le 2 janvier** |
 | 2, 7, 11 | « Le patron » : ouvrir, former, laisser finir, la résidence, puis le bilan. Cinq étapes séparées | Après les conditions de la résidence |
-| 9, 11 | 88 dates, 6 300 $ et trois missions d'imprimeur à écrire | Accord des deux, à reporter |
+| 9, 11 | 88 dates et 6 300 $ | **Fait.** Il reste trois missions d'imprimeur à écrire |
 | 3 à 8 | Refaire les huit profils avec P11, L9, C7-8 et C8-8 | Avant tout essai |
 
 **Un exemple pour les niveaux.** 290 points au départ et 87 journées à 25 points font 2 465 points : niveau 9. Avec cinq missions à 60 points, 2 765 : toujours niveau 9. Le niveau 12 en demande 3 990. Celui qui ne fait que travailler reste donc loin du sponsor.
@@ -326,7 +323,7 @@ Jouer aussi **une vraie année entière**. Pour les longues durées, préparer d
 - [ ] Un couple complet avec chacune des quatre, jusqu'au visa, commencé en 2e année.
 - [ ] Une faute à −30 juste après le début du couple : avertissement, puis réparation possible.
 - [ ] Une trahison grave, une réconciliation, puis un retour à 80 %.
-- [ ] Se séparer après le visa : il reste acquis, « Par amour » se ferme et les autres fins restent ouvertes.
+- [ ] Se séparer pendant le visa de couple : 180 dates pour déposer, « Par amour » se ferme, puis se rouvre avec un deuxième visa.
 - [ ] Déposer le dossier 10 dates avant le dernier bilan.
 - [ ] Jouer une année entière et compter les messages reçus par journée.
 - [ ] Vérifier que chaque événement de vie laisse les 18 filons, les légendaires et les douze fins accessibles.

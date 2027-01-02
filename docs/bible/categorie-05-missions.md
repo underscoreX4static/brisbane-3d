@@ -150,7 +150,7 @@ Le candidat en face peut être Rémi si sa faveur a servi. Avec Alice, le Recrut
 
 **Scène** — Préparer le planning, répartir les responsabilités et résoudre une absence de dernière minute. Le dirigeant observe la passation. Pour un parcours tardif, reconnaître des services équivalents déjà réalisés et vérifiés.
 
-**Récompense** — En cas de réussite, choisir une offre durable à +20 % chez cet employeur ou garder son poste et obtenir un entretien de sponsor dans une autre maison. Pas de cumul de deux majorations. L’offre durable peut aussi évoluer vers le sponsor si les conditions correspondantes sont remplies. Aucune signature de sponsor avant l'accident du niveau 13.
+**Récompense** — En cas de réussite, choisir une offre durable à +20 % chez cet employeur ou garder son poste et obtenir un entretien de sponsor dans une autre maison. Pas de cumul de deux majorations. L’offre durable peut aussi évoluer vers le sponsor si les conditions correspondantes sont remplies. Dans la construction, aucune signature avant l'accident vécu (C10-14).
 
 **Autre issue** — Un échec donne accès à un nouvel essai. La signature dépend encore du patron, du métier et de la situation du joueur. Fadi, Karen et Talal restent accessibles indépendamment.
 

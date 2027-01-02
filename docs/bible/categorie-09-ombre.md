@@ -159,7 +159,7 @@ Personne ne perd sa partie parce qu'il est seul ou sans argent. S'il manque quel
 - Un courrier réglé n'efface ni le casier, ni les arrestations.
 - **Ne pas confondre** avec le courrier du « Fantôme » (P12). Celui-là apporte une occasion de retrouver un statut, et le refuser est un choix. Le téléphone leur donne deux titres différents.
 - **Ces courriers, les contrôles et les échéances passent toujours.** Ils ne comptent pas dans les deux messages personnels par journée de la [catégorie 8](categorie-08-relations.md).
-- **Ne rien faire, ou être refusé à la fin :** la décision devient définitive et mène à « Grillé » tout de suite, même en 1re ou 2e année. Le joueur peut ensuite reprendre juste avant l'arrivée du courrier. (F1, validé par Gaspard le 2 janvier 2027, accord de son collègue à venir) Si le bilan tombe pendant ce délai, le jeu attend la réponse : 60 dates au plus pour Gaspard, 30 pour son collègue. (F12)
+- **Ne rien faire, ou être refusé à la fin :** la décision devient définitive et mène à « Grillé » tout de suite, même en 1re ou 2e année. Le joueur peut ensuite reprendre juste avant l'arrivée du courrier. (F1, validé par Gaspard le 2 janvier 2027, accord de son collègue à venir) Si le bilan tombe pendant ce délai, le jeu attend la réponse : 60 dates au plus. (F12, les deux)
 - **Effacer le casier avec Priya.** Une mission de réparation l'efface tout de suite, une seule fois par partie. (Validé par Gaspard le 2 janvier 2027, accord de son collègue à venir) Sinon, il faut 120 dates, comme en C9-2. Les arrestations déjà comptées pour le courrier restent comptées. La scène est dans [les missions](categorie-09-missions.md).
 
 ## Les fausses fiches et le deuxième visa
@@ -203,9 +203,7 @@ L'alerte sur la ferme arrive vers 105 dates avant la fin, comme prévu. Elle ne 
 
 ### Le prix et le risque (D5)
 
-> **À lire, 2 janvier 2027.** Les deux sont d'accord pour 88 dates de ferme en 3e année. Le prix de 12 600 $ passerait à 6 300 $, et Drice accepte 60 dates pour un recours au bilan (F12). Le texte de cette page n'a pas été changé : il le sera quand les deux seront d'accord. Voir la [catégorie 10](categorie-10-visas.md).
-
-**6 300 $ en tout, en trois paiements de 2 100 $**, toujours payés par le joueur. Pour la troisième année, **12 600 $**, choisi par Gaspard et à tester. Ce prix suppose 179 dates de ferme. Son collègue en veut 88 : si c'est retenu, il faudra le revoir.
+**6 300 $ en tout, en trois paiements de 2 100 $**, toujours payés par le joueur. Pour la troisième année, **6 300 $ aussi, et trois missions inédites**, à écrire. La ferme demande maintenant 88 dates, et plus 179. (C10-3, les deux, 2 janvier 2027)
 
 | Première année | Ouvrier qualifié, 390 $ | Chef d'équipe, 480 $ |
 | --- | ---: | ---: |
@@ -217,7 +215,7 @@ L'alerte sur la ferme arrive vers 105 dates avant la fin, comme prévu. Elle ne 
 - Les parts d'épargne de la version 2 sont retirées : la [grille](prix-et-equilibrage.md) qui les donnait n'est plus à jour.
 - Les 21 journées de ferme sont du temps perdu en ville. Pour le métier, le contrat compte six récoltes.
 - **Aucun hasard.** Le risque vient d'un choix fait à la scène 3, et le jeu le dit avant.
-- Les 88 dates de ferme faites pour répondre au courrier **comptent aussi dans les 179** de la deuxième année, une seule fois.
+- Les 88 dates de ferme faites pour répondre à la vérification de l'imprimeur **suffisent aussi pour la 3e année**. (P-4, les deux)
 
 ## Sans papiers
 
@@ -315,7 +313,7 @@ Accord de son collègue à venir.
 - [x] **C9-1. Les trois risques.** Étoiles, attention et casier, séparés.
 - [x] **C9-2. Le casier propre.** 120 dates sans arrestation retenue.
 - [x] **C9-3. Les courriers.** Troisième arrestation retenue en 365 dates, 60 dates pour répondre, trois réponses possibles dont une gratuite.
-- [x] **C9-4. Le prix.** 6 300 $. Les 12 600 $ de la troisième année sont à tester.
+- [x] **C9-4. Le prix.** 6 300 $. Pour la troisième année, 6 300 $ et trois missions inédites (C10-3).
 - [x] **C9-5. Le contrôle annoncé.** 24 min pour réagir, 60 dates entre deux.
 - [x] **C9-6. Les revenus reconnus,** seulement chez Priya.
 - [x] **C9-7. Mickey et Mo.** Aucune de leurs missions ne compte pour l'ombre.
@@ -326,7 +324,7 @@ Accord de son collègue à venir.
 - [x] **94 dates** au lieu de 91.
 
 - [x] **Les autres missions, les quinze collisions et les scènes.** Les répliques peuvent encore être polies.
-- [x] **Trois précisions tirées du contrôle :** le vendeur sans nom avant le niveau 9, les gains à l'hippodrome, et les 88 dates comptées dans les 179.
+- [x] **Trois précisions tirées du contrôle :** le vendeur sans nom avant le niveau 9, les gains à l'hippodrome, et les 88 dates qui comptent aussi pour la 3e année.
 
 ## Le contrôle avec les catégories 1 à 8
 
@@ -338,7 +336,7 @@ Accord de son collègue à venir.
 | 4 · Personnages | P4, P12, P13, P14, P16 et les fiches de Lenny, Mickey, Mo, l'imprimeur et Priya | Cohérent. Raccords ajoutés pour la fausse carte et le courrier du « Fantôme » |
 | 5 · Légendaires | Conditions du Grossiste, contacts admis, véhicules offerts jamais saisis | Cohérent |
 | 6 · Filons | Barème, farming, pertes de confiance, missions qui comptent | Cohérent |
-| 7 · Carrières | Casier, Grace en secours, absences, sponsor après l'accident | Cohérent |
+| 7 · Carrières | Casier, Grace en secours, absences, sponsor et accident | Cohérent, mis à jour avec C10-14 |
 | 8 · Relations | Aveux, absences, amis, visa du couple | Cohérent. Raccord ajouté pour les messages importants |
 
 C'est une comparaison des textes et des calculs, pas un essai dans le jeu.
@@ -349,8 +347,9 @@ C'est une comparaison des textes et des calculs, pas un essai dans le jeu.
 
 ### Encore ouvert
 
-- [ ] L'attente d'un recours au bilan : 60 ou 30 dates, à voir à deux (F12).
-- [ ] Les 12 600 $ de la troisième année : 179 ou 88 dates de ferme à choisir à deux, puis à tester avec la [catégorie 11](categorie-11-economie.md).
+- [x] L'attente d'un recours au bilan : 60 dates au plus (F12, les deux).
+- [x] La troisième année : 88 dates de ferme, ou 6 300 $ et trois missions (les deux).
+- [ ] Écrire les trois missions inédites de l'imprimeur.
 
 ## Relecture commune
 

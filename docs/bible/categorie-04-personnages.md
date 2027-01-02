@@ -53,16 +53,14 @@ La fausse carte arrive tôt, la vraie ordonnance est meilleure. (Gaspard)
 
 ### Karen et la signature
 
-> **À lire, 2 janvier 2027.** Gaspard limite maintenant cette règle à la construction. Le texte de cette page n'a pas été changé : il le sera quand les deux seront d'accord. Voir la [catégorie 10](categorie-10-visas.md).
-
-**Aucun patron ne signe avant l'accident. L'accident arrive au niveau 13, pour tout le monde.** (Gaspard)
+**Dans la construction, aucun patron ne signe avant l'accident. Il se vit pendant une vraie journée de chantier, au niveau 13 ou plus tard.** Dans les autres métiers, un patron peut signer dès le niveau 12. (Les deux, 2 janvier 2027. Remplace l'ancienne P2)
 
 Détail proposé par Claude :
 
 1. Niveau 12 : le joueur devient chef d'équipe. Karen lui promet de le sponsoriser, rien n'est signé.
-2. Niveau 13, après quelques journées calmes : l'accident.
+2. À partir du niveau 13, après quelques journées de chantier : l'accident, une seule fois.
 3. Il travaille pour Karen : il fait le choix de la catégorie 1, la couvrir ou dire la vérité.
-4. Il travaille ailleurs : il l'apprend par Jack ou au café. Personne ne lui reproche rien. Fadi ou Talal peut ensuite signer, selon ses propres conditions.
+4. Il travaille ailleurs : rien ne se passe, et personne n'en parle. S'il arrive plus tard sur un chantier, il vit l'accident à ce moment-là. Fadi, Talal ou Grace peut signer avant, selon ses propres conditions. Un sponsor déjà signé ailleurs reste valable.
 
 ### Si le joueur refuse la course de Marcus
 

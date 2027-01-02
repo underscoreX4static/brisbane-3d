@@ -305,7 +305,7 @@ Choisies par Gaspard, à valider à deux.
 - **Motivation et point sensible :** Garder le chantier ouvert et tous les salaires payés. Sa peur de perdre le contrat la pousse à demander le silence.
 - **Geste reconnaissable :** Elle replie les plannings jusqu’à cacher la colonne des retards.
 - **Première réplique :** « Tu sais combien de personnes je dois payer vendredi ? Regarde autour de toi avant de répondre. »
-- **Choix du joueur :** Après l’accident de Sam, elle pose le contrat devant toi. Garder le silence ou raconter ce que tu as effectivement vu. Un absent ne reçoit pas ce choix.
+- **Choix du joueur :** Après l’accident de Sam, elle pose le contrat devant toi. Garder le silence ou raconter ce que tu as effectivement vu. Celui qui n’a pas encore travaillé sur le chantier recevra ce choix le jour où il vivra l’accident.
 - **Ce qui revient plus tard :** Si tu la couvres, Sam peut parler à Priya. Si tu témoignes, elle te rend ton carnet de journées sans te serrer la main. Plus tard, une rivalité commerciale peut naître d’un marché disputé.
 - **Salutation possible :** « On a une matinée d’avance. Fais comme si je l’avais pas dit. »
 - **Souvenir si la scène a eu lieu :** « J’ai enlevé ma signature. Pas tes journées. Celles-là, tu les as faites. »
@@ -313,7 +313,7 @@ Choisies par Gaspard, à valider à deux.
 - **Liens à lire :** Jack (lien 09), Sam (lien 25)
 - **Appui possible :** Le sponsorisé, Le fantôme, Le revenant
 - **Contexte ou écho :** Le patron, La double vie
-- **Ajusté :** Aucun patron ne signe avant l’accident du niveau 13 (P2, [fiche 4](categorie-04-personnages.md)). Au niveau 12, Karen promet seulement.
+- **Ajusté :** Karen signe seulement après l’accident vécu sur le chantier, au niveau 13 ou plus tard (C10-14, les deux). Au niveau 12, elle promet seulement.
 
 ### 16 · Sam — La chaise devant le chantier
 
@@ -349,7 +349,7 @@ Choisies par Gaspard, à valider à deux.
 - **Repères chiffrés, à discuter :** Pour le parcours de Talal, Fadi juge la formation d’une recrue et le service qui suit. Aucun sponsor ou contrat chez Fadi n’est requis.
 - **Liens à lire :** Bruno (lien 04), Alice (lien 22), Priya (lien 27), Zoé (lien 28), Talal (lien 31)
 - **Appui possible :** Le sponsorisé, Le patron, La double vie, Le fantôme, Le revenant
-- **Ajusté :** Aucun patron ne signe avant l’accident du niveau 13 (P2, [fiche 4](categorie-04-personnages.md)).
+- **Ajusté :** Peut signer dès le niveau 12, si ses conditions sont remplies. L’accident ne concerne que la construction (C10-14, les deux).
 
 ### 18 · Talal — Le prix d’un service
 
@@ -368,7 +368,7 @@ Choisies par Gaspard, à valider à deux.
 - **Liens à lire :** Mo (lien 29), Nico (lien 30), Fadi (lien 31), Dylan (lien 32), Le Grossiste (lien 33), Le Recruteur (lien 34), Le Fantôme de l’immobilier (lien 35), Amar (lien 36), Dennis (lien 47)
 - **Appui possible :** Le sponsorisé, La double vie, Le fantôme, Le revenant
 - **Contexte ou écho :** Le baron
-- **Ajusté :** Aucun patron ne signe avant l’accident du niveau 13 (P2, [fiche 4](categorie-04-personnages.md)).
+- **Ajusté :** Peut signer dès le niveau 12, si ses conditions sont remplies. L’accident ne concerne que la construction (C10-14, les deux).
 - **Ajusté :** Il recommande les quatre légendaires petit à petit, à 85, 90, 95 puis 100 % de confiance (L5). Conditions, heures et missions : la [catégorie 5](categorie-05-legendaires.md) l’emporte sur les repères de cette fiche.
 - **Ajusté :** Nico, Fadi, Dylan et Mo sont ses témoins (L5, validé par Gaspard). Son lien avec Dennis reste PROPOSÉ.
 

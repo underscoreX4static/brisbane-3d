@@ -294,7 +294,7 @@ Les chemins de secours et la liste des activités dans l’ombre sont validés p
 - **Contexte ou écho seulement :** Bruno, Rémi, Jack, Dylan, Sam, Priya, Le Recruteur
 - **Influence proposée :** Karen, Fadi ou Talal peuvent porter le contrat. Un essai, une recommandation ou une référence ne valent jamais signature.
 - **Test de scénario :** Refuser le silence à Mary Street, passer chez Fadi et terminer la mission. Contrôle inverse avec contrat rompu avant le bilan.
-- **Risque ou arbitrage :** Si les trois patrons sont fâchés, il manque une voie garantie. Proposer une candidature sans recommandation dans un autre établissement. La signature vient toujours après l’accident du N13 (P2).
+- **Risque ou arbitrage :** Si les trois patrons sont fâchés, il manque une voie garantie. Proposer une candidature sans recommandation dans un autre établissement. Dans la construction, la signature vient après l’accident vécu. Ailleurs, dès le niveau 12 (C10-14).
 
 ### 04 · Chez soi
 

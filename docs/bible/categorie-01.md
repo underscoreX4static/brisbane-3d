@@ -167,7 +167,7 @@ Un ouvrier se blesse à Mary Street. Karen envisage de te sponsoriser et te dema
 | Couvrir Karen | **Karen signe.** | L’ouvrier finit par parler à Priya. Elle perd confiance en toi. |
 | Raconter la vérité | **Karen retire son offre.** Les journées déjà travaillées restent acquises. | Priya t’aide. Fadi te propose un essai. Talal reste accessible avec ses propres conditions. |
 
-La réputation générale d’un milieu peut peser sur d’autres conversations. Pour que Priya te parle précisément de l’accident, il faut que l’ouvrier lui en ait parlé. Si tu n’étais pas présent, personne ne peut te reprocher d’avoir couvert Karen.
+La réputation générale d’un milieu peut peser sur d’autres conversations. Pour que Priya te parle précisément de l’accident, il faut que l’ouvrier lui en ait parlé. Tant que tu n’as pas vécu l’accident, personne ne peut te reprocher d’avoir couvert Karen. *(Mis à jour par les deux le 2 janvier 2027 : l’accident se vit sur le chantier, au niveau 13 ou plus tard. Voir la [catégorie 10](categorie-10-visas.md).)*
 
 ### Téléphone et carte · Q16
 

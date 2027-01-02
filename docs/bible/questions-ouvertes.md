@@ -12,10 +12,10 @@ Les recommandations sont des propositions de Claude. Rien ici n'est décidé.
 | N° | Question | Recommandation |
 | --- | --- | --- |
 | D1 | Combien dure un jour : 5 min 45 s (bible) ou 24 min (jeu) ? | **Réglé par Gaspard, accord du collègue à venir :** deux mesures. La date (5 min 45 s) et la journée (24 min) |
-| Q1 | Quelle est la dernière année ? | Le joueur l'annonce au bilan précédent, et la 3e année l'est d'office |
+| Q1 | Quelle est la dernière année ? | **Réglé à deux :** terminer ou continuer à chaque bilan (C10-9) |
 | F1 | « Grillé » peut tomber avant la dernière année, ce que la règle interdit | **Réponse de Gaspard, accord du collègue à venir :** la fin tombe tout de suite, puis on peut reprendre juste avant le courrier |
 | Q7 | « Le retour » demande « aucune autre voie ouverte », presque impossible | Ne compter que les voies encore actives au bilan |
-| F4 | Certains joueurs n'ont aucune fin | Une fin par défaut, ou un « Retour » plus souple (Q7) |
+| F4 | Certains joueurs n'ont aucune fin | **Réglé à deux :** « Le retour » par défaut (C10-13) |
 | F6 | « Le vétéran » et « Le fantôme » perdent toujours contre les autres | Les donner seulement si aucun autre parcours n'est rempli |
 | F8 | On devient « Le baron » même après avoir arrêté | **Réponse de Gaspard, son collègue dit pareil :** au moins une mission dans l'ombre pendant l'année qui vient de finir, et toujours une mission disponible |
 
@@ -39,8 +39,8 @@ Le détail et les options sont dans [categorie-02-fins.md](categorie-02-fins.md)
 - [ ] F9 : « Le revenant » impossible pour qui n'a jamais perdu de poste.
 - [ ] F10 : « Chez soi » possible sans papiers, est-ce voulu ?
 - [ ] F11 : partir, puis changer d'avis.
-- [ ] F12 : un recours en cours au bilan. Tous les deux veulent attendre la réponse : 60 dates au plus pour Gaspard, 30 pour son collègue. Pour le couple, c'est réglé (C8-2).
-- [ ] Le prix de la 3e année : 12 600 $ pour Gaspard, calculé avec 179 dates de ferme. Son collègue veut 88 dates. Si c'est 88, le prix est à revoir.
+- [x] F12 : le bilan attend un recours 60 dates au plus, et un dossier de couple 30. (Les deux)
+- [x] Le prix de la 3e année : 6 300 $ et trois missions inédites, pour 88 dates de ferme. (Les deux)
 - [ ] Q2 : un logement stable. Q3 : une promesse tenue.
 - [ ] Q4 : les conditions du Partner Visa. Réglées par Gaspard (C8-2), accord du collègue à venir.
 - [ ] Q6 : l'occasion importante refusée, pour « Le fantôme ».
@@ -52,7 +52,7 @@ Le détail et les options sont dans [categorie-02-fins.md](categorie-02-fins.md)
 Réponses de Gaspard du 1er janvier, à valider par son collègue. Le détail est dans la [fiche 4](categorie-04-personnages.md). La fiche 3 n'a pas été modifiée.
 
 - [ ] **P1 · Ordonnance.** Fausse carte avec Dylan au niveau 12, vraie ordonnance au niveau 15.
-- [ ] **P2 · Karen.** Aucun patron ne signe avant l'accident du niveau 13. La fiche 3 dit « un patron peut signer » au niveau 12, et la fin « Le sponsorisé » demande le niveau 12 : les deux passeraient à 13.
+- [x] **P2 · Karen.** Remplacée par C10-14 : l'accident bloque seulement la construction. (Les deux)
 - [ ] **P3 · Dylan raté.** Il vient au joueur. La fiche 3 indique « Fadi, Karen ou Talal », qui ne mènent pas à lui.
 - [ ] **P4 · Meubles de Maya refusés.** Une visite de chambre mène à Ghost.
 - [ ] **P5 · Le Grossiste avant la 2e année.** Réglé par Gaspard : secret dès 15 h, commerce en 2e année. Voir L1.
@@ -146,7 +146,7 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 - [ ] C7-2 : mesurer les durées des huit repas et six courses, vérifier la progression et les revenus.
 - [ ] C7-8 : comparer le bonus unique de 60 XP avec les parcours de la catégorie 3.
 - [ ] Tester les chemins de secours Karen/Fadi/Grace, les témoins, les responsabilités, le changement de sponsor et la finale du directeur. Les simulations sur papier ne remplacent pas un test dans le jeu.
-- [ ] Catégorie 11 : vérifier les salaires, les seuils de cumul et les revenus réels. Catégorie 3 : répercuter P2 par son responsable. Les questions déjà ouvertes D3 et F9 restent inchangées.
+- [ ] Catégorie 11 : vérifier les salaires, les seuils de cumul et les revenus réels. Les questions déjà ouvertes D3 et F9 restent inchangées.
 
 ## Catégorie 8
 
@@ -155,7 +155,7 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 - [ ] **C8-1 à C8-7.** Confiance, visa, logement, autre relation, départ, réconciliation et amitiés.
 - [ ] **C8-8.** Les 120 points du couple, une seule fois par partie. *Touche la catégorie 3.*
 - [ ] **C8-9.** La vie des personnages pendant les trois années.
-- [ ] **C8-10.** Séparation après le visa : il le garde, « Par amour » se ferme, pas de deuxième Partner Visa.
+- [x] **C8-10.** Remplacée par C10-18 et C10-19 : 180 dates, et un deuxième visa possible. (Les deux)
 
 **Encore à faire :**
 
@@ -180,17 +180,12 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 
 ## Catégorie 10 · Les visas
 
-Version 6. **[Fiche de Drice](VALIDATION-DRICE-CATEGORIE-10.md)** et [règles détaillées](categorie-10-visas.md).
+**Validée par les deux le 2 janvier 2027.** Voir les [règles](categorie-10-visas.md) et la [fiche remplie](VALIDATION-DRICE-CATEGORIE-10.md).
 
-**À trancher à deux :**
+**Encore à faire :**
 
-- [ ] **Décompte vers les 730 dates** (P-6 et C10-20). Début à l'accord pour les deux voies et cumul entre travail et couple, sans compter une date deux fois.
-- [ ] **Séparation pendant un visa de couple** (C10-18). Transition de 180 dates proposée côté Gaspard. Drice avait retenu le maintien du visa.
-- [ ] **Accident de Mary Street** (P-1 et C10-14). Côté Gaspard, scène vécue sur le chantier au niveau 13 ou plus tard. Tous les sponsors de construction l'attendent.
-
-**Réglé à deux** · résidence à **730 dates** (C10-6 bis), ferme de 88 nouvelles dates, recours au bilan de 60 dates au maximum, 180 dates après la perte du sponsor et aucune limite commune de 120 dates.
-
-**Changent une règle déjà validée, si Drice est d'accord :** P2 (sponsor et accident) et C8-10 (deuxième Partner Visa).
+- [ ] Écrire les trois missions inédites de l'imprimeur, pour la 3e année.
+- [ ] Relire à deux le détail des [scènes](categorie-10-scenes.md).
 
 ## Catégorie 11 · L'économie
 
@@ -198,7 +193,7 @@ Version 6. **[Fiche de Drice](VALIDATION-DRICE-CATEGORIE-10.md)** et [règles d�
 
 - [ ] **Les quinze décisions** du 2 janvier : ferme, extras, empire, four, Priya, projets, prestige, loyers, studio, pourboires et Dennis.
 - [ ] **D4, l'argent de départ :** 3 500 $ pour Gaspard, 2 200 $ pour son collègue.
-- [ ] **La durée de la protection de Priya,** avec la catégorie 10.
+- [x] **La durée de la protection de Priya :** 60 dates. (Les deux)
 
 ## Catégorie 12 · La simulation finale
 

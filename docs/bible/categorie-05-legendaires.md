@@ -82,7 +82,7 @@ C'est le **petit grossiste qui le présente**, parce que c'est son propre fourni
 
 Il vient rencontrer le joueur **sur son lieu de travail**.
 
-**Ce qu'il apporte.** Des essais privilégiés, des primes, des postes mieux payés, des recommandations et des occasions de sponsor. Aucun sponsor ne se signe avant l'accident du niveau 13, et le sponsor garde ses propres conditions.
+**Ce qu'il apporte.** Des essais privilégiés, des primes, des postes mieux payés, des recommandations et des occasions de sponsor. Dans la construction, aucun sponsor ne se signe avant l'accident vécu. Ailleurs, c'est possible dès le niveau 12 (C10-14). Le sponsor garde ses propres conditions.
 
 **Le grand cadeau.** La direction d'un établissement, avec une équipe à gérer. Salaire : **600 $ par journée travaillée**. (Validé par Gaspard) Pas de travail, pas de salaire.
 

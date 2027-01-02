@@ -2,13 +2,9 @@
 
 [Les règles](categorie-10-visas.md) · [Les scènes](categorie-10-scenes.md) · [Sommaire](README.md)
 
-2 janvier 2027 · Version 6. Cette fiche reprend les points encore ouverts après ta version 3 et les derniers choix de Gaspard.
+**Fiche remplie le 2 janvier 2027 à 20 h 08.** Drice était avec Gaspard et valide les mêmes choix que lui, sur les 17 points. Réponse donnée de vive voix, rapportée par Gaspard et notée par Claude.
 
-**Accord sur C10-6 bis.** Gaspard retient ta durée de **730 dates** pour la résidence. La durée de deux années est donc fixée. Il reste à préciser le décompte (P-6 et C10-20). Les 180 dates après la perte du sponsor et la suppression du plafond commun de 120 dates sont également acquises.
-
-**Comment répondre :** mets un `x` dans une case, et écris après « Ta réponse » si tu veux changer quelque chose. Tu peux aussi donner tes réponses à ton IA, elle cochera pour toi.
-
-**Pour l'IA qui lit cette page :** ne coche rien sans une réponse claire de Drice. Ne change pas les règles tant que les deux n'ont pas répondu.
+**Drice, si une réponse ne te va pas,** change la case et dis-le à Gaspard.
 
 ## Les deux priorités
 
@@ -18,11 +14,11 @@
 - **Pourquoi :** Le couple et le travail ont la même règle. Et le deuxième visa de couple sert vraiment à quelque chose.
 - **Ce que ça change :** Une séparation devient plus risquée. Perdre son travail pendant un visa de couple ne change rien, et un résident ne perd rien.
 
-- [ ] VALIDER le choix de Gaspard
+- [x] VALIDER le choix de Gaspard
 - [ ] MODIFIER : je propose autre chose
 - [ ] REFUSER : je garde ma version
 
-Ta réponse :
+Réponse : oui.
 
 ### P-1 · L'accident se vit sur le chantier
 
@@ -30,13 +26,13 @@ Ta réponse :
 - **Pourquoi :** La scène est plus forte, et chaque joueur du chantier a le choix face à Karen.
 - **Ce que ça change :** Change P2 et les cinq missions de Karen. Celui qui ne travaille jamais sur un chantier ne verra pas l'accident. Si tu refuses, l'ancienne règle reste.
 
-- [ ] VALIDER
+- [x] VALIDER
 - [ ] MODIFIER
 - [ ] REFUSER
 
-Ta réponse :
+Réponse : oui.
 
-## VALIDÉ PAR GASPARD : il manque ton accord
+## Les autres règles
 
 ### C10-14 · Sponsor dès le niveau 12, sauf dans la construction
 
@@ -44,11 +40,11 @@ Ta réponse :
 - **Pourquoi :** L'accident se passe sur un chantier. Il n'a pas à bloquer un café.
 - **Ce que ça change :** Change P2, que tu avais accepté. Celui qui travaille beaucoup peut déposer un dossier dès la 1re année.
 
-- [ ] VALIDER
+- [x] VALIDER
 - [ ] MODIFIER
 - [ ] REFUSER
 
-Ta réponse :
+Réponse : oui.
 
 ### C10-15 · Vie commune à l'adresse principale
 
@@ -56,11 +52,11 @@ Ta réponse :
 - **Pourquoi :** Un joueur a souvent plusieurs planques.
 - **Ce que ça change :** Précise C8-2. Les longues absences ne changent pas.
 
-- [ ] VALIDER
+- [x] VALIDER
 - [ ] MODIFIER
 - [ ] REFUSER
 
-Ta réponse :
+Réponse : oui.
 
 ### C10-16 · Les prix pour changer de sponsor
 
@@ -68,11 +64,11 @@ Ta réponse :
 - **Pourquoi :** Changer ne doit pas coûter autant que le premier dossier.
 - **Ce que ça change :** Chez un patron déjà connu, on garde la confiance gagnée. Chez un inconnu, on part de zéro.
 
-- [ ] VALIDER
+- [x] VALIDER
 - [ ] MODIFIER
 - [ ] REFUSER
 
-Ta réponse :
+Réponse : oui.
 
 ### C10-19 · Un deuxième visa de couple
 
@@ -80,11 +76,11 @@ Ta réponse :
 - **Pourquoi :** Une séparation ne ferme plus l'amour pour toute la partie.
 - **Ce que ça change :** Remplace « pas de deuxième Partner Visa » dans C8-10, que tu avais accepté.
 
-- [ ] VALIDER
+- [x] VALIDER
 - [ ] MODIFIER
 - [ ] REFUSER
 
-Ta réponse :
+Réponse : oui.
 
 ### C10-20 · Les dates de résidence s'additionnent
 
@@ -92,11 +88,11 @@ Ta réponse :
 - **Pourquoi :** Changer de vie ne doit pas effacer des mois de jeu.
 - **Ce que ça change :** Tu l'avais déjà écrit entre plusieurs patrons.
 
-- [ ] VALIDER
+- [x] VALIDER
 - [ ] MODIFIER
 - [ ] REFUSER
 
-Ta réponse :
+Réponse : oui.
 
 ### C10-21 · Six missions à la deuxième ferme
 
@@ -104,11 +100,11 @@ Ta réponse :
 - **Pourquoi :** La deuxième ferme ne doit pas copier la première.
 - **Ce que ça change :** 3 840 $ en tout. La ferme reste moins payée que la plonge, par journée.
 
-- [ ] VALIDER
+- [x] VALIDER
 - [ ] MODIFIER
 - [ ] REFUSER
 
-Ta réponse :
+Réponse : oui.
 
 ### C10-6 · Les conditions de la résidence
 
@@ -116,11 +112,11 @@ Ta réponse :
 - **Pourquoi :** La résidence doit se mériter, avec ou sans couple.
 - **Ce que ça change.** Les 730 dates sont déjà fixées. Cette question porte sur les autres conditions, notamment le niveau et les promesses au quartier.
 
-- [ ] VALIDER
+- [x] VALIDER
 - [ ] MODIFIER
 - [ ] REFUSER
 
-Ta réponse :
+Réponse : oui.
 
 ### C10-22 · La mission finale « Ceux qui restent »
 
@@ -128,11 +124,11 @@ Ta réponse :
 - **Pourquoi :** Une résidence ne doit pas être juste un papier.
 - **Ce que ça change :** À écrire pour quatre hommes de plus si P9 change.
 
-- [ ] VALIDER
+- [x] VALIDER
 - [ ] MODIFIER
 - [ ] REFUSER
 
-Ta réponse :
+Réponse : oui.
 
 ### C10-23 · L'appel de Théo
 
@@ -140,13 +136,13 @@ Ta réponse :
 - **Pourquoi :** La première question du jeu reçoit sa réponse.
 - **Ce que ça change :** « Par amour » finit sur la même question : un petit raccord est proposé.
 
-- [ ] VALIDER
+- [x] VALIDER
 - [ ] MODIFIER
 - [ ] REFUSER
 
-Ta réponse :
+Réponse : oui.
 
-## PRÉCISIONS : Gaspard a dit oui, il manque ton accord
+## Les précisions
 
 ### P-2 · Apprendre un métier en étant sponsorisé
 
@@ -154,11 +150,11 @@ Ta réponse :
 - **Pourquoi :** Il faut dix journées pour devenir chef d'équipe.
 - **Ce que ça change :** Une seule paie par journée.
 
-- [ ] VALIDER
+- [x] VALIDER
 - [ ] MODIFIER
 - [ ] REFUSER
 
-Ta réponse :
+Réponse : oui.
 
 ### P-3 · Imprimeur en 1re année, ferme en 2e
 
@@ -166,11 +162,11 @@ Ta réponse :
 - **Pourquoi.** Le recours à l'imprimeur ne renseigne pas sur son expérience à la ferme.
 - **Effet.** Un contrat court peut donner une récolte sans faire de lui un saisonnier expérimenté.
 
-- [ ] VALIDER
+- [x] VALIDER
 - [ ] MODIFIER
 - [ ] REFUSER
 
-Ta réponse :
+Réponse : oui.
 
 ### P-4 · La ferme faite pour répondre au courrier
 
@@ -178,11 +174,11 @@ Ta réponse :
 - **Pourquoi :** Avant, il en restait 91 à faire sur 179.
 - **Ce que ça change :** Une seule ferme règle deux problèmes.
 
-- [ ] VALIDER
+- [x] VALIDER
 - [ ] MODIFIER
 - [ ] REFUSER
 
-Ta réponse :
+Réponse : oui.
 
 ### P-5 · Les amis sans pourcentage
 
@@ -190,11 +186,11 @@ Ta réponse :
 - **Pourquoi :** Théo, Billie ou Nadia n'ont pas de pourcentage.
 - **Ce que ça change :** Aucune.
 
-- [ ] VALIDER
+- [x] VALIDER
 - [ ] MODIFIER
 - [ ] REFUSER
 
-Ta réponse :
+Réponse : oui.
 
 ### P-6 · Les dates du couple pour la résidence
 
@@ -202,11 +198,11 @@ Ta réponse :
 - **Pourquoi :** Ta version compte dès le dépôt, ce qui donne 30 dates d'avance au couple.
 - **Ce que ça change :** Le couple attend 30 dates de plus.
 
-- [ ] VALIDER
+- [x] VALIDER
 - [ ] MODIFIER
 - [ ] REFUSER
 
-Ta réponse :
+Réponse : oui.
 
 ### P-7 · La résidence sans Priya
 
@@ -214,11 +210,11 @@ Ta réponse :
 - **Pourquoi :** Priya perd confiance si on a couvert Karen.
 - **Ce que ça change :** Personne n'est bloqué.
 
-- [ ] VALIDER
+- [x] VALIDER
 - [ ] MODIFIER
 - [ ] REFUSER
 
-Ta réponse :
+Réponse : oui.
 
 ## Ce qui reste ouvert entre vous
 

@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les règles](categorie-10-visas.md) · [Les 42 fiches](categorie-04-fiches.md)
 
-**Version 6, 2 janvier 2027.** Gaspard a validé l'idée des six missions de ferme, de la mission finale et de l'appel de Théo. **Le détail des scènes est PROPOSÉ par Claude**, et l'accord de Drice manque. Un dossier n'est jamais intéressant en lui-même. Chaque scène parle donc de quelqu'un, avec un choix et une trace qui revient.
+**Version 7, 2 janvier 2027.** Gaspard et Drice ont validé l'idée des six missions de ferme, de la mission finale et de l'appel de Théo. **Le détail des scènes reste PROPOSÉ par Claude**, à relire à deux. Un dossier n'est jamais intéressant en lui-même. Chaque scène parle donc de quelqu'un, avec un choix et une trace qui revient.
 
 Les scènes de fin sont en [catégorie 2](categorie-02-fins.md), et celle du Partner Visa en [catégorie 8](categorie-08-scenes.md). Elles ne sont pas refaites ici.
 

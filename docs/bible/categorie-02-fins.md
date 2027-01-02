@@ -95,7 +95,7 @@ Son collègue a répondu que la partie s'arrête dès que le départ est défini
 
 **F12. Un dossier en cours au bilan.** Recours ou demande de visa : le jeu attend-il la réponse ou juge-t-il l’état du jour ?
 
-**Réponse de Gaspard pour un recours** (Gaspard, 2 janvier 2027, accord de son collègue à venir) : le jeu attend la réponse, 60 dates au plus. *Son collègue a répondu 30 dates au plus : à voir ensemble.*
+**Réponse de Gaspard pour un recours** (Gaspard, 2 janvier 2027, accord de son collègue à venir) : le jeu attend la réponse, 60 dates au plus. *Son collègue avait dit 30. Il accepte 60 : c’est réglé à deux.*
 
 **Réglé par les réponses.** Un seul colis de Ghost ne mène plus à « La double vie » : il faut un mois, un emploi et une promesse tenue dans chaque milieu. Un trafiquant sans papiers peut être « Le baron ».
 
@@ -274,7 +274,15 @@ Aucun filon ne bloque une fin, ce qui respecte R8. Le tableau montre vers quoi i
 
 **Ce qui compte comme activité dans l'ombre (P13).** La liste est dans la [catégorie 9](categorie-09-ombre.md). Chaque fin garde ses propres critères : « Le baron » demande toujours quatre missions.
 
-**Le Partner Visa (Q4) et le dossier en cours (F12).** Réglés par Gaspard le 2 janvier 2027 pour le couple, accord de son collègue à venir. Les deux obtiennent le visa ensemble. Le dernier bilan attend la réponse, 30 dates au plus. Se séparer après le visa ferme « Par amour », mais le joueur garde son visa (C8-10). Toutes les conditions sont en [catégorie 8](categorie-08-relations.md). Pour un recours, le bilan attend aussi : 60 dates au plus pour Gaspard, 30 pour son collègue.
+**Le Partner Visa (Q4) et le dossier en cours (F12).** Réglés par Gaspard le 2 janvier 2027 pour le couple, accord de son collègue à venir. Les deux obtiennent le visa ensemble. Le dernier bilan attend la réponse, 30 dates au plus. Se séparer ferme « Par amour » et laisse 180 dates pour déposer un autre dossier. Un deuxième visa de couple rouvre cette fin (C10-18 et C10-19, les deux, 2 janvier 2027). Toutes les conditions sont en [catégorie 8](categorie-08-relations.md). Pour un recours, le bilan attend aussi, 60 dates au plus (les deux).
+
+**Ajouts de la catégorie 10.** Les deux, 2 janvier 2027. Le détail est dans [les visas](categorie-10-visas.md).
+
+- **« Le retour »** devient la fin par défaut de tout départ choisi, quelle que soit l'année. Cela règle F4 et élargit la réponse 1. Trois PVT complets donnent toujours « Le vétéran ».
+- **La dernière année (Q1) :** à chaque bilan, le joueur choisit de terminer ou de continuer.
+- **« Le patron »** demande la résidence, donc 730 dates sous sponsor ou visa de couple et le niveau 20. La fin arrive à 105 h au plus tôt. L'entreprise et la recrue formée avant restent acquises.
+- **« Par amour » :** si Théo a déjà eu sa réponse avec la résidence, le couple répond plutôt à « avec qui ? ».
+- **Un résident** peut encore avoir « Par amour » ou « Le sponsorisé », si le couple ou le contrat tient toujours.
 
 ## Préparation de la catégorie 3
 
@@ -291,10 +299,10 @@ La [catégorie 3](categorie-03-niveaux.md) traite des 30 niveaux.
 ## À faire à la reprise
 
 - [x] Envoyer les 15 réponses de la catégorie 2.
-- [ ] Répondre à Q1, la dernière année : elle débloque F2 et F3.
+- [x] Q1, la dernière année : terminer ou continuer à chaque bilan (C10-9, les deux).
 - [x] « Grillé » (F1) : réponse de Gaspard, accord du collègue à venir sur la reprise.
-- [ ] Choisir la fin par défaut (F4), avec Q7.
-- [x] F8 et F12 : réponses de Gaspard. Pour F12, choisir ensemble entre 60 et 30 dates.
+- [x] La fin par défaut (F4) : « Le retour » (C10-13, les deux).
+- [x] F8 : réponse de Gaspard. F12 : 60 dates au plus, les deux.
 - [ ] Répondre aux autres failles : F5 à F7, F9 à F11.
 - [ ] Répondre aux autres questions, de Q2 à Q8.
 - [ ] Choisir une version pour chacune des cinq cinématiques.

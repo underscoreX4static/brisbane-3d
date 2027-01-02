@@ -1,16 +1,18 @@
 # 10 · Les visas
 
-[Sommaire](README.md) · [Les scènes](categorie-10-scenes.md) · **[La fiche à remplir par Drice](VALIDATION-DRICE-CATEGORIE-10.md)** · [Les fins](categorie-02-fins.md) · [Les carrières](categorie-07-carrieres.md) · [Les relations](categorie-08-relations.md) · [L'ombre](categorie-09-ombre.md) · [L'économie](categorie-11-economie.md)
+[Sommaire](README.md) · [Les scènes](categorie-10-scenes.md) · [La fiche de Drice, remplie](VALIDATION-DRICE-CATEGORIE-10.md) · [Les fins](categorie-02-fins.md) · [Les carrières](categorie-07-carrieres.md) · [Les relations](categorie-08-relations.md) · [L'ombre](categorie-09-ombre.md) · [L'économie](categorie-11-economie.md)
 
-**Version 6, 2 janvier 2027.** Gaspard et Drice retiennent **730 dates pour la résidence permanente**. Les deux points prioritaires à relire avec Drice sont le visa après une rupture et le déroulement de l'accident de Mary Street. Les calculs sont des simulations sur papier.
+**Version 7, 2 janvier 2027. VALIDÉE PAR LES DEUX.** Drice a dit oui aux mêmes choix que Gaspard, sur les 17 points de [sa fiche](VALIDATION-DRICE-CATEGORIE-10.md). Les calculs sont faits sur papier, rien n'a été testé dans le jeu. Les chiffres marqués « à tester » pourront donc bouger.
+
+*Dans la page, « GASPARD » dit d'où vient la règle. Drice l'a acceptée ensuite.*
 
 | Marque | Ce que ça veut dire |
 | --- | --- |
 | **LES DEUX** | Gaspard et Drice ont dit la même chose |
-| **GASPARD** | Validé par Gaspard. L'accord de Drice manque |
-| **DRICE** | Dans la version 3 de Drice. L'accord de Gaspard manque |
-| **À TRANCHER** | Ils ne disent pas la même chose |
-| **CLAUDE** | Précision ou conseil de Claude, à valider par les deux |
+| **GASPARD** | Choisi par Gaspard, puis accepté par Drice |
+| **DRICE** | Vient de la version 3 de Drice, acceptée par Gaspard |
+| **À TESTER** | Décidé, mais le chiffre se règle dans le jeu |
+| **CLAUDE** | Précision de Claude, à relire |
 
 ## Où on en est
 
@@ -18,19 +20,19 @@
 | --- | --- | --- | --- |
 | Ferme de la 3e année | 88 dates, autre expérience | Pareil | **LES DEUX** |
 | Recours au bilan (F12) | 60 dates au plus | Pareil, il avait dit 30 | **LES DEUX** |
-| Sponsor dès le niveau 12, sauf construction | Oui | Pas encore répondu | **GASPARD** |
-| Vie commune à l'adresse principale | Oui | Pas encore répondu | **GASPARD** |
-| Prix pour changer de sponsor | 500 ou 1 000 $ | Pas encore répondu | **GASPARD** |
-| Deuxième visa de couple | Oui | Pas encore répondu | **GASPARD** |
-| Six missions à la deuxième ferme | Oui | Pas encore répondu | **GASPARD** |
-| Conditions de la résidence, dont le niveau 20 | Oui | Pas encore répondu | **GASPARD** |
-| « Ceux qui restent » et l'appel de Théo | Oui | Pas encore répondu | **GASPARD** |
+| Sponsor dès le niveau 12, sauf construction | Oui | Pareil | **LES DEUX** |
+| Vie commune à l'adresse principale | Oui | Pareil | **LES DEUX** |
+| Prix pour changer de sponsor | 500 ou 1 000 $ | Pareil | **LES DEUX** |
+| Deuxième visa de couple | Oui | Pareil | **LES DEUX** |
+| Six missions à la deuxième ferme | Oui | Pareil | **LES DEUX** |
+| Conditions de la résidence, dont le niveau 20 | Oui | Pareil | **LES DEUX** |
+| « Ceux qui restent » et l'appel de Théo | Oui | Pareil | **LES DEUX** |
 | Temps avant la résidence (C10-6 bis) | 730 dates | 730 dates | **LES DEUX** |
-| Décompte (P-6 et C10-20) | Dès l'accord, cumul entre les deux voies | Accord entre patrons, reste à préciser pour le couple | **À TRANCHER** |
+| Décompte (P-6 et C10-20) | Dès l'accord, cumul entre les deux voies | Pareil | **LES DEUX** |
 | Sponsor perdu | 180 dates | Pareil | **LES DEUX** |
-| Séparation pendant un visa de couple | Le même délai de 180 dates | Il garde le visa | **À TRANCHER** |
+| Séparation pendant un visa de couple | 180 dates pour déposer un dossier | Pareil, il avait dit qu'on gardait le visa | **LES DEUX** |
 | Aucune limite commune de 120 dates | Oui | Pareil | **LES DEUX** |
-| Vivre l'accident sur le chantier | Choix retenu pour l'essai | Pas encore répondu | **PROPOSÉ** |
+| Vivre l'accident sur le chantier | Oui | Pareil | **LES DEUX** |
 
 ## L'idée
 
@@ -51,11 +53,11 @@ Un visa, c'est une date qui avance pendant que le joueur vit autre chose. La que
 | Sans voie prête, on part ou on entre dans « Sans papiers ». Aucun visa gratuit, aucun arrêt automatique | Catégorie 1 |
 | Trois années de PVT au maximum | Catégorie 2 |
 | Fausses fiches : révélées à 26 h, terminées avant 35 h, 6 300 $. Niveau 12, deux contacts de l'ombre à 60 %, 15 missions | Gaspard, B5 et C9-4 |
-| L'ancienne règle P2 fait attendre tous les patrons. C10-14 réserve cette attente à la construction, sous réserve de l'accord de Drice | Gaspard, P2 et C10-14 |
+| Dans la construction, un patron signe après l'accident vécu. Ailleurs, dès le niveau 12 | Les deux, C10-14. Remplace P2 |
 | Sponsor : Karen et Fadi à 60 %, Talal à 40 %, Grace à 80 %. Un seul à la fois | Gaspard, C7-4 |
 | Changer de patron : le nouveau signe avant le départ de l'ancien | Gaspard, C7-5 |
 | Partner Visa : 80 % et deux grandes scènes vécues, 60 dates ensemble, deux promesses tenues, aucun conflit grave, le oui des deux, 5 000 $. Réponse après 30 dates, et droit de rester en attendant | Gaspard, C8-2 |
-| Séparation après le Partner Visa : le joueur garde son visa, « Par amour » se ferme, pas de deuxième Partner Visa. **Gaspard veut maintenant permettre un deuxième visa. L'ancienne règle reste en vigueur tant que Drice n'a pas dit oui** | Gaspard, C8-10 |
+| Séparation pendant un Partner Visa : 180 dates pour déposer un autre dossier. « Par amour » se ferme, et peut se rouvrir avec un deuxième visa | Les deux, C10-18 et C10-19. Remplace C8-10 |
 | Trois arrestations retenues en 365 dates : un courrier, 60 dates pour répondre, une voie gratuite | Gaspard, C9-3 |
 | Sans papiers : contrôle toujours annoncé, 24 min pour réagir, 60 dates entre deux | Gaspard, C9-5 |
 | Priya demande 8 000 $ et les preuves de revenus reconnues par C9-6, en quatre versements de 2 000 $ | Gaspard, C9-6 et catégorie 11 |
@@ -66,13 +68,13 @@ Un visa, c'est une date qui avance pendant que le joueur vit autre chose. La que
 
 L'accord de Drice manque encore sur les catégories 9 et 11. Il avait accepté les règles C7 et C8 de ce tableau, et P2, en laissant Claude choisir.
 
-## Trois règles validées par Gaspard
+## Trois règles importantes
 
-**GASPARD**, 2 janvier 2027. Drice est déjà d'accord sur la troisième.
+**LES DEUX**, 2 janvier 2027.
 
 ### 1 · Le sponsor et l'accident (C10-14)
 
-- Dans la version proposée, l'accident de Mary Street devient jouable à partir du niveau 13 et bloque uniquement les signatures **dans la construction**.
+- L'accident de Mary Street se joue à partir du niveau 13 et bloque uniquement les signatures **dans la construction**.
 - Dans les autres métiers, un patron peut signer **dès le niveau 12**, si ses conditions sont remplies.
 - Un joueur sponsorisé ailleurs peut découvrir la construction plus tard et demander à changer de sponsor.
 - Les conséquences du choix face à Karen ne changent pas.
@@ -90,7 +92,7 @@ L'accord de Drice manque encore sur les catégories 9 et 11. Il avait accepté l
 
 ### L'accident se vit sur le chantier (P-1)
 
-**PROPOSÉ · choix retenu côté Gaspard.** Drice doit encore se prononcer. En attendant l'accord commun, les autres catégories conservent le déclenchement général au niveau 13 et le récit de Jack ou du café pour les absents.
+**LES DEUX.** Cette règle remplace l'ancienne, où l'accident arrivait au niveau 13 pour tout le monde.
 
 - **Quand.** Pendant une vraie journée de chantier, à partir du niveau 13. Celui qui arrive plus tard sur un chantier le vit après quelques journées de travail.
 - **Une seule fois,** et personne n'en parle avant qu'il arrive. Jack peut orienter le joueur vers ce travail. Entendre l'histoire au café ne suffit plus.
@@ -104,7 +106,7 @@ L'accord de Drice manque encore sur les catégories 9 et 11. Il avait accepté l
 
 Priya réagit seulement quand Sam lui a parlé.
 
-**Raccord proposé pour K1 à K5.** Après la scène jouée, ouvrir seulement les rattrapages des moments manqués. Une seule récompense par paire de scènes. Rattraper une mission ne rétablit jamais une offre retirée après un témoignage. Celui qui ne travaille jamais sur un chantier peut aller au bout d'une autre carrière sans rencontrer cette scène.
+**Pour K1 à K5.** Après la scène jouée, ouvrir seulement les rattrapages des moments manqués. Une seule récompense par paire de scènes. Rattraper une mission ne rétablit jamais une offre retirée après un témoignage. Celui qui ne travaille jamais sur un chantier peut aller au bout d'une autre carrière sans rencontrer cette scène.
 
 ### 2 · La vie commune (C10-15)
 
@@ -286,7 +288,7 @@ Ces marges concernent le dépôt. Le temps pour faire une rencontre s'en déduit
 
 ### Se séparer après le visa (C10-18)
 
-**GASPARD : un deuxième visa devient possible.** Cela change C8-10, que Drice avait accepté. L'ancienne règle reste en vigueur jusqu'à sa réponse.
+**LES DEUX : un deuxième visa est possible.** Cela remplace C8-10.
 
 | | C8-10, l'ancienne règle | La nouvelle règle de Gaspard |
 | --- | --- | --- |
@@ -294,7 +296,7 @@ Ces marges concernent le dépôt. Le temps pour faire une rencontre s'en déduit
 | Les dates pour la résidence | Rien n'est écrit | Gardées |
 | Après la résidence | Rien à perdre | Rien à perdre |
 
-**C10-18 · À TRANCHER.** Pour la simulation, retenir la transition de 180 dates lorsque la rupture met fin au lien qui fonde le séjour. Les dates acquises restent en mémoire, le compteur attend le prochain accord. Un dépôt recevable dans ce délai protège jusqu'à sa réponse. Drice avait choisi le maintien du visa sans limite. Le tableau suivant décrit la variante proposée, en attente de son accord.
+**LES DEUX (C10-18).** Si le séjour dépend du couple, la séparation lance une transition de 180 dates. Les dates déjà gagnées restent acquises, et le compteur attend le prochain accord. Un dossier recevable déposé à temps protège jusqu'à la réponse.
 
 | Ce qui arrive | Avec un sponsor | Avec un visa de couple | Résident |
 | --- | --- | --- | --- |
@@ -322,7 +324,7 @@ Si elle demande un mois de plus, le dépôt arrive à la date 135. Les 180 dates
 
 ## La résidence permanente (C10-6)
 
-**LES DEUX · C10-6 bis.** Le seuil est de **730 dates**, soit deux années de jeu. L'accord porte sur la durée. Pour C10-6, P-6, C10-20 et la mission, les essais suivent les choix de Gaspard dans l'attente de l'accord de Drice.
+**LES DEUX · C10-6 bis.** Le seuil est de **730 dates**, soit deux années de jeu. Les conditions, le décompte et la mission finale sont aussi acceptés par les deux.
 
 ### Pour tout le monde
 
@@ -357,7 +359,7 @@ Si elle demande un mois de plus, le dépôt arrive à la date 135. Les 180 dates
 | Transition, sans papiers, PVT, visa de retour | Non. Le compteur attend |
 | « En attente » d'un premier sponsor ou d'un premier Partner Visa | Non |
 
-Une date ne compte qu'une fois. **Choix pour les essais (P-6)** · compter dès l'acceptation pour les deux voies. C'est l'ancien statut admissible qui compte jusqu'à la bascule si le lien est maintenu. La V3 de Drice comptait le couple dès le dépôt. Le point de départ du couple et le cumul entre les voies restent à confirmer avec lui.
+Une date ne compte qu'une fois. **LES DEUX (P-6) :** on compte à partir de l'accord, pour les deux voies. Pendant un transfert, l'ancien contrat continue de compter s'il est maintenu.
 
 ### Les précisions. GASPARD.
 
@@ -527,7 +529,7 @@ Drice demande que celui qui ne fait pas le visa de couple ne rate rien.
 | --- | --- | --- |
 | Au plus tôt | Niveau 12, vers 20 h, puis 30 dates | 140 dates après la rencontre, soit 13 h 25 |
 | Premier dossier | 2 000 $ | 5 000 $, mais la moitié du loyer en moins |
-| Si ça s'arrête | 180 dates | 180 dates pour Gaspard, rien pour Drice |
+| Si ça s'arrête | 180 dates | 180 dates |
 | Recommencer | 500 ou 1 000 $, 10 ou 20 dates | 2 500 $ et 15 dates |
 | Résidence | 730 dates admissibles | 730 dates admissibles |
 | Ce qu'on prouve | Trois responsabilités | Trois engagements |
@@ -565,19 +567,19 @@ Une page **Visa**, avec quatre lignes : mon statut, ma date de fin, mes voies en
 - Les échéances passent toujours, même après deux messages personnels dans la journée.
 - Avant tout choix définitif, il dit ce que le joueur perd.
 
-## Ce qu'il faudra harmoniser, après l'accord de Drice
+## Ce qui a été harmonisé
 
-**Rien n'a été changé en silence dans les autres catégories.**
+**Fait le 2 janvier 2027,** après l'accord des deux. Les trois missions de l'imprimeur restent à écrire.
 
-| Catégorie | Ce qu'il faudra corriger |
+| Catégorie | Ce qui a été corrigé |
 | --- | --- |
-| **1** | L'absent qui apprend l'accident, si P-1 est acceptée |
+| **1** | L'absent qui apprend l'accident |
 | **2** | Le « Retour » par défaut. « Par amour » qui se rouvre avec un nouveau visa, et sa réponse à la question de Théo. F12 : 60 dates. « Le patron » demande le niveau 20, par la résidence |
-| **3** | Niveau 12 : un patron peut signer, sauf dans la construction. Niveau 13 : l'accident, si P-1 est acceptée. La page 3-4 aussi |
+| **3** | Niveau 12 : un patron peut signer, sauf dans la construction. Niveau 13 : l'accident. La page 3-4 aussi |
 | **4** | P2, les fiches de Karen, Sam, Fadi et Talal, et la page des liens |
 | **5** | Le Recruteur : la règle de l'accident vaut seulement pour la construction |
 | **6** | Rien |
-| **7** | P2, le moment de l'accident, les missions K1 à K5 si P-1 est acceptée, et les prix de transfert |
+| **7** | P2, le moment de l'accident, les missions K1 à K5, et les prix de transfert |
 | **8** | Adresse principale, C8-10, et le deuxième visa |
 | **9** | 6 300 $ au lieu de 12 600 $, les 88 dates « dans les 179 », F12, et trois missions à écrire pour l'imprimeur |
 | **11** | Prix de la 3e année, protection de Priya, 650 $, prime de ferme et preuves de C9-6. Conserver les deux années de la grille, préciser les voies qui les alimentent selon C10-20 |
@@ -608,7 +610,7 @@ Elles servent aux calculs et **ne sont pas décidées à deux** : 3 500 $ au dé
 | Séparé pendant un sponsor | Le sponsor tient |
 | Dix nuits dans une planque pendant la vie commune | Aucune perte |
 | 88 dates de ferme en couple, prévenues | 30 comptent, puis le compteur attend |
-| Séparation après le Partner Visa | Aujourd'hui, il garde son visa. 180 dates si C10-18 change |
+| Séparation pendant le Partner Visa | 180 dates pour déposer un autre dossier |
 | Séparation après la résidence | Il garde sa résidence. « Par amour » exige toujours un couple qui tient |
 | Sponsor et couple prêts en même temps | Un seul dossier à la fois. La dernière décision importante départage la fin |
 | Trois PVT, ni patron ni couple | Partir avec « Le vétéran », ou rester sans papiers |
@@ -625,7 +627,7 @@ Elles servent aux calculs et **ne sont pas décidées à deux** : 3 500 $ au dé
 
 ## Toutes les questions
 
-Les numéros 1 à 13 gardent leur sens. Drice a écrit qu'il est d'accord avec toute sa version 3. Il répond au reste dans [sa fiche](VALIDATION-DRICE-CATEGORIE-10.md).
+Les numéros 1 à 13 gardent leur sens. **Tout est validé à deux.** Le détail est dans [la fiche de Drice](VALIDATION-DRICE-CATEGORIE-10.md).
 
 | N° | Question | Gaspard | Drice |
 | --- | --- | --- | --- |
@@ -634,7 +636,7 @@ Les numéros 1 à 13 gardent leur sens. Drice a écrit qu'il est d'accord avec t
 | C10-3 | Fausses fiches de la 3e année : 6 300 $ et trois missions inédites | **Oui** | Oui |
 | C10-4 | Premier sponsor : 2 000 $, réponse après 30 dates | **Oui** | Oui |
 | C10-5 | Le couple sans papiers peut déposer le dossier | **Oui** | Oui |
-| C10-6 | Résidence : les conditions | **Oui** | À répondre |
+| C10-6 | Résidence : les conditions | **Oui** | Oui |
 | C10-6 bis | Résidence, durée décidée à deux | **730 dates** | **730 dates** |
 | C10-7 | Un refus n'est jamais au hasard, 30 dates pour corriger | **Oui** | Oui |
 | C10-8 | Le visa de retour : 365 dates, une seule fois | **Oui** | Oui |
@@ -643,18 +645,18 @@ Les numéros 1 à 13 gardent leur sens. Drice a écrit qu'il est d'accord avec t
 | C10-11 | La protection de Priya : 60 dates | **Oui** | Oui |
 | C10-12 | Aucune limite de 120 dates par affaire | **Oui** | Oui |
 | C10-13 | « Le retour » par défaut pour tout départ choisi | **Oui** | Oui |
-| C10-14 | Sponsor dès le niveau 12, sauf construction | **Oui** | À répondre |
-| C10-15 | Vie commune à l'adresse principale | **Oui** | À répondre |
-| C10-16 | Changer de sponsor : 500 $ ou 1 000 $ | **Oui** | À répondre |
+| C10-14 | Sponsor dès le niveau 12, sauf construction | **Oui** | Oui |
+| C10-15 | Vie commune à l'adresse principale | **Oui** | Oui |
+| C10-16 | Changer de sponsor : 500 $ ou 1 000 $ | **Oui** | Oui |
 | C10-17 | Sponsor perdu : 180 dates pour déposer un dossier | **Oui** | Oui |
-| C10-18 | Après une séparation : que devient le premier visa | **180 dates** | Il le garde |
-| C10-19 | Un deuxième visa de couple | **Oui** | À répondre |
-| C10-20 | Les dates de résidence s'additionnent et ne se perdent pas | **Oui** | Oui entre patrons. Entre patron et couple, à répondre |
-| C10-21 | Six missions à la deuxième ferme, 1 200 $ de prime | **Oui**, prime à tester | À répondre |
-| C10-22 | La mission finale « Ceux qui restent » | **Oui** pour l'idée | À répondre |
-| C10-23 | L'appel de Théo | **Oui** | À répondre |
-| P-1 | L'accident se vit sur le chantier à partir du niveau 13 | Retenu pour l'essai | À répondre |
-| P-2 à P-7 | Les précisions | **Oui** | À répondre |
+| C10-18 | Séparation pendant un visa de couple : 180 dates | **Oui** | Oui |
+| C10-19 | Un deuxième visa de couple | **Oui** | Oui |
+| C10-20 | Les dates de résidence s'additionnent et ne se perdent pas | **Oui** | Oui |
+| C10-21 | Six missions à la deuxième ferme, 1 200 $ de prime | **Oui**, prime à tester | Oui |
+| C10-22 | La mission finale « Ceux qui restent » | **Oui** pour l'idée | Oui |
+| C10-23 | L'appel de Théo | **Oui** | Oui |
+| P-1 | L'accident se vit sur le chantier à partir du niveau 13 | **Oui** | Oui |
+| P-2 à P-7 | Les précisions | **Oui** | Oui |
 
 **Toujours ouvertes ailleurs :** la durée réelle de la ferme (D2), l'argent de départ (D4), « Chez soi » sans papiers (F10), et jouer une femme (P9).
 

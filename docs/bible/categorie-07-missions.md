@@ -56,7 +56,7 @@ Combative et protectrice. Les moments 1 à 5 se jouent avant l'accident. Après 
 | K4 · **Le fleuve en morceaux** | La pluie | Assemblage tactile. Faire pivoter et positionner six panneaux de céramique pour reconstituer les rives du fleuve, le Story Bridge et la silhouette des immeubles. Choisir l'emplacement où la fresque restera visible. |
 | K5 · **Celle qui manque sur la photo** | Vendredi | Surprise collective. Karen prend toujours la photo d'équipe. Réunir les collègues en pause, poser le téléphone, lancer le retardateur et faire entrer Karen dans le cadre. La photo rejoint l'album et le mur du chantier. |
 
-Chaque mission se joue seulement si la scène initiale associée n'a pas été réussie avant l'accident. Si le joueur a réussi Les chaussures et La pluie, il lui reste K2, K3 et K5. Elles sont indépendantes, accessibles aux joueurs arrivés tard, sans véhicule personnel, sans grade de chef et sans avoir assisté à l'accident. En cas d'échec, un nouvel essai reste accessible. Chaque paire ancienne/nouvelle scène donne une seule fois la confiance L15, le bonus XP éventuel et la récompense associée. Ces cinq scènes ne comptent pas parmi les dix responsabilités. Le stock reste donc à dix-huit missions importantes. Le remplacement ne revient jamais sur le choix du joueur lors de l'accident.
+Chaque mission se joue seulement si la scène initiale associée n'a pas été réussie avant l'accident. Si le joueur a réussi Les chaussures et La pluie, il lui reste K2, K3 et K5. Elles sont indépendantes, accessibles aux joueurs arrivés tard, sans véhicule personnel et sans grade de chef. Il faut avoir vécu l'accident, même tard (P-1, les deux). En cas d'échec, un nouvel essai reste accessible. Chaque paire ancienne/nouvelle scène donne une seule fois la confiance L15, le bonus XP éventuel et la récompense associée. Ces cinq scènes ne comptent pas parmi les dix responsabilités. Le stock reste donc à dix-huit missions importantes. Le remplacement ne revient jamais sur le choix du joueur lors de l'accident.
 
 **Services :** ramener un casque oublié, compter les livraisons avec elle, trouver un parking au camion, prévenir les voisins du bruit, acheter le café de l'équipe.
 
@@ -125,7 +125,7 @@ Les scènes de ferme partagées avec Jack et Billie sont des situations communes
 
 ### La promesse de Karen · niveau 12, avant l'accident
 
-**Conditions.** Dix journées de chantier, niveau 12 et avant l'accident. Le joueur vient de passer chef d'équipe. S'il arrive plus tard, la candidature ordinaire auprès de Karen prend le relais.
+**Conditions.** Dix journées de chantier, niveau 12 et avant d'avoir vécu l'accident. Le joueur vient de passer chef d'équipe. S'il arrive plus tard, la candidature ordinaire auprès de Karen prend le relais.
 
 > **Karen** — Dix journées. J'ai compté. Toi aussi, j'espère.
 >

@@ -30,7 +30,7 @@ L'argent n'achète jamais la confiance, l'amour ou une fin.
 - [x] **Véhicules offerts :** pas de parking à payer, pas de revente (S3 et S4).
 - [x] **Chef de chantier :** 540 $. **Directeur :** 600 $. Aucun salaire ne dépasse 600 $ par journée (C7-3).
 - [x] **Avantages à 40 % de confiance :** 20 % de remise dans les garages avec Vince, 25 % de plus que la casse avec Ghost (F6-8).
-- [x] **Fausses fiches :** 6 300 $, en trois paiements de 2 100 $ (C9-4). Pour la troisième année, 12 600 $, à tester et à revoir si la ferme passe de 179 à 88 dates.
+- [x] **Fausses fiches :** 6 300 $, en trois paiements de 2 100 $ (C9-4). Pour la troisième année, 6 300 $ et trois missions inédites, car la ferme passe à 88 dates (C10-3, les deux).
 - [x] **Priya** n'accepte que l'argent gagné au travail (C9-6).
 
 ## Ce que Gaspard a validé le 2 janvier
@@ -299,7 +299,7 @@ C'est un maximum, avant la délégation, les risques du four et la police. Sans 
 | Dette au double chez Dennis | Elle ne monte plus, et peut se payer en services |
 | Entretien d'un bien de prestige impossible | Le bien s'endort, sans dette |
 | Casier taché et refus des patrons | Grace, ou les métiers à son compte |
-| 650 $ de visa impossibles à payer | À régler en catégorie 10. Une version 1 propose 30 dates |
+| 650 $ de visa impossibles à payer | 30 dates pour payer, en plusieurs fois. Le reste est pris sur les prochaines paies (C10-10, les deux) |
 
 **Un joueur à zéro retrouve 1 000 $ en six journées de plonge en hostel, soit 2 h 24.**
 
@@ -314,7 +314,7 @@ C'est un maximum, avant la délégation, les risques du four et la police. Sans 
 | Chez soi | Un loyer payé à l'heure | Oui |
 | Par amour | 5 000 $ | Oui |
 | Le revenant | 8 000 $ chez Priya, en quatre fois. L'autre voie, par un patron, dépend de la catégorie 10 | Difficile, et c'est voulu |
-| Le patron | 20 000 $, plus les papiers | Oui, en 2e année |
+| Le patron | 20 000 $, plus les papiers et la résidence | Oui, en 3e année au plus tôt |
 
 ### Priya
 
@@ -327,7 +327,7 @@ C'est un maximum, avant la délégation, les risques du four et la police. Sans 
 
 - Les durées sont arrondies à la journée complète supérieure. *Le plongeur était à 108 : l'argent qui dépasse un versement reste maintenant pour le suivant.*
 - Chaque versement demande 2 000 $ **et** 2 000 $ de revenus reconnus, comme en [catégorie 9](categorie-09-ombre.md).
-- **Durée de la protection : à fixer avec la catégorie 10.** La catégorie 9 dit déjà qu'un acompte arrête le délai du courrier 60 dates au plus. Garder 60 dates partout serait le plus simple.
+- **Durée de la protection : 60 dates**, une seule fois (C10-11, les deux).
 - En 60 dates, un chef d'équipe au noir gagne environ 3 150 $. Il ne finit donc pas pendant la protection. Il peut continuer à payer après, sans être protégé.
 - Un versement n'est jamais perdu.
 
@@ -400,15 +400,15 @@ Une page **Argent** : ce que j'ai, ce que je dois, la prochaine échéance, ce q
 | 7 · Carrières | Plafond de 600 $ gardé. Les pourboires sont à part |
 | 8 · Relations | La moitié du loyer fait gagner 5 000 $ par an, le prix du dossier |
 | 9 · Ombre | Cohérent. Les versements suivent les revenus reconnus |
-| 10 · Visas | **Pas encore décidée**, son collègue y travaille. Durée de la protection et paiement des 650 $ à accorder |
+| 10 · Visas | Validée par les deux. Changer de sponsor : 500 ou 1 000 $. Deuxième visa de couple : 2 500 $. Prime de ferme : 1 200 $ au plus, à tester |
 
 ## Compte rendu : ce qui reste
 
 **À régler avec son collègue**
 
 - [ ] **L'argent de départ :** 3 500 $ pour Gaspard, 2 200 $ pour lui.
-- [ ] **La protection de Priya :** sa durée, avec la catégorie 10.
-- [ ] **La ferme de la 3e année :** 88 ou 179 dates. Le prix de 12 600 $ en dépend.
+- [x] **La protection de Priya :** 60 dates (les deux).
+- [x] **La ferme de la 3e année :** 88 dates. L'imprimeur coûte 6 300 $ (les deux).
 - [ ] Son accord sur les quinze décisions de Gaspard.
 
 **À tester dans le jeu**

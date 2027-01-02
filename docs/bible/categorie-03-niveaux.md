@@ -65,8 +65,8 @@ Quand il croise quelqu'un qu'il connaît, c'est varié : parfois un salut ou une
 | 9 | 2 460 | 11 h | Filon course de Vince. *Le petit grossiste (B3)* | Courses sans Vince, avec Enzo | PROPOSÉ |
 | 10 · Débrouillard | 2 950 | 14 h | **Marcus**, visite privée. Weed : de 15 à 40 g par semaine | Marcus vient chercher un invité de Vince | Marcus : cat. 1 |
 | 11 | 3 460 | 16 h | Filon objet rare de Ghost | | Repère cat. 1 |
-| 12 | 3 990 | 20 h | **Dylan**, rendez-vous médical. Chef d'équipe, avec 10 journées. Un patron peut signer. Filons chauffeur de Marcus et marchandise de Vince. **Ouvrir une entreprise, à partir du 11e mois** (à deux). *L'imprimeur, dès 26 h et avec ses autres conditions (B5)* | Fadi, Karen ou Talal | Dylan, chef d'équipe : cat. 1 |
-| 13 | 4 550 | 22 h | L'accident de Mary Street, après quelques journées calmes | | PROPOSÉ |
+| 12 | 3 990 | 20 h | **Dylan**, rendez-vous médical. Chef d'équipe, avec 10 journées. Un patron peut signer, **sauf dans la construction** (à deux, C10-14). Filons chauffeur de Marcus et marchandise de Vince. **Ouvrir une entreprise, à partir du 11e mois** (à deux). *L'imprimeur, dès 26 h et avec ses autres conditions (B5)* | Fadi, Karen ou Talal | Dylan, chef d'équipe : cat. 1 |
+| 13 | 4 550 | 22 h | L'accident de Mary Street, **vécu pendant une vraie journée de chantier**, à ce niveau ou plus tard. Ensuite, un patron de la construction peut signer | Celui qui ne travaille jamais sur un chantier ne le voit pas | À deux, C10-14 et P-1 |
 | 14 | 5 130 | 24 h | Filon palace de Dylan | | PROPOSÉ |
 | 15 · Presque du coin | 5 720 | 27 h | Filon collection de Marcus. Prescription | | PROPOSÉ |
 | 16 | 6 340 | 32 h | **Le Recruteur, rencontre classique**. Chef de chantier | Rencontre secrète | PROPOSÉ |

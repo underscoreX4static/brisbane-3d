@@ -40,7 +40,7 @@ On peut avoir 80 % de confiance avec Maya sans être en couple. La confiance n'o
 | **3. Le couple** | Le niveau, 40 % de confiance et **son accord** | Les moments à deux s'ouvrent |
 | **4. Se confier** | 60 % | Elle raconte ce qu'elle cache. Le joueur peut le faire aussi |
 | **5. Habiter ensemble** | 60 %, 30 dates de couple et un vrai logement | Un loyer partagé, et des scènes à la maison |
-| **6. Le projet** | 80 % et 60 dates sous le même toit | Le Partner Visa devient possible |
+| **6. Le projet** | 80 % et 60 dates à la même adresse principale | Le Partner Visa devient possible |
 
 **Elle peut dire non, même quand tout est rempli.** Chacune a une raison à elle, liée à ce que le joueur a fait :
 
@@ -134,12 +134,10 @@ Elle l'apprend par quelqu'un de crédible : un témoin, un ami commun ou une ren
 
 ## Le Partner Visa
 
-> **À lire, 2 janvier 2027.** Gaspard précise deux points : la vie commune se compte à l'adresse principale, et un deuxième Partner Visa deviendrait possible (C8-10). Le texte de cette page n'a pas été changé : il le sera quand les deux seront d'accord. Voir la [catégorie 10](categorie-10-visas.md).
-
 C'est une règle inventée pour le jeu : **les deux l'obtiennent ensemble**. Les conditions reprennent la proposition Q4 de la [catégorie 2](categorie-02-fins.md).
 
 1. 80 % de confiance, **et avoir vécu sa confidence et son grand tournant**.
-2. 60 dates sous le même toit.
+2. 60 dates à la même adresse principale. Dormir ailleurs de temps en temps ne casse rien. (C10-15, les deux)
 3. Deux promesses tenues.
 4. Aucun conflit grave ni grand secret non réparé.
 5. Le oui des deux.
@@ -191,13 +189,15 @@ Cela prend environ 13 h 30 de jeu. En 2e ou 3e année, il faut donc avoir rencon
 
 ### Après le Partner Visa
 
-**Validé par Gaspard** (C8-10). On peut encore se séparer, mais ce n'est plus pareil :
+**Les deux, 2 janvier 2027** (C10-18 et C10-19). Cette règle remplace C8-10.
 
-- Le joueur **garde son visa**.
-- La fin « Par amour » **se ferme**. Les autres fins restent possibles.
-- Il n'y a **pas de deuxième Partner Visa**, même avec une autre partenaire.
+- Le joueur a **180 dates pour déposer** un autre dossier : un patron, ou une nouvelle histoire. Il peut travailler pendant ce temps.
+- La fin « Par amour » **se ferme**. Un nouveau visa de couple la rouvre.
+- **Un deuxième Partner Visa est possible :** 80 %, ses deux grandes scènes, deux promesses, 40 dates de vie commune, 2 500 $, réponse après 15 dates.
+- Se remettre ensemble ne réactive pas l'ancien visa.
+- **Après la résidence,** une séparation ne fait rien perdre.
 
-Le jeu prévient clairement avant de confirmer. Une nouvelle histoire reste possible, pour elle-même.
+Le jeu prévient clairement avant de confirmer.
 
 ### Se remettre ensemble
 
@@ -256,7 +256,7 @@ Une page **Relations** montre les gens rencontrés, la confiance, les promesses 
 - [x] **C8-7. Les amis.** Dix personnes, quatre stades, trois meilleurs amis au plus.
 - [x] **C8-8. Les 120 points,** une seule fois par partie. *Touche la catégorie 3.*
 - [x] **C8-9. La vie des personnages.** Ils évoluent même sans le joueur.
-- [x] **C8-10. Se séparer après le visa.** Le joueur garde son visa, mais « Par amour » se ferme. Pas de deuxième Partner Visa.
+- [x] **C8-10. Se séparer après le visa.** *Remplacée le 2 janvier par C10-18 et C10-19, d'accord à deux :* 180 dates pour déposer un autre dossier, et un deuxième visa possible.
 
 ### Ce que la vérification a corrigé
 

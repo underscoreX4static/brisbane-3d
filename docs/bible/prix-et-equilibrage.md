@@ -183,7 +183,7 @@ Les lignes « La double vie » et « Le baron » ne comptent plus les 25 000 $ d
 | Atelier clandestin | Dès 4 fausses fiches et 15 000 $ | Niveau 14 et 2e année au minimum | À discuter | Son prix baisse à 3 000 $, donc il lui faut un niveau minimum. | ombre.js |
 | Petits contrats de ferme | Toujours disponibles | Selon les besoins des exploitations. Les 88 dates restent toujours possibles | À discuter | Deux dates payaient l’équivalent de 500 $ par journée, plus qu’un chef d’équipe. Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. | vie.js |
 | Risques du four | Descentes | Frais et événements annoncés, avec un choix. Prix et rentabilité gardés | À discuter | Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. | four.js |
-| Paiement de Priya | N’existe pas encore | 4 versements de 2 000 $, en revenus reconnus. Une protection unique après le premier | À discuter | Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. Durée à fixer avec la catégorie 10. | à créer |
+| Paiement de Priya | N’existe pas encore | 4 versements de 2 000 $, en revenus reconnus. Une protection unique après le premier | À discuter | Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. Protection de 60 dates (C10-11). | à créer |
 | Prêteur | 20 %, puis 20 % par semaine de retard, double au plus | Pas de changement | À discuter | Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. | ombre.js |
 
 ## Arbre des choix

@@ -66,7 +66,7 @@
 
 | Sujet | Réponse | Source |
 | --- | --- | --- |
-| P2 | Un patron signe au niveau 13, après l'accident, et plus au niveau 12 | Délégué |
+| P2 | Dans la construction, un patron signe après l'accident vécu. Ailleurs, dès le niveau 12 | Collègue, d'accord avec Gaspard (C10-14) |
 | Joueur qui travaille beaucoup | Tester les 60 points de C7-8 pour qu'il atteigne le niveau 13 à temps | Délégué |
 | Niveau 19 | Un nouveau te demande conseil, tu le présentes à Bruno ou à Jack | Délégué |
 | Niveau 20 | Une soirée avec les amis que tu t'es faits | Délégué |
@@ -121,8 +121,8 @@ Accord sur C7-1 et C7-3 à C7-7. (Délégué) C7-2 et C7-8 restent à tester dan
 
 ## Catégorie 8 · Les relations
 
-Accord sur C8-1 à C8-10. (Délégué) Les couples sont à adapter pour une joueuse, voir P9 plus haut. Les scènes et la vie des personnages sont gardées, à relire au moment d'écrire les dialogues. Les 5 000 $ du dossier se vérifient en catégorie 11.
+Accord sur C8-1 à C8-10. (Délégué) C8-10 est remplacée par C10-18 et C10-19, d'accord à deux. Les couples sont à adapter pour une joueuse, voir P9 plus haut. Les scènes et la vie des personnages sont gardées, à relire au moment d'écrire les dialogues. Les 5 000 $ du dossier se vérifient en catégorie 11.
 
 ## Catégorie 10 · Les visas
 
-Le collègue a choisi un mélange : les grandes durées suivent la réalité, les attentes de courrier sont courtes. 88 dates de ferme pour la 2e et la 3e année, deux ans pour la résidence. Tout est dans la [catégorie 10](categorie-10-visas.md).
+Le collègue a choisi un mélange : les grandes durées suivent la réalité, les attentes de courrier sont courtes. 88 dates de ferme pour la 2e et la 3e année, deux ans pour la résidence. Le 2 janvier à 20 h 08, il a validé les mêmes choix que Gaspard sur tous les points restants. Tout est dans la [catégorie 10](categorie-10-visas.md).

@@ -32,7 +32,7 @@ Les heures sont celles d'un joueur qui fait un peu de tout.
 | 10 | 14 h | Filon visite privée | **Marcus**, par la livraison de Vince |
 | 11 | 16 h | Filon objet rare | Ghost |
 | 12 | 20 h | Chef d'équipe, médecin, chauffeur, marchandise, entreprise au 11e mois | **Dylan**. Karen promet. Zoé, si tu ouvres |
-| 13 | 22 h | L'accident de Mary Street | Sam, Karen, Priya. Puis la signature |
+| 13 | 22 h | L'accident de Mary Street, vécu sur le chantier à ce niveau ou plus tard | Sam, Karen, Priya. Puis la signature dans la construction |
 | 14 | 24 h | Filon palace | Dylan |
 | 15 | 27 h | Filon collection, vraie ordonnance | Marcus, Dylan |
 | 16 | 32 h | Chef de chantier | Le Recruteur |
@@ -55,6 +55,8 @@ Les autres personnages se rencontrent par leur lieu, sans niveau : Mickey, Mo, L
 
 Rien n'est tranché ici. Les idées sont PROPOSÉES par Claude.
 
+**Réglé à deux le 2 janvier 2027 (C10-14) :** hors construction, un patron peut signer dès le niveau 12. Dans la construction, il faut avoir vécu l'accident. Le point 1 est gardé pour mémoire.
+
 **1. La signature au niveau 13 touche deux façons de jouer.** La catégorie 3 permet la signature au niveau 12, Gaspard veut attendre l'accident du niveau 13 (P2).
 
 | Façon de jouer | Fin année 1 | Signature en 1re année, au niveau 12 | Au niveau 13 |
@@ -73,5 +75,5 @@ Celui qui travaille beaucoup rate donc le sponsor en 1re année, et doit passer 
 
 **4. Deux détails de la grille.** Ils viennent des réponses P2 et P3 de Gaspard.
 
-- Niveau 12, « Un patron peut signer » : à passer au niveau 13 si le collègue accepte P2.
+- Niveau 12, « Un patron peut signer » : reste au niveau 12, sauf dans la construction (C10-14, à deux).
 - Niveau 12, autre chemin « Fadi, Karen ou Talal » : ils ne mènent pas à Dylan. Avec P3, c'est Dylan qui vient au joueur.

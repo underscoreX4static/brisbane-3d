@@ -13,7 +13,7 @@
 | Une journée donne une seule paie, même si elle sert à deux personnages | Catégorie 1 |
 | Changer de métier ne fait perdre aucun niveau | Catégorie 3 |
 | Le chef de chantier est fermé au début | Gaspard |
-| Aucun patron ne signe de sponsor avant l'accident du niveau 13 | Gaspard, P2 |
+| Dans la construction, aucun sponsor avant l'accident vécu. Ailleurs, dès le niveau 12 | Les deux, C10-14. Remplace P2 |
 | Le sponsorisé : une dernière mission à responsabilités, avec un contrat encore actif | Catégorie 2 |
 | Le Recruteur, voie classique : niveau 16, 32 h, chef d'équipe, une recrue autonome, le patron à 100 %, dix missions à responsabilités | Gaspard, L3 |
 | Directeur : 600 $ par journée travaillée | Gaspard |
@@ -110,9 +110,7 @@ Si le joueur reprend la main à l'étape 3, la journée est payée mais l'étape
 
 ## Les patrons et le sponsor
 
-> **À lire, 2 janvier 2027.** Gaspard limite la règle de l'accident à la construction. Fadi, Talal et Grace pourraient signer dès le niveau 12. Le texte de cette page n'a pas été changé : il le sera quand les deux seront d'accord. Voir la [catégorie 10](categorie-10-visas.md).
-
-Signature toujours **après l'accident**, donc au niveau 13 au plus tôt. Le coût du dossier est de 2 000 $ dans la grille, à discuter.
+**Dans la construction,** la signature vient après l'accident vécu, au niveau 13 ou plus tard. **Ailleurs,** dès le niveau 12. Le premier dossier coûte 2 000 $, avec une réponse après 30 dates. (Les deux, C10-4 et C10-14)
 
 | Patron | Métier demandé | Confiance | En plus | Le revers |
 | --- | --- | ---: | --- | --- |
@@ -121,7 +119,7 @@ Signature toujours **après l'accident**, donc au niveau 13 au plus tôt. Le co�
 | **Talal** | Dix journées réellement travaillées chez lui | 40 % | Présenter les services attendus avant l'accord | Le joueur choisit en connaissance de cause |
 | **Grace** | Rang 3 dans un métier | 80 % | Candidature directe, même avec une recommandation inutilisée. Essai renforcé si les autres patrons refusent à cause du casier | Le chemin de secours, plus exigeant |
 
-**Un seul sponsor à la fois.** Refuser une signature ne fâche personne. Au niveau 12, Karen peut promettre uniquement. L'accident de Sam arrive au niveau 13 pour tous les joueurs. Si le contrat est posé devant le témoin, la signature ou le retrait suivent la catégorie 1. Dire la vérité garde les journées acquises, ouvre l'aide de Priya et l'essai de Fadi, avec Talal accessible. Priya n'apprend le récit qu'après le témoignage réel de Sam. Un absent apprend l'accident par Jack ou au café et peut postuler normalement.
+**Un seul sponsor à la fois.** Refuser une signature ne fâche personne. Au niveau 12, Karen peut promettre uniquement. L'accident de Sam se vit une seule fois, pendant une vraie journée de chantier, au niveau 13 ou plus tard. Si le contrat est posé devant le témoin, la signature ou le retrait suivent la catégorie 1. Dire la vérité garde les journées acquises, ouvre l'aide de Priya et l'essai de Fadi, avec Talal accessible. Priya n'apprend le récit qu'après le témoignage réel de Sam. Celui qui n'a pas encore travaillé sur un chantier n'en entend pas parler : il le vivra le jour où il y viendra. Un contrat déjà signé chez Fadi, Talal ou Grace reste valable, quel que soit son choix.
 
 ### Grace, l'autre patron
 
@@ -134,6 +132,8 @@ Signature toujours **après l'accident**, donc au niveau 13 au plus tôt. Le co�
 Quitter son sponsor casse le contrat, et sans contrat actif « Le sponsorisé » se ferme. Or le grand cadeau du Recruteur est un poste dans un **autre** établissement.
 
 Le nouvel employeur vérifie ses propres conditions et signe avant le départ de l'ancien. Le nouveau contrat prend effet à la sortie de l'ancien. Le Recruteur peut organiser l'entretien sans garantir la signature. Si le dossier reste incomplet, le joueur peut différer son poste de directeur. Le téléphone affiche le risque de rupture avant confirmation et la nouvelle mission finale du sponsor doit être réalisée auprès de l'employeur concerné.
+
+**Le prix et l'attente (C10-16, les deux) :** 500 $ et 10 dates dans le même métier, 1 000 $ et 20 dates dans un nouveau. Après une vraie rupture, le joueur a 180 dates pour déposer un dossier (C10-17). Il peut apprendre un autre métier pendant qu'il est sponsorisé, s'il tient les services promis.
 
 ## Changer de métier
 
@@ -197,7 +197,7 @@ C'est un calcul, pas un essai dans le jeu.
 - **C7-7 — VALIDÉ PAR GASPARD :** trois absences non annoncées, avec avertissement et possibilité de réparation.
 - **C7-8 — EN ATTENTE DE TEST :** +60 XP sur première réussite unique. Comparer les parcours avec et sans bonus en catégorie 3.
 
-**Accord du collègue à venir.** Vérifier les conditions de Grace et le rattrapage tardif de Karen, puis intégrer les montants dans le calcul économique. P2 reste à répercuter dans la catégorie 3 par son responsable.
+**Accord du collègue à venir.** Vérifier les conditions de Grace et le rattrapage tardif de Karen, puis intégrer les montants dans le calcul économique. La règle C10-14, qui remplace P2, est reportée dans la catégorie 3.
 
 L'ouverture d'une entreprise attend D3, dans les [questions ouvertes](questions-ouvertes.md). Les colis et les missions de Mickey et Mo sont aussi des métiers dans le jeu. Ils iront en [catégorie 9](categorie-09-ombre.md).
 
