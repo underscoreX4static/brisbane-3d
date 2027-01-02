@@ -39,6 +39,42 @@ Pour le profil actif sans les 120 points d’amitié, Karen répond à D381 et F
 
 **Ce que veut dire « à temps ».** Un dossier recevable déposé avant l’expiration permet d’attendre la réponse. Seul l’accord active le sponsor et démarre les 365 dates sous sponsor. Les dates en PVT comptent déjà dans les 730. La fin « Le sponsorisé » demande en plus la dernière mission et un contrat toujours actif au bilan retenu. Une réponse favorable reste une hypothèse conditionnée au dossier. Le tableau indique si la scène tient dans le temps disponible, sous réserve des priorités de fin.
 
+### Les vingt variantes du dossier
+
+**À RELIRE, à tester dans le jeu.** Elles viennent du petit calculateur du dossier. Claude les recopie sans pouvoir les refaire, car le détail des journées n'est pas fourni. Profil « surtout le travail », avec les 60 points, sauf les lignes « Sans prime ».
+
+| Patron | Ce qui change | N12 | N13 | Dépôt | Réponse | Dates avant le bilan | N20 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fadi | Sans prime | 34 h | 38 h 24 | D355 | D385 | −20 | 93 h 12 |
+| Fadi | Référence | 28 h 24 | 30 h | D297 | D327 | 38 | 79 h 36 |
+| Fadi | Sans 120 du lien | 30 h | 31 h 36 | D314 | D344 | 21 | 81 h 36 |
+| Fadi | Deux journées manquées | 28 h 48 | 30 h 24 | D301 | D331 | 34 | 80 h 24 |
+| Fadi | Une scène de moins | 28 h 48 | 30 h 24 | D301 | D331 | 34 | 80 h 48 |
+| Fadi | Aucune responsabilité | 28 h 24 | 31 h 36 | D297 | D327 | 38 | 87 h 12 |
+| Fadi | Deux responsabilités | 28 h 24 | 31 h 12 | D297 | D327 | 38 | 86 h 24 |
+| Fadi | Un lieu en plus | 28 h | 30 h | D293 | D323 | 42 | 79 h 12 |
+| Fadi | Trois promesses en plus | 27 h 12 | 29 h 12 | D284 | D314 | 51 | 78 h 24 |
+| Fadi | Sans lien et trois journées manquées | 30 h | 32 h | D314 | D344 | 21 | 82 h 24 |
+| Karen | Sans prime | 34 h | 40 h | D422 | D452 | −87 | 92 h |
+| Karen | Référence | 30 h | 32 h | D339 | D369 | −4 | 80 h 48 |
+| Karen | Sans 120 du lien | 31 h 12 | 33 h 12 | D351 | D381 | −16 | 82 h |
+| Karen | Deux journées manquées | 30 h | 32 h | D339 | D369 | −4 | 81 h 36 |
+| Karen | Une scène de moins | 30 h 24 | 32 h 24 | D343 | D373 | −8 | 81 h 36 |
+| Karen | Aucune responsabilité | 30 h | 36 h | Aucun | — | — | 89 h 36 |
+| Karen | Deux responsabilités | 30 h | 34 h | D359 | D389 | −24 | 87 h 12 |
+| Karen | Un lieu en plus | 30 h | 31 h 36 | D334 | D364 | 1 | 80 h 24 |
+| Karen | Trois promesses en plus | 29 h 12 | 30 h 48 | D326 | D356 | 9 | 78 h 48 |
+| Karen | Sans lien et trois journées manquées | 32 h 24 | 34 h 24 | D364 | D394 | −29 | 83 h 12 |
+
+- **Un nombre négatif** veut dire que la réponse arrive après le premier bilan. Il faut au moins 5 dates pour jouer la mission finale de 24 min.
+- **« Sans 120 du lien »** : sans les points du premier couple ou du premier meilleur ami.
+- **Niveau 20 chez Fadi :** 79 h 36 ici, 81 h 36 dans le tableau des huit profils. Ce tableau-là ne compte pas les 120 points de l'accord du sponsor.
+- **Karen sans prime** dépose à D422, donc en 2e année. Le joueur doit déjà avoir une autre voie pour rester.
+- **Karen sans aucune responsabilité** n'atteint pas les 60 % de confiance : aucun dossier.
+- **Le calculateur n'est plus à jour pour la résidence.** Il ajoutait 730 dates après l'accord. Avec la règle changée à deux, il en faut 365 après l'accord, et 730 en règle en tout, PVT compris.
+
+### La méthode
+
 - Une date dure 345 secondes. Une journée dure 1 440 secondes. Le premier bilan tombe à 34 h 58 min 45 s. Les trois bilans cumulent 87, 174 puis 262 journées entières. Aucun arrondi à 35 h dans le calcul. Une journée payée reste une action à réussir dans un créneau de 24 minutes. Le modèle ne consomme pas du temps une deuxième fois pour les actions qui se font pendant cette journée.
 - D désigne les **dates écoulées depuis l’arrivée**, avec D0 au départ. Pour rester prudent, on dépose à la première date entière suivant l’éligibilité ou à l’instant exact si on est déjà sur une date entière. Pour le chantier, la scène de Mary Street prend le premier service entier commencé au niveau 13. Si le jeu autorise la scène en cours de service, le résultat pourra avancer.
 - Une réponse à D365 demande un dépôt à D335 au plus tard, soit 32 h 06 min 15 s. Si l’ordre du bilan est incertain, viser D334. Une finale de 24 minutes commencée dès l’accord demande un dépôt au plus tard à D330. D330 laisse 4 min 45 s de battement après la mission. Les trajets, horaires d’ouverture et reports ne sont pas inclus.

@@ -255,7 +255,7 @@ Aucun filon ne bloque une fin, ce qui respecte R8. Le tableau montre vers quoi i
 
 1. « Le baron » demande quatre missions dans l’ombre. Il faut dire si les filons de Ghost et de Vince comptent comme missions.
 2. « Le fantôme » et « Le revenant » ne reçoivent aucun filon. Priya et le travail au noir doivent porter ces parcours.
-3. Les derniers filons de Marcus (niveau 15) et de Dylan (niveaux 14 et 17) arrivent en 2e année avec le rythme prévu. Un joueur qui choisit « Le retour » en année 1 ne les verra pas. C’est acceptable, si aucune fin n’en dépend.
+3. Les derniers filons de Marcus (niveau 15) et de Dylan (niveaux 14 et 17) arrivent en 2e année avec le rythme prévu. Un joueur qui choisit « Le retour » en année 1 ne les verra pas. C’est acceptable, si aucune fin n’en dépend. *À RELIRE : avec le [nouveau calcul](categorie-03-calcul-niveaux.md), un joueur qui fait de tout atteint le niveau 15 vers 22 h et le niveau 17 vers 29 h, donc dès la 1re année.*
 
 ## Ajouts de la catégorie 4
 

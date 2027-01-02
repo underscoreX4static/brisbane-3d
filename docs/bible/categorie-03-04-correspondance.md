@@ -67,6 +67,8 @@ Rien n'est tranché ici. Les idées sont PROPOSÉES par Claude.
 | Surtout les gens, surtout le travail | 12 | Juste à temps, vers 34 h | **Non** |
 | Tranquille, ou que le travail | 10 ou 9 | Non | Non |
 
+*Ce tableau est l'ancien. Avec le [nouveau calcul](categorie-03-calcul-niveaux.md), à relire, « surtout le travail » est au niveau 12 vers 28 h 24 et au niveau 13 vers 30 h. Fadi peut donc signer dès la 1re année.*
+
 Celui qui travaille beaucoup rate donc le sponsor en 1re année, et doit passer par une autre voie pour rester. Ce n'est pas un blocage, mais c'est un peu injuste. *Idée : garder le niveau 13, et donner un peu plus d'expérience aux journées de chantier.*
 
 **2. Le niveau 12 est trop chargé, le 19 et le 20 sont vides.** Au 12 arrivent Dylan, chef d'équipe, trois filons, la promesse de Karen et l'entreprise. *Idée : au niveau 19, un nouveau te demande conseil et tu le présentes à Bruno ou à Jack. Au niveau 20, une soirée avec les amis que tu t'es faits.*

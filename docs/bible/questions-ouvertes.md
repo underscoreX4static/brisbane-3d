@@ -205,6 +205,26 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 - [ ] **Nico, Rémi, Marcus et Enzo :** relire [leurs histoires](categorie-08-scenes-hommes.md) et les conditions pour présenter un légendaire.
 - [x] **Talal (L5) :** un témoin par légendaire. (Les deux)
 
+## Dossier « Cinq chantiers », relu le 2 janvier
+
+Le dossier est intégré. **Tout son contenu est à relire, rien n'est validé.** Le [calcul des niveaux](categorie-03-calcul-niveaux.md), les [scènes de fin](categorie-02-cinematiques.md), les [quatre hommes](categorie-08-scenes-hommes.md), l'[imprimeur](categorie-09-imprimeur-suite.md) et les [tests](categorie-12-simulation.md).
+
+**Ce qui avait changé depuis, et qu'on a gardé**
+
+- **La résidence.** Le dossier compte 730 dates après l'accord du sponsor. La règle changée à deux est plus récente : 730 dates en règle, PVT compris, dont 365 sous sponsor ou en couple.
+
+**Ce qui se contredit**
+
+- [ ] **Trois scènes de fin.** Pour Le sponsorisé, Le fantôme et Le revenant, le dossier ne prend pas les mêmes versions que celles choisies par Claude à la demande de Drice. *Recommandation : celles du dossier, plus complètes.*
+- [ ] **La marge de la fin boss.** Environ 200 dates dans un calcul, quelques dates dans l'autre. Compter les points des filons avant de trancher.
+- [ ] **Le déménagement de Marcus.** En année 3 dans [la vie des personnages](categorie-08-vie-des-personnages.md), mais il faut l'avoir vécu pour le visa de couple. *Recommandation : une semaine d'essai dès la 1re ou la 2e année, et le vrai déménagement en année 3.*
+- [ ] **« Jamais attrapé » dans la fin boss.** Le titre est plus dur que la règle, qui dit seulement « aucune affaire en cours ». *Recommandation : changer le titre.*
+
+**Ce qui manque**
+
+- [ ] **Les trois engagements après le visa** pour Maya, Linh, Sienna et Alice. La résidence par le couple les demande (C10-6), et ils sont écrits seulement pour les quatre hommes.
+- [ ] **Le nom des fins pour une joueuse.** « Le vétéran » ou « La vétérane » ? Pareil pour Le sponsorisé, Le patron, Le baron, Le revenant, Grillé et Attrapé. *Recommandation : accorder.*
+
 ## Catégorie 12 · La simulation finale
 
 Version 2, voir la [fiche](categorie-12-simulation.md). Les douze fins sont possibles sur papier.

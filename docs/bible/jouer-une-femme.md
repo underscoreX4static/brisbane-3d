@@ -10,7 +10,7 @@
 2. **Tout le reste est pareil :** mêmes métiers, mêmes paies, mêmes niveaux, mêmes filons, mêmes dangers, mêmes fins. Personne ne la traite moins bien et aucune mission ne lui est fermée.
 3. **Huit partenaires possibles, quatre femmes et quatre hommes, pour tout le monde.** Le jeu ne demande pas qui attire le joueur : il le montre en choisissant avec qui il sort.
 4. **Les mêmes règles de couple pour les huit :** une seule relation à la fois, l'accord de l'autre, les étapes et la confiance de la [catégorie 8](categorie-08-relations.md).
-5. **Les dialogues s'adaptent.** La plupart marchent déjà, car on dit « tu » au joueur. Il reste les accords, comme « prêt » et « prête », et des phrases comme « celui qui rappelle ».
+5. **Les dialogues s'adaptent.** La plupart marchent déjà, car on dit « tu » au joueur. Il reste les accords, comme « prêt » et « prête », et des phrases comme « celui qui rappelle ». La fin « Le vétéran » a [ses répliques pour une joueuse](categorie-02-cinematiques.md#si-on-joue-une-femme), à relire.
 
 ## Les huit partenaires
 
@@ -147,9 +147,9 @@ Conditions PROPOSÉES, toutes vraies au même bilan :
 | Page | À changer |
 | --- | --- |
 | Catégories 1 et 4 (P9) | « Le personnage joué est un homme » et « pas d'autre partenaire » |
-| Catégorie 4 | Les fiches de Nico, Rémi, Marcus et Enzo, et le lien Enzo × Amar |
+| Catégorie 4 | Les fiches de Nico, Rémi, Marcus et Enzo. **Renvois faits.** Il reste le lien Enzo × Amar |
 | Catégorie 2 | La fin boss, treizième fin. **Fait** |
-| Catégorie 5 | Le calendrier : les huit partenaires, et les séries des quatre hommes |
+| Catégorie 5 | Le calendrier : les huit partenaires, et les séries des quatre hommes. **Ajouté, à relire** |
 | Catégorie 8 | « Elle » devient « elle ou il ». Les 120 points du meilleur ami. |
 | Catégorie 10 | Le sponsor après trois ans, avec autant de chances que le couple |
 

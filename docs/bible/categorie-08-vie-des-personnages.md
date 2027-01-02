@@ -46,6 +46,8 @@ En couple, c'est leur grand tournant, dans [les scènes](categorie-08-scenes.md)
 | **Sienna** | Elle prend en charge un cheval retraité | Année 2 | À l'écurie le matin, à l'hippodrome les jours de course |
 | **Alice** | Elle expose trente dates à Sydney | Année 2 ou 3 | Elle envoie une photo, puis revient |
 
+**Nico, Rémi, Marcus et Enzo. À RELIRE.** En couple, leur moment est aussi leur grand tournant, dans [leurs scènes](categorie-08-scenes-hommes.md). Si le couple commence avant la date prévue dans cette page, on joue un essai ou une première décision, puis la suite arrive à sa date. S'il commence après, on joue les conséquences. **Pour Marcus, un point reste à régler :** il déménage en année 3, mais le visa de couple demande d'avoir vécu son grand tournant, même en 1re ou 2e année.
+
 **Une partenaire reste disponible pour une histoire** jusqu'à la dernière date où le visa est encore possible. Si le joueur ne l'a jamais rencontrée, rien ne change pour elle.
 
 ## Le reste de la ville

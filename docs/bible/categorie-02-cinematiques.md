@@ -4,7 +4,9 @@
 
 **2 janvier 2027. Rédigé, À RELIRE À DEUX.** Textes du dossier « Cinq chantiers ». Les sept scènes déjà validées ne changent pas. Les anciennes versions restent dans la [page des fins](categorie-02-fins.md).
 
-**Pour une joueuse,** quelques mots sont à accorder : « Lui, il rentre aujourd'hui » devient « Elle, elle rentre aujourd'hui », par exemple.
+**Pour une joueuse,** les répliques du Vétéran sont [écrites sous la scène](#si-on-joue-une-femme), à relire. Dans les quatre autres scènes et la fin boss, aucune réplique ne change : on y dit « tu » au joueur.
+
+> **Écart à régler à deux.** Le 2 janvier, Claude avait choisi d'autres versions pour trois scènes, [à la demande de Drice](reponses-collegue-cat-1-a-8.md) : « le vieux rappel » pour Le sponsorisé, « la question de Théo » pour Le fantôme, « le trottoir » pour Le revenant. Le dossier « Cinq chantiers », plus récent, prend l'étiquette, la signature et la porte du personnel. C'est lui qui est suivi ici, sans être validé. La photo et l'agenda sont les mêmes des deux côtés.
 
 ## Les cinq scènes retenues
 
@@ -31,6 +33,24 @@ Tu retires ton pouce. On te reconnaît enfin.
 À la porte, tu tires une dernière fois sur la poignée de la valise. Derrière toi, le nouveau remet du ruban sur le coin de la photo.
 
 **Raccord.** Prévoir une photo de vie du premier hostel dans l’album, avec les personnages réellement présents. Si le joueur n’apparaît sur aucun cliché, le nouveau montre une main au bord du cadre qui tenait le câble, ou demande qui prenait la photo. Réponse identique. Ne jamais fabriquer une présence de Théo en troisième année. Une photo refusée à l’atelier ne réapparaît pas ici.
+
+#### Si on joue une femme
+
+**À RELIRE.** L'action ne change pas. Seules ces répliques changent.
+
+> **Le nouveau** — Et celle-là, tout au bord ?
+
+Tu retires ton pouce. On te reconnaît enfin.
+
+> **Toi** — Elle, elle rentre aujourd’hui.
+
+| Cas | Le nouveau | Toi |
+| --- | --- | --- |
+| Il n'y a que des femmes sur la photo | « Tu les connais, elles ? » | « Toutes. Vas-y, montre-m’en une. » |
+| On ne voit que sa main au bord du cadre | « Et cette main, c’est qui ? » | « Elle, elle rentre aujourd’hui. » |
+| C'est elle qui prenait la photo | « Et la photo, c’est qui qui l’a prise ? » | « Elle, elle rentre aujourd’hui. » |
+
+Si la photo mélange hommes et femmes, « Tu les connais, eux ? » et « Tous » restent comme dans la scène.
 
 ### 3 · Le sponsorisé · La trace du scotch
 
@@ -195,5 +215,7 @@ Après le titre, le téléphone affiche le prénom du nouveau. Le joueur retrouv
 6. **Si le joueur est en retard.** Un sponsor trouvé en 2e année laisse encore la fin possible au troisième bilan, s'il est déposé un peu avant la date 305 de cette année-là. Sinon, elle glisse au quatrième bilan, vers 140 h. Il garde ses acquis, mais doit refaire quatre missions de l'ombre dans l'année du nouveau bilan.
 
 *Étapes 4 à 6 recalculées par Claude avec la nouvelle règle de résidence. L'ancienne ne laissait que deux dates de marge.*
+
+> **À vérifier avant de croire aux 200 dates de marge. À RELIRE.** Les 81 h 36 viennent du profil « surtout le travail », qui travaille presque toutes les journées. Or ce parcours-ci passe aussi beaucoup de temps avec ses amis et dans l'ombre. Le dossier d'origine le calcule à part : 5 390 points en fin de 1re année, puis 110 journées à 25, deux contacts à 60, treize promesses à 35, huit lieux à 20 et quatre activités à 40. Cela fait **9 035 points à D1057**, sans les points des filons, pour un niveau 20 à 8 970. À ce rythme, le niveau 20 arrive **juste avant D1057**, et il ne reste que quelques dates de marge. La fin au troisième bilan reste possible, mais la vraie marge est quelque part entre ces deux calculs. Il faut compter les filons pour savoir.
 
 **Budget de fin à éprouver.** À partir du créneau 108, 80 autres journées à 384 $ couvrent 146 journées à 155 $ et le dossier de résidence. Avec les 5 248 $ conservés, il reste 8 338 $ avant frais variables, sans compter le revenu de l’entreprise. Le calcul réserve les journées d’activité, sans promettre que tous les engagements et trajets tiennent dans chaque créneau. Vérifier les soirées, l’énergie, le coût des missions et les obligations envers Fadi dans le jeu.

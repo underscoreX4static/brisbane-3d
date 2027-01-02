@@ -34,6 +34,17 @@ Ce sont des **minimums**. Toutes les autres conditions doivent aussi être rempl
 | Le Fantôme de l'immobilier | 20 h | Maya, 36 h | 38 h | 40 h |
 | Amar | 10 h | Sienna, 25 h | 35 h | Impossible |
 
+**Les partenaires hommes. À RELIRE.** Même légendaire et même heure que la partenaire femme. Leurs conditions et leurs cinq missions sont dans [leur page](categorie-08-scenes-hommes.md).
+
+| Légendaire | Homme | Dès | Niveau | Dates de couple | Confiance |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Le Grossiste | Nico | 27 h | 12 | 60 | 80 %, et Linh à 40 % |
+| Le Recruteur | Rémi | 28 h | 13 | 75 | 80 % |
+| Le Fantôme de l'immobilier | Marcus, en couple | 36 h | 15 | 90 | 85 % |
+| Amar | Enzo | 25 h | 12 | 75 | 80 % |
+
+Marcus garde aussi la voie classique, ouverte à tous : niveau 18 et 40 h.
+
 ### L'expérience
 
 **100 points** pour une découverte secrète, **60** par une partenaire, Talal ou la voie classique. Une seule fois par légendaire.
@@ -152,7 +163,7 @@ Le principe est **VALIDÉ PAR GASPARD** (B1). Le [barème](categorie-04-personna
 
 ## Les séries de missions
 
-Pour Linh, Alice, Maya, Sienna et Talal.
+Pour Linh, Alice, Maya, Sienna et Talal. Les séries de Nico, Rémi, Marcus et Enzo sont [à part](categorie-08-scenes-hommes.md), à relire.
 
 | Essai | Réussites de suite |
 | --- | ---: |

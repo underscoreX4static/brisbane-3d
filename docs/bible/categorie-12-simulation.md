@@ -56,7 +56,7 @@ Niveaux [recalculés](categorie-03-calcul-niveaux.md) avec les 60 points, à tes
 | **Grillé** | Trois arrestations retenues, puis 60 dates | Quelques heures | 0 $ | Oui |
 | **Attrapé** | Être sans papiers, puis un contrôle annoncé | 35 h 23 | 0 $ | Oui |
 
-**La treizième : la fin boss, « La ville a ton numéro ».** Au plus tôt **105 h**. Sa scène, ses conditions et un [parcours complet](categorie-02-cinematiques.md) sont rédigés, à relire. Dans cet exemple, la résidence arrive vers 85 h, avec environ 200 dates de marge avant le bilan.
+**La treizième : la fin boss, « La ville a ton numéro ».** Au plus tôt **105 h**. Sa scène, ses conditions et un [parcours complet](categorie-02-cinematiques.md) sont rédigés, à relire. Dans cet exemple, la résidence arrive vers 85 h, avec environ 200 dates de marge avant le bilan. **Cette marge est peut-être trop belle :** voir la note du parcours.
 
 ### La date qui compte pour « Le patron »
 
@@ -300,10 +300,10 @@ Jouer aussi **une vraie année entière**. Pour les longues durées, préparer d
 | 1, 3, 4, 5, 7 | L'accident, la promesse de Karen, K1 à K5, le Recruteur | **Fait le 2 janvier** |
 | 2, 8 | La séparation et le deuxième visa | **Fait le 2 janvier** |
 | 2, 7, 11 | « Le patron » : ouvrir, former, laisser finir, la résidence, puis le bilan. Cinq étapes séparées | Après les conditions de la résidence |
-| 9, 11 | 88 dates et 6 300 $ | **Fait.** Il reste trois missions d'imprimeur à écrire |
-| 3 à 8 | Refaire les huit profils avec P11, L9, C7-8 et C8-8 | Avant tout essai |
+| 9, 11 | 88 dates et 6 300 $ | **Fait.** Les trois missions de l'imprimeur sont [rédigées](categorie-09-imprimeur-suite.md), à relire |
+| 3 à 8 | Refaire les huit profils avec P11, L9, C7-8 et C8-8 | [Fait sur papier](categorie-03-calcul-niveaux.md), à relire et à tester |
 
-**Un exemple pour les niveaux.** 290 points au départ et 87 journées à 25 points font 2 465 points : niveau 9. Avec cinq missions à 60 points, 2 765 : toujours niveau 9. Le niveau 12 en demande 3 990. Celui qui ne fait que travailler reste donc loin du sponsor.
+**Un exemple pour les niveaux.** 290 points gagnés en chemin, pas au départ, et 87 journées à 25 points font 2 465 points : niveau 9. Avec cinq missions à 60 points, 2 765 : toujours niveau 9. Le niveau 12 en demande 3 990. Celui qui ne fait que travailler reste donc loin du sponsor.
 
 ## Tests demandés par la catégorie 4
 
@@ -322,7 +322,7 @@ Jouer aussi **une vraie année entière**. Pour les longues durées, préparer d
 
 ## Tests demandés par la catégorie 8
 
-- [ ] Un couple complet avec chacune des quatre, jusqu'au visa, commencé en 2e année.
+- [ ] Un couple complet avec chacune des quatre femmes et chacun des quatre hommes, jusqu'au visa, commencé en 2e année.
 - [ ] Une faute à −30 juste après le début du couple : avertissement, puis réparation possible.
 - [ ] Une trahison grave, une réconciliation, puis un retour à 80 %.
 - [ ] Se séparer pendant le visa de couple : 180 dates pour déposer, « Par amour » se ferme, puis se rouvre avec un deuxième visa.
@@ -339,6 +339,44 @@ Jouer aussi **une vraie année entière**. Pour les longues durées, préparer d
 - [ ] Effacer son casier avec Priya, puis se faire reprendre : pas de deuxième fois.
 - [ ] Enchaîner les meilleurs extras pendant dix journées : jamais plus de 480 $ par journée.
 - [ ] Trois journées sans gérer l'empire, puis dix de plus.
+
+## Tests demandés par le dossier « Cinq chantiers »
+
+**À RELIRE.** Rien n'est encore testé dans le jeu. La résidence est adaptée à la règle changée à deux.
+
+**Niveaux et sponsor**
+
+- [ ] Rejouer les huit profils avec et sans les 60 points. Noter le temps réel, les responsabilités disponibles, l'anglais, les trajets, le sommeil, et ce qu'on arrive à faire entre deux journées payées.
+- [ ] La journée d'essai et les scènes partagées ne rapportent rien en double.
+- [ ] Essayer juste avant et juste après chaque seuil : 3 989 et 3 990 points, 4 549 et 4 550, 8 969 et 8 970.
+- [ ] Atteindre le niveau 13 hors d'un chantier, puis sur place. Aucun patron du bâtiment ne signe avant l'accident.
+- [ ] Dire la vérité sur l'accident avec un contrat déjà signé chez Fadi.
+- [ ] Déposer un dossier à D330, D334, D335 et D339. Au bilan, le temps restant est gardé et rien n'est payé deux fois.
+- [ ] Une réponse et un bilan au même instant.
+
+**Résidence et fin boss**
+
+- [ ] 729 puis 730 dates en règle, **et** 364 puis 365 dates sous sponsor ou en couple. Vérifier l'accord, le logement, les deux personnes à 60 % et un seul paiement.
+- [ ] Fin boss : retirer une condition à la fois. Puis essayer avec un couple seul, et avec trois meilleurs amis seuls.
+- [ ] Un dossier encore ouvert au bilan : le jeu attend.
+- [ ] La fin boss est notée comme vue, et le joueur reprend les commandes.
+
+**Nico, Rémi, Marcus et Enzo**
+
+- [ ] Pour chacun : sans couple, couple tardif, rupture avant la présentation, légendaire déjà rencontré.
+- [ ] Les séries de 4, 6 et 8, le maximum sans aucun échec, les horaires opposés et la ferme.
+- [ ] Les 120 points ne se gagnent jamais deux fois.
+
+**L'imprimeur, la suite**
+
+- [ ] Déjà connu, jamais rencontré en 2e année, 88 dates déjà faites, paiements interrompus, départ tardif, portrait refusé, diffusion refusée.
+- [ ] Recharger à chaque étape : trois paiements au plus, une seule confirmation, aucun deuxième courrier de l'imprimeur.
+
+**Les scènes de fin**
+
+- [ ] Jouer chaque scène avec le moins de souvenirs possible : sans photo, sans casier, sans rendez-vous, sans ancien responsable.
+- [ ] Jouer « Le vétéran » avec un homme, puis avec une femme, dans les quatre cas de la photo.
+- [ ] « Grillé » reste définitive. « Le revenant » reste fermé à celui qui n'a jamais perdu de poste.
 
 ## Fiche à remplir pour chaque parcours
 
