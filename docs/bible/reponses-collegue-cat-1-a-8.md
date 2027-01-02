@@ -18,7 +18,7 @@
 | Q1 | Les 12 fins | **On les garde toutes**, et la vie continue après | Va avec la réponse 15 de la catégorie 2 |
 | Nouveau | La fin boss | **Presque toutes les fins en même temps :** un couple, une entreprise, la résidence permanente et de l'illégal qui tourne fort | Nouveau. Conditions proposées dans la page [Jouer une femme](jouer-une-femme.md) |
 | Q1 | Après 3 ans | Plus de PVT : il faut un sponsor ou un visa de couple. Sinon on part, ou on reste sans papiers | Compatible |
-| D4 | L'argent de départ | **2 200 $** | La bible dit 3 500 $, le jeu 1 000 $ |
+| D4 | L'argent de départ | **2 200 $**, confirmé le 2 janvier au soir | **Différent.** Gaspard : 3 500 $ |
 | F6-1 | Un petit service | La moitié d'une mission | Pareil |
 
 **Ce que ça entraîne, à régler :**
@@ -126,3 +126,14 @@ Accord sur C8-1 à C8-10. (Délégué) C8-10 est remplacée par C10-18 et C10-19
 ## Catégorie 10 · Les visas
 
 Le collègue a choisi un mélange : les grandes durées suivent la réalité, les attentes de courrier sont courtes. 88 dates de ferme pour la 2e et la 3e année, deux ans pour la résidence. Le 2 janvier à 20 h 08, il a validé les mêmes choix que Gaspard sur tous les points restants. Tout est dans la [catégorie 10](categorie-10-visas.md).
+
+## Catégorie 11 · L'argent
+
+**Le collègue accepte les décisions 2 à 15 de Gaspard**, dans la [catégorie 11](categorie-11-economie.md). (Collègue, 2 janvier au soir) Les chiffres marqués À TESTER restent à tester.
+
+**La décision 1 reste à régler à deux : il veut 2 200 $ au départ, pas 3 500 $.** Ce que cela change :
+
+- Après la SIM (30 $), le RSA (35 $) et la première nuit (40 $), il reste 2 095 $.
+- On vit 30 journées en hostel sans travailler, soit 12 h de jeu, au lieu de 49 journées.
+- La moto à 3 500 $ n'est plus possible dès l'arrivée. L'exemple de la catégorie 3 est à changer.
+- Les trois années de la catégorie 11 et la simulation de la catégorie 12 sont à refaire avec 2 200 $, soit environ 1 300 $ de moins.
