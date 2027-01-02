@@ -203,6 +203,8 @@ L'alerte sur la ferme arrive vers 105 dates avant la fin, comme prévu. Elle ne 
 
 ### Le prix et le risque (D5)
 
+> **À lire, 2 janvier 2027.** Les deux sont d'accord pour 88 dates de ferme en 3e année. Le prix de 12 600 $ passerait à 6 300 $, et Drice accepte 60 dates pour un recours au bilan (F12). Le texte de cette page n'a pas été changé : il le sera quand les deux seront d'accord. Voir la [catégorie 10](categorie-10-visas.md).
+
 **6 300 $ en tout, en trois paiements de 2 100 $**, toujours payés par le joueur. Pour la troisième année, **12 600 $**, choisi par Gaspard et à tester. Ce prix suppose 179 dates de ferme. Son collègue en veut 88 : si c'est retenu, il faudra le revoir.
 
 | Première année | Ouvrier qualifié, 390 $ | Chef d'équipe, 480 $ |

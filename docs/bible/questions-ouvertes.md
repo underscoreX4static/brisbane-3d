@@ -180,7 +180,16 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 
 ## Catégorie 10 · Les visas
 
-Version 2 écrite par Claude, à analyser par ChatGPT. Les treize questions C10-1 à C10-13 sont à la fin de la [fiche](categorie-10-visas.md). Rien n'est validé.
+Version 4 : la version 3 de Drice, plus ce que Gaspard a validé. **Drice répond dans [sa fiche](VALIDATION-DRICE-CATEGORIE-10.md).** Le tableau complet est à la fin des [règles](categorie-10-visas.md).
+
+**À trancher à deux :**
+
+- [ ] **Le temps avant la résidence :** 1 an pour Gaspard, 2 ans pour Drice.
+- [ ] **Sponsor perdu :** 90 ou 120 dates pour Gaspard, 180 pour Drice.
+- [ ] **Une limite de 120 dates par affaire :** oui pour Gaspard, non pour Drice.
+- [ ] **Le premier visa de couple après une séparation :** gardé, ou un délai.
+
+**Changent une règle déjà validée, si Drice est d'accord :** P2 (sponsor et accident) et C8-10 (deuxième Partner Visa).
 
 ## Catégorie 11 · L'économie
 

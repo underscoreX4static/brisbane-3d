@@ -322,10 +322,10 @@ C'est un maximum, avant la délégation, les risques du four et la police. Sans 
 
 | Au noir, en hostel | Ce qui reste par journée | Un versement | Les quatre |
 | --- | ---: | ---: | ---: |
-| Plongeur, 144 $ | 75 $ | 27 journées, 10 h 48 | **108 journées, 43 h 12** |
+| Plongeur, 144 $ | 75 $ | 27 journées, 10 h 48 | **107 journées, 42 h 48** |
 | Chef d'équipe, 288 $ | 219 $ | 10 journées, 4 h | **37 journées, 14 h 48** |
 
-- Les durées sont arrondies à la journée complète supérieure.
+- Les durées sont arrondies à la journée complète supérieure. *Le plongeur était à 108 : l'argent qui dépasse un versement reste maintenant pour le suivant.*
 - Chaque versement demande 2 000 $ **et** 2 000 $ de revenus reconnus, comme en [catégorie 9](categorie-09-ombre.md).
 - **Durée de la protection : à fixer avec la catégorie 10.** La catégorie 9 dit déjà qu'un acompte arrête le délai du courrier 60 dates au plus. Garder 60 dates partout serait le plus simple.
 - En 60 dates, un chef d'équipe au noir gagne environ 3 150 $. Il ne finit donc pas pendant la protection. Il peut continuer à payer après, sans être protégé.

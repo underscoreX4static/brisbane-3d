@@ -53,6 +53,8 @@ La fausse carte arrive tôt, la vraie ordonnance est meilleure. (Gaspard)
 
 ### Karen et la signature
 
+> **À lire, 2 janvier 2027.** Gaspard limite maintenant cette règle à la construction. Le texte de cette page n'a pas été changé : il le sera quand les deux seront d'accord. Voir la [catégorie 10](categorie-10-visas.md).
+
 **Aucun patron ne signe avant l'accident. L'accident arrive au niveau 13, pour tout le monde.** (Gaspard)
 
 Détail proposé par Claude :

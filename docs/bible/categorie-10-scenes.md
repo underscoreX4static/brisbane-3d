@@ -2,24 +2,24 @@
 
 [Sommaire](README.md) · [Les règles](categorie-10-visas.md) · [Les 42 fiches](categorie-04-fiches.md)
 
-**Version 2, tout est PROPOSÉ.** Un dossier n'est jamais intéressant en lui-même. Chaque scène parle donc de quelqu'un, avec un choix et une trace qui revient.
+**Version 4, 2 janvier 2027.** Gaspard a validé l'idée des six missions de ferme, de la mission finale et de l'appel de Théo. **Le détail des scènes est PROPOSÉ par Claude**, et l'accord de Drice manque. Un dossier n'est jamais intéressant en lui-même. Chaque scène parle donc de quelqu'un, avec un choix et une trace qui revient.
 
 Les scènes de fin sont en [catégorie 2](categorie-02-fins.md), et celle du Partner Visa en [catégorie 8](categorie-08-scenes.md). Elles ne sont pas refaites ici.
 
-## Les dix scènes
+## Les scènes des dossiers
 
 | Scène | Quand | Avec |
 | --- | --- | --- |
 | **1. Motif du séjour** | Premier bilan | Théo |
 | **2. La case qui manque** | Dernière date de la première ferme | Billie |
-| **3. L'ancien du dortoir** | Deuxième ferme | Un nouveau |
+| **3. L'ancien du dortoir** | Deuxième ferme | Devient la mission 5, plus bas |
 | **4. Pourquoi cette personne ?** | Dossier de sponsor | Le patron, et un collègue |
 | **5. Trente dates** | Pendant une attente | La personne la plus proche |
 | **6. Une lettre de trop** | Dossier refusé | Lou, à la réception |
 | **7. Le dernier service** | Le contrat s'arrête | L'équipe |
 | **8. Le réveil de 6 h** | Premier matin sans papiers | Un collègue |
 | **9. Non, ou pas maintenant** | La vraie chance | Priya |
-| **10. Toutes mes adresses** | Dossier de résidence | La ville |
+| **10. Toutes mes adresses** | Dossier de résidence | Devient l'acte 1 de la mission finale, plus bas |
 
 ### 1 · Motif du séjour
 
@@ -41,13 +41,6 @@ Les scènes de fin sont en [catégorie 2](categorie-02-fins.md), et celle du Par
 - **Le choix.** Faire une date de plus et laisser partir le car avec les copains. Ou retrouver celui qu'il a remplacé, pour qu'il le dise lui-même.
 - **Ce qui reste.** Une photo de la route vide avec Billie. Ou le remplacé signe la case, et il devra un service.
 - **Sécurité.** La scène arrive seulement s'il reste assez de temps pour une date de plus.
-
-### 3 · L'ancien du dortoir
-
-- **L'action.** Le joueur revient à la ferme. Cette fois, c'est à lui qu'on demande où dormir.
-- **L'imprévu.** Un nouveau veut partir la première nuit, exactement comme le colocataire de la première ferme.
-- **Le choix.** Lui dire que ça devient plus facile, ou lui dire la vérité : pas tout de suite.
-- **Ce qui reste.** S'il reste, il envoie une photo de sa dernière case. S'il part, il laisse son chapeau sur le lit du joueur.
 
 ### 4 · Pourquoi cette personne ?
 
@@ -112,12 +105,179 @@ Chaque patron remplit la ligne à sa façon.
 >
 > **Priya** — Ce que j'écris.
 
-### 10 · Toutes mes adresses
+## La deuxième ferme · six missions
 
-- **L'action.** Le dossier demande toutes les adresses depuis l'arrivée. Le joueur refait le chemin dans la ville, du premier hostel à sa porte.
-- **L'imprévu.** À une ancienne adresse, quelqu'un a gardé une carte pour lui depuis des mois. Elle vient de Jules.
+**Pour qui :** un joueur qui a déjà fait une première ferme. Celui qui n'en a jamais fait joue la première. 200 $ par mission réussie, 1 200 $ au plus.
+
+**À l'arrivée.** Le car s'arrête au même endroit. Cette fois, c'est au joueur qu'on demande où sont les toilettes.
+
+Chaque mission peut être ratée sans perdre une seule date signée.
+
+### 1 · Le dernier lit
+
+- **L'action.** Installer les nouveaux. Deux arrivent, et il reste une seule couchette.
+- **L'imprévu.** L'un a réservé. L'autre n'a rien réservé, et il n'a plus de quoi reprendre le car.
+- **Le choix.** Donner son propre lit et dormir dans le van de Billie. Ou demander au dortoir de se serrer, et gérer les râleurs.
+- **Ce qui reste.** Le lit près de la fenêtre porte un prénom au marqueur. Ou une règle au mur : « On ne laisse personne dehors. » Personne ne l'a signée.
+
+> **Le nouveau** — Et toi, tu dors où ?
+>
+> **Joueur** — J'ai une place. Elle a des roues.
+
+### 2 · La première récolte
+
+À la première ferme, le joueur avait déjà montré le geste à quelqu'un. Ici, il doit **laisser faire**.
+
+- **L'action.** Confier une rangée à une débutante, et rester à côté.
+- **L'imprévu.** Elle va deux fois trop lentement, et l'équipe est payée ensemble.
+- **Le choix.** Reprendre sa rangée pour sauver la journée. Ou laisser le retard, et l'expliquer aux autres.
+- **Ce qui reste.** Des semaines plus tard, elle corrige le geste du joueur. Ou elle attend toujours qu'on passe derrière elle.
+
+### 3 · La paie manquante
+
+- **L'action.** Aider un saisonnier à qui il manque quatre dates sur sa fiche. Il n'ose rien dire, parce qu'il a peur de perdre les autres.
+- **L'imprévu.** En comparant les carnets, on voit que l'erreur touche aussi deux personnes déjà reparties.
+- **Le choix.** Faire corriger la sienne ce soir, sans bruit. Ou parler des trois, et attendre plus longtemps.
+- **Ce qui reste.** Il recompte toujours deux fois, et il apprend aux autres à le faire. Ou une carte postale de deux inconnus arrive à la ferme.
+
+### 4 · La tempête
+
+Le joueur a maintenant dix récoltes. S'il est au niveau 12, il la joue comme chef de culture.
+
+- **L'action.** Le ciel tourne. Répartir l'équipe entre la bâche, le matériel et les caisses déjà pleines.
+- **L'imprévu.** Quelqu'un manque à l'appel. Il est retourné chercher son carnet de dates.
+- **Le choix.** Tout arrêter et aller le chercher à deux. Ou envoyer l'équipe à l'abri et y aller avec Billie, en laissant les caisses.
+- **Ce qui reste.** Les caisses sont perdues dans les deux cas. On se souvient surtout de qui a compté les gens avant les fruits.
+- **Sécurité.** Personne n'est blessé, et personne ne doit travailler sous l'orage.
+
+### 5 · Celui qui veut partir
+
+- **L'action.** Un nouveau fait son sac la première nuit, exactement comme le colocataire de la première ferme.
+- **L'imprévu.** Il demande au joueur si ça devient plus facile.
+- **Le choix.** Lui dire oui. Ou lui dire la vérité : pas tout de suite.
+- **Ce qui reste.** S'il reste, il envoie une photo de sa dernière case. S'il part, il laisse son chapeau sur le lit du joueur. **Partir n'est pas un échec** : la mission est réussie si le joueur l'accompagne jusqu'au car.
+
+### 6 · La dernière signature
+
+- **L'action.** Billie doit s'absenter une journée entière. C'est la dernière case de plusieurs saisonniers, et elle confie son carnet au joueur.
+- **L'imprévu.** Un copain n'a pas travaillé ce jour-là. Il demande une signature « pour une seule date ».
+- **Le choix.** Refuser, et lui trouver une vraie journée avant le départ. Ou laisser la case vide et prévenir Billie ensemble.
+- **Ce qui reste.** Au retour, Billie ne vérifie pas le carnet. Elle demande seulement qui a été difficile.
+- **Si Billie a quitté la ferme** (catégorie 8), c'est le chef d'une autre équipe qui part, et il a reçu le carnet de Billie.
+
+> **Billie** — T'as signé pour tout le monde ?
+>
+> **Joueur** — Sauf un.
+>
+> **Billie** — Alors t'as signé pour tout le monde.
+
+## Ceux qui restent · la mission finale
+
+**Quand :** toutes les conditions de la résidence sont remplies, sauf la mission. **Règle absolue :** le jeu n'utilise que ce que le joueur a vraiment vécu. Jamais un souvenir inventé.
+
+### Acte 1 · Les preuves
+
+Priya pousse le dossier de côté.
+
+> **Priya** — Ça, ça dit où vous avez dormi. Ça dit pas pourquoi vous êtes encore là.
+
+Le joueur passe par trois endroits, dans l'ordre qu'il veut. Il apporte une chose de chacun.
+
+| Lieu | Ce qu'il y trouve |
+| --- | --- |
+| **Son premier hostel** | Le registre du premier soir. Son nom, et la durée qu'il avait annoncée |
+| **Un ancien lieu de travail** | Une trace de lui : un planning, un tablier, un geste que quelqu'un fait encore à sa façon |
+| **Un endroit où il a changé la vie de quelqu'un** | La personne, ou ce qu'elle a laissé |
+
+- **L'imprévu.** À l'hostel, quelqu'un a gardé une carte pour lui depuis des mois. Elle vient de Jules.
 - **Le choix.** L'ouvrir devant la personne qui l'a gardée, ou l'emporter.
-- **Ce qui reste.** La liste des adresses rejoint l'album. S'il a dormi dehors, une ligne reste vide. Il choisit de l'écrire ou pas.
+- **Ce qui reste.** Le chemin rejoint l'album. S'il a dormi dehors, une ligne reste vide. Il choisit de l'écrire ou pas.
+
+**Le troisième lieu,** dans cet ordre, selon la partie : une recrue devenue autonome, une promesse tenue au quartier, un nouveau resté à la ferme, le moment où un ami avait besoin de lui. Les deux promesses au quartier sont obligatoires, donc il existe toujours au moins un lieu.
+
+### Acte 2 · Quelqu'un compte sur toi
+
+#### Par le travail · « Le patron n'est pas là »
+
+- **L'action.** Le patron n'est pas venu, et il n'a prévenu personne. Le joueur prend la journée.
+- **L'imprévu.** Un collègue manque aussi. Il a un rendez-vous pour ses propres papiers à la même heure, et il n'avait pas osé le dire.
+- **Le choix.** Le couvrir et tenir à un de moins. Ou l'appeler, et chercher avec lui un autre horaire pour venir au plus fort de la journée.
+- **Ce qui reste.** Le soir, le patron revient. Il était chez Priya. Il répondait du joueur.
+
+> **Le patron** — Elle m'a demandé ce qui se passait quand j'étais pas là.
+>
+> **Joueur** — Et vous avez dit quoi ?
+>
+> **Le patron** — Que je savais pas. Que personne m'avait appelé.
+
+*Ce n'est pas la dernière mission du sponsor.* Là-bas, le patron teste le joueur et le prévient. Ici, il ne dit rien.
+
+#### Par le couple · son projet à elle
+
+Le joueur l'accompagne dans un projet important **et** tient un engagement au travail. Deux sorties existent toujours : trouver un relais qui accepte, ou déplacer une des deux heures avec l'accord de la personne.
+
+| | Son projet | L'imprévu | Le choix |
+| --- | --- | --- | --- |
+| **Maya** | La première nuit de sa coloc pour backpackers | Six arrivent, et il y a cinq clés. Elle veut donner la leur | Dire oui, ou lui rappeler qu'elle a droit à une porte qui ferme |
+| **Linh** | Un service entier cuisiné par sa mère | Sa mère ne veut plus entrer en cuisine | Laisser Linh lui parler seule et tenir la salle, ou retarder l'ouverture |
+| **Sienna** | La journée d'adoption des chevaux retraités | Une famille parfaite arrive, pour le cheval qu'elle aime le plus | Rester à côté d'elle sans rien dire, ou lui demander ce qu'elle veut vraiment |
+| **Alice** | Un mur de portraits de ceux qui sont restés | Il manque un portrait, le sien | Le lui proposer, ou attendre qu'elle y pense |
+
+**Ce qui reste.** Maya note deux prénoms sur une seule clé. La mère de Linh déplace elle-même son tabouret. Sienna reste jusqu'à ce que le van disparaisse. Alice accroche un cadre vide, avec son nom dessous.
+
+*Si Gaspard accepte les huit partenaires de Drice (P9), il faudra écrire Nico, Rémi, Marcus et Enzo.*
+
+### Acte 3 · Le dossier
+
+Une personne vraiment rencontrée vient témoigner. Elle raconte **un moment précis de la partie**, avec ses mots.
+
+| Témoin possible | Ce qu'il peut raconter |
+| --- | --- |
+| **Lou** | La nuit où il a accueilli quelqu'un à sa place |
+| **Jack** | Un engagement tenu un mauvais jour |
+| **Sam** | Ce que le joueur lui a dit après l'accident |
+| **Nadia** | Le dernier bus |
+| **Zoé** | La fois où il n'a pas repris sa place |
+| **Billie** | La case qu'il n'a pas signée |
+
+- **L'imprévu.** Le témoin raconte aussi un détail moins flatteur.
+- **Le choix.** Le laisser finir, ou compléter soi-même.
+- **Ce qui reste.** Priya note les deux. « C'est mieux comme ça. On dirait quelqu'un. »
+
+**Si personne ne peut venir.** Les deux personnes à 60 % sont obligatoires, donc quelqu'un existe. S'il est parti ou fâché, il envoie une lettre, ou l'autre vient à sa place. En dernier, la permanence gratuite lit une promesse tenue, notée dans le téléphone.
+
+### Ratée ? « La chaise vide »
+
+On rate la mission en abandonnant l'acte 2, ou en mentant à l'acte 3. **Rien n'est perdu :** ni l'argent, ni les dates, ni la confiance déjà gagnée.
+
+- **Quand.** Dix dates plus tard.
+- **L'action.** Une permanence le soir. Priya a promis trop de rendez-vous, encore. Une chaise est libre à côté d'un nouvel arrivant qui tient une lettre.
+- **L'imprévu.** Il pose au joueur la question que Théo lui avait posée le premier jour.
+- **Le choix.** Répondre pour lui, ou rester assis pendant qu'il lit.
+- **Ce qui reste.** Le dossier repart de là. On ne rejoue pas les trois actes.
+
+### L'appel · la résidence accordée
+
+**Le texte est celui validé par Gaspard.**
+
+*Notification : PERMANENT RESIDENCY — APPROVED.*
+
+*Théo appelle le joueur.*
+
+> **Théo** — Alors, tu restes combien de temps ?
+>
+> **Joueur** — ... Je sais plus.
+>
+> **Théo** — Comment ça ?
+>
+> **Joueur** — J'ai plus de date de retour.
+
+*La caméra montre Brisbane. La partie continue.*
+
+**Deux raccords à valider. CLAUDE.**
+
+- **Théo peut déjà être rentré en France,** en 3e année. L'appel marche dans les deux cas : il appelle du salon de l'hostel, ou de sa chambre, avec la prise à côté du lit.
+- **« Par amour » finit sur la même question.** Si l'appel a déjà eu lieu, le couple écoute toujours son vieux message. Mais il ne répond plus « combien de temps » : il répond **« avec qui »**.
 
 ## Ce que chacun dit du départ
 
@@ -136,5 +296,9 @@ Une seule fois par personne, et seulement si elle connaît la date de fin.
 
 - [ ] Un joueur sans amis peut vivre les dix scènes : un voisin ou un collègue remplace le proche.
 - [ ] Aucune scène ne fait perdre un visa déjà gagné.
+- [ ] Une partie sans ami, sans couple et sans légendaire peut finir « Ceux qui restent ».
+- [ ] Le témoin ne raconte jamais un fait absent de la sauvegarde.
+- [ ] Une première ferme faite en 2e année ne lance aucune des six missions.
+- [ ] Les six missions tiennent dans la durée de la ferme, une fois D2 tranchée.
 - [ ] Après le départ de Théo, le premier bilan n'a pas besoin de lui : il est encore là aux deux premiers.
 - [ ] Les textes marchent pour un joueur ou une joueuse, si ce choix est retenu.

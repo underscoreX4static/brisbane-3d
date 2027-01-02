@@ -110,6 +110,8 @@ Si le joueur reprend la main à l'étape 3, la journée est payée mais l'étape
 
 ## Les patrons et le sponsor
 
+> **À lire, 2 janvier 2027.** Gaspard limite la règle de l'accident à la construction. Fadi, Talal et Grace pourraient signer dès le niveau 12. Le texte de cette page n'a pas été changé : il le sera quand les deux seront d'accord. Voir la [catégorie 10](categorie-10-visas.md).
+
 Signature toujours **après l'accident**, donc au niveau 13 au plus tôt. Le coût du dossier est de 2 000 $ dans la grille, à discuter.
 
 | Patron | Métier demandé | Confiance | En plus | Le revers |

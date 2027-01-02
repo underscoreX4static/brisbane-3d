@@ -134,6 +134,8 @@ Elle l'apprend par quelqu'un de crédible : un témoin, un ami commun ou une ren
 
 ## Le Partner Visa
 
+> **À lire, 2 janvier 2027.** Gaspard précise deux points : la vie commune se compte à l'adresse principale, et un deuxième Partner Visa deviendrait possible (C8-10). Le texte de cette page n'a pas été changé : il le sera quand les deux seront d'accord. Voir la [catégorie 10](categorie-10-visas.md).
+
 C'est une règle inventée pour le jeu : **les deux l'obtiennent ensemble**. Les conditions reprennent la proposition Q4 de la [catégorie 2](categorie-02-fins.md).
 
 1. 80 % de confiance, **et avoir vécu sa confidence et son grand tournant**.
