@@ -17,7 +17,7 @@ Les recommandations sont des propositions de Claude. Rien ici n'est décidé.
 | Q7 | « Le retour » demande « aucune autre voie ouverte », presque impossible | Ne compter que les voies encore actives au bilan |
 | F4 | Certains joueurs n'ont aucune fin | Une fin par défaut, ou un « Retour » plus souple (Q7) |
 | F6 | « Le vétéran » et « Le fantôme » perdent toujours contre les autres | Les donner seulement si aucun autre parcours n'est rempli |
-| F8 | On devient « Le baron » même après avoir arrêté | Au moins une mission dans l'ombre pendant la dernière année |
+| F8 | On devient « Le baron » même après avoir arrêté | **Réponse de Gaspard, son collègue dit pareil :** au moins une mission dans l'ombre pendant l'année qui vient de finir, et toujours une mission disponible |
 
 ## Le reste de la catégorie 1
 
@@ -39,7 +39,8 @@ Le détail et les options sont dans [categorie-02-fins.md](categorie-02-fins.md)
 - [ ] F9 : « Le revenant » impossible pour qui n'a jamais perdu de poste.
 - [ ] F10 : « Chez soi » possible sans papiers, est-ce voulu ?
 - [ ] F11 : partir, puis changer d'avis.
-- [ ] F12 : un recours en cours au bilan. Pour le couple, c'est réglé par Gaspard (C8-2).
+- [ ] F12 : un recours en cours au bilan. Tous les deux veulent attendre la réponse : 60 dates au plus pour Gaspard, 30 pour son collègue. Pour le couple, c'est réglé (C8-2).
+- [ ] Le prix de la 3e année : 12 600 $ pour Gaspard, calculé avec 179 dates de ferme. Son collègue veut 88 dates. Si c'est 88, le prix est à revoir.
 - [ ] Q2 : un logement stable. Q3 : une promesse tenue.
 - [ ] Q4 : les conditions du Partner Visa. Réglées par Gaspard (C8-2), accord du collègue à venir.
 - [ ] Q6 : l'occasion importante refusée, pour « Le fantôme ».

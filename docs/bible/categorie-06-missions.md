@@ -156,13 +156,47 @@ Cinq missions originales, avec quatre situations chacune.
 | **4. Promis deux fois** | La même marchandise est promise à deux personnes | Le premier arrivé · le plus fidèle · le plus pressé · partager en deux |
 | **5. Son vrai prénom** | Devant quelqu'un qui compte pour lui, il ne veut plus de son surnom | Un ami d'avant · un client · un rival · quelqu'un de sa famille |
 
-**Chaque situation est un vrai rendez-vous, un soir à part.** (Validé par Gaspard) Elle a sa promesse, son choix et son risque de rater. Douze sont détaillées ici, validées avec la catégorie 9. Huit restent à écrire pour les missions 3 et 5.
+**Chaque situation est un vrai rendez-vous, un soir à part.** (Validé par Gaspard) Elle a sa promesse, son choix et son risque de rater. Les douze du tableau sont validées avec la catégorie 9. Les huit des missions 3 et 5 sont écrites juste après, et PROPOSÉES.
 
 | Mission | Rendez-vous 1 | Rendez-vous 2 | Rendez-vous 3 | Rendez-vous 4 |
 | --- | --- | --- | --- | --- |
 | **Plus gros que lui** | Il s’est vanté devant un nouveau. Obtenir son accord pour réduire la promesse. | Un habitué repart bientôt. Négocier un délai ou accepter son départ. | Un collègue se désiste. Demander une relève consentie ou annuler en face. | Devant un rival, le petit grossiste recommence. Lui laisser annoncer lui-même la vérité ou intervenir. |
 | **Le carton en trop** | Il y a un surplus et quelqu’un attend qu’on le lui dise. | Un manque est attribué au dernier arrivé. Écouter sa version avant de trancher. | Deux personnes repartent déçues d’un échange. Les réunir ou assumer deux explications séparées. | Cette fois, le joueur est à l’origine de l’erreur. Le reconnaître en public ou réparer en privé. |
 | **Promis deux fois** | Une réservation ancienne est oubliée. Arbitrer avec le premier arrivé. | Une promesse écrite contredit la parole donnée à un fidèle. Lui annoncer la décision. | Un client doit partir avant les autres. Demander à l’autre de céder sa place ou tenir l’ordre initial. | Deux clients acceptent de partager, mais chacun veut être celui qui a rendu service. Leur faire accepter le même récit ou renoncer à l’arrangement. |
+
+#### Ce qu'on dit de lui · quatre rendez-vous
+
+**PROPOSÉ, à relire par Gaspard.** Il demande au joueur d'écouter, puis de tout lui raconter. Le joueur sait toujours qui a parlé, et peut ne pas donner le nom.
+
+| Rendez-vous | Ce qui se passe | Le choix | Comment on peut rater | Ce qui reste |
+| --- | --- | --- | --- | --- |
+| **1. Un compliment** | Un habitué dit qu'il est le seul à rappeler quand il a promis. Le petit grossiste n'y croit pas : « Il t'a payé pour dire ça ? » | Répéter la phrase telle quelle, ou convaincre l'habitué de la lui dire en face | En rajouter. Il le sent, et n'entend plus le vrai compliment | Il rappelle l'habitué devant le joueur, juste pour voir |
+| **2. Une moquerie** | Deux clients imitent sa façon d'attendre qu'on le présente. C'est bien imité | Lui raconter à part, ou demander aux deux de le refaire devant lui s'ils en sont capables | Le raconter devant du monde. Il est humilié, et il faut réparer | Un soir, il fait lui-même l'imitation. Elle est moins bonne |
+| **3. Un mensonge** | Quelqu'un raconte qu'il a abandonné un ami. Lui jure que non, mais il ne veut pas dire ce qui s'est passé | Retrouver l'ami et l'écouter, ou croire le petit grossiste et le défendre tout de suite | Répéter la rumeur avant d'avoir vérifié | L'ami confirme qu'il était venu, en retard. C'était juste ça, la honte |
+| **4. Un vrai reproche** | La personne qui parle mal de lui a raison : il l'a fait attendre toute une nuit pour rien | Lui dire que c'est vrai, ou organiser la rencontre et le laisser l'entendre | Lui dire que tout le monde l'adore. Il l'apprend autrement | Il s'excuse, mal, mais jusqu'au bout |
+
+> **Lui** — Alors ? Ils disent quoi ?
+>
+> **Joueur** — Tu veux la version courte ?
+>
+> **Lui** — Y a une version longue ?
+
+#### Son vrai prénom · quatre rendez-vous
+
+**PROPOSÉ, à relire par Gaspard.** Devant certaines personnes, il ne veut plus du surnom. Le joueur ne dit jamais le prénom sans son accord.
+
+| Rendez-vous | Ce qui se passe | Le choix | Comment on peut rater | Ce qui reste |
+| --- | --- | --- | --- | --- |
+| **1. Un ami d'avant** | Un ancien copain l'appelle par son prénom en pleine rue. Il fait semblant de ne pas entendre | Retenir l'ami le temps qu'il se décide, ou y aller et dire que c'est bien lui | Laisser l'ami partir en croyant s'être trompé | L'ami a gardé une vieille photo. Personne n'y a de surnom |
+| **2. Un client** | Un client fidèle déménage et veut lui dire au revoir. Il demande au joueur comment il s'appelle vraiment | Demander d'abord au petit grossiste, ou laisser le client poser la question lui-même | Donner le prénom dans son dos | Le client l'écrit sur un bout de carton. Il garde le carton |
+| **3. Un rival** | Un rival a appris son prénom et s'en sert pour se moquer | Rester à côté de lui en silence, ou l'appeler par son prénom, normalement, devant tous | Répondre à sa place. Il passe encore pour un petit | Le prénom ne fait plus rire personne |
+| **4. Quelqu'un de sa famille** | Sa sœur est de passage. Il lui a dit qu'il dirigeait une grande société, et il veut que le joueur confirme | Refuser de mentir mais venir au repas, ou le convaincre de tout lui dire avant | Confirmer le mensonge. Elle pose une question de trop | Elle savait déjà. Elle voulait juste le voir |
+
+> **Sa sœur** — Et vous, vous l'appelez comment ?
+>
+> Il regarde le joueur. Pour une fois, il n'attend pas qu'on le présente.
+
+**Les deux choix peuvent réussir.** Un rendez-vous raté peut être repris un autre soir. Le joueur apprend à parler de lui avec respect, jamais comment il travaille. Ni sa sœur, ni l'ami, ni le client ne parlent de son fournisseur.
 
 **Services :** garder sa place au coin de la rue ; le présenter par son prénom ; lui ramener sa veste ; ne pas raconter son cinéma.
 

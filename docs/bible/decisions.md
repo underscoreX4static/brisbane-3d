@@ -111,7 +111,9 @@ Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. Voir les [r
 - Trois risques séparés : les étoiles, l'attention et le casier. Casier propre après 120 dates sans arrestation avec marchandise illicite ou objet volé.
 - À la troisième arrestation de ce type en 365 dates, un courrier. 60 dates pour répondre, avec une voie gratuite.
 - Sans papiers, un contrôle est toujours annoncé : 24 min pour réagir, 60 dates entre deux.
-- Fausses fiches : 6 300 $ en trois fois, sans hasard. 12 600 $ à tester pour la troisième année.
+- Fausses fiches : 6 300 $ en trois fois, sans hasard. 12 600 $ pour la troisième année, à tester et à revoir si la ferme passe à 88 dates.
+- « Le baron » demande au moins une mission de l'ombre pendant la dernière année. Une mission reste toujours disponible (F8).
+- Un recours en cours au bilan : le jeu attend la réponse. 60 dates au plus pour Gaspard, 30 pour son collègue (F12).
 - Seule Priya demande de l'argent gagné au travail.
 - Comptent pour l'ombre : trois missions de Lenny et celles du petit grossiste, jouées comme de vrais rendez-vous. Pas celles de Mickey et Mo, ni une simple vente.
 - On peut sortir de l'ombre et y revenir, sans punition collective.

@@ -85,7 +85,7 @@ Son collègue a répondu que la partie s'arrête dès que le départ est défini
 
 **F7. Quatre mots pour des choses proches.** Activité importante (réponse 8), décision importante (13), action importante et action décisive (14). *Proposition :* une seule liste d’actions importantes, dont certaines sont marquées décisives.
 
-**F8. « Le baron » peut tomber sur un ancien trafiquant.** Quatre missions en année 1, puis six activités sans travail classique en dernière année : la condition est remplie sans rien faire dans l’ombre. *Proposition :* au moins une des quatre missions pendant la dernière année.
+**F8. « Le baron » peut tomber sur un ancien trafiquant.** Quatre missions en année 1, puis six activités sans travail classique en dernière année : la condition est remplie sans rien faire dans l’ombre. **Réponse de Gaspard** (Gaspard, 2 janvier 2027, accord de son collègue à venir) : au moins une des quatre missions pendant la dernière année. Le jeu garde toujours une mission de l’ombre disponible, pour ne bloquer personne. *Son collègue dit la même chose avec « l’année qui vient de finir ».*
 
 **F9. « Le revenant » peut être impossible.** Il faut avoir perdu un poste. Un joueur qui n’en a jamais perdu ne peut pas l’obtenir. *Proposition :* la fin du visa fait toujours perdre un poste ou une offre.
 
@@ -94,6 +94,8 @@ Son collègue a répondu que la partie s'arrête dès que le départ est défini
 **F11. Partir, puis continuer.** La réponse 15 permet de poursuivre sa vie, mais un départ définitif reste un départ. Pour « Le retour » et « Le vétéran », il faut dire si la sauvegarde du bilan permet de changer d’avis et de rester.
 
 **F12. Un dossier en cours au bilan.** Recours ou demande de visa : le jeu attend-il la réponse ou juge-t-il l’état du jour ?
+
+**Réponse de Gaspard pour un recours** (Gaspard, 2 janvier 2027, accord de son collègue à venir) : le jeu attend la réponse, 60 dates au plus. *Son collègue a répondu 30 dates au plus : à voir ensemble.*
 
 **Réglé par les réponses.** Un seul colis de Ghost ne mène plus à « La double vie » : il faut un mois, un emploi et une promesse tenue dans chaque milieu. Un trafiquant sans papiers peut être « Le baron ».
 
@@ -272,7 +274,7 @@ Aucun filon ne bloque une fin, ce qui respecte R8. Le tableau montre vers quoi i
 
 **Ce qui compte comme activité dans l'ombre (P13).** La liste est dans la [catégorie 9](categorie-09-ombre.md). Chaque fin garde ses propres critères : « Le baron » demande toujours quatre missions.
 
-**Le Partner Visa (Q4) et le dossier en cours (F12).** Réglés par Gaspard le 2 janvier 2027 pour le couple, accord de son collègue à venir. Les deux obtiennent le visa ensemble. Le dernier bilan attend la réponse, 30 dates au plus. Se séparer après le visa ferme « Par amour », mais le joueur garde son visa (C8-10). Toutes les conditions sont en [catégorie 8](categorie-08-relations.md). F12 reste ouvert pour un recours.
+**Le Partner Visa (Q4) et le dossier en cours (F12).** Réglés par Gaspard le 2 janvier 2027 pour le couple, accord de son collègue à venir. Les deux obtiennent le visa ensemble. Le dernier bilan attend la réponse, 30 dates au plus. Se séparer après le visa ferme « Par amour », mais le joueur garde son visa (C8-10). Toutes les conditions sont en [catégorie 8](categorie-08-relations.md). Pour un recours, le bilan attend aussi : 60 dates au plus pour Gaspard, 30 pour son collègue.
 
 ## Préparation de la catégorie 3
 
@@ -292,7 +294,8 @@ La [catégorie 3](categorie-03-niveaux.md) traite des 30 niveaux.
 - [ ] Répondre à Q1, la dernière année : elle débloque F2 et F3.
 - [x] « Grillé » (F1) : réponse de Gaspard, accord du collègue à venir sur la reprise.
 - [ ] Choisir la fin par défaut (F4), avec Q7.
-- [ ] Répondre aux autres failles, de F5 à F12.
+- [x] F8 et F12 : réponses de Gaspard. Pour F12, choisir ensemble entre 60 et 30 dates.
+- [ ] Répondre aux autres failles : F5 à F7, F9 à F11.
 - [ ] Répondre aux autres questions, de Q2 à Q8.
 - [ ] Choisir une version pour chacune des cinq cinématiques.
 - [x] Ajouter la liste des 12 catégories au sommaire.

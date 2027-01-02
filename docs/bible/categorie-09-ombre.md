@@ -159,7 +159,7 @@ Personne ne perd sa partie parce qu'il est seul ou sans argent. S'il manque quel
 - Un courrier réglé n'efface ni le casier, ni les arrestations.
 - **Ne pas confondre** avec le courrier du « Fantôme » (P12). Celui-là apporte une occasion de retrouver un statut, et le refuser est un choix. Le téléphone leur donne deux titres différents.
 - **Ces courriers, les contrôles et les échéances passent toujours.** Ils ne comptent pas dans les deux messages personnels par journée de la [catégorie 8](categorie-08-relations.md).
-- **Ne rien faire, ou être refusé à la fin :** la décision devient définitive et mène à « Grillé » tout de suite, même en 1re ou 2e année. Le joueur peut ensuite reprendre juste avant l'arrivée du courrier. (F1, validé par Gaspard le 2 janvier 2027, accord de son collègue à venir) Le recours pendant un bilan reste ouvert avec F12.
+- **Ne rien faire, ou être refusé à la fin :** la décision devient définitive et mène à « Grillé » tout de suite, même en 1re ou 2e année. Le joueur peut ensuite reprendre juste avant l'arrivée du courrier. (F1, validé par Gaspard le 2 janvier 2027, accord de son collègue à venir) Si le bilan tombe pendant ce délai, le jeu attend la réponse : 60 dates au plus pour Gaspard, 30 pour son collègue. (F12)
 - **PROPOSÉ, à confirmer par Gaspard :** une mission de réparation avec Priya efface le casier, une seule fois par partie. Sans elle, il faut 120 dates, comme validé en C9-2.
 
 ## Les fausses fiches et le deuxième visa
@@ -203,7 +203,7 @@ L'alerte sur la ferme arrive vers 105 dates avant la fin, comme prévu. Elle ne 
 
 ### Le prix et le risque (D5)
 
-**6 300 $ en tout, en trois paiements de 2 100 $**, toujours payés par le joueur. Pour la troisième année, 12 600 $ restent à tester.
+**6 300 $ en tout, en trois paiements de 2 100 $**, toujours payés par le joueur. Pour la troisième année, **12 600 $**, choisi par Gaspard et à tester. Ce prix suppose 179 dates de ferme. Son collègue en veut 88 : si c'est retenu, il faudra le revoir.
 
 | Première année | Ouvrier qualifié, 390 $ | Chef d'équipe, 480 $ |
 | --- | ---: | ---: |
@@ -304,7 +304,7 @@ Les conditions sont celles de la [catégorie 2](categorie-02-fins.md). Cette pag
 | 15 à 24 | Quelqu'un avait gardé sa chaise au joueur. Il la pousse vers le nouveau |
 | 25 et plus | Le bruit tombe à son entrée. Le nouveau est le seul à continuer de parler. Le joueur se penche pour mieux l'entendre |
 
-**F8 reste ouvert.** Demander une mission pendant la dernière année pourrait bloquer un joueur qui a déjà réussi toutes ses situations. Il faudrait alors en garder une de côté pour la fin.
+**Au moins une des quatre missions** se fait pendant la dernière année. (F8, Gaspard, 2 janvier 2027, accord de son collègue à venir) Pour ne bloquer personne, le jeu garde toujours une mission de l'ombre disponible, même si le joueur a réussi toutes les autres.
 
 ## Ce que Gaspard a validé
 
@@ -331,7 +331,7 @@ Accord de son collègue à venir.
 | Catégorie | Ce qui a été comparé | Résultat |
 | --- | --- | --- |
 | 1 · Fondamentaux | Ordre des six contacts, accident, alertes, bilan du PVT, seule fin immédiate | Cohérent. L'alerte ferme arrive environ une heure avant la révélation de 26 h |
-| 2 · Fins | Conditions des six fins liées à l'ombre, scènes gardées | Cohérent. Aucune condition ajoutée. F8 et F12 restent ouverts |
+| 2 · Fins | Conditions des six fins liées à l'ombre, scènes gardées | Cohérent. F8 et F12 ont reçu leur réponse ensuite |
 | 3 · Niveaux | Niveaux 5, 9 et 12, joueur de l'ombre | Cohérent. Il atteint le niveau 12 vers 26 h. Raccord ajouté pour le vendeur d'avant le niveau 9 |
 | 4 · Personnages | P4, P12, P13, P14, P16 et les fiches de Lenny, Mickey, Mo, l'imprimeur et Priya | Cohérent. Raccords ajoutés pour la fausse carte et le courrier du « Fantôme » |
 | 5 · Légendaires | Conditions du Grossiste, contacts admis, véhicules offerts jamais saisis | Cohérent |
@@ -343,10 +343,10 @@ C'est une comparaison des textes et des calculs, pas un essai dans le jeu.
 
 ### Encore ouvert
 
-- [ ] F8, et le recours de F12, en [catégorie 2](categorie-02-fins.md).
+- [ ] L'attente d'un recours au bilan : 60 ou 30 dates, à voir à deux (F12).
 - [ ] La mission de Priya qui efface le casier.
-- [ ] Les 12 600 $ de la troisième année, à tester avec la [catégorie 11](categorie-11-economie.md).
-- [ ] Les huit derniers rendez-vous du petit grossiste, à écrire en [catégorie 6](categorie-06-missions.md).
+- [ ] Les 12 600 $ de la troisième année : 179 ou 88 dates de ferme à choisir à deux, puis à tester avec la [catégorie 11](categorie-11-economie.md).
+- [ ] Les huit derniers rendez-vous du petit grossiste, écrits en [catégorie 6](categorie-06-missions.md), à relire par Gaspard.
 
 ## Relecture commune
 

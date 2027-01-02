@@ -24,7 +24,7 @@
 
 ## Encore à équilibrer
 
-- [ ] Fausses fiches de la troisième année : 12 600 $ à tester.
+- [ ] Fausses fiches de la troisième année : 12 600 $, choisi par Gaspard, à tester. À revoir si la ferme passe de 179 à 88 dates.
 - [ ] Partner Visa à 5 000 $, et la moitié du loyer payée par la partenaire (catégorie 8).
 - [ ] Le prix normal du studio de Marcus, au-dessus des 10 000 $ du Fantôme (R5).
 - [ ] La mise de 1 000 $ chez Amar, alors que la grille propose 500 $ par partie (R8).
