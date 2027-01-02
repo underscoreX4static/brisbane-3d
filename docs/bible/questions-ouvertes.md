@@ -207,7 +207,7 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 
 ## Dossier « Cinq chantiers », relu le 2 janvier
 
-Le dossier est intégré. **Tout son contenu est à relire, rien n'est validé.** Le [calcul des niveaux](categorie-03-calcul-niveaux.md), les [scènes de fin](categorie-02-cinematiques.md), les [quatre hommes](categorie-08-scenes-hommes.md), l'[imprimeur](categorie-09-imprimeur-suite.md) et les [tests](categorie-12-simulation.md).
+Le dossier est intégré. **Son contenu est à relire.** Gaspard a répondu à quatre points, et rien n'est encore validé à deux. Le [calcul des niveaux](categorie-03-calcul-niveaux.md), les [scènes de fin](categorie-02-cinematiques.md), les [quatre hommes](categorie-08-scenes-hommes.md), l'[imprimeur](categorie-09-imprimeur-suite.md) et les [tests](categorie-12-simulation.md).
 
 **Ce qui avait changé depuis, et qu'on a gardé**
 
@@ -215,15 +215,15 @@ Le dossier est intégré. **Tout son contenu est à relire, rien n'est validé.*
 
 **Ce qui se contredit**
 
-- [ ] **Trois scènes de fin.** Pour Le sponsorisé, Le fantôme et Le revenant, le dossier ne prend pas les mêmes versions que celles choisies par Claude à la demande de Drice. *Recommandation : celles du dossier, plus complètes.*
+- [ ] **Trois scènes de fin.** **Oui de Gaspard, à cocher par Drice s'il est d'accord.** L'étiquette, la signature et la porte du personnel, au lieu du vieux rappel, de la question de Théo et du trottoir.
 - [ ] **La marge de la fin boss.** Environ 200 dates dans un calcul, quelques dates dans l'autre. Compter les points des filons avant de trancher.
-- [ ] **Le déménagement de Marcus.** En année 3 dans [la vie des personnages](categorie-08-vie-des-personnages.md), mais il faut l'avoir vécu pour le visa de couple. *Recommandation : une semaine d'essai dès la 1re ou la 2e année, et le vrai déménagement en année 3.*
-- [ ] **« Jamais attrapé » dans la fin boss.** Le titre est plus dur que la règle, qui dit seulement « aucune affaire en cours ». *Recommandation : changer le titre.*
+- [ ] **Le déménagement de Marcus.** **Oui de Gaspard, à cocher par Drice s'il est d'accord.** Une semaine d'essai avant l'année 3, puis le vrai déménagement en année 3.
+- [ ] **« Jamais attrapé » dans la fin boss.** **Oui de Gaspard, à cocher par Drice s'il est d'accord.** On écrit « Aucune affaire en cours ».
 
-**Ce qui manque**
+**Ce qui manquait**
 
-- [ ] **Les trois engagements après le visa** pour Maya, Linh, Sienna et Alice. La résidence par le couple les demande (C10-6), et ils sont écrits seulement pour les quatre hommes.
-- [ ] **Le nom des fins pour une joueuse.** « Le vétéran » ou « La vétérane » ? Pareil pour Le sponsorisé, Le patron, Le baron, Le revenant, Grillé et Attrapé. *Recommandation : accorder.*
+- [ ] **Les trois engagements après le visa** pour Maya, Linh, Sienna et Alice : [écrits](categorie-08-scenes.md), à relire à deux.
+- [ ] **Le nom des fins pour une joueuse.** **Oui de Gaspard, à cocher par Drice s'il est d'accord.** [La liste](categorie-02-cinematiques.md).
 
 ## Catégorie 12 · La simulation finale
 

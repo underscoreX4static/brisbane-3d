@@ -197,6 +197,19 @@ Elle pose le dossier entre deux assiettes. Il y a deux stylos.
 
 Répondre franchement ne coûte rien, même si la réponse est « les deux ». La signature vient plus tard, une fois les conditions remplies.
 
+## Après le Partner Visa · les engagements tenus ensemble
+
+**Écrit par Claude, À RELIRE.** La résidence par le couple demande trois engagements importants, pris après le visa (C10-6). Ceux de Nico, Rémi, Marcus et Enzo sont [dans leur page](categorie-08-scenes-hommes.md). Ils ne remplacent ni les deux promesses du premier dossier, ni la mission finale « Ceux qui restent ».
+
+| | Premier engagement | Deuxième engagement | Troisième engagement |
+| --- | --- | --- | --- |
+| **Maya** | Tenir une permanence d'une soirée pour ceux qui cherchent une chambre | Aider un coloc à annoncer son départ et à récupérer sa caution | Garder une soirée par semaine sans invité, pendant quatre semaines |
+| **Linh** | Tenir la salle un soir, pour qu'elle dîne enfin avec sa mère | Accompagner une nouvelle recrue pendant son premier service chargé | Fermer une journée comme promis, et prévenir les habitués ensemble |
+| **Sienna** | Assurer les soins du matin à l'écurie pendant qu'elle est absente | Trouver quelqu'un de fiable pour s'occuper d'un cheval retraité | Rendre visite à ce cheval plus tard, comme promis à la famille |
+| **Alice** | Demander l'accord de chaque personne avant un accrochage | Décrocher et rendre le portrait de quelqu'un qui a changé d'avis | Accompagner sa sœur au train, et rester jusqu'au départ |
+
+Si une promesse devient impossible, on la déplace avec l'accord de la personne. Une même action ne compte pas deux fois.
+
 ## Les dix amis
 
 Ce que chacun traverse, et quand il a besoin du joueur, est dans [la vie des personnages](categorie-08-vie-des-personnages.md).

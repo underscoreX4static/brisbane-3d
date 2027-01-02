@@ -11,6 +11,7 @@
 3. **Huit partenaires possibles, quatre femmes et quatre hommes, pour tout le monde.** Le jeu ne demande pas qui attire le joueur : il le montre en choisissant avec qui il sort.
 4. **Les mêmes règles de couple pour les huit :** une seule relation à la fois, l'accord de l'autre, les étapes et la confiance de la [catégorie 8](categorie-08-relations.md).
 5. **Les dialogues s'adaptent.** La plupart marchent déjà, car on dit « tu » au joueur. Il reste les accords, comme « prêt » et « prête », et des phrases comme « celui qui rappelle ». La fin « Le vétéran » a [ses répliques pour une joueuse](categorie-02-cinematiques.md#si-on-joue-une-femme), à relire.
+6. **Le nom des fins s'accorde :** « La vétérane », « La patronne », et [les autres](categorie-02-cinematiques.md). (Gaspard, 2 janvier 2027, accord de Drice à venir)
 
 ## Les huit partenaires
 
@@ -135,7 +136,7 @@ Conditions PROPOSÉES, toutes vraies au même bilan :
 | **Quelqu'un dans ta vie** | Un couple à 80 %, ou trois meilleurs amis |
 | **L'ombre qui tourne fort** | Au moins quatre missions illégales pendant l'année, et 100 % de confiance avec deux contacts de l'ombre |
 | **Un vrai chez-soi** | La même adresse depuis 90 dates, sans facture en retard |
-| **Jamais attrapé** | Aucune affaire en cours avec la police |
+| **Aucune affaire en cours** | Avec la police, au moment du bilan. Une vieille arrestation déjà réglée ne compte pas (Gaspard, 2 janvier 2027, accord de Drice à venir) |
 
 - **Elle passe avant toutes les autres fins.** La règle du « Baron », sans aucun travail classique, ne s'applique pas ici.
 - **Les légendaires aident beaucoup, mais ne sont pas obligatoires.** C'est déjà la règle pour toutes les fins.

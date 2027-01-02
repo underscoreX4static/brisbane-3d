@@ -23,6 +23,9 @@ Seulement ce que Gaspard a tranché. Les décisions sur les fins sont résumées
 - Une treizième fin, la fin boss, passe avant les autres. (Les deux)
 - « Chez soi » demande un visa en règle. (Les deux)
 - La ferme dure 8 h 26, sans saut dans le temps. (Les deux)
+- Trois versions choisies : l'étiquette pour Le sponsorisé, la signature pour Le fantôme, la porte du personnel pour Le revenant. (Gaspard, 2 janvier 2027, accord de Drice à venir)
+- Le nom des fins s'accorde pour une joueuse : La vétérane, La patronne, etc. (Gaspard, 2 janvier 2027, accord de Drice à venir)
+- Fin boss : « Aucune affaire en cours » remplace « Jamais attrapé ». (Gaspard, 2 janvier 2027, accord de Drice à venir)
 - Sept cinématiques gardées : Le retour, Chez soi, Par amour, Le patron, La double vie, Le baron, Attrapé.
 
 ## Les personnages
@@ -104,6 +107,7 @@ Validé par Gaspard le 2 janvier 2027, après vérification de la cohérence. Ac
 - Elle peut partir après 60 dates de silence ou sous 20 %, avec un avertissement.
 - Une réconciliation par partenaire, et une dernière chance si tout est perdu.
 - Dix amis possibles, quatre stades, trois meilleurs amis au plus.
+- Marcus : une semaine d'essai avant l'année 3 compte comme son grand tournant. Le vrai déménagement reste en année 3. (Gaspard, 2 janvier 2027, accord de Drice à venir)
 - Le couple donne 120 points d'expérience, une seule fois par partie.
 - Les personnages évoluent pendant les trois années, sans jamais fermer un filon ou une fin.
 

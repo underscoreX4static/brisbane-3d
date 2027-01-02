@@ -6,7 +6,21 @@
 
 **Pour une joueuse,** les répliques du Vétéran sont [écrites sous la scène](#si-on-joue-une-femme), à relire. Dans les quatre autres scènes et la fin boss, aucune réplique ne change : on y dit « tu » au joueur.
 
-> **Écart à régler à deux.** Le 2 janvier, Claude avait choisi d'autres versions pour trois scènes, [à la demande de Drice](reponses-collegue-cat-1-a-8.md) : « le vieux rappel » pour Le sponsorisé, « la question de Théo » pour Le fantôme, « le trottoir » pour Le revenant. Le dossier « Cinq chantiers », plus récent, prend l'étiquette, la signature et la porte du personnel. C'est lui qui est suivi ici, sans être validé. La photo et l'agenda sont les mêmes des deux côtés.
+> **Les versions choisies.** (Gaspard, 2 janvier 2027, accord de Drice à venir) Pour Le sponsorisé, l'étiquette. Pour Le fantôme, la signature. Pour Le revenant, la porte du personnel. Le 2 janvier, Claude en avait choisi trois autres [à la demande de Drice](reponses-collegue-cat-1-a-8.md) : « le vieux rappel », « la question de Théo » et « le trottoir ». **Drice doit donc dire s'il est d'accord.** Le détail des textes reste à relire.
+
+**Le nom des fins pour une joueuse.** (Gaspard, 2 janvier 2027, accord de Drice à venir)
+
+| Joueur | Joueuse |
+| --- | --- |
+| Le vétéran | La vétérane |
+| Le sponsorisé | La sponsorisée |
+| Le patron | La patronne |
+| Le baron | La baronne |
+| Le revenant | La revenante |
+| Grillé | Grillée |
+| Attrapé | Attrapée |
+
+Les autres noms ne changent pas : Le retour, Chez soi, Par amour, La double vie, Le fantôme et La ville a ton numéro.
 
 ## Les cinq scènes retenues
 
@@ -199,7 +213,7 @@ Après le titre, le téléphone affiche le prénom du nouveau. Le joueur retrouv
 | Chez soi | 90 dates de suite à la même adresse principale admissible et aucune facture en retard. Une nuit passée ailleurs pour récupérer de l’énergie n’interrompt rien. |
 | Police | Aucune affaire ouverte au bilan. La résidence a déjà exigé un casier propre. Une arrestation ancienne réglée ne condamne pas la partie à vie. |
 
-**Deux arbitrages de cohérence proposés.** Le texte provisoire « Jamais attrapé » devient « Aucune affaire en cours », comme le précise déjà la colonne de droite. Pour le second contact de l’ombre, Ghost, Vince et le petit grossiste montent à 100 %. Lenny plafonne à 80 %. La version stricte à deux fois 100 % fonctionne avec Ghost et Vince, mais enferme celui qui s’est fâché avec les deux. Je propose une exception limitée à cette fin si le duo est le petit grossiste à 100 % et Lenny à 80 % avec ses huit missions, ses six services et ses deux témoignages. Aucune augmentation de sa jauge, aucune modification des autres fins. Faire valider cette exception séparément. Le parcours ci-dessous réussit même avec la règle stricte.
+**Deux arbitrages de cohérence proposés.** Le texte provisoire « Jamais attrapé » devient « Aucune affaire en cours », comme le précise déjà la colonne de droite. (Gaspard, 2 janvier 2027, accord de Drice à venir) Pour le second contact de l’ombre, Ghost, Vince et le petit grossiste montent à 100 %. Lenny plafonne à 80 %. La version stricte à deux fois 100 % fonctionne avec Ghost et Vince, mais enferme celui qui s’est fâché avec les deux. Je propose une exception limitée à cette fin si le duo est le petit grossiste à 100 % et Lenny à 80 % avec ses huit missions, ses six services et ses deux témoignages. Aucune augmentation de sa jauge, aucune modification des autres fins. Faire valider cette exception séparément. Le parcours ci-dessous réussit même avec la règle stricte.
 
 **Ordre.** Résoudre d’abord « Attrapé », « Grillé » si la décision est définitive, puis « Le fantôme ». Respecter un recours ou dossier en attente. Au bilan éligible, la fin 13 passe avant le départ choisi et les autres fins ordinaires. Aucun compteur visible, aucun trophée annoncé avant la scène. Les dernières activités peuvent inclure du travail légal. Aucun des quatre légendaires n’est requis. Les autres vies apparaissent en échos dans la scène, sans seconde cinématique. Enregistrer la fin déjà vue pour éviter son redéclenchement à chaque bilan.
 
