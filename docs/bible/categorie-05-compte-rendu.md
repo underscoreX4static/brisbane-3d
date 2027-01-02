@@ -4,7 +4,7 @@
 
 1er janvier 2027, version 2 · Claude, pour Gaspard, son collègue et ChatGPT
 
-**Les huit blocages sont réglés par Gaspard, les grands montants aussi, et les douze missions sont intégrées.** Il manque l'accord de son collègue. Six précisions, R5 à R10, attendent les catégories suivantes. C'est une relecture avec des calculs, pas un essai dans le jeu.
+**Les huit blocages sont réglés par Gaspard, les grands montants aussi, et les douze missions sont intégrées.** Drice a laissé choisir (délégué). Six précisions, R5 à R10, attendent les catégories suivantes. C'est une relecture avec des calculs, pas un essai dans le jeu.
 
 ## Les huit blocages
 

@@ -310,7 +310,7 @@ Jouer aussi **une vraie année entière**. Pour les longues durées, préparer d
 - [ ] Fâcher tous les personnages utiles à une fin, puis vérifier que son chemin de secours marche et reste plus difficile.
 - [ ] Atteindre « Le baron » et « La double vie » sans Ghost ni Vince.
 - [ ] Se séparer juste avant une présentation : la voie se ferme, les autres restent.
-- [ ] Refaire le calcul des niveaux avec 60 et 20 points par rencontre.
+- [x] Refaire le calcul des niveaux avec 60 et 20 points par rencontre. Fait sur papier. L’essai dans le jeu reste demandé plus bas.
 
 ## Tests demandés par les catégories 5 et 6
 

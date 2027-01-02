@@ -16,7 +16,7 @@ Toute l'histoire du jeu, réunie au même endroit le 1er janvier 2027. Gaspard e
 | 5. Les 4 légendaires | Validée par Gaspard · à relire à deux | [Les légendaires](categorie-05-legendaires.md), [les douze missions](categorie-05-missions.md), [compte rendu](categorie-05-compte-rendu.md) |
 | 6. Les 18 filons | Règles validées par Gaspard · missions à trier, à relire à deux | [Les 18 filons](categorie-06-filons.md), [les missions](categorie-06-missions.md), [inventaire automobile](inventaire-automobile.md) |
 | 7. Les carrières | Corrections validées par Gaspard · accord du collègue et tests C7-2/C7-8 à venir | [Les carrières](categorie-07-carrieres.md), [les missions de métier](categorie-07-missions.md) |
-| 8. Les relations | Règles validées par Gaspard · scènes à trier, à relire à deux | [Les relations](categorie-08-relations.md), [les scènes des quatre femmes](categorie-08-scenes.md), [les histoires des quatre hommes, abandonnées](categorie-08-scenes-hommes.md), [la vie des personnages](categorie-08-vie-des-personnages.md) |
+| 8. Les relations | Règles validées par Gaspard · scènes à trier, à relire à deux | [Les relations](categorie-08-relations.md), [les scènes des quatre partenaires](categorie-08-scenes.md), [les histoires des quatre hommes, abandonnées](categorie-08-scenes-hommes.md), [la vie des personnages](categorie-08-vie-des-personnages.md) |
 | 9. Le monde de l’ombre | **Validée par les deux** | [Les règles](categorie-09-ombre.md), [les missions et les scènes](categorie-09-missions.md), [l'imprimeur, la suite](categorie-09-imprimeur-suite.md) |
 | 10. Les visas | **Validée par les deux** · scènes à relire | [Règles](categorie-10-visas.md) · [Scènes](categorie-10-scenes.md) · [Fiche de Drice](VALIDATION-DRICE-CATEGORIE-10.md) |
 | 11. L’économie | **Validée par les deux** · prix à tester | [Règles](categorie-11-economie.md) · [Scènes](categorie-11-scenes.md) |
@@ -34,8 +34,10 @@ Le sommaire reprend le découpage initial de la discussion « Résumé du jeu en
 | --- | --- |
 | [decisions.md](decisions.md) | Ce qui est décidé |
 | [questions-ouvertes.md](questions-ouvertes.md) | Ce qu'il reste à trancher et ce qui manque |
+| [choix-a-faire.md](choix-a-faire.md) | Les choix à faire avant de coder, avec un conseil pour chacun |
+| [schema/](schema/LISEZ-MOI.md) | Le schéma interactif des histoires et des fins, et le test de toutes les combinaisons |
 | [personnages.md](personnages.md) | Les personnages, les 18 filons, les légendaires |
-| [prix-et-equilibrage.md](prix-et-equilibrage.md) | Les prix, les règles, les niveaux et l'argent de chaque fin ([version Excel](prix-et-equilibrage.xlsx)) |
+| [prix-et-equilibrage.md](prix-et-equilibrage.md) | Les prix, les règles, les niveaux et l'argent de chaque fin ([version Excel](prix-et-equilibrage.xlsx), pas encore corrigée depuis le 2 janvier 2027 : suivre la page) |
 | [archives/categorie-05-dossier-original.md](archives/categorie-05-dossier-original.md) | Le dossier d'origine des légendaires |
 | [archives/categorie-09-relecture-chatgpt.md](archives/categorie-09-relecture-chatgpt.md) | La relecture de la catégorie 9 par ChatGPT |
 | [archives/manifeste-v1.md](archives/manifeste-v1.md) | Le premier document d'histoire, 29 décembre |

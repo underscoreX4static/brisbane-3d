@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les douze missions](categorie-05-missions.md) · [Compte rendu](categorie-05-compte-rendu.md) · [Les fiches 38 à 41](categorie-04-fiches.md)
 
-**Validée par Gaspard le 1er janvier 2027.** Il manque l'accord de son collègue. Les règles, les blocages B1 à B8 et les grands montants sont validés. Les points encore ouverts sont dans le [compte rendu](categorie-05-compte-rendu.md).
+**Validée par Gaspard le 1er janvier 2027.** Drice a laissé choisir (délégué). Les règles, les blocages B1 à B8 et les grands montants sont validés. Les points encore ouverts sont dans le [compte rendu](categorie-05-compte-rendu.md).
 
 ## Règles pour les quatre
 
@@ -212,7 +212,7 @@ On lit la confiance du légendaire, seulement si c'est le couple qui a créé le
 
 ## Les surprises
 
-**VALIDÉ PAR GASPARD** (L16 et L17), accord de son collègue à venir.
+**VALIDÉ PAR GASPARD** (L16 et L17), Drice a laissé choisir.
 
 **Le joueur ne sait rien avant.** Ni condition, ni récompense, ni compteur, ni message qui annonce la suite. La surprise arrive naturellement, parce qu'il a avancé. Chaque récompense se gagne **une seule fois par partie, sans doublon**, reste acquise pour toujours et se cumule avec les autres. Recharger la partie, se réconcilier ou regagner une confiance perdue ne la redonne pas.
 
@@ -255,7 +255,7 @@ Les noms de marques seront à changer pour la version vendue.
 
 ### Les quatre réglages
 
-**VALIDÉS PAR GASPARD**, accord de son collègue à venir.
+**VALIDÉS PAR GASPARD**, Drice a laissé choisir.
 
 | | Réglage | À savoir |
 | --- | --- | --- |

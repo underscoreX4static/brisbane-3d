@@ -123,7 +123,7 @@ Si le joueur reprend la main à l'étape 3, la journée est payée mais l'étape
 
 ### Grace, l'autre patron
 
-**Grace est l'intendante de l'hôtel où travaille Nadia**, validée par Gaspard, accord du collègue à venir. On postule directement, sans connaître personne. Après l'essai, un candidat déjà de rang 3 dans son métier peut exercer quatre responsabilités réelles à l'hôtel (ouverture, absent, erreur d'attribution, budget). Son rang professionnel d'origine est conservé. Cela ne le promeut pas automatiquement gérant en restauration. Grâce à huit missions personnelles et quatre responsabilités, il peut atteindre 80 % sans Nadia ni Dylan avec le barème L15. Les exigences de séjour restent celles de la catégorie 10.
+**Grace est l'intendante de l'hôtel où travaille Nadia**, validée par les deux. On postule directement, sans connaître personne. Après l'essai, un candidat déjà de rang 3 dans son métier peut exercer quatre responsabilités réelles à l'hôtel (ouverture, absent, erreur d'attribution, budget). Son rang professionnel d'origine est conservé. Cela ne le promeut pas automatiquement gérant en restauration. Grâce à huit missions personnelles et quatre responsabilités, il peut atteindre 80 % sans Nadia ni Dylan avec le barème L15. Les exigences de séjour restent celles de la catégorie 10.
 
 > **Grace** — Tout le monde m'écrit qu'il est motivé. Vous, vous savez à quelle heure part le dernier bus de mes femmes de chambre ?
 
@@ -162,8 +162,8 @@ Les absences se comptent par engagement accepté et par employeur. Une absence s
 
 | Fin | Ce que la carrière doit fournir |
 | --- | --- |
-| Le sponsorisé | Un contrat actif et la dernière mission, pendant la dernière année |
-| Le patron | Une entreprise **à soi**, une recrue autonome et un service fini sans le joueur |
+| Le sponsorisé | Au bilan : un contrat actif, et la dernière mission réussie chez ce même patron |
+| Le patron | La résidence permanente, une entreprise **à soi**, une recrue autonome et un service fini sans le joueur |
 | La double vie | Un mois d'emploi maintenu, une promesse tenue dans chacun des deux milieux. Les quatre journées sur 30 dates sont un réglage EN ATTENTE |
 | Le revenant | Régularisation puis nouvelle chance réussie au lieu précis du poste perdu |
 | Le baron | Au moins quatre missions dans l'ombre et aucun travail classique dans ses six dernières activités importantes |
@@ -199,7 +199,7 @@ C'est un calcul, pas un essai dans le jeu.
 
 **Accord du collègue à venir.** Vérifier les conditions de Grace et le rattrapage tardif de Karen, puis intégrer les montants dans le calcul économique. La règle C10-14, qui remplace P2, est reportée dans la catégorie 3.
 
-L'ouverture d'une entreprise attend D3, dans les [questions ouvertes](questions-ouvertes.md). Les colis et les missions de Mickey et Mo sont aussi des métiers dans le jeu. Ils iront en [catégorie 9](categorie-09-ombre.md).
+L'ouverture d'une entreprise : niveau 12, 11e mois et 20 000 $ (D3, réglé), voir la [catégorie 11](categorie-11-economie.md). Les colis et les missions de Mickey et Mo sont aussi des métiers dans le jeu. Ils iront en [catégorie 9](categorie-09-ombre.md).
 
 ## Relecture commune
 

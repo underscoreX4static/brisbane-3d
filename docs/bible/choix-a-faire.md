@@ -1,0 +1,245 @@
+# Les choix à faire avant de coder
+
+Trouvés par la vérification complète du 2 janvier 2027. **Rien ici n'est décidé.** Les conseils sont des propositions de Claude. On peut aussi répondre en touchant des boutons, dans la page « À décider » du [schéma interactif](schema/LISEZ-MOI.md).
+
+Une réponse n'est notée « les deux » que si Gaspard **et** Drice l'ont donnée.
+
+## En premier, avant de coder
+
+- [ ] **À la fin d'une année, on met trois boutons : je pars, je m'arrête ici, je continue ?** (`depart_ou_rester`)
+  - Trois boutons. Partir joue toujours Le vétéran ou Le retour *(conseil)*
+  - Trois boutons, mais une autre fin prête passe avant Le retour
+  - Deux boutons : je termine, je continue
+  - Pourquoi : Sinon, quelqu'un qui rentre chez lui peut voir la fin « Chez soi ». Cela change un peu une règle décidée à deux, donc il faut votre oui.
+- [ ] **Deux fins sont prêtes. On regarde les six dernières choses importantes que tu as faites, et les plus graves ont une étoile ?** (`compter_actions`)
+  - Oui, une seule liste avec des étoiles *(conseil)*
+  - Non, le joueur choisit sa fin lui-même
+  - Pourquoi : Gaspard a déjà décidé de compter six actions. Drice a laissé choisir. Il manque seulement le oui de Gaspard pour la liste unique.
+- [ ] **« La double vie » compte le travail et l'illégal, donc elle gagne presque toujours. On demande au moins deux actions de chaque côté ?** (`double_vie_gagne`)
+  - Oui, deux de chaque côté *(conseil)*
+  - Non, elle gagne dès qu'elle est prête
+  - Pourquoi : Sans cette règle, elle fait toujours au moins égalité avec « Le sponsorisé » et « Le baron ».
+- [ ] **Couple, patron et entreprise en même temps : on compare d'abord couple et patron, puis le gagnant contre l'entreprise ?** (`ordre_trois_vies`)
+  - Oui *(conseil)*
+  - Non, les trois ensemble
+  - Pourquoi : Drice a laissé choisir et la simulation marche déjà comme ça. Il manque Gaspard.
+- [ ] **Tu as tout réussi pour la fin boss, mais tu cliques « je continue ». Elle se lance quand même ?** (`boss_auto`)
+  - Oui, une seule fois *(conseil)*
+  - Non, seulement si on termine
+  - Pourquoi : Le jeu n'en parle jamais avant. Sans ça, beaucoup de joueurs la rateraient.
+- [ ] **Tout le monde a un bilan par an, même sans papiers, et partir entre deux bilans joue aussi une fin ?** (`bilan_pour_tous`)
+  - Oui aux deux *(conseil)*
+  - Un bilan par an, mais on ne part qu'au bilan
+  - Non
+  - Pourquoi : Un départ est permis après un délai raté, qui tombe rarement le jour du bilan. Et « Le baron » peut être sans papiers.
+- [ ] **Un dossier attend encore sa réponse au bilan. Le jeu attend pour tous les dossiers, puis regarde ta situation après la réponse ?** (`bilan_attend`)
+  - Oui, pour tous les dossiers *(conseil)*
+  - Oui, sauf la résidence
+  - Non, on juge le jour même
+  - Pourquoi : Une page dit d'attendre, une autre dit « trop tard » pour la résidence. Les années restent calées sur la même date.
+- [ ] **Ton visa est refusé, tu as 30 dates pour réparer, et ton ancien visa est fini. Tu restes en règle pendant ce temps ?** (`attente_correction`)
+  - Oui, jusqu'à la fin des 30 dates *(conseil)*
+  - Non, tu es déjà sans papiers
+  - Pourquoi : Sinon on te donne du temps pour réparer, mais la police peut te prendre pendant ce temps.
+- [ ] **Tu es sans papiers et tu déposes un dossier. En attendant la réponse, comment on te compte ?** (`depot_sans_papiers`)
+  - Protégé de la police, mais pas encore en règle *(conseil)*
+  - Déjà en règle
+  - Toujours sans papiers, et un contrôle annoncé peut encore t'attraper
+  - Pourquoi : C'est juste : on ne te punit plus, mais tu n'as pas encore gagné.
+- [ ] **Ton visa finit le jour du bilan et rien n'est prêt après. Ce jour-là, tu es encore en règle ?** (`dernier_jour_pvt`)
+  - Oui *(conseil)*
+  - Non
+  - Pourquoi : Sinon « Chez soi » demande en cachette un deuxième visa, et n'arrive plus à 35 h.
+- [ ] **« Chez soi » : 90 dates à la même adresse, loyer à jour, et une promesse notée puis tenue à temps. Ça te va ?** (`chez_soi_regles`)
+  - Oui *(conseil)*
+  - Non, je veux changer
+  - Pourquoi : C'est déjà la règle à deux pour l'adresse de la fin boss. Il manque le oui de Gaspard.
+- [ ] **Un lit en hostel peut compter comme ton « Chez soi » ?** (`hostel_chez_soi`)
+  - Non, il faut un vrai logement *(conseil)*
+  - Oui
+  - Pourquoi : Pour la résidence et la vie à deux, l'hostel ne compte pas. Pour cette fin, personne ne l'a écrit.
+- [ ] **Quelqu'un qui n'a jamais perdu de travail peut avoir la fin « Le revenant » ?** (`revenant_sans_poste`)
+  - Non, elle reste fermée *(conseil)*
+  - Oui : la fin du visa fait toujours perdre un poste ou une offre
+  - Pourquoi : On ne revient pas dans un endroit qu'on n'a jamais perdu. Cela change le choix fait pour Drice.
+- [ ] **La première entreprise à 20 000 $, c'est quoi ?** (`entreprise_laquelle`)
+  - Un petit café ou resto, pareil pour tous *(conseil)*
+  - Le joueur choisit parmi trois commerces
+  - Autre idée
+  - Pourquoi : La scène de la fin boss montre déjà une salle avec des chaises. Une seule entreprise est plus simple à faire.
+- [ ] **Combien on gagne chez Talal et à l'hôtel de Grace ?** (`paie_talal_grace`)
+  - Comme en restauration : 240, 312, puis 384 $ *(conseil)*
+  - Une paie spéciale à écrire
+  - Pourquoi : Ils peuvent signer ton visa, mais aucune paie n'est écrite.
+- [ ] **Tu te fais arrêter pendant que ton dossier de visa attend. Ça fait refuser ton visa ?** (`casier_dossier`)
+  - Patron : non, il a déjà vérifié. Résidence : le dossier attend que le casier soit propre *(conseil)*
+  - Oui dans les deux cas
+  - Pourquoi : Nettoyer son casier prend 120 dates, mais on n'en donne que 30 pour réparer.
+- [ ] **La police te prend pendant une mission de l'imprimeur. On recommence la mission, sans arrestation dans ton dossier ?** (`imprimeur_police`)
+  - Oui. Et si on rate la boutique, le reste se récupère à la nouvelle adresse *(conseil)*
+  - Non, c'est une vraie arrestation, et le jeu prévient avant
+  - Pourquoi : On ne peut pas revenir vider une boutique où la police est déjà passée.
+- [ ] **Ton couple te présente son légendaire quand ?** (`partenaire_presente`)
+  - Niveau, temps de couple et confiance des fiches, sans les 21 nuits de Maya *(conseil)*
+  - Seulement les heures, le couple et la série de missions
+  - Pourquoi : Les heures sont décidées, le reste est encore marqué « à discuter ».
+
+## Peut attendre
+
+- [ ] **Drice, tu avais laissé choisir pour les personnages, les légendaires, les filons et les couples. Gaspard a dit oui. Tu confirmes tout ?** (`drice_confirme`)
+  - Oui, tout *(conseil)*
+  - Je veux en revoir un
+  - Pourquoi : Une seule réponse règle plus de quarante lignes.
+- [ ] **Gaspard, tu gardes les petites missions, les scènes, Talal qui connaît Dennis, et les deux idées de Maya : le colis et le ruban jaune ?** (`gaspard_confirme`)
+  - Oui, tout *(conseil)*
+  - Je veux en enlever
+  - Pourquoi : Drice a laissé choisir, il manque seulement toi. Les phrases se relisent plus tard.
+- [ ] **On garde les scènes des visas, de la deuxième ferme et de la mission finale, et on relit les phrases plus tard ?** (`scenes_visas`)
+  - Oui *(conseil)*
+  - Non
+  - Pourquoi : L'idée est validée à deux, pas encore le détail.
+- [ ] **Gaspard, les règles de rendez-vous de Drice te vont : rappel 5 minutes avant, annuler par SMS, trois au maximum ?** (`rendez_vous`)
+  - Oui *(conseil)*
+  - Non
+  - Pourquoi : Drice a répondu, toi pas encore.
+- [ ] **Talal : un joueur qui ne rate jamais rien monte à 84 ou 88 %, puis il lui faut 17 à 23 h de plus pour finir. On ouvre ses cinq missions dès le début ?** (`talal_cent`)
+  - Oui *(conseil)*
+  - Non, il doit travailler chez lui pour finir
+  - Pourquoi : Deux de ses cinq missions n'arrivent qu'après un échec. Celui qui joue bien est donc puni, et Talal est la porte de ceux qui ne sont pas en couple.
+- [ ] **Pour la fin « Le patron », l'entreprise doit encore tourner au moment du bilan ?** (`entreprise_active`)
+  - Oui *(conseil)*
+  - Non, l'avoir fait une fois suffit
+  - Pourquoi : La fin boss le demande déjà. Une entreprise vendue ne fait pas un patron.
+- [ ] **« La double vie » : le mois de travail doit être dans l'année qui finit, et livreur ou chauffeur compte aussi ?** (`double_vie_details`)
+  - Oui aux deux *(conseil)*
+  - Oui pour l'année, non pour livreur et chauffeur
+  - Non aux deux
+  - Pourquoi : Sinon une vieille histoire de première année peut gagner trois ans après.
+- [ ] **Tu finis tes trois visas, tu restes encore deux ans, puis tu pars. C'est « Le vétéran » ?** (`veteran_tard`)
+  - Non, seulement au bilan de la troisième année *(conseil)*
+  - Oui, toujours
+  - Pourquoi : La scène dit « trois ans plus tôt ». Deux ans après, ce serait faux.
+- [ ] **Le visa de couple remplace ton visa vacances, comme le visa du patron. Donc plus de fin « Le vétéran » ?** (`couple_ferme_veteran`)
+  - Oui, et le jeu prévient avant *(conseil)*
+  - Non
+  - Pourquoi : On n'a qu'un seul statut à la fois. C'est écrit pour le patron, pas pour le couple.
+- [ ] **Un résident rencontre quelqu'un. Il peut encore demander le visa de couple pour la fin « Par amour » ?** (`amour_resident`)
+  - Oui
+  - Non, son couple suffit pour cette fin *(conseil)*
+  - Non, cette fin est fermée pour lui
+  - Pourquoi : Il a déjà ses papiers, mais cette fin ne doit pas lui être fermée. Cela ajoute un cas à la règle.
+- [ ] **L'album garde toutes tes fins, la première reste l'officielle, et une fin déjà vue ne se rejoue pas ?** (`album_fins`)
+  - Oui *(conseil)*
+  - Non
+  - Pourquoi : Sinon « Le fantôme » reviendrait sans arrêt, car ses conditions restent vraies.
+- [ ] **Pendant la ferme, ton logement continue de compter comme ton adresse ?** (`ferme_logement`)
+  - Oui, si tu le gardes *(conseil)*
+  - Non, le compteur attend
+  - Pourquoi : Le loyer est déjà en pause pendant la ferme. Mais rien n'est écrit pour les 90 dates.
+- [ ] **Sans papiers, tes journées au noir comptent pour ton rang et pour la confiance d'un patron ?** (`noir_compte`)
+  - Oui *(conseil)*
+  - Non
+  - Pourquoi : Sinon un débutant n'a presque que Priya pour s'en sortir.
+- [ ] **Avec le visa de retour de Priya, on peut travailler partout ?** (`retour_travail`)
+  - Oui *(conseil)*
+  - Non, seulement là où on a perdu son poste
+  - Pourquoi : Sinon celui qui n'a pas perdu de poste paie 8 000 $ et ne peut pas travailler.
+- [ ] **Ta ferme est faite et ton dossier de visa attend encore. Tu peux prendre ton année vacances en attendant ?** (`dossier_et_pvt`)
+  - Oui, et le dossier continue *(conseil)*
+  - Non
+  - Pourquoi : Sinon huit heures de ferme sont perdues si le dossier est refusé.
+- [ ] **Ton courrier de police est réglé. Une seule arrestation de plus relance tout de suite un autre courrier ?** (`nouveau_courrier`)
+  - Non, il en faut trois nouvelles *(conseil)*
+  - Oui, et le jeu prévient
+  - Pourquoi : Aujourd'hui les anciennes comptent encore, et personne ne prévient.
+- [ ] **Trois arrestations quand tu es sans papiers : il se passe quoi ?** (`courrier_sans_papiers`)
+  - Casier taché, c'est tout *(conseil)*
+  - Elles comptent quand tu retrouves un visa
+  - Pourquoi : Sans papiers, le vrai danger est déjà le contrôle annoncé.
+- [ ] **Priya t'aide gratuitement à répondre au courrier de police ? Les 8 000 $ seraient seulement pour retrouver un visa.** (`priya_gratuite`)
+  - Oui *(conseil)*
+  - Non, c'est payant aussi
+  - Pourquoi : Une page parle de 8 000 $, une autre ne cite aucun prix.
+- [ ] **L'imprimeur déménage. Ton atelier déménage avec lui, sans rien perdre ?** (`imprimeur_atelier`)
+  - Oui *(conseil)*
+  - Non
+  - Pourquoi : L'atelier coûte jusqu'à 25 000 $. Le perdre sans prévenir serait injuste.
+- [ ] **Mission ratée chez l'imprimeur : on réessaie une semaine plus tard, et le jeu le dit avant de payer ?** (`imprimeur_reessai`)
+  - Oui *(conseil)*
+  - On réessaie tout de suite
+  - Pourquoi : Sans délai écrit, le jeu ne peut pas dire si on finira à temps.
+- [ ] **Tu rencontres l'imprimeur seulement en deuxième année. La vérification de la police arrive au début de la troisième ?** (`imprimeur_verification`)
+  - Oui *(conseil)*
+  - Non, jamais
+  - Pourquoi : Elle est prévue au début de la deuxième année, donc trop tard pour lui.
+- [ ] **Tu n'as pas fini l'imprimeur la première année, mais tu restes avec la ferme. Tu reprends là où tu étais ?** (`imprimeur_pause`)
+  - Oui *(conseil)*
+  - Non, l'argent est perdu
+  - Pourquoi : Une pause garde les étapes. Ce qui se passe l'année d'après n'est pas écrit.
+- [ ] **Il faut 40 % pour être en couple, mais deux rendez-vous donnent 30 %. Deux petites attentions donnent le reste ?** (`quarante_pourcent`)
+  - Oui *(conseil)*
+  - Non, un troisième rendez-vous
+  - Pourquoi : Il manque 10 %, et rien ne dit comment les gagner avec Linh, Sienna et Alice.
+- [ ] **Le Recruteur : pas au vernissage d'Alice avant 28 h, et une autre scène si tu l'as déjà vu en secret ?** (`scenes_recruteur`)
+  - Oui aux deux *(conseil)*
+  - Non
+  - Pourquoi : Sinon il arrive trop tôt, et sa première scène se joue deux fois.
+- [ ] **On change « tu m'as pris quand ? » en « tu m'as photographié quand ? » dans la scène d'Alice ou Alec ?** (`phrase_alec`)
+  - Oui *(conseil)*
+  - Non
+  - Pourquoi : Avec une joueuse, la phrase a un double sens.
+- [ ] **Uber s'ouvre au niveau 4, mais une voiture coûte 12 000 $. On fait comment ?** (`voiture_uber`)
+  - Location pas chère pour travailler *(conseil)*
+  - L'ouvrir plus tard
+  - Pourquoi : Aujourd'hui, louer à 150 $ laisse 90 $ au mieux, moins que la plonge.
+- [ ] **Les plans de Jack comptent comme ta journée de travail, pas comme un extra ?** (`filons_jack`)
+  - Oui *(conseil)*
+  - Non, un extra
+  - Pourquoi : Sinon on fait deux journées de chantier le même jour.
+- [ ] **La deuxième entreprise demande le niveau 25, où rien ne s'ouvre pour l'instant. On la garde ?** (`deuxieme_entreprise`)
+  - Plus tard *(conseil)*
+  - Oui, au niveau 20
+  - Pourquoi : Aucune fin ne la demande.
+- [ ] **Zoé travaille chez Fadi ou dans ton entreprise ?** (`zoe`)
+  - Chez Fadi, et elle peut te suivre plus tard *(conseil)*
+  - Chez Fadi seulement, tu embauches quelqu'un d'autre
+  - Pourquoi : Une page la met chez Fadi, une autre chez le joueur.
+- [ ] **Au début, si tu as tout dépensé, la réception avance tout ce qui manque, et l'examen raté se repasse gratuitement ?** (`avance_reception`)
+  - Oui *(conseil)*
+  - Non
+  - Pourquoi : Sans ça, un joueur à 0 $ peut rester bloqué avant son premier travail.
+- [ ] **On revend un bien à 80 %, et seulement l'atelier et le four à moitié prix ?** (`revente`)
+  - Oui *(conseil)*
+  - Tout à 80 %
+  - Pourquoi : Les deux chiffres existent déjà, sans dire lequel est l'exception.
+- [ ] **On teste dans cet ordre : deux premières heures, argent, Jack, une année courte, une fin, puis le reste ?** (`essais_du_jeu`)
+  - Oui *(conseil)*
+  - Un autre ordre
+  - Pourquoi : Chaque étape doit marcher avant la suivante. Les aides pour joueurs seuls ou en retard se testent en même temps.
+
+## À écrire
+
+- [ ] **La liste fermée des actions importantes : laquelle a une étoile, et quelle fin elle aide.** (`ecrire_actions`)
+  - À écrire avant de coder.
+  - Pourquoi : Sans elle, le jeu ne peut pas choisir entre deux fins.
+- [ ] **L'entreprise étape par étape : acheter, embaucher, former, laisser finir un service, et ce qui arrive sous visa de patron ou sans papiers.** (`ecrire_entreprise`)
+  - À écrire avant de coder.
+  - Pourquoi : Deux fins en dépendent. Seuls le prix, le niveau et le gain sont écrits.
+- [ ] **Le service d'essai du « Revenant » : quoi faire, quand c'est réussi, et si on peut le faire avec un autre patron.** (`ecrire_nouvelle_chance`)
+  - À écrire avant de coder.
+  - Pourquoi : La fin le demande, mais il n'est décrit nulle part.
+- [ ] **Quand s'ouvre la dernière mission de chaque patron, et comment la rejouer si on la rate.** (`ecrire_derniere_mission`)
+  - À écrire avant de coder.
+  - Pourquoi : Les quatre missions existent, pas leur moment.
+- [ ] **La liste des promesses qui comptent pour le quartier.** (`ecrire_promesses_quartier`)
+  - À écrire avant de coder.
+  - Pourquoi : Une fin en demande une, la résidence deux. Il n'y a que des exemples.
+- [ ] **Cinq moments pour chacun des dix amis.** (`ecrire_amis`)
+  - À écrire avant de coder.
+  - Pourquoi : La fin boss sans couple demande trois meilleurs amis. Pour sept amis, environ deux moments sont écrits.
+- [ ] **Vingt situations et quatre services pour Talal. Une mission, cinq services et un témoin pour Nico.** (`ecrire_talal_nico`)
+  - Pourquoi : Nico reste à 40 % sans ça, alors que Talal demande 60 % pour présenter le Grossiste.
+- [ ] **Les services et les témoins des quatre légendaires.** (`ecrire_legendaires`)
+  - Pourquoi : Sans eux, trois d'entre eux s'arrêtent à 92 % et le grand cadeau n'arrive jamais.
+- [ ] **La fiche de Grace.** (`ecrire_grace`)
+  - Pourquoi : Elle est le patron de secours, mais elle n'est pas dans les 42 fiches.

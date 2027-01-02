@@ -64,7 +64,7 @@ L'autre idée, le maximum avec tous ses proches, n'est pas gardée : elle demand
 
 **Décidé par les deux :** presque toutes les fins **en même temps**. Un couple, une entreprise, la résidence permanente, et de l'illégal qui tourne fort.
 
-Conditions PROPOSÉES, toutes vraies au même bilan :
+Conditions DÉCIDÉES À DEUX (2 janvier 2027), toutes vraies au même bilan :
 
 | Il faut | Concrètement |
 | --- | --- |

@@ -100,7 +100,7 @@ Texte de Claude, gardé par Gaspard.
 
 ### Maya · Prohibition, niveau 3
 
-**VALIDÉ PAR GASPARD**. Accord de son collègue à venir.
+**VALIDÉ PAR GASPARD**. Drice a laissé choisir (délégué).
 
 **Conditions.** Le joueur a rencontré Jack. Jack vient de lui demander combien il paie son lit, puis s'est tourné vers la table d'à côté. C'est pour ça qu'il présente Maya. (Gaspard)
 
@@ -126,7 +126,7 @@ Texte de Claude, gardé par Gaspard.
 
 ## Règles validées par Gaspard
 
-Accord de son collègue à venir.
+Drice a laissé choisir (délégué).
 
 - **Présentations (P8).** *Validé par les deux.* Une partenaire présente son légendaire seulement si le joueur est en couple avec elle à ce moment-là et si toutes ses conditions sont remplies. Une séparation ferme cette voie. Talal peut présenter les quatre.
 - **Personnage joué (P9).** Un homme **ou** une femme, au choix à l'arrivée. (Les deux, 2 janvier 2027) Quatre partenaires, Maya, Linh, Sienna et Alice : des femmes si on joue un homme, des hommes si on joue une femme. (les deux, 2 janvier 2027) Le détail est dans la page [Jouer une femme](jouer-une-femme.md).
@@ -152,7 +152,7 @@ Plus on monte, plus c'est lent. (L15) Il vaut pour les contacts, les patrons et 
 
 ## Réglé en catégorie 5
 
-- **Maya et le légendaire de l'immobilier.** Elle le présente seulement en couple, une fois toutes ses conditions remplies, et jamais avant 20 h. Les trois visites sans couple sont supprimées. (Gaspard, P8)
+- **Maya et le légendaire de l'immobilier.** Elle le présente seulement en couple, une fois toutes ses conditions remplies, et jamais avant 36 h (L1). Les trois visites sans couple sont supprimées. (Gaspard, P8)
 - **Le Grossiste.** Identité en secret dès 15 h, commerce en 2e année seulement. C'est le petit grossiste qui le présente par la voie classique. (Gaspard, L1 et L2, voir la [catégorie 5](categorie-05-legendaires.md))
 
 ## Scène à compléter pour chaque rencontre

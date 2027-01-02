@@ -2,6 +2,8 @@
 
 Les recommandations sont des propositions de Claude. Rien ici n'est décidé.
 
+**À faire en premier :** [les choix à faire avant de coder](choix-a-faire.md), trouvés par la vérification du 2 janvier 2027.
+
 ## Documents retrouvés
 
 - [x] [Texte d’origine de la catégorie 1](categorie-01.md)
@@ -11,22 +13,22 @@ Les recommandations sont des propositions de Claude. Rien ici n'est décidé.
 
 | N° | Question | Recommandation |
 | --- | --- | --- |
-| D1 | Combien dure un jour : 5 min 45 s (bible) ou 24 min (jeu) ? | **Réglé par Gaspard, accord du collègue à venir :** deux mesures. La date (5 min 45 s) et la journée (24 min) |
+| D1 | Combien dure un jour : 5 min 45 s (bible) ou 24 min (jeu) ? | **Réglé par Gaspard ; Drice a laissé choisir :** deux mesures. La date (5 min 45 s) et la journée (24 min) |
 | Q1 | Quelle est la dernière année ? | **Réglé à deux :** terminer ou continuer à chaque bilan (C10-9) |
 | F1 | « Grillé » peut tomber avant la dernière année, ce que la règle interdit | **Réglé à deux :** la fin tombe tout de suite et la partie est finie, sans reprise |
-| Q7 | « Le retour » demande « aucune autre voie ouverte », presque impossible | Ne compter que les voies encore actives au bilan |
+| Q7 | « Le retour » demande « aucune autre voie ouverte », presque impossible | **Réglé à deux :** tout départ choisi sans autre fin applicable (C10-13) |
 | F4 | Certains joueurs n'ont aucune fin | **Réglé à deux :** « Le retour » par défaut (C10-13) |
-| F6 | « Le vétéran » et « Le fantôme » perdent toujours contre les autres | Les donner seulement si aucun autre parcours n'est rempli |
-| F8 | On devient « Le baron » même après avoir arrêté | **Réponse de Gaspard, son collègue dit pareil :** au moins une mission dans l'ombre pendant l'année qui vient de finir, et toujours une mission disponible |
+| F6 | « Le vétéran » et « Le fantôme » perdent toujours contre les autres | **Réglé à deux :** trois PVT complets puis un départ donnent « Le vétéran » (C10-13). « Le fantôme » arrive dès que ses conditions sont remplies |
+| F8 | On devient « Le baron » même après avoir arrêté | **Réglé à deux :** au moins une mission dans l'ombre pendant l'année qui vient de finir, et toujours une mission disponible |
 
 ## Le reste de la catégorie 1
 
 | N° | Question | Recommandation |
 | --- | --- | --- |
 | D2 | Les 88 jours de ferme durent-ils vraiment 8 h 26 de jeu ? | **Réglé à deux :** oui, sans saut dans le temps |
-| D3 | Première entreprise : dès le 11e mois (30 décembre) ou après la résidence (bible) ? | Petite entreprise dès le 11e mois, et la fin « Le patron » demande la résidence |
+| D3 | Première entreprise : dès le 11e mois (30 décembre) ou après la résidence (bible) ? | **Réglé :** petite entreprise au niveau 12 et dès le 11e mois, et la fin « Le patron » demande la résidence |
 | D4 | Argent de départ | **Réglé à deux :** 2 200 $ |
-| D5 | Que coûte la voie des fausses fiches ? | **Réglé par Gaspard, accord du collègue à venir :** 6 300 $, et un risque choisi, jamais tiré au hasard (C9-4) |
+| D5 | Que coûte la voie des fausses fiches ? | **Réglé à deux :** 6 300 $, et un risque choisi, jamais tiré au hasard (C9-4) |
 
 Les dix incohérences de l'histoire sont dans le [compte rendu](categorie-01-compte-rendu.md).
 
@@ -42,8 +44,8 @@ Le détail et les options sont dans [categorie-02-fins.md](categorie-02-fins.md)
 - [x] F12 : le bilan attend un recours 60 dates au plus, et un dossier de couple 30. (Les deux)
 - [x] Le prix de la 3e année : 6 300 $ et trois missions inédites, pour 88 dates de ferme. (Les deux)
 - [ ] Q2 : un logement stable. Q3 : une promesse tenue.
-- [ ] Q4 : les conditions du Partner Visa. Réglées par Gaspard (C8-2), accord du collègue à venir.
-- [ ] Q6 : l'occasion importante refusée, pour « Le fantôme ».
+- [x] Q4 : les conditions du Partner Visa (C8-2). (Gaspard ; Drice a laissé choisir)
+- [x] Q6 : l'occasion importante refusée, pour « Le fantôme ». « Non » puis confirmé. « Pas maintenant » ou un message raté ne compte pas. (Les deux)
 - [ ] Q8 : une nouvelle fin après le bilan.
 - [x] Les [cinq scènes de fin](categorie-02-cinematiques.md) : Le vétéran, Le sponsorisé, Le fantôme, Le revenant et Grillé. (Les deux)
 
@@ -51,80 +53,80 @@ Le détail et les options sont dans [categorie-02-fins.md](categorie-02-fins.md)
 
 Réponses de Gaspard du 1er janvier, à valider par son collègue. Le détail est dans la [fiche 4](categorie-04-personnages.md). La fiche 3 n'a pas été modifiée.
 
-- [ ] **P1 · Ordonnance.** Fausse carte avec Dylan au niveau 12, vraie ordonnance au niveau 15.
+- [x] **P1 · Ordonnance.** Fausse carte avec Dylan au niveau 12, vraie ordonnance au niveau 15. (Gaspard ; Drice a laissé choisir)
 - [x] **P2 · Karen.** Remplacée par C10-14 : l'accident bloque seulement la construction. (Les deux)
-- [ ] **P3 · Dylan raté.** Il vient au joueur. La fiche 3 indique « Fadi, Karen ou Talal », qui ne mènent pas à lui.
-- [ ] **P4 · Meubles de Maya refusés.** Une visite de chambre mène à Ghost.
-- [ ] **P5 · Le Grossiste avant la 2e année.** Réglé par Gaspard : secret dès 15 h, commerce en 2e année. Voir L1.
-- [ ] **P6 · La voie classique du Grossiste.** Réglé par Gaspard : niveau 14 et 35 h, présenté par le petit grossiste. Voir L2.
+- [x] **P3 · Dylan raté.** Il vient au joueur. La fiche 3 indique « Fadi, Karen ou Talal », qui ne mènent pas à lui. (Gaspard ; Drice a laissé choisir)
+- [x] **P4 · Meubles de Maya refusés.** Une visite de chambre mène à Ghost. (Gaspard ; Drice a laissé choisir)
+- [x] **P5 · Le Grossiste avant la 2e année.** Réglé par Gaspard : secret dès 15 h, commerce en 2e année. Voir L1. (Gaspard ; Drice a laissé choisir)
+- [x] **P6 · La voie classique du Grossiste.** Réglé par Gaspard : niveau 14 et 35 h, présenté par le petit grossiste. Voir L2. (Gaspard ; Drice a laissé choisir)
 
 ## Catégorie 4, réponses de Gaspard
 
 Gaspard a tout validé. **Cases à cocher par son collègue s'il est d'accord.** Le détail est dans la [fiche 4](categorie-04-personnages.md).
 
-- [ ] **P7 · Amar.** Aucune rencontre classique. *Touche la catégorie 3.*
+- [x] **P7 · Amar.** Aucune rencontre classique. *Touche la catégorie 3.* (Gaspard ; Drice a laissé choisir)
 - [x] **P8 · Présentations.** En couple seulement, ou par Talal. (Les deux) Les séries gardent votre règle à deux.
 - [x] **P9 · Personnage.** Un homme ou une femme, au choix. (Les deux) *Touche la catégorie 1.*
-- [ ] **P10 · Niveaux.** Rencontres : Linh 4, Sienna 5, Alice 6, Nico 8. Couples : Maya 5, Linh 6, Sienna 7, Alice 8. *Touche la catégorie 3.*
-- [ ] **P11 · Expérience.** 60 points ou 20 points, une fois par personnage. *Touche la catégorie 3.*
-- [ ] **P12 · Chemins de secours.** Sept chemins pour huit fins. *« Le patron » change une réponse de la catégorie 2.*
-- [ ] **P13 · Activités dans l'ombre.** La liste est en [catégorie 9](categorie-09-ombre.md).
-- [ ] **P14 · Relations.** Rivalités, appels et amitiés.
-- [ ] **P15 · Petit grossiste.** Distinct du légendaire. Depuis L2, c'est lui qui le présente.
-- [ ] **P16 · Promesses.** Refuser n'est pas trahir.
-- [ ] **Scène de Maya** au Prohibition.
+- [x] **P10 · Niveaux.** Rencontres : Linh 4, Sienna 5, Alice 6, Nico 8. Couples : Maya 5, Linh 6, Sienna 7, Alice 8. *Touche la catégorie 3.* (Gaspard ; Drice a laissé choisir)
+- [x] **P11 · Expérience.** 60 points ou 20 points, une fois par personnage. *Touche la catégorie 3.* (Gaspard ; Drice a laissé choisir)
+- [x] **P12 · Chemins de secours.** Sept chemins pour huit fins. *« Le patron » change une réponse de la catégorie 2.* (Gaspard ; Drice a laissé choisir)
+- [x] **P13 · Activités dans l'ombre.** La liste est en [catégorie 9](categorie-09-ombre.md). (Les deux)
+- [x] **P14 · Relations.** Rivalités, appels et amitiés. (Gaspard ; Drice a laissé choisir)
+- [x] **P15 · Petit grossiste.** Distinct du légendaire. Depuis L2, c'est lui qui le présente. (Gaspard ; Drice a laissé choisir)
+- [x] **P16 · Promesses.** Refuser n'est pas trahir. (Gaspard ; Drice a laissé choisir)
+- [x] **Scène de Maya** au Prohibition. (Gaspard ; Drice a laissé choisir)
 
 ## Catégorie 4, encore ouvert
 
-- [ ] **Charbon.** Une simple vente compte-t-elle comme une des quatre missions du « Baron » ?
+- [x] **Charbon.** Une simple vente compte-t-elle comme une des quatre missions du « Baron » ? Non, jamais. (Les deux)
 - [ ] **Talal.** Son lien avec Dennis n'est pas dans le manifeste. Le garde-t-on ? Les quatre autres sont validés (L5).
 - [ ] **Deux raccords de Maya** : le colis de Vince et le ruban jaune, dans la [fiche 4](categorie-04-personnages.md).
-- [ ] **Le premier filon de Maya.** Une chambre (catégories 1 et 4) ou une remise sur le lit en hostel ([décisions](decisions.md)) ?
-- [ ] **L'autre patron** du chemin de secours : Grace, intendante à l'hôtel, validée par Gaspard en [catégorie 7](categorie-07-carrieres.md). Accord du collègue à venir.
+- [x] **Le premier filon de Maya.** Une chambre (catégories 1 et 4) ou une remise sur le lit en hostel ([décisions](decisions.md)) ? Une remise sur sept nuits en hostel. (Les deux)
+- [x] **L'autre patron** du chemin de secours : Grace, intendante à l'hôtel, validée par Gaspard en [catégorie 7](categorie-07-carrieres.md). (Les deux)
 
 ## Catégorie 5, réponses de Gaspard
 
 **Cases à cocher par son collègue s'il est d'accord.** Le détail est dans la [catégorie 5](categorie-05-legendaires.md).
 
-- [ ] **L1, L6 · Calendrier.** Les heures de chaque voie. *Touche la catégorie 3.*
-- [ ] **L2, L8 · Grossiste.** Le petit grossiste le présente.
-- [ ] **L3 · Recruteur et Fantôme.** Leurs voies classiques. *Touche la catégorie 3.*
-- [ ] **L4 · Séries.** 4, 6, puis 8. *Touche votre règle à deux.*
+- [x] **L1, L6 · Calendrier.** Les heures de chaque voie. *Touche la catégorie 3.* (Gaspard ; Drice a laissé choisir)
+- [x] **L2, L8 · Grossiste.** Le petit grossiste le présente. (Gaspard ; Drice a laissé choisir)
+- [x] **L3 · Recruteur et Fantôme.** Leurs voies classiques. *Touche la catégorie 3.* (Gaspard ; Drice a laissé choisir)
+- [x] **L4 · Séries.** 4, 6, puis 8. *Touche votre règle à deux.* (Gaspard ; Drice a laissé choisir)
 - [x] **L5 · Talal.** Les quatre recommandations, avec un témoin par légendaire. (Les deux)
-- [ ] **L7 · Amar.** Pronostics, grand cadeau, conseils à 50 %.
-- [ ] **L9 · Expérience.** 100 points en secret, 60 sinon. *Touche la catégorie 3.*
-- [ ] **L10 · Linh.** Toute mission dans l'ombre compte.
-- [ ] **L11 · Grands cadeaux.** À 100 %, en retournant le voir.
-- [ ] **L12 · Noms.** Aucun changement.
-- [ ] **L13 · Fausses fiches.** Cachées jusqu'à 26 h. *Touche la catégorie 1.*
-- [ ] **L14 · Ghost et Vince.** Voitures, parkings, courses et garages.
-- [ ] **L15 · Confiance.** Le nouveau barème.
-- [ ] **L16 · Véhicules surprises.** Camionnette, Twingo et 206.
-- [ ] **L17 · Récompenses de réseau.** À 65 et 100 %, avec les six contacts et les quatre légendaires.
+- [x] **L7 · Amar.** Pronostics, grand cadeau, conseils à 50 %. (Gaspard ; Drice a laissé choisir)
+- [x] **L9 · Expérience.** 100 points en secret, 60 sinon. *Touche la catégorie 3.* (Gaspard ; Drice a laissé choisir)
+- [x] **L10 · Linh.** Toute mission dans l'ombre compte. (Gaspard ; Drice a laissé choisir)
+- [x] **L11 · Grands cadeaux.** À 100 %, en retournant le voir. (Gaspard ; Drice a laissé choisir)
+- [x] **L12 · Noms.** Aucun changement. (Gaspard ; Drice a laissé choisir)
+- [x] **L13 · Fausses fiches.** Cachées jusqu'à 26 h. *Touche la catégorie 1.* (Gaspard ; Drice a laissé choisir)
+- [x] **L14 · Ghost et Vince.** Voitures, parkings, courses et garages. (Gaspard ; Drice a laissé choisir)
+- [x] **L15 · Confiance.** Le nouveau barème. (Gaspard ; Drice a laissé choisir)
+- [x] **L16 · Véhicules surprises.** Camionnette, Twingo et 206. (Gaspard ; Drice a laissé choisir)
+- [x] **L17 · Récompenses de réseau.** À 65 et 100 %, avec les six contacts et les quatre légendaires. (Gaspard ; Drice a laissé choisir)
 
 ## Catégorie 5, blocages réglés par Gaspard
 
 **Cases à cocher par son collègue s'il est d'accord.** Le détail est dans le [compte rendu](categorie-05-compte-rendu.md).
 
-- [ ] **B1 · Confiance.** Missions variées, services et réputation, sans farming. *Touche la catégorie 3.*
-- [ ] **B2 · Grossiste.** Petit grossiste à 100 %, deux autres à 80 %, 25 missions.
-- [ ] **B3 · Petit grossiste.** Niveau 9. *Touche la catégorie 3.*
-- [ ] **B4 · Premier studio.** Marcus, au prix normal.
-- [ ] **B5 · Imprimeur.** 26 h, niveau 12, deux contacts à 60 %, 15 missions. *Touche la catégorie 3.*
-- [ ] **B6 · Courses.** Enzo les ordinaires, Vince les exclusives et les paris.
-- [ ] **B7 · Garages.** Ouverts à tous, avantages avec Vince.
-- [ ] **B8 · Casse.** Ouverte à tous, point de revente avec Ghost.
-- [ ] **Montants.** Amar, penthouse, Grossiste et directeur.
+- [x] **B1 · Confiance.** Missions variées, services et réputation, sans farming. *Touche la catégorie 3.* (Gaspard ; Drice a laissé choisir)
+- [x] **B2 · Grossiste.** Petit grossiste à 100 %, deux autres à 80 %, 25 missions. (Gaspard ; Drice a laissé choisir)
+- [x] **B3 · Petit grossiste.** Niveau 9. *Touche la catégorie 3.* (Gaspard ; Drice a laissé choisir)
+- [x] **B4 · Premier studio.** Marcus, au prix normal. 12 500 $. (Les deux)
+- [x] **B5 · Imprimeur.** 26 h, niveau 12, deux contacts à 60 %, 15 missions. *Touche la catégorie 3.* (Gaspard ; Drice a laissé choisir)
+- [x] **B6 · Courses.** Enzo les ordinaires, Vince les exclusives et les paris. (Gaspard ; Drice a laissé choisir)
+- [x] **B7 · Garages.** Ouverts à tous, avantages avec Vince. (Gaspard ; Drice a laissé choisir)
+- [x] **B8 · Casse.** Ouverte à tous, point de revente avec Ghost. (Gaspard ; Drice a laissé choisir)
+- [x] **Montants.** Amar, penthouse, Grossiste et directeur. (Gaspard ; Drice a laissé choisir)
 
 ## Catégorie 5, dernières réponses de Gaspard
 
 **Cases à cocher par son collègue s'il est d'accord.**
 
-- [ ] **S1 à S4 · Véhicules offerts.** 30 dates, seuil atteint une fois, pas de parking, ni revente ni saisie.
-- [ ] **R1 · Contacts de l'ombre.** Ghost, Vince, Lenny et le petit grossiste.
-- [ ] **R2 · Imprimeur.** Objectifs visibles dès 26 h, lui seulement quand tout est rempli.
-- [ ] **R3 · 206.** Les courses avec un pari de Vince et ses courses exclusives.
-- [ ] **R4 · Grossiste.** Opération ratée : mise rendue, sans bénéfice.
+- [x] **S1 à S4 · Véhicules offerts.** 30 dates, seuil atteint une fois, pas de parking, ni revente ni saisie. (Gaspard ; Drice a laissé choisir)
+- [x] **R1 · Contacts de l'ombre.** Ghost, Vince, Lenny et le petit grossiste. (Gaspard ; Drice a laissé choisir)
+- [x] **R2 · Imprimeur.** Objectifs visibles dès 26 h, lui seulement quand tout est rempli. (Gaspard ; Drice a laissé choisir)
+- [x] **R3 · 206.** Les courses avec un pari de Vince et ses courses exclusives. (Gaspard ; Drice a laissé choisir)
+- [x] **R4 · Grossiste.** Opération ratée : mise rendue, sans bénéfice. (Gaspard ; Drice a laissé choisir)
 
 R5 à R10 se règlent dans les catégories 6 à 11. Les propositions sont dans le [compte rendu](categorie-05-compte-rendu.md).
 
@@ -132,7 +134,7 @@ R5 à R10 se règlent dans les catégories 6 à 11. Les propositions sont dans l
 
 **Réponses de Gaspard, à cocher par son collègue s'il est d'accord :**
 
-- [ ] **F6-1 à F6-8.** Points des services, ombre, 206, camionnette, pertes de confiance et avantages. Le détail est dans le [dossier des filons](categorie-06-filons.md).
+- [x] **F6-1 à F6-8.** Points des services, ombre, 206, camionnette, pertes de confiance et avantages. Le détail est dans le [dossier des filons](categorie-06-filons.md). (Gaspard ; Drice a laissé choisir)
 
 **Encore à faire :**
 
@@ -152,9 +154,9 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 
 **Réponses de Gaspard, à cocher par son collègue s'il est d'accord.** Le détail est dans la [catégorie 8](categorie-08-relations.md).
 
-- [ ] **C8-1 à C8-7.** Confiance, visa, logement, autre relation, départ, réconciliation et amitiés.
-- [ ] **C8-8.** Les 120 points du couple, une seule fois par partie. *Touche la catégorie 3.*
-- [ ] **C8-9.** La vie des personnages pendant les trois années.
+- [x] **C8-1 à C8-7.** Confiance, visa, logement, autre relation, départ, réconciliation et amitiés. (Gaspard ; Drice a laissé choisir)
+- [x] **C8-8.** Les 120 points du couple, une seule fois par partie. *Touche la catégorie 3.* Remplacée : premier couple OU premier meilleur ami, une seule fois. (Les deux)
+- [x] **C8-9.** La vie des personnages pendant les trois années. (Gaspard ; Drice a laissé choisir)
 - [x] **C8-10.** Remplacée par C10-18 et C10-19 : 180 dates, et un deuxième visa possible. (Les deux)
 
 **Encore à faire :**
@@ -177,7 +179,7 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 
 **Encore à faire :**
 
-- [ ] Les trois points encore ouverts à la fin de la [catégorie 9](categorie-09-ombre.md).
+- [x] Les trois points encore ouverts à la fin de la [catégorie 9](categorie-09-ombre.md). Fait : les trois points sont réglés. (Les deux)
 
 ## Catégorie 10 · Les visas
 
@@ -241,8 +243,8 @@ Version 2, voir la [fiche](categorie-12-simulation.md). Les douze fins sont poss
 
 ## Différences entre les documents
 
-- **« L'ombre »** (sans papiers et trafic) est la 13e fin dans « Tes vies à Brisbane » et dans le tableau de prix. La catégorie 2 n'en a que 12. La retire-t-on pour de bon ? Un trafiquant sans papiers peut déjà être « Le baron ».
-- **« Chez toi » ou « Chez soi » ?** Les deux noms existent pour la même fin.
+- **« L'ombre »** (sans papiers et trafic) est la 13e fin dans « Tes vies à Brisbane » et dans le tableau de prix. **Réglé :** elle n'est pas dans les 13 fins de la catégorie 2, et la 13e est maintenant la fin boss. Un trafiquant sans papiers peut être « Le baron ».
+- **« Chez toi » ou « Chez soi » ?** Réglé : « Chez soi ».
 - **Durée d'une année :** 30 h dans le tableau de prix, 35 h dans la bible, 146 h dans le jeu.
 - **Conditions des fins :** le tableau de prix et « Tes vies à Brisbane » datent d'avant les 15 réponses. La catégorie 2 l'emporte, et le tableau sera à recalculer.
 - **Trois fantômes :** réglé, les noms restent. (L12)

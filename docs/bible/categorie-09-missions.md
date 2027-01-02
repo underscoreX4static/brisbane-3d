@@ -172,7 +172,7 @@ Ses cinq missions et ses douze premiers rendez-vous sont en [catégorie 6](categ
 
 ### Les deux versions · effacer le casier
 
-**Le principe est validé par Gaspard :** une mission de réparation avec Priya, une seule fois par partie. **La scène est PROPOSÉE.** Elle est gratuite, et s'ouvre dès que le casier est taché.
+**Le principe est validé par les deux :** une mission de réparation avec Priya, une seule fois par partie. **La scène est PROPOSÉE.** Elle est gratuite, et s'ouvre dès que le casier est taché.
 
 - **L'action.** Priya demande toujours deux versions des faits. Le joueur écrit la sienne, puis va écouter quelqu'un à qui cette affaire a coûté quelque chose.
 - **L'imprévu.** La personne raconte un détail que le joueur avait laissé de côté.

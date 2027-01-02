@@ -1,6 +1,6 @@
 # Ce qui est décidé
 
-Seulement ce que Gaspard a tranché. Les décisions sur les fins sont résumées ici, le détail est dans [categorie-02-fins.md](categorie-02-fins.md).
+Ce que Gaspard a tranché, et ce que les deux ont décidé (marqué « les deux »). Les décisions sur les fins sont résumées ici, le détail est dans [categorie-02-fins.md](categorie-02-fins.md).
 
 ## L'histoire
 
@@ -11,8 +11,8 @@ Seulement ce que Gaspard a tranché. Les décisions sur les fins sont résumées
 
 ## Les fins
 
-- Une fin principale arrive pendant la dernière année, même si ses conditions sont remplies avant.
-- Trois exceptions : « Le retour » (fin de l'année 1 ou 2), « Le fantôme » (après une année complète sans statut et une occasion importante refusée), « Attrapé » (tout de suite).
+- Une fin principale se joue à un bilan, quand le joueur choisit « Je termine cette histoire ». L'année qui finit devient la dernière. (Les deux, C10-9)
+- Trois fins n'attendent pas le bilan : « Attrapé » (tout de suite), « Grillé » (dès que la décision est définitive) et « Le fantôme » (après 365 dates de suite sans statut et une vraie occasion refusée). « Le retour » est possible à n'importe quel bilan. (Les deux)
 - « Le vétéran » demande trois années complètes de PVT.
 - Remplir les conditions d'une fin ne lance pas sa cinématique.
 - Une seule fin principale, et des scènes secondaires pour les autres choix vécus.
@@ -34,7 +34,7 @@ Seulement ce que Gaspard a tranché. Les décisions sur les fins sont résumées
 
 ## Les personnages
 
-Validé par Gaspard le 1er janvier 2027. **Il manque l'accord de son collègue.** Le détail est dans la [fiche 4](categorie-04-personnages.md).
+Validé par Gaspard le 1er janvier 2027. **Drice a laissé choisir** (délégué). Le détail est dans la [fiche 4](categorie-04-personnages.md).
 
 - Amar : aucune rencontre classique. Par hasard au Pompette, par Sienna ou par Talal.
 - Une partenaire présente son légendaire seulement en couple. Talal peut présenter les quatre. Un simple ami, jamais. (Les deux)
@@ -50,7 +50,7 @@ Validé par Gaspard le 1er janvier 2027. **Il manque l'accord de son collègue.*
 
 ## Les légendaires
 
-Validé par Gaspard le 1er janvier 2027. **Il manque l'accord de son collègue.** Le détail est dans la [catégorie 5](categorie-05-legendaires.md).
+Validé par Gaspard le 1er janvier 2027. **Drice a laissé choisir** (délégué). Le détail est dans la [catégorie 5](categorie-05-legendaires.md).
 
 - Un calendrier par légendaire, avec des heures minimums.
 - Des séries de 4, 6, puis 8 missions, avec cinq missions par personne.
@@ -79,7 +79,7 @@ Validé par Gaspard le 1er janvier 2027. **Il manque l'accord de son collègue.*
 
 ## Les filons (catégorie 6)
 
-Validé par Gaspard le 1er janvier 2027, accord du collègue à venir. Voir les [18 filons](categorie-06-filons.md).
+Validé par Gaspard le 1er janvier 2027, et Drice a laissé choisir ou répondu pareil. Voir les [18 filons](categorie-06-filons.md).
 
 - Un service ou une bonne réputation rapporte environ la moitié d'une mission.
 - Pour l'ombre comptent le pari et la marchandise de Vince, et la mission privée de Dylan. Pas la livraison de Vince, ni la fausse carte.
@@ -90,7 +90,7 @@ Validé par Gaspard le 1er janvier 2027, accord du collègue à venir. Voir les 
 
 ## Les carrières (catégorie 7)
 
-Validé par Gaspard le 1er janvier 2027, accord du collègue à venir. Voir les [carrières](categorie-07-carrieres.md) et les [missions](categorie-07-missions.md).
+Validé par Gaspard le 1er janvier 2027, et Drice a laissé choisir (délégué), sauf C7-2 et C7-8, à tester. Voir les [carrières](categorie-07-carrieres.md) et les [missions](categorie-07-missions.md).
 
 - C7-1 : cinq métiers, seuils 4 journées + niveau 6 puis 10 journées + niveau 12. Expérience et niveau acquis conservés. Compteur propre au magasin de Talal.
 - C7-3 : chef de chantier 540 $, directeur 600 $ par journée travaillée, plafond de 600 $ pour les salaires, aucune majoration cumulée sur le poste de directeur.
@@ -101,11 +101,11 @@ Validé par Gaspard le 1er janvier 2027, accord du collègue à venir. Voir les 
 - Cinq missions distinctes de Karen permettent de remplacer les scènes non réussies avant l'accident, sans double gain ni changement des conséquences de Mary Street. Les critères de fin restent ceux des catégories déjà validées.
 - Onglet Carrière professionnelle dans le téléphone.
 
-C7-2 (huit repas, six courses) et C7-8 (60 XP) sont retenus pour test, pas encore chiffrés définitivement. D3 et F9 restent ouverts.
+C7-2 (huit repas, six courses) et C7-8 (60 XP) sont retenus pour test, pas encore chiffrés définitivement. D3 est réglé (à deux). F9 reste ouvert.
 
 ## Les relations (catégorie 8)
 
-Validé par Gaspard le 2 janvier 2027, après vérification de la cohérence. Accord du collègue à venir. Voir les [relations](categorie-08-relations.md).
+Validé par Gaspard le 2 janvier 2027, après vérification de la cohérence. Drice a laissé choisir (délégué). Voir les [relations](categorie-08-relations.md).
 
 - En couple, un grand moment rapporte 8, puis 5, puis 3 points de confiance.
 - Partner Visa : 80 %, ses deux grandes scènes vécues, 60 dates à la même adresse principale, deux promesses tenues, aucun conflit grave, et l'accord des deux. Réponse après 30 dates. Le joueur peut rester en attendant.
@@ -115,7 +115,7 @@ Validé par Gaspard le 2 janvier 2027, après vérification de la cohérence. Ac
 - Elle peut partir après 60 dates de silence ou sous 20 %, avec un avertissement.
 - Une réconciliation par partenaire, et une dernière chance si tout est perdu.
 - Dix amis possibles, quatre stades, trois meilleurs amis au plus.
-- Marcus : une semaine d'essai avant l'année 3 compte comme son grand tournant. Le vrai déménagement reste en année 3. (les deux, 2 janvier 2027)
+- Marcus : une semaine d'essai avant l'année 3, puis le vrai déménagement en année 3. (les deux, 2 janvier 2027)
 - Le couple donne 120 points d'expérience, une seule fois par partie.
 - Le premier meilleur ami donne ces 120 points à la place du couple, jamais en plus. (les deux, 2 janvier 2027)
 - Nico, Rémi, Marcus et Enzo ne sont plus des partenaires. Ils ne présentent donc plus de légendaire en couple. (les deux, 2 janvier 2027)
@@ -178,7 +178,7 @@ Validé par les deux le 2 janvier 2027. Voir les [règles](categorie-11-economie
 - Trois niveaux de logement : lit en hostel (dans tous les hostels), planque standard, planque haut niveau. Le penthouse est le grand cadeau du Fantôme de l'immobilier.
 - Maya garde ses trois filons, avec une remise sur le lit en hostel.
 - Le Grossiste et le niveau 20 arrivent à partir de la 2e année.
-- On peut ouvrir une première entreprise vers la fin de la 1re année si on a bien économisé, jamais au bout de quelques jours. La bible du 31 décembre dit autre chose : voir D3.
+- On peut ouvrir une première entreprise vers la fin de la 1re année si on a bien économisé, jamais au bout de quelques jours. La fin « Le patron » demande en plus la résidence (D3, réglé).
 - Sous le niveau 10, pas plus de 15 g de weed par semaine. La prescription et le chef de chantier sont fermés au début.
 
 Les montants exacts restent « à discuter » dans [prix-et-equilibrage.md](prix-et-equilibrage.md), sauf les lignes « OK ».

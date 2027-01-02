@@ -135,8 +135,8 @@ Priya réagit seulement quand Sam lui a parlé.
 | **PVT** | À l'arrivée, puis par renouvellement | Une année, trois fois au plus | Oui | Oui |
 | **En attente** | Dossier recevable, statut précédent expiré ou absent | Jusqu'à la réponse | Oui si le statut précédent le permettait. Non pour un dépôt depuis « Sans papiers » | Non |
 | **Sponsorisé** | Un patron signe et le dossier est accepté | Tant que le contrat est actif | Chez ce patron, avec les extras et la formation compatible proposée en P-2 | Non |
-| **Partner Visa** | Les deux l'obtiennent ensemble | Sans limite. À revoir avec C10-18 | Oui | Non |
-| **En transition** | Perte du sponsor actif, ou rupture sous visa de couple si C10-18 est adopté | 180 dates pour déposer | Oui | Non |
+| **Partner Visa** | Les deux l'obtiennent ensemble | Tant que le couple tient (C10-18) | Oui | Non |
+| **En transition** | Perte du sponsor actif, ou rupture sous visa de couple (C10-18) | 180 dates pour déposer | Oui | Non |
 | **Visa de retour** | Après accord du dossier de Priya | 365 dates, une seule fois | Oui pour la reprise du poste dans l'essai du « Revenant » | Non |
 | **Résident** | 730 dates en règle dont 365 sous sponsor ou visa de couple, autres conditions, mission et accord | Sans limite | Oui | Non |
 | **Sans papiers** | Aucune voie prête, et le joueur choisit de rester | Jusqu'à une solution | Non. Au noir, 40 % de moins | Non |
@@ -170,7 +170,7 @@ Le jeu montre seulement les voies **vraiment prêtes**. Pour les autres, il dit 
 | **La 2e année** | 88 nouvelles dates de ferme · fausses fiches · sponsor · couple |
 | **La 3e année** | Sponsor · couple. Plus de PVT |
 
-Partir reste toujours possible. Rester sans papiers aussi, après une confirmation claire.
+Un statut encore valable continue : sponsor, couple, visa de retour, résidence, transition ou dossier en attente. Partir reste toujours possible. Rester sans papiers aussi, après une confirmation claire.
 
 **Un dossier déposé à temps protège.** Si l'ancien statut expire avant la réponse, le joueur passe « En attente ». Le bilan conserve le temps d'instruction restant. Un contrat ou un visa de couple encore valable continue de compter pendant l'examen du dossier suivant.
 
@@ -466,7 +466,7 @@ Ce n'est pas une punition. C'est une autre vie, plus petite et plus tendue.
 | **Un patron** | Grace, ou un autre patron aux conditions habituelles | Le sponsor, après 30 dates |
 | **La partenaire** | Les conditions du Partner Visa | Le Partner Visa, après 30 dates |
 
-- **Le visa de retour** ne se renouvelle pas et ne s'obtient **qu'une fois par partie**. Il laisse le temps de trouver un patron, de construire un couple ou de tenter la nouvelle chance du « Revenant ».
+- **Le visa de retour** ne se renouvelle pas et ne s'obtient **qu'une fois par partie**. Il laisse le temps de trouver un patron, de construire un couple ou de tenter la nouvelle chance du « Revenant ». À la fin, un dossier déposé à temps protège. Sinon, partir ou rester sans papiers.
 - **Un dossier déposé arrête les nouveaux contrôles** jusqu'à la réponse. Un contrôle déjà annoncé reste annoncé.
 
 ### Priya, une seule règle pour les catégories 9, 10 et 11
@@ -485,10 +485,10 @@ Ce n'est pas une punition. C'est une autre vie, plus petite et plus tendue.
 
 | | Il reste par journée | 1er versement | 2e | 3e | 4e |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **Plongeur** | 75 $ | 27 journées | 54 | 80 | **107 journées, 42 h 48** |
+| **Plongeur** | 75 $ | 27 journées | 54 | 81 | **108 journées, 43 h 12** |
 | **Chef d'équipe** | 219 $ | 10 journées | 19 | 28 | **37 journées, 14 h 48** |
 
-- Les anciennes versions et la catégorie 11 disaient 108 pour le plongeur : elles arrondissaient chaque versement. C'est corrigé.
+- Le calcul exact du plongeur donne 74,71 $ par journée, arrondi à 75 dans le tableau. Il faut 107,08 journées, donc 108.
 - **Un plongeur met donc plus d'une année** (87 journées et demie). C'est dur, mais un patron peut le sortir de là sans les 8 000 $.
 - Les quatre journées minimum comptent surtout pour celui qui a déjà des économies. En partant de zéro, personne n'a 2 000 $ si vite.
 
@@ -543,7 +543,7 @@ Drice demande que celui qui ne fait pas le visa de couple ne rate rien.
 
 | | Par un patron | Par le couple |
 | --- | --- | --- |
-| Au plus tôt | Niveau 12, vers 20 h, puis 30 dates | 140 dates après la rencontre, soit 13 h 25 |
+| Au plus tôt | Niveau 12, vers 17 h 36 (à tester), puis 30 dates | 140 dates après la rencontre, soit 13 h 25 |
 | Premier dossier | 2 000 $ | 5 000 $, mais la moitié du loyer en moins |
 | Si ça s'arrête | 180 dates | 180 dates |
 | Recommencer | 500 ou 1 000 $, 10 ou 20 dates | 2 500 $ et 15 dates |
@@ -597,8 +597,8 @@ Une page **Visa**, avec quatre lignes : mon statut, ma date de fin, mes voies en
 | **6** | Rien |
 | **7** | P2, le moment de l'accident, les missions K1 à K5, et les prix de transfert |
 | **8** | Adresse principale, C8-10, et le deuxième visa |
-| **9** | 6 300 $ au lieu de 12 600 $, les 88 dates « dans les 179 », F12, et trois missions à écrire pour l'imprimeur |
-| **11** | Prix de la 3e année, protection de Priya, 650 $, prime de ferme et preuves de C9-6. Conserver les deux années de la grille, préciser les voies qui les alimentent selon C10-20 |
+| **9** | 6 300 $ au lieu de 12 600 $, les 88 dates « dans les 179 », F12, et trois missions pour l'imprimeur, décidées à deux |
+| **11** | Prix de la 3e année, protection de Priya, 650 $, prime de ferme et preuves de C9-6. Résidence : 730 dates en règle, PVT compris, dont 365 sous sponsor ou en couple |
 
 La [catégorie 12](categorie-12-simulation.md) rejoue les douze parcours avec ces règles.
 

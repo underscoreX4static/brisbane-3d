@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les règles](categorie-08-relations.md) · [Les scènes](categorie-08-scenes.md) · [Les 42 fiches](categorie-04-fiches.md)
 
-**Le principe est VALIDÉ PAR GASPARD** (C8-9), accord de son collègue à venir : pendant les trois années, les gens vivent leur vie, même quand le joueur n'est pas là. L'idée vient de l'analyse de ChatGPT. La liste des événements et les messages restent PROPOSÉS, à trier.
+**Le principe est VALIDÉ PAR GASPARD** (C8-9), Drice a laissé choisir : pendant les trois années, les gens vivent leur vie, même quand le joueur n'est pas là. L'idée vient de l'analyse de ChatGPT. La liste des événements et les messages restent PROPOSÉS, à trier.
 
 > Le food truck de Linh est fermé. Le joueur ne lui a pas parlé depuis un an. Le téléphone vibre.
 >

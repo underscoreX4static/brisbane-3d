@@ -180,7 +180,7 @@ Les 88 jours restent une voie à part. À 26 h, il reste environ 94 dates : on p
 - deux contacts de l'ombre à 60 % ;
 - 15 missions de l'ombre réussies **depuis le début du parcours**.
 
-C'est faisable : un joueur de l'ombre atteint le niveau 12 vers 26 h. Il lui reste alors 9 h, soit 22 journées.
+C'est faisable : un joueur de l'ombre atteint le niveau 12 vers 24 h 24 (à tester). À 26 h, il lui reste 9 h, soit 22 journées.
 
 - **Ce que le téléphone montre** (R2, validé par Gaspard). Les objectifs à partir de 26 h. L'imprimeur n'apparaît que quand tout est rempli.
 - **Les contacts de l'ombre** (R1, validé par Gaspard) : Ghost, Vince, Lenny et le petit grossiste. Ainsi, se fâcher avec l'un d'eux ne ferme pas la voie.

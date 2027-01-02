@@ -83,7 +83,7 @@ Quand le joueur dort dehors, il récupère les points suivants, dans la limite d
 
 **À préciser.** Quel effet donner à un séjour d’une à six nuits en hostel ? Pour le premier test, je propose de conserver le nombre de nuits déjà passées dehors jusqu’à la semaine complète. Ainsi, trois nuits dehors, une nuit en hostel et une nouvelle nuit dehors donneraient +30 pour cette dernière nuit.
 
-**Cas du prologue à tester.** Si le joueur dépense tout avant d’avoir payé le premier lit, dormir dehors lui rend de l’énergie. Le lit reste à payer pour passer au niveau 2. Si le joueur ne peut plus payer le lit ou son premier papier métier, une solution reste à valider. Par exemple, la réception pourrait avancer uniquement la somme manquante, à rembourser sur les premières paies. Cela éviterait de bloquer la partie sans donner de niveau gratuit.
+**Cas du prologue à tester.** Si le joueur dépense tout avant d’avoir payé le premier lit, dormir dehors lui rend de l’énergie. Le lit reste à payer pour passer au niveau 2. Si le joueur ne peut plus payer le lit ou son premier papier métier, la réception avance la somme manquante, une seule fois. (À deux) Le remboursement sur les premières paies reste une proposition. Cela éviterait de bloquer la partie sans donner de niveau gratuit.
 
 ## 1.3 · Du premier salaire aux six contacts
 
@@ -104,7 +104,7 @@ Le niveau indique la **première rencontre possible**. L’ordre reste obligatoi
 | Niveau min. | Contact et lieu | Ce qui mène à lui | Ses trois filons |
 |---|---|---|---|
 | **2** | **Jack** · Prohibition | Le conseil du backpacker mène au club. Jack est le premier contact qu’on y fait. | Restauration, chantier, ferme |
-| **3** | **Maya** · Prohibition | Après Jack, les questions de logement prennent le relais. | Chambre, meubles, déménagement |
+| **3** | **Maya** · Prohibition | Après Jack, les questions de logement prennent le relais. | Logement, meubles, déménagement |
 | **5** | **Ghost** · The MET | Un colis oublié dans les meubles de Maya conduit à Ghost. | Colis, voiture, objet rare |
 | **7** | **Vince** · The MET | Le joueur apprend qui devait livrer le colis. C’était Vince. | Livraisons, courses, marchandises |
 | **10** | **Marcus** · Lina Rooftop | Vince confie au joueur une livraison destinée à Marcus. | Immobilier, chauffeur privé, collection |
@@ -248,7 +248,7 @@ Apprendre que cette voie existe et **terminer la quête** sont deux événements
 
 **Q27 · Seule fin immédiate.** Le joueur est sans papiers, un contrôle a été annoncé, il a eu le temps de réagir et le contrôle aboutit. La fin **Attrapé** se déclenche alors. Le simple passage de la date, une rumeur de contrôle ou la perte d’une offre de sponsor ne suffisent pas. Une autre issue imposée doit laisser une scène de décision et un délai pour agir.
 
-Les chapitres suivent les événements. Un premier emploi ouvre la vie de backpacker. Un contrat signé ouvre le chapitre Sponsorisé. Le couple peut avancer en parallèle. La résidence ouvre la possibilité de devenir patron. Le niveau, les compétences, les relations, les promesses, les dettes et l’album survivent aux changements de chapitre.
+Les chapitres suivent les événements. Un premier emploi ouvre la vie de backpacker. Un contrat signé ouvre le chapitre Sponsorisé. Le couple peut avancer en parallèle. Une première entreprise peut s’ouvrir dès le 11e mois, au niveau 12. La résidence ouvre ensuite la fin « Le patron ». Le niveau, les compétences, les relations, les promesses, les dettes et l’album survivent aux changements de chapitre.
 
 ### Repartir de zéro en année 2 · Q24, Q25
 

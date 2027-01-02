@@ -103,7 +103,7 @@ Les lignes « La double vie » et « Le baron » ne comptent plus les 25 000 $ d
 | Atelier niveau 2, achat | 40000 | 7000 | -0.82 | À discuter |  | Idem. | Clandestin | ombre.js |
 | Atelier niveau 3, achat | 100000 | 15000 | -0.85 | À discuter |  | Idem. | Clandestin | ombre.js |
 | Atelier, gain par client et par jour | 110 | 8 | -0.93 | À discuter |  | 45 clients rapportaient 4 950 $ par jour. Ce serait 360 $. | Clandestin | ombre.js |
-| Four, ouverture | 2500 | 8000 | 2.2 | À discuter |  | Prix et rentabilité gardés, avec des frais et des risques annoncés. Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. | Clandestin | four.js |
+| Four, ouverture | 2500 | 8000 | 2.2 | OK |  | Prix et rentabilité gardés, avec des frais et des risques annoncés. Validé par les deux le 2 janvier 2027. | Clandestin | four.js |
 | Cocaïne, prix d’achat | 110 | 140 | 0.27 | À discuter |  | Marge trop forte avec un four. | Clandestin | drogue.js |
 | Meth, prix d’achat | 42 | 52 | 0.24 | À discuter |  | Idem. | Clandestin | drogue.js |
 | Four, salaire d’un guetteur ou rabatteur par jour | 120 | 110 | -0.08 | À discuter |  | Le four vendra deux fois moins vite. | Clandestin | four.js |
@@ -138,11 +138,11 @@ Les lignes « La double vie » et « Le baron » ne comptent plus les 25 000 $ d
 | Moto, location par jour | 120 | 70 | -0.42 | À discuter |  | Suit la baisse des revenus. | Voitures | roues.js |
 | Voiture de base, location par jour | 220 à 480 | 150 | regroupé | À discuter |  | Même prix pour toutes. | Voitures | roues.js |
 | Supercar, location par jour | 1 800 à 3 500 | 700 | regroupé | À discuter |  | Même prix pour toutes. | Voitures | roues.js |
-| Argent de départ | 1000 | 2200 | 1.2 | À discuter |  | Décidé à deux le 2 janvier 2027 : 2 200 $. | Départ | à créer |
-| Studio de Marcus, achat | 0 | 12500 | nouveau | À discuter |  | Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. | Immobilier | à créer |
-| Pourboires en restauration, maximum par jour | 0 | 60 | nouveau | À discuter |  | Selon les actions, jamais au hasard. Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. | Travail légal | à créer |
-| Extras, maximum par jour | 0 | 480 | nouveau | À discuter |  | Deux extras au plus, hors récompenses uniques. Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. | Carrières | à créer |
-| Priya, un versement sur quatre | 0 | 2000 | nouveau | À discuter |  | 8 000 $ en tout. Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. | Logement et visa | à créer |
+| Argent de départ | 1000 | 2200 | 1.2 | OK |  | Décidé à deux le 2 janvier 2027 : 2 200 $. | Départ | à créer |
+| Studio de Marcus, achat | 0 | 12500 | nouveau | OK |  | Validé par les deux le 2 janvier 2027. | Immobilier | à créer |
+| Pourboires en restauration, maximum par jour | 0 | 60 | nouveau | OK |  | Selon les actions, jamais au hasard. Validé par les deux le 2 janvier 2027. | Travail légal | à créer |
+| Extras, maximum par jour | 0 | 480 | nouveau | OK |  | Deux extras au plus, hors récompenses uniques. Validé par les deux le 2 janvier 2027. | Carrières | à créer |
+| Priya, un versement sur quatre | 0 | 2000 | nouveau | OK |  | 8 000 $ en tout. Validé par les deux le 2 janvier 2027. | Logement et visa | à créer |
 | Ferme, date d’appoint | 0 | 30 | nouveau | À discuter |  | Toujours disponible pour finir ses 88 dates. PROPOSÉ. | Travail légal | à créer |
 | Four, frais par semaine | 0 | 150 | nouveau | À discuter |  | Annoncés à l’avance. PROPOSÉ, à tester. | Clandestin | à créer |
 | Supercar exceptionnelle, achat | 0 | 180000 | nouveau | À discuter |  | Prestige. PROPOSÉ, à tester. | Prestige | à créer |
@@ -162,7 +162,7 @@ Les lignes « La double vie » et « Le baron » ne comptent plus les 25 000 $ d
 | Hausse de salaire des carrières légales | ×1,3 puis ×1,6 | Pas de changement | À discuter | Le travail légal doit rester la voie solide. | carriere.js |
 | Hausse pour colis et missions | ×1,3 puis ×1,6 | ×1,15 puis ×1,3 | À discuter | Le clandestin garde son avantage par la prime, pas par la hausse. | carriere.js |
 | Déléguer un métier | Après 10 missions, gratuit | Niveau 12 et 25 missions, payant, 3 équipes maximum | À discuter | Sans niveau minimum, 25 courses Uber ou livraisons suffiraient en 2 ou 3 jours de jeu. | carriere.js |
-| Revenus passifs | Versés tout seuls | Gestion par téléphone, visites occasionnelles et délégation contre 10 %. Suspendus après 3 journées sans gestion, sans rattrapage | À discuter | Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. | carriere.js |
+| Revenus passifs | Versés tout seuls | Gestion par téléphone, visites occasionnelles et délégation contre 10 %. Suspendus après 3 journées sans gestion, sans rattrapage | OK | Validé par les deux le 2 janvier 2027. | carriere.js |
 | Filons payés | Pas de limite par jour | 1 par jour de jeu | À discuter | Ils restent un bon plan, pas un métier. | filons.js |
 | Bonus de confiance des filons | 1 / 1,1 / 1,25 / 1,4 / 1,6 | 1 / 1,05 / 1,1 / 1,2 / 1,3 | À discuter | La confiance ouvre surtout des portes. | filons.js |
 | Bonus or, urgent, surveillé, soirée | ×1,8 / ×1,4 / ×1,25 / ×1,25 | ×1,4 / ×1,2 / ×1,15 / ×1,1 | À discuter | Cumulés, ils montent à ×5 aujourd’hui. | filons.js |
@@ -172,19 +172,19 @@ Les lignes « La double vie » et « Le baron » ne comptent plus les 25 000 $ d
 | Mises aux jeux | Limitées par ton argent | 500 $ par partie, 20 $ au keno | À discuter | Évite de doubler sa mise à l’infini. | rules.js |
 | Année de visa | 146 h de jeu | 35 h de jeu, soit 365 dates et 87,5 journées de 24 min | À discuter | Décidé en catégorie 1. La ferme compte en dates. | vie.js |
 | Le Baron et le quota de 15 g | 15 g par semaine jusqu’au niveau 9 | Autoriser les petits boulots avant le niveau 10 | À discuter | 15 g rapportent environ 180 $ par semaine, alors que le dortoir en coûte 280. | à créer |
-| Nom du légendaire Grossiste | Zack est déjà « le grossiste » | Choisir un autre titre | À discuter | Sinon les joueurs vont confondre les deux. | contacts.js |
+| Nom du légendaire Grossiste | Zack est déjà « le grossiste » | Aucun changement de nom (L12) | Gaspard ; Drice a laissé choisir | Le petit grossiste et le Grossiste sont deux personnages. | contacts.js |
 | Filon de Maya sur le logement | 7 nuits en chambre privée, à moitié prix environ | 7 nuits en lit d’hostel pour environ 125 à 170 $ au lieu de 280 $ | OK | Valable dans tous les hostels. La chambre privée disparaît, les 3 filons de Maya restent. | filons.js |
-| Travail par jour de jeu | Pas de limite | 1 journée de chantier, ou 2 services, ou 1 récolte | À discuter | C’est le rythme de la page « Tes vies à Brisbane ». Livraisons et Uber restent libres. | vie.js |
+| Travail par jour de jeu | Pas de limite | 1 journée de chantier, ou 2 services, ou 1 récolte | À discuter | C’est le rythme de la page « Tes vies à Brisbane ». Livraisons et Uber après une journée complète comptent comme un extra (480 $ au plus pour les deux extras). | vie.js |
 | Le Grossiste | N’existe pas encore | À partir de la 2e année et du niveau 14 | OK | Décision prise : pas de Grossiste pendant la 1re année. | à créer |
 | Niveau 20 | N’existe pas encore | À partir de la 2e année | OK | Décision prise : la planque haut niveau et le quota de 100 g arrivent ensuite. | à créer |
 | Filon « objet de collection » de Marcus | Gain sans plafond | 500 $ de gain au maximum | À discuter | Avec la confiance, il dépassait tous les autres filons. | filons.js |
-| Extras cumulés dans la même journée | Pas de limite | 2 extras payés et 480 $ au plus par journée, hors récompenses uniques. Les livraisons ou courses Uber après une journée complète comptent | À discuter | Sans plafond, deux extras rapportaient 950 $, presque deux fois le salaire d’un chef d’équipe. Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. | à créer |
+| Extras cumulés dans la même journée | Pas de limite | 2 extras payés et 480 $ au plus par journée, hors récompenses uniques. Les livraisons ou courses Uber après une journée complète comptent | OK | Sans plafond, deux extras rapportaient 950 $, presque deux fois le salaire d’un chef d’équipe. Validé par les deux le 2 janvier 2027. | à créer |
 | Ouvrir une entreprise | N’existe pas encore | Niveau 12, à partir du 11e mois de la 1re année, et 20 000 $ | À discuter | Seul un joueur qui a bien mis de côté y arrive avant la 2e année. La 2e entreprise reste au niveau 25, en 3e année. | à créer |
 | Atelier clandestin | Dès 4 fausses fiches et 15 000 $ | Niveau 14 et 2e année au minimum | À discuter | Son prix baisse à 3 000 $, donc il lui faut un niveau minimum. | ombre.js |
-| Petits contrats de ferme | Toujours disponibles | Selon les besoins des exploitations. Les 88 dates restent toujours possibles | À discuter | Deux dates payaient l’équivalent de 500 $ par journée, plus qu’un chef d’équipe. Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. | vie.js |
-| Risques du four | Descentes | Frais et événements annoncés, avec un choix. Prix et rentabilité gardés | À discuter | Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. | four.js |
-| Paiement de Priya | N’existe pas encore | 4 versements de 2 000 $, en revenus reconnus. Une protection unique après le premier | À discuter | Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. Protection de 60 dates (C10-11). | à créer |
-| Prêteur | 20 %, puis 20 % par semaine de retard, double au plus | Pas de changement | À discuter | Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. | ombre.js |
+| Petits contrats de ferme | Toujours disponibles | Selon les besoins des exploitations. Les 88 dates restent toujours possibles | OK | Deux dates payaient l’équivalent de 500 $ par journée, plus qu’un chef d’équipe. Validé par les deux le 2 janvier 2027. | vie.js |
+| Risques du four | Descentes | Frais et événements annoncés, avec un choix. Prix et rentabilité gardés | OK | Validé par les deux le 2 janvier 2027. | four.js |
+| Paiement de Priya | N’existe pas encore | 4 versements de 2 000 $, en revenus reconnus. Une protection unique après le premier | OK | Validé par les deux le 2 janvier 2027. Protection de 60 dates (C10-11). | à créer |
+| Prêteur | 20 %, puis 20 % par semaine de retard, double au plus | Pas de changement | OK | Validé par les deux le 2 janvier 2027. | ombre.js |
 
 ## Arbre des choix
 
@@ -198,7 +198,7 @@ Les lignes « La double vie » et « Le baron » ne comptent plus les 25 000 $ d
 | Fin | Argent fin année 1 ($) | Argent fin année 2 ($) | Argent fin année 3 ($) | Gains par jour, année 1 | Gains par jour, année 2 | Gains par jour, année 3 | Dépenses par jour, année 1 | Dépenses par jour, année 2 | Dépenses par jour, année 3 | Gros achats, année 1 | Gros achats, année 2 | Gros achats, année 3 | Ce qui est compté |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Le retour | 25800 |  |  | 399 |  |  | 129.29 |  |  | 0 |  |  | Travail légal, puis l’avion. |
-| Le vétéran | 25800 | 53587.5 | 81375 | 399 | 480 | 480 | 129.29 | 155 | 155 | 0 | 650 | 650 | Chef d’équipe, 2 renouvellements de visa. La ferme rapporte presque autant qu’une journée de chantier. |
+| Le vétéran | 25800 | 53587.5 | 81375 | 399 | 480 | 480 | 129.29 | 155 | 155 | 0 | 650 | 650 | Chef d’équipe, 2 renouvellements de visa. La ferme rapporte 125 $ par journée, contre 300 à 480 $ au chantier. |
 | Le sponsorisé | 25800 | 52237.5 | 80675 | 399 | 480 | 480 | 129.29 | 155 | 155 | 0 | 2000 | 0 | Chef d’équipe, dossier de sponsor. |
 | Chez toi | 25800 | 52237.5 | 75675 | 399 | 480 | 480 | 129.29 | 155 | 155 | 0 | 2000 | 5000 | Sponsor, puis PR. |
 | Par amour | 25800 | 49237.5 | 72675 | 399 | 480 | 480 | 129.29 | 155 | 155 | 0 | 5000 | 5000 | Dossier de couple, puis PR. |
@@ -247,7 +247,7 @@ Les lignes « La double vie » et « Le baron » ne comptent plus les 25 000 $ d
 | Fantôme immobilier, studio | 18 | 10000 | 12.31 | 4.85 | 100 $ net par jour. Remboursé en 40 h de jeu. | Revente à 80 % du prix, après 7 jours au moins. | À discuter |
 | Fantôme immobilier, appartement | 18 | 20000 | 24.62 | 9.69 | 190 $ net par jour. Remboursé en 42 h de jeu. | Idem, avec parfois une semaine sans locataire. | À discuter |
 | Fantôme immobilier, penthouse | 18 | 50000 | 61.54 | 24.23 | 500 $ net par jour une fois loué. 35 000 $ pour y vivre. Remboursé en 40 h de jeu. | Revente à 80 % du prix payé. | À discuter |
-| Marcus, premier studio | 10 | 12500 | 15.38 | 6.06 | 100 $ net par jour. Remboursé en 50 h de jeu. | Une seule vente. Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. | À discuter |
+| Marcus, premier studio | 10 | 12500 | 15.38 | 6.06 | 100 $ net par jour. Remboursé en 50 h de jeu. | Une seule vente. Validé par les deux le 2 janvier 2027. | OK |
 
 ## Niveaux
 
@@ -268,6 +268,8 @@ Les lignes « La double vie » et « Le baron » ne comptent plus les 25 000 $ d
 
 ## Fins
 
+> **Ancien tableau, à ne pas utiliser pour coder.** Ses conditions datent d’avant les 15 réponses. Les vraies conditions sont en [catégorie 2](categorie-02-fins.md) et en [catégorie 10](categorie-10-visas.md). « Chez toi » s’appelle « Chez soi », « L’ombre » n’est plus une fin, et rien n’est saisi dans un logement.
+
 | Fin | Niveau mini | Heures de jeu mini | Coût proposé ($) | Argent en poche à la fin, achats payés ($) | Payable ? | Ce qu’il faut | Point à surveiller |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Le retour | 1 | 35 | 0 | 25800 | Oui | Fin de la 1re année, tu rentres. | Doit rester possible même fauché. |
@@ -279,7 +281,7 @@ Les lignes « La double vie » et « Le baron » ne comptent plus les 25 000 $ d
 | La double vie | 12 | 70 | 10000 | 171342.33 | Oui | Sponsor, four (8 000 $), casier propre. Grossiste facultatif et gratuit. | La plus rentable, donc elle doit être la plus stressante. |
 | Le baron | 25 | 87.5 | 9300 | 117903.17 | Oui | Four (8 000 $), 2 visas, tous les produits. Grossiste facultatif et gratuit. | Vendre doit donner une réputation de rue, sinon le niveau 25 est hors de portée. |
 | Grillé | 1 | 0 | 0 | 0 | Saisi | Une arrestation de trop, avec des papiers. | Prévenir avant la dernière arrestation. |
-| Le fantôme | 1 | 36.2 | 0 | 49075 | Oui | Visa fini, travail au noir, jamais contrôlé. | Au noir, −40 % : 288 $ par jour en plonge, ça couvre le dortoir. |
+| Le fantôme | 1 | 36.2 | 0 | 49075 | Oui | Visa fini, travail au noir, jamais contrôlé. | Au noir, −40 % : 144 $ par jour en plonge, 288 $ pour un chef d’équipe. Les deux couvrent le lit en hostel (69 $). |
 | L’ombre | 10 | 36.2 | 0 | 81075 | Oui | Sans papiers, trafic, cash seulement. | Absente de l’audit économique, à rajouter. |
 | Le revenant | 1 | 87.5 | 13000 | 36075 | Oui | Priya (8 000 $ en quatre versements), puis PR (5 000 $). | Priya refuse l’argent sale : prévoir comment le jeu le compte. |
 | Attrapé | 1 | 35 | 0 | 0 | Saisi | Sans papiers, un contrôle raté. | Le risque doit être affiché avant. |

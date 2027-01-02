@@ -20,7 +20,7 @@ Relevé dans le code le 29 décembre 2026.
 | Mickey | Chez Mickey | 3 missions, rachète des objets |
 | Mo | EzyMart | 3 missions, rachète des objets |
 | Dennis | Chez Dennis | Prêts |
-| L'imprimeur | Imprimerie Express | Fausses fiches de paie, puis l'atelier |
+| L'imprimeur | Imprimerie Express, puis une autre adresse après « On vide la boutique » | Fausses fiches de paie, puis l'atelier |
 | Valou | Bijoux Valou | Rachète surtout les bijoux |
 | Acheteur du Dépôt | Le Dépôt | Rachète l'électronique |
 | Casseur | La casse | Rachète les voitures |
@@ -70,9 +70,9 @@ Les personnages sont validés dans le manifeste. Les détails restent des propos
 | Priya | Avocate : visa, recours, sans-papiers. Refuse l'argent sale |
 | Maya, Linh, Sienna ou Alice | La vie de couple, une seule à la fois, avec sa confiance, ses envies et ses choix |
 
-**L'histoire de Karen (PROPOSÉ).** On entend parler d'elle par Jack, par un ouvrier ou en passant devant le chantier. Il faut la White Card. Après 4 chantiers, on est ouvrier qualifié et elle donne son numéro. Avec 10 chantiers, le niveau 12, une confiance de 60 et un casier propre, elle propose de sponsoriser. Un ouvrier se blesse et elle demande de se taire :
+**L'histoire de Karen (PROPOSÉ).** On entend parler d'elle par Jack, par un ouvrier ou en passant devant le chantier. Il faut la White Card. Après 4 chantiers, on est ouvrier qualifié et elle donne son numéro. Avec 10 chantiers, le niveau 12, une confiance de 60 et un casier propre, elle promet un sponsor. Au niveau 13 ou plus tard, un ouvrier se blesse et elle demande de se taire :
 
-- **La couvrir :** le sponsor est assuré, mais l'ouvrier parle et Priya ne fait plus confiance.
+- **La couvrir :** Karen signe si ses conditions sont réunies, mais l'ouvrier parle et Priya ne fait plus confiance.
 - **Dire la vérité :** le sponsor est perdu, mais Priya aide gratuitement et Fadi entend parler du joueur.
 
 ## Les quatre légendaires

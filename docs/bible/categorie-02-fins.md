@@ -2,7 +2,7 @@
 
 31 déc. 2026 · Gaspard
 
-**Catégorie 2 validée sous réserve.** Les 15 réponses de Gaspard sont intégrées telles quelles, avec les nouvelles règles. La réserve porte sur les points en attente et sur les failles listées plus bas, en premier « Grillé » (F1) et la fin par défaut (F4).
+**Catégorie 2 validée sous réserve.** Les 15 réponses de Gaspard sont intégrées telles quelles, avec les nouvelles règles. F1, F2, F4, F8, F10, F11 et F12 sont réglées depuis. La réserve porte sur les points encore ouverts : F5, F7, F9, Q2, Q3, Q5 et Q8.
 
 [Sommaire des douze catégories](README.md)
 
@@ -13,7 +13,7 @@
 | N° | Règle | Statut |
 | --- | --- | --- |
 | R1 | Une fin principale se déclenche pendant la dernière année de l’aventure, même si ses conditions sont remplies bien avant. | DÉCIDÉ |
-| R2 | Exception : « Le retour » est possible dès la fin de la 1re ou de la 2e année, quand le joueur n’a ouvert aucune autre voie (réponse 1). | DÉCIDÉ |
+| R2 | « Le retour » est la fin par défaut de tout départ choisi sans autre fin applicable, quelle que soit l’année (C10-13). | DÉCIDÉ, les deux |
 | R3 | Exception : « Le fantôme » est possible avant la dernière année, après une année complète sans statut et le refus d’une occasion importante. | DÉCIDÉ |
 | R4 | Exception : « Attrapé » est immédiate et définitive quand un contrôle annoncé aboutit. | DÉCIDÉ |
 | R5 | « Le vétéran » demande trois années complètes de PVT. | DÉCIDÉ |
@@ -29,14 +29,14 @@ Les conditions sont les réponses 1 à 12, DÉCIDÉ. Le moment vient des règles
 
 | Fin | Condition choisie | Moment | Cinématique |
 | --- | --- | --- | --- |
-| 1. Le retour | C. Seulement à la fin de ton PVT, quand tu n’as ouvert aucune autre voie. | Fin de l’année 1 ou 2 | Validée |
+| 1. Le retour | Tu choisis de partir, et aucune autre fin ne s’applique (C10-13, les deux). | À n’importe quel bilan | Validée |
 | 2. Le vétéran | A. Finir trois années de PVT et rentrer, quel que soit le chemin des renouvellements. | Fin de la 3e année de PVT | [Validée à deux](categorie-02-cinematiques.md) |
 | 3. Le sponsorisé | C. Après une dernière mission à responsabilités, contrat toujours actif. | Dernière année | [Validée à deux](categorie-02-cinematiques.md) |
 | 4. Chez soi | B. Un logement stable et une promesse tenue envers ton quartier. **Et un visa en règle** (F10, les deux). | Dernière année | Validée |
 | 5. Par amour | B. Les deux partenaires ont obtenu le Partner Visa dans le jeu. | Dernière année | Validée |
-| 6. Le patron | C. Quand tu formes ta première recrue et que l’équipe finit un service sans toi. | Dernière année | Validée |
+| 6. Le patron | C. Une recrue formée jusqu’à l’autonomie dans ta propre entreprise, un service fini sans toi, **et la résidence permanente** (les deux). | À un bilan, 105 h au plus tôt | Validée |
 | 7. La double vie | B. Pendant un mois, tu gardes ton emploi et tu tiens une promesse dans chaque milieu. | Dernière année | Validée |
-| 8. Le baron | A. Au moins 4 missions dans l’ombre et aucun travail classique sur les 6 dernières activités importantes. | Dernière année | Validée |
+| 8. Le baron | A. Au moins 4 missions dans l’ombre, dont une pendant l’année qui finit (F8, les deux), et aucun travail classique sur les 6 dernières activités importantes. | À un bilan | Validée |
 | 9. Le fantôme | B. Après 1 année complète sans statut. Précision : et tu refuses une occasion importante. | Dès que c’est rempli | [Validée à deux](categorie-02-cinematiques.md) |
 | 10. Le revenant | C. Il faut aussi réussir une nouvelle chance dans un lieu où tu avais perdu un poste. | Dernière année | [Validée à deux](categorie-02-cinematiques.md) |
 | 11. Grillé | B. Quand la décision devient définitive, y compris si un recours a été tenté puis refusé. | Dès que la décision est définitive, voir F1 | [Validée à deux](categorie-02-cinematiques.md) |
@@ -58,7 +58,7 @@ Réponses 13 à 15, DÉCIDÉ, inchangées.
 - Une fin principale, sa propre cinématique et des scènes secondaires pour les autres choix vécus.
 - Les quatre légendaires restent facultatifs pour toutes les fins.
 - Un changement de voie reste possible en année 2 si le renouvellement a été préparé.
-- Seul un contrôle annoncé qui aboutit dans le chapitre Sans papiers déclenche une fin immédiate.
+- Trois fins n’attendent pas le bilan : « Attrapé » (seulement après un contrôle annoncé), « Grillé » (F1) et « Le fantôme » (R3).
 
 ## Contradictions et failles
 
@@ -82,11 +82,11 @@ Failles vérifiées avec les 15 réponses. Toutes les solutions sont PROPOSÉ.
 
 **F5. Trois parcours à la fois.** La réponse 13 départage le couple et le contrat, la réponse 14 tous les autres cas. Avec couple, contrat et entreprise ensemble, rien ne dit laquelle passe en premier. *Proposition :* la réponse 13 choisit entre couple et contrat, puis le gagnant affronte l’entreprise avec la réponse 14.
 
-**F6. Certaines fins n’ont pas d’actions à compter.** La réponse 14 compte des actions. Or « Le vétéran » et « Le fantôme » reposent surtout sur le temps passé. Ils perdraient presque toujours. *Proposition :* ces deux fins ne s’appliquent que si aucun autre parcours n’est rempli.
+**F6. Certaines fins n’ont pas d’actions à compter.** La réponse 14 compte des actions. Or « Le vétéran » et « Le fantôme » reposent surtout sur le temps passé. Ils perdraient presque toujours. **Réglé depuis, à deux (catégorie 10) :** trois PVT complets puis un départ donnent « Le vétéran » (C10-13), et « Le fantôme » arrive dès que ses conditions sont remplies. Il n’y a donc plus rien à compter pour elles.
 
 **F7. Quatre mots pour des choses proches.** Activité importante (réponse 8), décision importante (13), action importante et action décisive (14). *Proposition :* une seule liste d’actions importantes, dont certaines sont marquées décisives.
 
-**F8. « Le baron » peut tomber sur un ancien trafiquant.** Quatre missions en année 1, puis six activités sans travail classique en dernière année : la condition est remplie sans rien faire dans l’ombre. **Réponse de Gaspard** (Gaspard, 2 janvier 2027, accord de son collègue à venir) : au moins une des quatre missions pendant la dernière année. Le jeu garde toujours une mission de l’ombre disponible, pour ne bloquer personne. *Son collègue dit la même chose avec « l’année qui vient de finir ».*
+**F8. « Le baron » peut tomber sur un ancien trafiquant.** Quatre missions en année 1, puis six activités sans travail classique en dernière année : la condition est remplie sans rien faire dans l’ombre. **Réponse de Gaspard** (les deux, 2 janvier 2027) : au moins une des quatre missions pendant l’année qui vient de finir. Le jeu garde toujours une mission de l’ombre disponible, pour ne bloquer personne. *Son collègue dit la même chose avec « l’année qui vient de finir ».*
 
 **F9. « Le revenant » peut être impossible.** Il faut avoir perdu un poste. Un joueur qui n’en a jamais perdu ne peut pas l’obtenir. *Proposition :* la fin du visa fait toujours perdre un poste ou une offre.
 
@@ -96,7 +96,7 @@ Failles vérifiées avec les 15 réponses. Toutes les solutions sont PROPOSÉ.
 
 **F12. Un dossier en cours au bilan.** Recours ou demande de visa : le jeu attend-il la réponse ou juge-t-il l’état du jour ?
 
-**Réponse de Gaspard pour un recours** (Gaspard, 2 janvier 2027, accord de son collègue à venir) : le jeu attend la réponse, 60 dates au plus. *Son collègue avait dit 30. Il accepte 60 : c’est réglé à deux.*
+**Réponse de Gaspard pour un recours** (les deux, 2 janvier 2027) : le jeu attend la réponse, 60 dates au plus. *Son collègue avait dit 30. Il accepte 60 : c’est réglé à deux.*
 
 **Réglé par les réponses.** Un seul colis de Ghost ne mène plus à « La double vie » : il faut un mois, un emploi et une promesse tenue dans chaque milieu. Un trafiquant sans papiers peut être « Le baron ».
 
@@ -259,7 +259,7 @@ Aucun filon ne bloque une fin, ce qui respecte R8. Le tableau montre vers quoi i
 
 ## Ajouts de la catégorie 4
 
-**VALIDÉ PAR GASPARD** le 1er janvier 2027, accord de son collègue à venir. Les réponses 1 à 15 ne sont pas modifiées, sauf « Le patron » si le collègue est d'accord.
+**VALIDÉ PAR GASPARD** le 1er janvier 2027, Drice a laissé choisir (délégué). Les réponses 1 à 15 ne sont pas modifiées, sauf « Le patron » : la première recrue formée jusqu'à l'autonomie compte.
 
 **Les chemins de secours (P12).** Ils servent quand les personnages utiles refusent le joueur. Ils restent toujours plus difficiles que le chemin normal.
 
@@ -275,7 +275,7 @@ Aucun filon ne bloque une fin, ce qui respecte R8. Le tableau montre vers quoi i
 
 **Ce qui compte comme activité dans l'ombre (P13).** La liste est dans la [catégorie 9](categorie-09-ombre.md). Chaque fin garde ses propres critères : « Le baron » demande toujours quatre missions.
 
-**Le Partner Visa (Q4) et le dossier en cours (F12).** Réglés par Gaspard le 2 janvier 2027 pour le couple, accord de son collègue à venir. Les deux obtiennent le visa ensemble. Le dernier bilan attend la réponse, 30 dates au plus. Se séparer ferme « Par amour » et laisse 180 dates pour déposer un autre dossier. Un deuxième visa de couple rouvre cette fin (C10-18 et C10-19, les deux, 2 janvier 2027). Toutes les conditions sont en [catégorie 8](categorie-08-relations.md). Pour un recours, le bilan attend aussi, 60 dates au plus (les deux).
+**Le Partner Visa (Q4) et le dossier en cours (F12).** Réglés par Gaspard le 2 janvier 2027 pour le couple. Drice a laissé choisir pour Q4, et il est d'accord pour F12. Les deux obtiennent le visa ensemble. Le dernier bilan attend la réponse, 30 dates au plus. Se séparer ferme « Par amour » et laisse 180 dates pour déposer un autre dossier. Un deuxième visa de couple rouvre cette fin (C10-18 et C10-19, les deux, 2 janvier 2027). Toutes les conditions sont en [catégorie 8](categorie-08-relations.md). Pour un recours, le bilan attend aussi, 60 dates au plus (les deux).
 
 **Ajouts de la catégorie 10.** Les deux, 2 janvier 2027. Le détail est dans [les visas](categorie-10-visas.md).
 
@@ -308,7 +308,7 @@ La [catégorie 3](categorie-03-niveaux.md) traite des 30 niveaux.
 - [ ] Répondre aux autres questions, de Q2 à Q8.
 - [x] Relire les cinq cinématiques retenues et la fin boss. (Les deux)
 - [x] Ajouter la liste des 12 catégories au sommaire.
-- [ ] Répondre à D1 jusqu’à D5, de la catégorie 1.
+- [x] D1 à D5, de la catégorie 1 : D2, D3, D4 et D5 (Les deux) ; D1 (Gaspard ; Drice a laissé choisir).
 
 ## Annexe : les 12 scènes et tes avis
 

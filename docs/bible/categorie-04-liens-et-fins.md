@@ -271,7 +271,7 @@ Les chemins de secours et la liste des activités dans l’ombre sont validés p
 
 ### 01 · Le retour
 
-- **Critère et moment :** Fin de PVT en année 1 ou 2, aucune autre voie ouverte.
+- **Critère et moment :** À tout bilan, départ choisi et aucune autre fin applicable (C10-13, les deux).
 - **Peuvent aider à remplir un critère :** Théo
 - **Contexte ou écho seulement :** Lou, Jules, Alice, Le pote chauffeur
 - **Influence proposée :** Le joueur nomme son premier hostel à un nouveau sur le quai. Théo fournit la question initiale, personne n’a besoin d’être encore son ami.
@@ -290,15 +290,15 @@ Les chemins de secours et la liste des activités dans l’ombre sont validés p
 ### 03 · Le sponsorisé
 
 - **Critère et moment :** Dernière année, mission finale à responsabilités réussie et contrat encore actif.
-- **Peuvent aider à remplir un critère :** Karen, Fadi, Talal
+- **Peuvent aider à remplir un critère :** Karen, Fadi, Talal, Grace
 - **Contexte ou écho seulement :** Bruno, Rémi, Jack, Dylan, Sam, Priya, Le Recruteur
 - **Influence proposée :** Karen, Fadi ou Talal peuvent porter le contrat. Un essai, une recommandation ou une référence ne valent jamais signature.
 - **Test de scénario :** Refuser le silence à Mary Street, passer chez Fadi et terminer la mission. Contrôle inverse avec contrat rompu avant le bilan.
-- **Risque ou arbitrage :** Si les trois patrons sont fâchés, il manque une voie garantie. Proposer une candidature sans recommandation dans un autre établissement. Dans la construction, la signature vient après l’accident vécu. Ailleurs, dès le niveau 12 (C10-14).
+- **Risque ou arbitrage :** Si les trois patrons sont fâchés, Grace accepte une candidature directe, sans recommandation. Dans la construction, la signature vient après l’accident vécu. Ailleurs, dès le niveau 12 (C10-14).
 
 ### 04 · Chez soi
 
-- **Critère et moment :** Dernière année, logement stable et promesse de quartier tenue.
+- **Critère et moment :** À un bilan, statut en règle (F10, les deux), logement stable et promesse de quartier tenue.
 - **Peuvent aider à remplir un critère :** Maya, Nadia, Tess, Lou
 - **Contexte ou écho seulement :** Jules, Marcus, Sami, Mo, Lenny, Dennis, Valou, Le pote chauffeur, Le Fantôme de l’immobilier, Sienna
 - **Influence proposée :** La promesse peut concerner un accueil, un trajet de nuit ou l’atelier de Tess. Lou peut enregistrer l’engagement. Une simple visite ne suffit pas.
@@ -316,7 +316,7 @@ Les chemins de secours et la liste des activités dans l’ombre sont validés p
 
 ### 06 · Le patron
 
-- **Critère et moment :** Dernière année, première recrue formée et service terminé sans le joueur dans son entreprise.
+- **Critère et moment :** À un bilan, résidence obtenue, recrue formée jusqu’à l’autonomie et service terminé sans le joueur dans son entreprise.
 - **Peuvent aider à remplir un critère :** Zoé, Linh, Fadi
 - **Contexte ou écho seulement :** Bruno, Jack, Marcus, Karen, Billie, Sami, Mickey, Dennis
 - **Influence proposée :** Zoé peut mener le service. Linh ou Fadi peuvent préparer le terrain. Le service salarié chez un autre patron ne valide rien.
@@ -361,7 +361,7 @@ Les chemins de secours et la liste des activités dans l’ombre sont validés p
 
 ### 11 · Grillé
 
-- **Critère et moment :** Décision devenue définitive, y compris après un recours tenté et rejeté. Moment exact en attente.
+- **Critère et moment :** Décision devenue définitive, y compris après un recours tenté et rejeté. Tout de suite, même en 1re année. La partie est finie, sans reprise (F1, les deux).
 - **Peuvent aider à remplir un critère :** Aucun PNJ ne prononce le verdict.
 - **Contexte ou écho seulement :** Priya, L’imprimeur
 - **Influence proposée :** Priya explique, l’imprimeur peut rappeler un événement passé. Aucun dialogue ou retrait de confiance ne rend une décision définitive.

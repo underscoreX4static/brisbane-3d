@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les scènes](categorie-08-scenes.md) · [La vie des personnages](categorie-08-vie-des-personnages.md) · [Les 42 fiches](categorie-04-fiches.md) · [Questions ouvertes](questions-ouvertes.md)
 
-**Version 3, 2 janvier 2027. Règles C8-1 à C8-10 VALIDÉES PAR GASPARD**, accord de son collègue à venir. Il a donné son accord à condition que tout soit cohérent avec l'histoire et agréable à jouer. Claude a donc tout comparé aux autres catégories et corrigé ce qui bloquait : voir la fin de la page. Les scènes et les dialogues restent PROPOSÉS.
+**Version 3, 2 janvier 2027. Règles C8-1 à C8-10 VALIDÉES PAR GASPARD**, Drice a laissé choisir (délégué). Il a donné son accord à condition que tout soit cohérent avec l'histoire et agréable à jouer. Claude a donc tout comparé aux autres catégories et corrigé ce qui bloquait : voir la fin de la page. Les scènes et les dialogues restent PROPOSÉS.
 
 ## Déjà décidé
 
@@ -142,7 +142,7 @@ C'est une règle inventée pour le jeu : **les deux l'obtiennent ensemble**. Les
 3. Deux promesses tenues.
 4. Aucun conflit grave ni grand secret non réparé.
 5. Le oui des deux.
-6. 5 000 $ de dossier, montant de la grille à discuter.
+6. 5 000 $ de dossier.
 
 La première condition vaut surtout pour Maya. Ses filons peuvent l'amener à 80 % avant même le couple, et le visa serait alors un raccourci sans histoire.
 
@@ -205,9 +205,9 @@ Le jeu prévient clairement avant de confirmer.
 | | Ce qu'il faut |
 | --- | --- |
 | **La première fois** | 30 dates, une mission de réparation et son accord |
-| **La dernière chance**, seulement si plus aucune histoire n'est possible avec les huit | 60 dates, deux missions de réparation et son accord |
+| **La dernière chance**, seulement si plus aucune histoire n'est possible avec les quatre | 60 dates, deux missions de réparation et son accord |
 
-Elle peut demander plus de temps. Mais si les deux réparations sont réussies, **au moins une des huit personnes finit par dire oui.** Avant le Partner Visa, « Par amour » garde donc toujours un chemin, comme le demande P12, tant qu'il reste assez de temps : environ 180 dates jusqu'au visa, soit 17 h.
+Elle peut demander plus de temps. Mais si les deux réparations sont réussies, **au moins une des quatre personnes finit par dire oui.** Avant le Partner Visa, « Par amour » garde donc toujours un chemin, comme le demande P12, tant qu'il reste assez de temps : environ 180 dates jusqu'au visa, soit 17 h.
 
 **Pour ne pas rester bloqué :**
 
@@ -276,7 +276,7 @@ Une page **Relations** montre les gens rencontrés, la confiance, les promesses 
 
 ### Encore ouvert
 
-- [ ] **Les 5 000 $ et le loyer partagé :** à vérifier en [catégorie 11](categorie-11-economie.md).
+- [x] **Les 5 000 $ et le loyer partagé :** à vérifier en [catégorie 11](categorie-11-economie.md). Fait : dossier à 5 000 $, et vivre à deux économise environ 5 000 $ par an.
 
 ## Relecture commune
 

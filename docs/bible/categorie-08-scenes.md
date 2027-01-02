@@ -237,7 +237,7 @@ Le joueur peut en parler, plaisanter ou rentrer. S'il en parle, sa prochaine ré
 
 ## À vérifier
 
-- [ ] Huit couples complets, dont Sienna et Enzo sans pari, et Linh sans activité dans l'ombre.
+- [x] Huit couples complets, dont Sienna et Enzo sans pari, et Linh sans activité dans l'ombre. *Périmé : il n’y a plus que quatre partenaires. Ce test est remplacé par ceux des catégories 12 (Tests demandés par la catégorie 8) et 4 (Par amour, Sienna sans pari et Linh sans ombre).*
 - [ ] Une rencontre ratée en 2e année, puis un Partner Visa la même année.
 - [ ] 88 dates de ferme en couple, avec les appels et sans.
 - [ ] Séparation la veille d'une présentation de légendaire.

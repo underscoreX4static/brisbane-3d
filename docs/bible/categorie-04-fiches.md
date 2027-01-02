@@ -135,7 +135,7 @@ Choisies par Gaspard, à valider à deux.
 ### 07 · Maya — La clé au ruban jaune
 
 - **Rencontre :** N3 · Prohibition, après Jack
-- **Rôle de départ :** Chambre à moitié prix pour sept nuits, meubles, déménagement. Repères N3, 5, 8. Partenaire possible. Peut présenter le Fantôme immobilier.
+- **Rôle de départ :** Remise sur sept nuits en hostel, meubles, déménagement. Repères N3, 5, 8. Partenaire possible. Peut présenter le Fantôme immobilier.
 - **Personnalité proposée :** Débrouillarde, expansive, parfois envahissante.
 - **Passé :** Sa première nuit, une propriétaire lui a prêté une clé sans demander de référence. Elle garde le ruban jaune qui y était attaché. Elle veut ouvrir une colocation où chaque nouvel arrivant est accueilli par son prénom. Elle prête parfois les affaires des autres sans demander.
 - **Motivation et point sensible :** Fonder une colocation accueillante. Elle confond parfois rendre service et décider chez les autres.
@@ -428,7 +428,7 @@ Choisies par Gaspard, à valider à deux.
 - **Liens à lire :** Jack (lien 10), Kev (lien 51)
 - **Appui possible :** Le vétéran
 - **Contexte ou écho :** Le patron
-- **Ajusté :** « 88 journées » ou « 88 dates » dépend de D1.
+- **Ajusté :** ce sont 88 dates (D1, D2).
 
 ### 22 · Sami — La recommandation
 

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Histoires de Brisbane</title>
+<meta name="claude:search" content="Plan interactif de l'histoire du jeu Working Holiday Maker, Brisbane Edition. On choisit sa vie année par année sur un plan de métro et on voit quelles fins s'ouvrent. On y trouve aussi les 13 fins, les rencontres par niveau, les tests automatiques et les choix encore à faire.">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17121f);--ink:light-dark(#1d1428,#f4effa);--doux:light-dark(#5d5369,#b9aec8);--zone:light-dark(#f3edfa,#241c30);--trait:light-dark(#d9cdea,#43365a);--jac:#64389c;--vif:light-dark(#d93a17,#ff7a58);
+--pvt:light-dark(#e09a00,#ffc13d);--patron:light-dark(#1769d2,#6aa9ff);--couple:light-dark(#d42a75,#ff7db2);--resident:light-dark(#178a4a,#4fd18a);--sp:light-dark(#6b6675,#a9a3b5);--retour:light-dark(#008a8c,#45cfd0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Overpass,"Trebuchet MS",sans-serif;overflow-x:clip}
+header{background:var(--jac);color:#fff;padding:22px max(4vw,16px) 0}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 6px;font-weight:800}
+header p{margin:0 0 16px;max-width:60ch}
+nav{display:flex;gap:4px;overflow-x:auto;margin-inline:-8px}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 14px;border-radius:10px 10px 0 0;font-weight:600}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+main{padding:20px max(4vw,16px) 60px;max-width:1240px;margin:auto}
+section[hidden]{display:none}
+h2{font-size:26px;line-height:1.15;margin:0 0 8px}h3{font-size:19px;margin:0 0 6px;line-height:1.25}p{margin:0 0 12px;max-width:68ch}
+.jeu{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:680px){.jeu{grid-template-columns:minmax(330px,5fr) minmax(0,6fr)}.plan{position:sticky;top:12px;align-self:start}}
+.plan svg{overflow:visible;display:block;width:100%;max-width:520px;margin:auto}.plan p{font-size:15px;color:var(--doux)}
+svg text{font:600 13px Overpass,sans-serif;fill:var(--ink)}svg .gare{cursor:pointer}svg .gare:focus{outline:none}svg .gare:focus-visible circle{stroke-width:7}
+button{font:600 16px/1.25 Overpass,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--trait);background:var(--bg);color:var(--ink);padding:8px 13px;cursor:pointer;text-align:left}
+button[aria-pressed=true]{background:var(--jac);border-color:var(--jac);color:#fff}
+button.gros{background:var(--vif);border-color:var(--vif);color:light-dark(#fff,#1d1428);font-size:18px;padding:12px 20px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--vif);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:800;padding:0;margin-bottom:6px}
+.rang{display:flex;flex-wrap:wrap;gap:8px}
+.outils{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.etat{background:var(--zone);border-radius:14px;padding:16px;margin-bottom:18px}.etat ul{margin:6px 0 0;padding-left:20px}
+.fins{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.fins li{background:var(--zone);border-radius:14px;padding:16px;display:flex;flex-direction:column}
+.fins ul{margin:0 0 12px;padding-left:20px;flex:1}.fins small,.petit{font-size:15px;color:var(--doux)}
+.niv{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 14px;margin:0;padding:0;list-style:none}
+.niv b{font-size:26px;line-height:1;text-align:right;padding-top:12px;color:var(--jac)}:root[data-theme=dark] .niv b{color:#c3a0f0}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .niv b{color:#c3a0f0}}
+.niv div{border-left:6px solid var(--pvt);padding:10px 0 14px 16px}.niv span{display:block}
+.ok{font-weight:800;color:var(--resident)}.non{font-weight:800;color:var(--vif)}
+.liste{list-style:none;padding:0;margin:0 0 20px}.liste li{padding:10px 0;border-bottom:1px solid var(--trait)}
+.chiffres{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0 0 20px}.chiffres b{display:block;font-size:38px;line-height:1.05}
+details{margin:0 0 12px}summary{cursor:pointer;min-height:44px;font-weight:600;padding:10px 0}
+</style></head><body>
+<header><h1>Histoires de Brisbane</h1><p>Choisis ta vie, année par année. Le plan montre où ça te mène, et quelles fins s’ouvrent.</p>
+<nav aria-label="Pages"><a href="#jouer">Jouer</a><a href="#fins">Les 13 fins</a><a href="#rencontres">Rencontres</a><a href="#tests">Tests</a><a href="#choix">À décider</a></nav></header>
+<main>
+<section id="v-jouer"><div class="jeu"><div class="plan"><svg id="plan" role="group" aria-label="Plan des papiers, année par année"></svg><p>Touche une station pour voir une histoire qui y passe.</p></div><div id="panneau" aria-live="polite"></div></div></section>
+<section id="v-fins" hidden><h2>Les 13 fins</h2><p>« Montre-moi » charge l’histoire la plus courte trouvée par les tests.</p><ul class="fins" id="fins"></ul></section>
+<section id="v-rencontres" hidden><h2>Qui arrive, et quand</h2><p>Les heures sont celles d’un joueur qui fait un peu de tout. Si tu joues une femme, Maya, Linh, Sienna et Alice sont des hommes : Milo, Minh, Sandro et Alec.</p><ol class="niv" id="niv"></ol><h2 style="margin-top:28px">Les quatre légendaires</h2><p>L’heure la plus tôt pour chaque chemin.</p><ul class="fins" id="leg"></ul></section>
+<section id="v-tests" hidden><h2>Toutes les histoires, testées</h2><div class="chiffres" id="chiffres"></div><ul class="liste" id="verifs"></ul>
+<h2>Refaire un test ici</h2><p>Ton téléphone joue des parties au hasard et compte les fins.</p><div class="outils"><button id="hasard" class="gros">Jouer 20 000 histoires au hasard</button></div><div id="resultat" aria-live="polite"></div>
+<h2>Ce que ce test ne voit pas</h2><p>Il vérifie la logique de l’histoire sur le papier, pas le jeu. Il avance année par année. Il ne compte ni l’argent, ni les dates exactes, ni les trajets, ni les missions ratées.</p></section>
+<section id="v-choix" hidden><h2>À décider avant de coder</h2><p id="intro-choix"></p><p><b id="compte"></b></p><div class="outils"><button id="envoyer" class="gros">Copier mes réponses</button><button id="conseils">Suivre les conseils pour le reste</button><button id="vider">Tout effacer</button></div><div id="choix"></div></section>
+</main>
+<script>/*MOTEUR*/</script>
+<script>{
+const D=/*DONNEES*/;
+const M=self.Moteur,$=i=>document.getElementById(i),h=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const H=[0,35,70,105,140];
+const ST={sp:['Sans','papiers'],retour:['Visa de','retour'],pvt:['PVT'],patron:['Patron'],couple:['Couple',''],resident:['Résident']};
+const NOMST={sp:'Sans papiers',retour:'Visa de retour',pvt:'PVT',patron:'Patron (sponsor)',couple:'Visa de couple',resident:'Résident',perdu:'Papiers finis'};
+const L={travail:['Le travail',{non:'Pas de travail normal',job:'Je travaille',dossier:'Un patron me sponsorise',perdu:'Je perds mon poste'}],
+coeur:['Ta vie',{seul:'Seul',amis:'Trois meilleurs amis',couple:'En couple',visa:'Couple et visa de couple',rupture:'On se sépare',nouveau:'Je me sépare, puis visa avec quelqu’un d’autre'}],
+ombre:['L’ombre (l’illégal)',{non:'Rien',peu:'Un peu, 4 missions',beaucoup:'Beaucoup, 15 missions',reseau:'À fond, deux contacts au maximum'}],
+police:['La police',{calme:'Jamais pris',casier:'Pris, casier taché',repondu:'Trois arrestations, je réponds au courrier',ignore:'Trois arrestations, j’ignore le courrier'}],
+papiers:['L’année d’après',{rien:'Je ne prépare rien',ferme:'88 dates de ferme',imprimeur:'L’imprimeur, 6 300 $'}],
+sortie:['Sans papiers',{rien:'Je me fais discret',refuse:'On me propose de régulariser, je dis non',priya:'Priya m’aide, 8 000 $',controle:'Je vais au contrôle annoncé'}]};
+const X={foyer:'90 dates au même endroit et une promesse au quartier',finale:'Dernière mission chez mon patron réussie',mondes:'Une promesse tenue au travail et une dans l’ombre',boite:'Mon entreprise tourne sans moi',chance:'Je réussis là où j’avais perdu mon poste',residence:'Je demande la résidence'};
+let etat={profil:'tout',annees:[],choix:null,pris:[]};// annees : années déjà jouées ; choix : l’année en cours ; pris : fins choisies
+const rejouer=s=>{let e=M.debut(s.profil),r=null,sts=['pvt'],rs=[];for(const c of s.annees){if(r)e=M.continuer(r);const av=e;r=M.annee(e,c);rs.push({av,c,r});sts.push(r.fin?(r.fin==='attrape'?'sp':M.statut(av)):r.statut==='perdu'?'sp':r.statut)}for(let i=0;i<rs.length;i++)if(rs[i].r.fini&&(i<rs.length-1||s.choix))sts[i+1]='sp';return{e,r,sts,rs}};
+const defaut=e=>({travail:e.contrat?'job':'non',coeur:e.couple?'couple':'seul',ombre:'non',extras:[]});
+function propre(e,c){// enlève les réponses devenues impossibles
+ let o=M.options(e,c);for(const k in L){if(!o[k])delete c[k];else if(!o[k].includes(c[k]))c[k]=o[k][0];o=M.options(e,c)}
+ const x=M.extras(e,c);c.extras=c.extras.filter(v=>x.includes(v));return[o,M.extras(e,c)]}
+const sauver=()=>{try{localStorage.setItem('histoire-v1',JSON.stringify(etat))}catch{}};
+const phrase=(c)=>{const t=Object.keys(L).filter(k=>c[k]).map(k=>L[k][1][c[k]]);return t.concat(c.extras.map(k=>X[k])).join(' · ')};
+
+function dessiner(){
+ const svg=$('plan'),W=Math.max(300,Math.min(520,svg.clientWidth||340)),cols=Object.keys(ST),pas=(W-60)/6,x=s=>54+pas*(cols.indexOf(s)+.5),y=a=>62+a*92,HT=y(4)+34;
+ svg.setAttribute('viewBox',`0 0 ${W} ${HT}`);svg.style.height=HT+'px';svg.style.maxWidth=W+'px';
+ const moi=rejouer(etat).sts,vu=new Set(moi.map((s,a)=>a+s)),trajet=new Set(moi.slice(1).map((s,i)=>i+moi[i]+'>'+(i+1)+s));
+ const ch=(a,b,plein)=>{const[x1,y1,x2,y2]=[x(a.slice(1)),y(+a[0]),x(b.slice(1)),y(+b[0])],m=(y1+y2)/2;return`<path d="M${x1} ${y1}C${x1} ${m} ${x2} ${m} ${x2} ${y2}" fill="none" stroke="var(--${b.slice(1)})" stroke-width="${plein?9:2.5}" stroke-linecap="round" opacity="${plein?1:.38}"/>`};
+ let s=cols.map(c=>ST[c].map((t,i)=>`<text x="${x(c)}" y="${ST[c].length>1?14+i*15:29}" text-anchor="middle" style="font-size:${pas<52?12:13}px">${t}</text>`).join('')).join('');
+ s+=H.map((v,a)=>`<text x="0" y="${y(a)-3}">${a?'Bilan '+a:'Arrivée'}</text><text x="0" y="${y(a)+13}" style="font-weight:400">${v} h</text>`).join('');
+ s+=D.liens.map(l=>{const[a,b]=l.split('>');return ch(a,b,0)}).join('')+[...trajet].map(l=>{const[a,b]=l.split('>');return ch(a,b,1)}).join('');
+ s+=['0pvt',...Object.keys(D.stations)].map(k=>{const a=+k[0],c=k.slice(1),la=vu.has(k);return`<g class="gare" tabindex="0" role="button" data-g="${k}" aria-label="${NOMST[c]}, ${a?'bilan '+a:'arrivée'}"><circle cx="${x(c)}" cy="${y(a)}" r="21" fill="transparent"/><circle cx="${x(c)}" cy="${y(a)}" r="${la?12:8}" fill="var(--bg)" stroke="var(--${c})" stroke-width="${la?6:3.5}"/></g>`}).join('');
+ svg.innerHTML=s}
+
+function panneau(){
+ const{r,rs}=rejouer(etat),P=$('panneau'),n=etat.annees.length;let s='<div class="outils">';
+ s+=`<button data-a="retour" ${n||etat.choix?.touche?'':'disabled'}>Revenir en arrière</button><button data-a="zero">Recommencer</button><button data-a="de">Une histoire au hasard</button></div>`;
+ if(etat.choix){
+  const e=r?M.continuer(r):M.debut(etat.profil),c=etat.choix,[o,x]=propre(e,c);
+  s+=`<h2>Année ${n+1}</h2><p>${n?'Tu es : '+NOMST[M.statut(e)]+'.':'Tu arrives avec 2 200 $ et un PVT d’une année.'} Bilan à ${H[n+1]} h de jeu.</p>`;
+  if(!n)s+=bloc('Ta façon de jouer',Object.entries(M.PROFILS).map(([k,v])=>bt('profil',k,v.nom,etat.profil===k)));
+  for(const k in L)if(o[k])s+=bloc(L[k][0],o[k].map(v=>bt(k,v,L[k][1][v],c[k]===v)));
+  s+=bloc('En plus, cette année',x.map(v=>bt('x',v,X[v],c.extras.includes(v))));
+  s+='<button class="gros" data-a="bilan">Aller au bilan</button>';
+ }else{
+  const fin=etat.pris[n-1];
+  if(r.fin)s+=`<h2>${h(D.fins[r.fin].nom)}</h2><div class="etat"><p>${r.notes.map(h).join(' ')}</p><p><b>La partie est finie.</b></p></div>`;
+  else{
+   s+=`<h2>Bilan ${n}, ${H[n]} h</h2><div class="etat"><b>${r.fini?'Tes papiers sont finis.':'Tu peux rester : '+NOMST[r.statut]+'.'}</b>${r.notes.length?'<ul>'+r.notes.map(t=>`<li>${h(t)}</li>`).join('')+'</ul>':''}</div>`;
+   if(fin)s+=`<div class="etat"><h3>${h(D.fins[fin].nom)}</h3><p>${h(D.fins[fin].apres)}</p></div>`;
+   else if(r.immediate)s+=`<h3>La scène se joue tout de suite</h3><div class="rang">${bt('fin',r.immediate,D.fins[r.immediate].nom)}</div><br>`;
+   else{
+    const ici=r.boss?['boss']:r.pretes;
+    s+=ici.length?`<h3>${r.boss?'La fin boss passe avant toutes les autres':'Je m’arrête ici'}</h3>${ici.length>1?'<p class="petit">Plusieurs fins sont prêtes. Le jeu prendra celle que tu as le plus jouée récemment.</p>':''}<div class="rang">${ici.map(f=>bt('fin',f,D.fins[f].nom)).join('')}</div><br>`:'<p>Aucune fin sur place n’est prête. Tu peux partir ou continuer.</p>';
+    s+=`<h3>Je rentre chez moi</h3><div class="rang">${bt('fin',r.depart,D.fins[r.depart].nom)}</div><br>`}
+   if(n<M.ANS&&!(fin==='retour'||fin==='veteran')||n<M.ANS&&fin&&!r.fini)s+=`<button class="gros" data-a="suite">${r.fini?'Rester sans papiers':'Continuer'}</button>`;
+   else if(n===M.ANS)s+='<p class="petit">Le plan s’arrête à quatre années. Le jeu, lui, continue.</p>';
+  }}
+ if(n)s+=`<details style="margin-top:20px"><summary>Mon histoire jusqu’ici</summary><ol>${etat.annees.map(c=>`<li>${h(phrase(c))}</li>`).join('')}</ol><button data-a="copier">Copier cette histoire</button></details>`;
+ P.innerHTML=s}
+const bt=(g,v,t,on)=>`<button data-k="${g}" data-v="${v}"${on===undefined?'':` aria-pressed="${!!on}"`}>${h(t)}</button>`,bloc=(t,b)=>b.length?`<fieldset><legend>${t}</legend><div class="rang">${b.join('')}</div></fieldset>`:'';
+function tout(){dessiner();panneau();dessiner();sauver()}
+const charger=q=>{etat={profil:q.profil,annees:structuredClone(q.choix),choix:null,pris:[]};aller('jouer');tout();$('v-jouer').scrollIntoView()};
+function auHasard(){const pick=a=>a[Math.random()*a.length|0],p=pick(Object.keys(M.PROFILS)),an=[];let e=M.debut(p),r;for(;;){const c={extras:[]};let o=M.options(e,c);c.ombre=pick(o.ombre);o=M.options(e,c);c.travail=pick(o.travail);o=M.options(e,c);for(const k of['coeur','police','papiers','sortie'])if(o[k])c[k]=pick(o[k]);c.extras=M.extras(e,c).filter(()=>Math.random()<.5);an.push(c);r=M.annee(e,c);if(r.fin||an.length===M.ANS||Math.random()<.25)return{profil:p,choix:an,r};e=M.continuer(r)}}
+$('panneau').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const{a,k,v}=b.dataset;
+ if(a==='zero')etat={profil:etat.profil,annees:[],choix:defaut(M.debut(etat.profil)),pris:[]};
+ else if(a==='de')return charger(auHasard());
+ else if(a==='bilan'){const c=etat.choix;delete c.touche;etat.annees.push(c);etat.choix=null}
+ else if(a==='suite'){etat.choix=defaut(M.continuer(rejouer(etat).r))}
+ else if(a==='retour'){if(etat.choix&&etat.annees.length)etat.choix=null;else if(etat.choix)etat.choix=defaut(M.debut(etat.profil));else if(etat.pris[etat.annees.length-1])etat.pris.length=etat.annees.length-1;else etat.choix=etat.annees.pop()}
+ else if(a==='copier'){const t='Façon de jouer : '+M.PROFILS[etat.profil].nom+'\n'+etat.annees.map((c,i)=>'Année '+(i+1)+' : '+phrase(c)).join('\n');navigator.clipboard.writeText(t).then(()=>b.textContent='Copié',()=>b.textContent='La copie ne marche pas ici');return}
+ else if(k==='profil')etat.profil=v;
+ else if(k==='fin')etat.pris[etat.annees.length-1]=v;
+ else if(k==='x'){const x=etat.choix.extras;etat.choix.extras=x.includes(v)?x.filter(q=>q!==v):[...x,v];etat.choix.touche=1}
+ else if(k){etat.choix[k]=v;etat.choix.touche=1}
+ const y=b.getBoundingClientRect().top;tout();
+ if(k){const n=document.querySelector(`#panneau [data-k="${k}"][data-v="${v}"]`);if(n){n.focus({preventScroll:true});scrollBy(0,n.getBoundingClientRect().top-y)}}else $('panneau').scrollIntoView({block:'start'})});
+const gare=ev=>{const g=ev.target.closest('.gare');if(!g||(ev.type==='keydown'&&ev.key!=='Enter'&&ev.key!==' '))return;ev.preventDefault();const k=g.dataset.g;if(k==='0pvt'){etat={profil:etat.profil,annees:[],choix:defaut(M.debut(etat.profil)),pris:[]};tout()}else charger(D.stations[k])};
+$('plan').addEventListener('click',gare);$('plan').addEventListener('keydown',gare);
+
+$('fins').innerHTML=Object.entries(D.fins).map(([k,f])=>`<li><h3>${h(f.nom)}</h3><ul>${f.si.map(t=>`<li>${h(t)}</li>`).join('')}</ul><p class="petit">Au plus tôt : ${h(f.tot)}. ${h(f.apres)}</p><button data-f="${k}">Montre-moi</button></li>`).join('');
+$('fins').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)charger(D.chemins[b.dataset.f])});
+$('niv').innerHTML=D.niveaux.map(([n,hr,...t])=>`<b>${n}</b><div><span class="petit">vers ${h(hr)}</span>${t.map(q=>`<span>${h(q)}</span>`).join('')}</div>`).join('');
+$('leg').innerHTML=D.legendaires.map(([n,...v])=>`<li><h3>${h(n)}</h3><ul style="margin:0">${v.map(t=>`<li>${h(t)}</li>`).join('')}</ul></li>`).join('');
+const nb=n=>n.toLocaleString('fr');
+$('chiffres').innerHTML=`<div><b>${nb(D.annees)}</b>années jouées</div><div><b>${nb(D.situations)}</b>situations différentes</div><div><b>${Object.keys(D.chemins).length} sur 13</b>fins atteintes</div>`;
+$('verifs').innerHTML=D.verifs.map(v=>`<li><span class="${v.fautes?'non':'ok'}">${v.fautes?'Raté':'Bon'}</span> ${h(v.nom)}</li>`).join('');
+$('hasard').addEventListener('click',()=>{const b=$('hasard'),N=20000,c={};let i=0;b.disabled=true;const go=()=>{for(const f=Math.min(N,i+1000);i<f;i++){const{r}=auHasard(),q=r.fin?[r.fin]:r.boss?['boss']:r.pretes.length?[...new Set(r.pretes)]:[r.depart];const g=q[Math.random()*q.length|0];c[g]=(c[g]||0)+1}
+ const max=Math.max(...Object.values(c));$('resultat').innerHTML=`<p>${nb(i)} histoires</p>`+Object.keys(D.fins).map(f=>`<div style="display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5em;gap:10px;align-items:center;margin-bottom:6px"><span>${h(D.fins[f].nom)}</span><span style="background:var(--jac);height:18px;border-radius:4px;width:${(c[f]||0)/max*100}%"></span><span>${nb(c[f]||0)}</span></div>`).join('');
+ if(i<N)setTimeout(go);else b.disabled=false};go()});
+const qs=D.choix.filter(c=>c.type!=='a_ecrire'),ec=D.choix.filter(c=>c.type==='a_ecrire');
+let rep={};try{rep=JSON.parse(localStorage.getItem('choix-v1'))||{}}catch{}
+function choix(){
+ const pret=qs.filter(c=>c.options.includes(rep[c.id])).length,nbl=qs.filter(c=>c.bloquant);
+ $('intro-choix').textContent=`${nbl.length} choix sont à faire avant de coder, ${qs.length-nbl.length} peuvent attendre. Touche ta réponse, puis copie le tout pour l’envoyer. L’étoile montre mon conseil.`;
+ $('compte').textContent=`${pret} réponses sur ${qs.length}`;
+ $('choix').innerHTML=[['À choisir en premier',nbl],['Peut attendre',qs.filter(c=>!c.bloquant)],['À écrire, rien à choisir',ec]].map(([t,l])=>`<h2 style="margin-top:28px">${t}</h2><ul class="liste">${l.map(c=>`<li><h3>${h(c.question)}</h3>${c.pourquoi?`<p class="petit">${h(c.pourquoi)}</p>`:''}${(c.options||[]).length?`<div class="rang" style="margin-bottom:6px">${c.options.map((o,i)=>`<button data-c="${h(c.id)}" data-i="${i}" aria-pressed="${rep[c.id]===o}">${o===c.recommandation?'★ ':''}${h(o)}</button>`).join('')}</div>`:''}</li>`).join('')}</ul>`).join('')}
+$('choix').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const c=qs.find(q=>q.id===b.dataset.c),o=c.options[b.dataset.i];if(rep[c.id]===o)delete rep[c.id];else rep[c.id]=o;garder();document.querySelector(`[data-c="${c.id}"][data-i="${b.dataset.i}"]`).focus({preventScroll:true})});
+const garder=()=>{try{localStorage.setItem('choix-v1',JSON.stringify(rep))}catch{}choix()};
+$('conseils').addEventListener('click',()=>{for(const c of qs)if(!c.options.includes(rep[c.id])&&c.options.includes(c.recommandation))rep[c.id]=c.recommandation;garder()});
+$('vider').addEventListener('click',()=>{rep={};garder()});
+$('envoyer').addEventListener('click',()=>{const b=$('envoyer'),t='Mes réponses :\n'+qs.filter(c=>c.options.includes(rep[c.id])).map(c=>`- [${c.id}] ${c.question} → ${rep[c.id]}`).join('\n');navigator.clipboard.writeText(t).then(()=>b.textContent='Copié',()=>b.textContent='La copie ne marche pas ici');setTimeout(()=>b.textContent='Copier mes réponses',2500)});
+choix();
+
+const VUES=['jouer','fins','rencontres','tests','choix'];
+function vue(){const v=VUES.includes(location.hash.slice(1))?location.hash.slice(1):'jouer';for(const k of VUES)$('v-'+k).hidden=k!==v;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(v==='jouer')dessiner()}
+function aller(v){if(location.hash!=='#'+v)location.hash=v;vue()}
+addEventListener('hashchange',vue);
+try{const s=JSON.parse(localStorage.getItem('histoire-v1'));if(s&&M.PROFILS[s.profil]&&Array.isArray(s.annees)){rejouer(s);etat=s}}catch{}
+if(!etat.choix&&!etat.annees.length)etat.choix=defaut(M.debut(etat.profil));
+tout();vue();
+let larg=0;const ro=new ResizeObserver(()=>{const w=$('plan').clientWidth;if(w&&w!==larg){larg=w;dessiner()}});ro.observe($('plan').parentElement);
+}</script></body></html>

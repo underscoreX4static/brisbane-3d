@@ -29,8 +29,9 @@ Les autres noms ne changent pas : Le retour, Chez soi, Par amour, La double vie,
 | Fin | Après la scène |
 | --- | --- |
 | Le sponsorisé, Le revenant, la fin boss | On continue |
+| Chez soi, Par amour, Le patron, La double vie, Le baron | On continue, si la situation le permet |
 | Le fantôme | On continue, toujours sans papiers |
-| Le vétéran | Seulement si un autre moyen de rester était prêt, comme un sponsor ou un couple |
+| Le vétéran, Le retour | Seulement si un autre moyen de rester était prêt, comme un sponsor ou un couple |
 | Grillé, Attrapé | La partie est finie |
 
 ## Les cinq scènes retenues
@@ -232,7 +233,7 @@ Après le titre, le téléphone affiche le prénom du nouveau. Le joueur retrouv
 | Résidence | Accord de résidence permanente obtenu. Avoir simplement atteint N20 et 730 dates ne suffit pas. |
 | Entreprise | Propriété active d’au moins une entreprise, recrue formée jusqu’à l’autonomie et service réellement terminé sans le joueur dans cette entreprise. La formation chez Fadi ne remplace pas ce service. |
 | Vie personnelle | Couple actuel à 80 % ou trois meilleurs amis actuels. Aucun Partner Visa imposé par cette condition. |
-| Ombre | Quatre missions illégales réussies pendant l’année du bilan et deux contacts de l’ombre au maximum de confiance. Les quatre actions doivent avoir des identifiants distincts d’exécution. Une seule quête ne rapporte qu’une réussite si la catégorie 9 le prévoit. |
+| Ombre | Quatre missions illégales réussies pendant l’année du bilan et deux contacts de l’ombre à 100 %, ou le petit grossiste à 100 % avec Lenny à 80 % (les deux). Les quatre actions doivent avoir des identifiants distincts d’exécution. Une seule quête ne rapporte qu’une réussite si la catégorie 9 le prévoit. |
 | Chez soi | 90 dates de suite à la même adresse principale admissible et aucune facture en retard. Une nuit passée ailleurs pour récupérer de l’énergie n’interrompt rien. |
 | Police | Aucune affaire ouverte au bilan. La résidence a déjà exigé un casier propre. Une arrestation ancienne réglée ne condamne pas la partie à vie. |
 

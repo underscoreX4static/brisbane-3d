@@ -21,7 +21,7 @@ L'argent n'achète jamais la confiance, l'amour ou une fin.
 
 ## Montants fixés
 
-**VALIDÉ PAR GASPARD** avant cette catégorie. Son collègue a accepté ceux des catégories 5 et 7, pas encore ceux de la 9.
+**VALIDÉ PAR GASPARD** avant cette catégorie. Son collègue a accepté ceux des catégories 5, 7 et 9.
 
 - [x] **Amar, grand pronostic :** cote 15, 3 000 $ de mise au maximum, une fois par partie.
 - [x] **Amar, pronostics suivants :** 50 % de réussite, cote 2 et 1 000 $ de mise au maximum.
@@ -320,10 +320,10 @@ C'est un maximum, avant la délégation, les risques du four et la police. Sans 
 
 | Au noir, en hostel | Ce qui reste par journée | Un versement | Les quatre |
 | --- | ---: | ---: | ---: |
-| Plongeur, 144 $ | 75 $ | 27 journées, 10 h 48 | **107 journées, 42 h 48** |
+| Plongeur, 144 $ | 75 $ | 27 journées, 10 h 48 | **108 journées, 43 h 12** |
 | Chef d'équipe, 288 $ | 219 $ | 10 journées, 4 h | **37 journées, 14 h 48** |
 
-- Les durées sont arrondies à la journée complète supérieure. *Le plongeur était à 108 : l'argent qui dépasse un versement reste maintenant pour le suivant.*
+- Les durées sont arrondies à la journée complète supérieure. *L'argent qui dépasse un versement reste pour le suivant.*
 - Chaque versement demande 2 000 $ **et** 2 000 $ de revenus reconnus, comme en [catégorie 9](categorie-09-ombre.md).
 - **Durée de la protection : 60 dates**, une seule fois (C10-11, les deux).
 - En 60 dates, un chef d'équipe au noir gagne environ 3 150 $. Il ne finit donc pas pendant la protection. Il peut continuer à payer après, sans être protégé.

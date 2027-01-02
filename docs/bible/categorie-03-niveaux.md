@@ -50,7 +50,7 @@ Quand il croise quelqu'un qu'il connaît, c'est varié : parfois un salut ou une
 
 « Exp. » est le total depuis l'arrivée. « Vers » est le temps de jeu d'un joueur qui fait un peu de tout.
 
-**En italique :** ajouts des catégories 4 et 5 (P10, B3, B5), validés par Gaspard, accord du collègue à venir. Pour un couple, le niveau ne suffit jamais : les rendez-vous, la confiance et les autres conditions restent nécessaires.
+**En italique :** ajouts des catégories 4 et 5 (P10, B3, B5), validés par Gaspard, Drice a laissé choisir. Pour un couple, le niveau ne suffit jamais : les rendez-vous, la confiance et les autres conditions restent nécessaires.
 
 **Passer au niveau 2 :** démarches de la section 1.1, Bruno écouté et première journée de travail terminée. (Cat. 1)
 
@@ -67,7 +67,7 @@ Quand il croise quelqu'un qu'il connaît, c'est varié : parfois un salut ou une
 | 9 | 2 460 | 11 h | Filon course de Vince. *Le petit grossiste (B3)* | Courses sans Vince, avec Enzo | PROPOSÉ |
 | 10 · Débrouillard | 2 950 | 14 h | **Marcus**, visite privée. Weed : de 15 à 40 g par semaine | Marcus vient chercher un invité de Vince | Marcus : cat. 1 |
 | 11 | 3 460 | 16 h | Filon objet rare de Ghost | | Repère cat. 1 |
-| 12 | 3 990 | 20 h | **Dylan**, rendez-vous médical. Chef d'équipe, avec 10 journées. Un patron peut signer, **sauf dans la construction** (à deux, C10-14). Filons chauffeur de Marcus et marchandise de Vince. **Ouvrir une entreprise, à partir du 11e mois** (à deux). *L'imprimeur, dès 26 h et avec ses autres conditions (B5)* | Fadi, Karen ou Talal | Dylan, chef d'équipe : cat. 1 |
+| 12 | 3 990 | 20 h | **Dylan**, rendez-vous médical. Chef d'équipe, avec 10 journées. Un patron peut signer, **sauf dans la construction** (à deux, C10-14). Filons chauffeur de Marcus et marchandise de Vince. **Ouvrir une entreprise, à partir du 11e mois** (à deux). *L'imprimeur, dès 26 h et avec ses autres conditions (B5)* | Dylan vient au joueur (P3). Sponsor : Fadi, Talal ou Grace | Dylan, chef d'équipe : cat. 1 |
 | 13 | 4 550 | 22 h | L'accident de Mary Street, **vécu pendant une vraie journée de chantier**, à ce niveau ou plus tard. Ensuite, un patron de la construction peut signer | Celui qui ne travaille jamais sur un chantier ne le voit pas | À deux, C10-14 et P-1 |
 | 14 | 5 130 | 24 h | Filon palace de Dylan | | PROPOSÉ |
 | 15 · Presque du coin | 5 720 | 27 h | Filon collection de Marcus. Prescription | | PROPOSÉ |
@@ -77,7 +77,7 @@ Quand il croise quelqu'un qu'il connaît, c'est varié : parfois un salut ou une
 | 19 | 8 280 | 45 h | On te demande conseil : tu peux présenter un nouveau à un patron | | PROPOSÉ |
 | 20 · Local | 8 970 | 51 h | Planque haut niveau. 100 g par semaine. Pas avant la 2e année | | 2e année : OK au tableau |
 
-**Les filons gardent les niveaux de la catégorie 1.** (À deux) Le dernier des 18 arrive vers 36 h, tout au début de la 2e année.
+**Les filons gardent les niveaux de la catégorie 1.** (À deux) Le dernier des 18 peut se voir dès la 1re année, vers 29 h, pour un joueur qui fait de tout. (Les deux, 2 janvier 2027)
 
 **Niveaux 21 à 30 : en attente.** On peut déjà les atteindre avec la même courbe, mais rien ne s'y ouvre encore. Le collègue préfère ne pas y travailler maintenant. Deux idées gardées :
 
@@ -95,7 +95,7 @@ Chacun a **trois portes d'entrée** : la classique et la secrète (Gaspard), et 
 | Le Recruteur | Niveau 16 et 32 h | Dès 10 h |
 | Le Fantôme de l'immobilier | Niveau 18 et 40 h | Dès 20 h |
 
-Validé par Gaspard (L1 à L3), accord du collègue à venir. Toutes les conditions sont dans la [catégorie 5](categorie-05-legendaires.md).
+Validé par Gaspard (L1 à L3), Drice a laissé choisir. Toutes les conditions sont dans la [catégorie 5](categorie-05-legendaires.md).
 
 ### La troisième porte : la recommandation
 
@@ -160,7 +160,7 @@ Pour un joueur qui fait un peu de tout, l'expérience de la 1re année vient à 
 
 | N° | Question | Recommandation |
 | --- | --- | --- |
-| N5 | Le tableau demande le niveau 25 pour « Le baron », pas la catégorie 2 | Suivre la catégorie 2 |
+| N5 | Le tableau demande le niveau 25 pour « Le baron », pas la catégorie 2 | **Réglé :** « Le baron » ne demande pas le niveau 25 |
 
 **N9 est réglée :** une série ne dépasse jamais 8. (L4, validé par Gaspard)
 

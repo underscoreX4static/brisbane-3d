@@ -1,0 +1,1164 @@
+[
+ {
+  "id": "depart_ou_rester",
+  "type": "choix",
+  "bloquant": true,
+  "question": "À la fin d'une année, on met trois boutons : je pars, je m'arrête ici, je continue ?",
+  "options": [
+   "Trois boutons. Partir joue toujours Le vétéran ou Le retour",
+   "Trois boutons, mais une autre fin prête passe avant Le retour",
+   "Deux boutons : je termine, je continue"
+  ],
+  "recommandation": "Trois boutons. Partir joue toujours Le vétéran ou Le retour",
+  "pourquoi": "Sinon, quelqu'un qui rentre chez lui peut voir la fin « Chez soi ». Cela change un peu une règle décidée à deux, donc il faut votre oui.",
+  "effet_sur_les_fins": "Le vétéran, Le retour, et toutes les fins où l'on reste",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-10-visas.md:173",
+   "categorie-10-visas.md:531-538",
+   "categorie-12-simulation.md:193-194",
+   "categorie-02-fins.md:113"
+  ],
+  "rang": 1
+ },
+ {
+  "id": "compter_actions",
+  "type": "choix",
+  "bloquant": true,
+  "question": "Deux fins sont prêtes. On regarde les six dernières choses importantes que tu as faites, et les plus graves ont une étoile ?",
+  "options": [
+   "Oui, une seule liste avec des étoiles",
+   "Non, le joueur choisit sa fin lui-même"
+  ],
+  "recommandation": "Oui, une seule liste avec des étoiles",
+  "pourquoi": "Gaspard a déjà décidé de compter six actions. Drice a laissé choisir. Il manque seulement le oui de Gaspard pour la liste unique.",
+  "effet_sur_les_fins": "Sponsorisé, Chez soi, Par amour, Patron, Double vie, Baron, Revenant",
+  "a_qui": "Gaspard",
+  "sources": [
+   "categorie-02-fins.md:52-53",
+   "categorie-02-fins.md:87",
+   "reponses-collegue-cat-1-a-8.md:50",
+   "questions-ouvertes.md:38"
+  ],
+  "rang": 2
+ },
+ {
+  "id": "double_vie_gagne",
+  "type": "choix",
+  "bloquant": true,
+  "question": "« La double vie » compte le travail et l'illégal, donc elle gagne presque toujours. On demande au moins deux actions de chaque côté ?",
+  "options": [
+   "Oui, deux de chaque côté",
+   "Non, elle gagne dès qu'elle est prête"
+  ],
+  "recommandation": "Oui, deux de chaque côté",
+  "pourquoi": "Sans cette règle, elle fait toujours au moins égalité avec « Le sponsorisé » et « Le baron ».",
+  "effet_sur_les_fins": "La double vie, Le sponsorisé, Le baron",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-12-simulation.md:203",
+   "categorie-02-fins.md:38-39"
+  ],
+  "rang": 3
+ },
+ {
+  "id": "ordre_trois_vies",
+  "type": "choix",
+  "bloquant": true,
+  "question": "Couple, patron et entreprise en même temps : on compare d'abord couple et patron, puis le gagnant contre l'entreprise ?",
+  "options": [
+   "Oui",
+   "Non, les trois ensemble"
+  ],
+  "recommandation": "Oui",
+  "pourquoi": "Drice a laissé choisir et la simulation marche déjà comme ça. Il manque Gaspard.",
+  "effet_sur_les_fins": "Par amour, Le sponsorisé, Le patron",
+  "a_qui": "Gaspard",
+  "sources": [
+   "categorie-02-fins.md:83",
+   "reponses-collegue-cat-1-a-8.md:48",
+   "categorie-12-simulation.md:206"
+  ],
+  "rang": 4
+ },
+ {
+  "id": "boss_auto",
+  "type": "choix",
+  "bloquant": true,
+  "question": "Tu as tout réussi pour la fin boss, mais tu cliques « je continue ». Elle se lance quand même ?",
+  "options": [
+   "Oui, une seule fois",
+   "Non, seulement si on termine"
+  ],
+  "recommandation": "Oui, une seule fois",
+  "pourquoi": "Le jeu n'en parle jamais avant. Sans ça, beaucoup de joueurs la rateraient.",
+  "effet_sur_les_fins": "La ville a ton numéro",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-02-fins.md:44",
+   "categorie-02-fins.md:109-110",
+   "categorie-02-cinematiques.md:241",
+   "categorie-12-simulation.md:192-193"
+  ],
+  "rang": 5
+ },
+ {
+  "id": "bilan_pour_tous",
+  "type": "choix",
+  "bloquant": true,
+  "question": "Tout le monde a un bilan par an, même sans papiers, et partir entre deux bilans joue aussi une fin ?",
+  "options": [
+   "Oui aux deux",
+   "Un bilan par an, mais on ne part qu'au bilan",
+   "Non"
+  ],
+  "recommandation": "Oui aux deux",
+  "pourquoi": "Un départ est permis après un délai raté, qui tombe rarement le jour du bilan. Et « Le baron » peut être sans papiers.",
+  "effet_sur_les_fins": "Le retour, Le vétéran, Le baron, La double vie",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-10-visas.md:129",
+   "categorie-10-visas.md:281",
+   "categorie-10-visas.md:445",
+   "categorie-10-visas.md:534",
+   "categorie-10-visas.md:569"
+  ],
+  "rang": 6
+ },
+ {
+  "id": "bilan_attend",
+  "type": "choix",
+  "bloquant": true,
+  "question": "Un dossier attend encore sa réponse au bilan. Le jeu attend pour tous les dossiers, puis regarde ta situation après la réponse ?",
+  "options": [
+   "Oui, pour tous les dossiers",
+   "Oui, sauf la résidence",
+   "Non, on juge le jour même"
+  ],
+  "recommandation": "Oui, pour tous les dossiers",
+  "pourquoi": "Une page dit d'attendre, une autre dit « trop tard » pour la résidence. Les années restent calées sur la même date.",
+  "effet_sur_les_fins": "Le patron, fin boss, Par amour, Le sponsorisé, Grillé",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-10-visas.md:175",
+   "categorie-10-visas.md:391",
+   "categorie-10-visas.md:511",
+   "categorie-02-cinematiques.md:241",
+   "categorie-02-cinematiques.md:278",
+   "categorie-12-simulation.md:191",
+   "categorie-12-simulation.md:361"
+  ],
+  "rang": 7
+ },
+ {
+  "id": "attente_correction",
+  "type": "choix",
+  "bloquant": true,
+  "question": "Ton visa est refusé, tu as 30 dates pour réparer, et ton ancien visa est fini. Tu restes en règle pendant ce temps ?",
+  "options": [
+   "Oui, jusqu'à la fin des 30 dates",
+   "Non, tu es déjà sans papiers"
+  ],
+  "recommandation": "Oui, jusqu'à la fin des 30 dates",
+  "pourquoi": "Sinon on te donne du temps pour réparer, mais la police peut te prendre pendant ce temps.",
+  "effet_sur_les_fins": "Attrapé, Chez soi, Le fantôme, résidence donc Le patron et fin boss",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-10-visas.md:136",
+   "categorie-10-visas.md:444-445",
+   "categorie-10-visas.md:626"
+  ],
+  "rang": 8
+ },
+ {
+  "id": "depot_sans_papiers",
+  "type": "choix",
+  "bloquant": true,
+  "question": "Tu es sans papiers et tu déposes un dossier. En attendant la réponse, comment on te compte ?",
+  "options": [
+   "Protégé de la police, mais pas encore en règle",
+   "Déjà en règle",
+   "Toujours sans papiers, et un contrôle annoncé peut encore t'attraper"
+  ],
+  "recommandation": "Protégé de la police, mais pas encore en règle",
+  "pourquoi": "C'est juste : on ne te punit plus, mais tu n'as pas encore gagné.",
+  "effet_sur_les_fins": "Attrapé, Le fantôme, Chez soi, et le temps pour la résidence",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-10-visas.md:136",
+   "categorie-10-visas.md:287",
+   "categorie-10-visas.md:362",
+   "categorie-10-visas.md:470",
+   "categorie-09-missions.md:217"
+  ],
+  "rang": 9
+ },
+ {
+  "id": "dernier_jour_pvt",
+  "type": "choix",
+  "bloquant": true,
+  "question": "Ton visa finit le jour du bilan et rien n'est prêt après. Ce jour-là, tu es encore en règle ?",
+  "options": [
+   "Oui",
+   "Non"
+  ],
+  "recommandation": "Oui",
+  "pourquoi": "Sinon « Chez soi » demande en cachette un deuxième visa, et n'arrive plus à 35 h.",
+  "effet_sur_les_fins": "Chez soi",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-10-visas.md:565",
+   "categorie-12-simulation.md:49"
+  ],
+  "rang": 10
+ },
+ {
+  "id": "chez_soi_regles",
+  "type": "choix",
+  "bloquant": true,
+  "question": "« Chez soi » : 90 dates à la même adresse, loyer à jour, et une promesse notée puis tenue à temps. Ça te va ?",
+  "options": [
+   "Oui",
+   "Non, je veux changer"
+  ],
+  "recommandation": "Oui",
+  "pourquoi": "C'est déjà la règle à deux pour l'adresse de la fin boss. Il manque le oui de Gaspard.",
+  "effet_sur_les_fins": "Chez soi, La double vie",
+  "a_qui": "Gaspard",
+  "sources": [
+   "categorie-02-fins.md:140-149",
+   "reponses-collegue-cat-1-a-8.md:56-57",
+   "categorie-02-cinematiques.md:165",
+   "questions-ouvertes.md:44"
+  ],
+  "rang": 11
+ },
+ {
+  "id": "hostel_chez_soi",
+  "type": "choix",
+  "bloquant": true,
+  "question": "Un lit en hostel peut compter comme ton « Chez soi » ?",
+  "options": [
+   "Non, il faut un vrai logement",
+   "Oui"
+  ],
+  "recommandation": "Non, il faut un vrai logement",
+  "pourquoi": "Pour la résidence et la vie à deux, l'hostel ne compte pas. Pour cette fin, personne ne l'a écrit.",
+  "effet_sur_les_fins": "Chez soi, fin boss",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-10-visas.md:375",
+   "categorie-08-relations.md:130",
+   "categorie-02-cinematiques.md:236"
+  ],
+  "rang": 12
+ },
+ {
+  "id": "revenant_sans_poste",
+  "type": "choix",
+  "bloquant": true,
+  "question": "Quelqu'un qui n'a jamais perdu de travail peut avoir la fin « Le revenant » ?",
+  "options": [
+   "Non, elle reste fermée",
+   "Oui : la fin du visa fait toujours perdre un poste ou une offre"
+  ],
+  "recommandation": "Non, elle reste fermée",
+  "pourquoi": "On ne revient pas dans un endroit qu'on n'a jamais perdu. Cela change le choix fait pour Drice.",
+  "effet_sur_les_fins": "Le revenant",
+  "a_qui": "les deux",
+  "sources": [
+   "reponses-collegue-cat-1-a-8.md:52",
+   "categorie-07-carrieres.md:159",
+   "categorie-02-cinematiques.md:136"
+  ],
+  "rang": 13
+ },
+ {
+  "id": "entreprise_laquelle",
+  "type": "choix",
+  "bloquant": true,
+  "question": "La première entreprise à 20 000 $, c'est quoi ?",
+  "options": [
+   "Un petit café ou resto, pareil pour tous",
+   "Le joueur choisit parmi trois commerces",
+   "Autre idée"
+  ],
+  "recommandation": "Un petit café ou resto, pareil pour tous",
+  "pourquoi": "La scène de la fin boss montre déjà une salle avec des chaises. Une seule entreprise est plus simple à faire.",
+  "effet_sur_les_fins": "Le patron, fin boss",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-11-economie.md:181-187",
+   "categorie-02-cinematiques.md:180",
+   "categorie-02-cinematiques.md:226",
+   "categorie-02-cinematiques.md:233"
+  ],
+  "rang": 14
+ },
+ {
+  "id": "paie_talal_grace",
+  "type": "choix",
+  "bloquant": true,
+  "question": "Combien on gagne chez Talal et à l'hôtel de Grace ?",
+  "options": [
+   "Comme en restauration : 240, 312, puis 384 $",
+   "Une paie spéciale à écrire"
+  ],
+  "recommandation": "Comme en restauration : 240, 312, puis 384 $",
+  "pourquoi": "Ils peuvent signer ton visa, mais aucune paie n'est écrite.",
+  "effet_sur_les_fins": "Le sponsorisé, Le patron",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-07-carrieres.md:67",
+   "categorie-07-carrieres.md:119-126",
+   "categorie-11-economie.md:107-113"
+  ],
+  "rang": 15
+ },
+ {
+  "id": "casier_dossier",
+  "type": "choix",
+  "bloquant": true,
+  "question": "Tu te fais arrêter pendant que ton dossier de visa attend. Ça fait refuser ton visa ?",
+  "options": [
+   "Patron : non, il a déjà vérifié. Résidence : le dossier attend que le casier soit propre",
+   "Oui dans les deux cas"
+  ],
+  "recommandation": "Patron : non, il a déjà vérifié. Résidence : le dossier attend que le casier soit propre",
+  "pourquoi": "Nettoyer son casier prend 120 dates, mais on n'en donne que 30 pour réparer.",
+  "effet_sur_les_fins": "Le sponsorisé, Le patron, fin boss",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-10-visas.md:252",
+   "categorie-10-visas.md:338",
+   "categorie-10-visas.md:439-444",
+   "categorie-09-ombre.md:102",
+   "categorie-07-carrieres.md:117-118"
+  ],
+  "rang": 16
+ },
+ {
+  "id": "imprimeur_police",
+  "type": "choix",
+  "bloquant": true,
+  "question": "La police te prend pendant une mission de l'imprimeur. On recommence la mission, sans arrestation dans ton dossier ?",
+  "options": [
+   "Oui. Et si on rate la boutique, le reste se récupère à la nouvelle adresse",
+   "Non, c'est une vraie arrestation, et le jeu prévient avant"
+  ],
+  "recommandation": "Oui. Et si on rate la boutique, le reste se récupère à la nouvelle adresse",
+  "pourquoi": "On ne peut pas revenir vider une boutique où la police est déjà passée.",
+  "effet_sur_les_fins": "Grillé, et la 3e année donc Le vétéran",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-09-imprimeur-suite.md:30",
+   "categorie-09-imprimeur-suite.md:49-56",
+   "categorie-09-imprimeur-suite.md:72",
+   "categorie-09-ombre.md:119"
+  ],
+  "rang": 17
+ },
+ {
+  "id": "partenaire_presente",
+  "type": "choix",
+  "bloquant": true,
+  "question": "Ton couple te présente son légendaire quand ?",
+  "options": [
+   "Niveau, temps de couple et confiance des fiches, sans les 21 nuits de Maya",
+   "Seulement les heures, le couple et la série de missions"
+  ],
+  "recommandation": "Niveau, temps de couple et confiance des fiches, sans les 21 nuits de Maya",
+  "pourquoi": "Les heures sont décidées, le reste est encore marqué « à discuter ».",
+  "effet_sur_les_fins": "Aucune fin n'en dépend",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-05-legendaires.md:30-35",
+   "categorie-05-legendaires.md:179",
+   "categorie-04-fiches.md:149",
+   "categorie-04-fiches.md:250",
+   "categorie-04-fiches.md:293",
+   "categorie-04-fiches.md:802"
+  ],
+  "rang": 18
+ },
+ {
+  "id": "ecrire_actions",
+  "type": "a_ecrire",
+  "bloquant": true,
+  "question": "La liste fermée des actions importantes : laquelle a une étoile, et quelle fin elle aide.",
+  "options": [],
+  "recommandation": "À écrire, puis à relire à deux",
+  "pourquoi": "Sans elle, le jeu ne peut pas choisir entre deux fins.",
+  "effet_sur_les_fins": "Sept fins",
+  "a_qui": "à écrire",
+  "sources": [
+   "categorie-02-fins.md:150-157",
+   "categorie-12-simulation.md:259"
+  ],
+  "rang": 19
+ },
+ {
+  "id": "ecrire_entreprise",
+  "type": "a_ecrire",
+  "bloquant": true,
+  "question": "L'entreprise étape par étape : acheter, embaucher, former, laisser finir un service, et ce qui arrive sous visa de patron ou sans papiers.",
+  "options": [],
+  "recommandation": "À écrire, puis à relire à deux",
+  "pourquoi": "Deux fins en dépendent. Seuls le prix, le niveau et le gain sont écrits.",
+  "effet_sur_les_fins": "Le patron, fin boss",
+  "a_qui": "à écrire",
+  "sources": [
+   "categorie-12-simulation.md:302",
+   "categorie-11-economie.md:187",
+   "categorie-10-visas.md:137"
+  ],
+  "rang": 20
+ },
+ {
+  "id": "ecrire_nouvelle_chance",
+  "type": "a_ecrire",
+  "bloquant": true,
+  "question": "Le service d'essai du « Revenant » : quoi faire, quand c'est réussi, et si on peut le faire avec un autre patron.",
+  "options": [],
+  "recommandation": "À écrire, puis à relire à deux",
+  "pourquoi": "La fin le demande, mais il n'est décrit nulle part.",
+  "effet_sur_les_fins": "Le revenant",
+  "a_qui": "à écrire",
+  "sources": [
+   "categorie-02-cinematiques.md:120-122",
+   "categorie-10-visas.md:140"
+  ],
+  "rang": 21
+ },
+ {
+  "id": "ecrire_derniere_mission",
+  "type": "a_ecrire",
+  "bloquant": true,
+  "question": "Quand s'ouvre la dernière mission de chaque patron, et comment la rejouer si on la rate.",
+  "options": [],
+  "recommandation": "À écrire, puis à relire à deux",
+  "pourquoi": "Les quatre missions existent, pas leur moment.",
+  "effet_sur_les_fins": "Le sponsorisé",
+  "a_qui": "à écrire",
+  "sources": [
+   "categorie-07-missions.md:65",
+   "categorie-07-missions.md:84",
+   "categorie-07-missions.md:103",
+   "categorie-07-missions.md:109",
+   "categorie-12-simulation.md:96"
+  ],
+  "rang": 22
+ },
+ {
+  "id": "ecrire_promesses_quartier",
+  "type": "a_ecrire",
+  "bloquant": true,
+  "question": "La liste des promesses qui comptent pour le quartier.",
+  "options": [],
+  "recommandation": "À écrire, puis à relire à deux",
+  "pourquoi": "Une fin en demande une, la résidence deux. Il n'y a que des exemples.",
+  "effet_sur_les_fins": "Chez soi, Le patron, fin boss",
+  "a_qui": "à écrire",
+  "sources": [
+   "categorie-04-liens-et-fins.md:304",
+   "categorie-10-visas.md:336"
+  ],
+  "rang": 23
+ },
+ {
+  "id": "ecrire_amis",
+  "type": "a_ecrire",
+  "bloquant": true,
+  "question": "Cinq moments pour chacun des dix amis.",
+  "options": [],
+  "recommandation": "À écrire, puis à relire à deux",
+  "pourquoi": "La fin boss sans couple demande trois meilleurs amis. Pour sept amis, environ deux moments sont écrits.",
+  "effet_sur_les_fins": "Fin boss",
+  "a_qui": "à écrire",
+  "sources": [
+   "categorie-08-relations.md:226-231",
+   "categorie-08-vie-des-personnages.md:25-36"
+  ],
+  "rang": 24
+ },
+ {
+  "id": "drice_confirme",
+  "type": "choix",
+  "bloquant": false,
+  "question": "Drice, tu avais laissé choisir pour les personnages, les légendaires, les filons et les couples. Gaspard a dit oui. Tu confirmes tout ?",
+  "options": [
+   "Oui, tout",
+   "Je veux en revoir un"
+  ],
+  "recommandation": "Oui, tout",
+  "pourquoi": "Une seule réponse règle plus de quarante lignes.",
+  "effet_sur_les_fins": "Aucune ne change",
+  "a_qui": "Drice",
+  "sources": [
+   "reponses-collegue-cat-1-a-8.md:7",
+   "reponses-collegue-cat-1-a-8.md:81",
+   "reponses-collegue-cat-1-a-8.md:91",
+   "reponses-collegue-cat-1-a-8.md:126"
+  ],
+  "rang": 25
+ },
+ {
+  "id": "gaspard_confirme",
+  "type": "choix",
+  "bloquant": false,
+  "question": "Gaspard, tu gardes les petites missions, les scènes, Talal qui connaît Dennis, et les deux idées de Maya : le colis et le ruban jaune ?",
+  "options": [
+   "Oui, tout",
+   "Je veux en enlever"
+  ],
+  "recommandation": "Oui, tout",
+  "pourquoi": "Drice a laissé choisir, il manque seulement toi. Les phrases se relisent plus tard.",
+  "effet_sur_les_fins": "Aucune",
+  "a_qui": "Gaspard",
+  "sources": [
+   "questions-ouvertes.md:80",
+   "questions-ouvertes.md:81",
+   "questions-ouvertes.md:139",
+   "questions-ouvertes.md:162"
+  ],
+  "rang": 26
+ },
+ {
+  "id": "scenes_visas",
+  "type": "choix",
+  "bloquant": false,
+  "question": "On garde les scènes des visas, de la deuxième ferme et de la mission finale, et on relit les phrases plus tard ?",
+  "options": [
+   "Oui",
+   "Non"
+  ],
+  "recommandation": "Oui",
+  "pourquoi": "L'idée est validée à deux, pas encore le détail.",
+  "effet_sur_les_fins": "Le patron, fin boss",
+  "a_qui": "les deux",
+  "sources": [
+   "questions-ouvertes.md:190",
+   "categorie-10-scenes.md:5"
+  ],
+  "rang": 27
+ },
+ {
+  "id": "rendez_vous",
+  "type": "choix",
+  "bloquant": false,
+  "question": "Gaspard, les règles de rendez-vous de Drice te vont : rappel 5 minutes avant, annuler par SMS, trois au maximum ?",
+  "options": [
+   "Oui",
+   "Non"
+  ],
+  "recommandation": "Oui",
+  "pourquoi": "Drice a répondu, toi pas encore.",
+  "effet_sur_les_fins": "Aucune directement",
+  "a_qui": "Gaspard",
+  "sources": [
+   "reponses-collegue-cat-1-a-8.md:105-118"
+  ],
+  "rang": 28
+ },
+ {
+  "id": "talal_cent",
+  "type": "choix",
+  "bloquant": false,
+  "question": "Talal : un joueur qui ne rate jamais rien monte à 84 ou 88 %, puis il lui faut 17 à 23 h de plus pour finir. On ouvre ses cinq missions dès le début ?",
+  "options": [
+   "Oui",
+   "Non, il doit travailler chez lui pour finir"
+  ],
+  "recommandation": "Oui",
+  "pourquoi": "Deux de ses cinq missions n'arrivent qu'après un échec. Celui qui joue bien est donc puni, et Talal est la porte de ceux qui ne sont pas en couple.",
+  "effet_sur_les_fins": "Aucune fin, mais trois légendaires sur quatre",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-05-legendaires.md:167",
+   "categorie-05-legendaires.md:185-190",
+   "categorie-06-filons.md:61",
+   "categorie-06-filons.md:75",
+   "categorie-08-relations.md:71"
+  ],
+  "rang": 29
+ },
+ {
+  "id": "entreprise_active",
+  "type": "choix",
+  "bloquant": false,
+  "question": "Pour la fin « Le patron », l'entreprise doit encore tourner au moment du bilan ?",
+  "options": [
+   "Oui",
+   "Non, l'avoir fait une fois suffit"
+  ],
+  "recommandation": "Oui",
+  "pourquoi": "La fin boss le demande déjà. Une entreprise vendue ne fait pas un patron.",
+  "effet_sur_les_fins": "Le patron, fin boss",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-02-cinematiques.md:233",
+   "categorie-10-visas.md:400",
+   "categorie-11-economie.md:191"
+  ],
+  "rang": 30
+ },
+ {
+  "id": "double_vie_details",
+  "type": "choix",
+  "bloquant": false,
+  "question": "« La double vie » : le mois de travail doit être dans l'année qui finit, et livreur ou chauffeur compte aussi ?",
+  "options": [
+   "Oui aux deux",
+   "Oui pour l'année, non pour livreur et chauffeur",
+   "Non aux deux"
+  ],
+  "recommandation": "Oui aux deux",
+  "pourquoi": "Sinon une vieille histoire de première année peut gagner trois ans après.",
+  "effet_sur_les_fins": "La double vie",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-02-fins.md:38",
+   "categorie-07-carrieres.md:167",
+   "categorie-07-carrieres.md:187"
+  ],
+  "rang": 31
+ },
+ {
+  "id": "veteran_tard",
+  "type": "choix",
+  "bloquant": false,
+  "question": "Tu finis tes trois visas, tu restes encore deux ans, puis tu pars. C'est « Le vétéran » ?",
+  "options": [
+   "Non, seulement au bilan de la troisième année",
+   "Oui, toujours"
+  ],
+  "recommandation": "Non, seulement au bilan de la troisième année",
+  "pourquoi": "La scène dit « trois ans plus tôt ». Deux ans après, ce serait faux.",
+  "effet_sur_les_fins": "Le vétéran, Le retour",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-02-fins.md:33",
+   "categorie-02-fins.md:282",
+   "categorie-02-cinematiques.md:44"
+  ],
+  "rang": 32
+ },
+ {
+  "id": "couple_ferme_veteran",
+  "type": "choix",
+  "bloquant": false,
+  "question": "Le visa de couple remplace ton visa vacances, comme le visa du patron. Donc plus de fin « Le vétéran » ?",
+  "options": [
+   "Oui, et le jeu prévient avant",
+   "Non"
+  ],
+  "recommandation": "Oui, et le jeu prévient avant",
+  "pourquoi": "On n'a qu'un seul statut à la fois. C'est écrit pour le patron, pas pour le couple.",
+  "effet_sur_les_fins": "Le vétéran, Par amour",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-10-visas.md:146",
+   "categorie-10-visas.md:254"
+  ],
+  "rang": 33
+ },
+ {
+  "id": "amour_resident",
+  "type": "choix",
+  "bloquant": false,
+  "question": "Un résident rencontre quelqu'un. Il peut encore demander le visa de couple pour la fin « Par amour » ?",
+  "options": [
+   "Oui",
+   "Non, son couple suffit pour cette fin",
+   "Non, cette fin est fermée pour lui"
+  ],
+  "recommandation": "Non, son couple suffit pour cette fin",
+  "pourquoi": "Il a déjà ses papiers, mais cette fin ne doit pas lui être fermée. Cela ajoute un cas à la règle.",
+  "effet_sur_les_fins": "Par amour",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-10-visas.md:566",
+   "categorie-10-visas.md:575"
+  ],
+  "rang": 34
+ },
+ {
+  "id": "album_fins",
+  "type": "choix",
+  "bloquant": false,
+  "question": "L'album garde toutes tes fins, la première reste l'officielle, et une fin déjà vue ne se rejoue pas ?",
+  "options": [
+   "Oui",
+   "Non"
+  ],
+  "recommandation": "Oui",
+  "pourquoi": "Sinon « Le fantôme » reviendrait sans arrêt, car ses conditions restent vraies.",
+  "effet_sur_les_fins": "Toutes, surtout Le fantôme",
+  "a_qui": "les deux",
+  "sources": [
+   "reponses-collegue-cat-1-a-8.md:59",
+   "categorie-02-cinematiques.md:32",
+   "categorie-02-cinematiques.md:241",
+   "questions-ouvertes.md:47"
+  ],
+  "rang": 35
+ },
+ {
+  "id": "ferme_logement",
+  "type": "choix",
+  "bloquant": false,
+  "question": "Pendant la ferme, ton logement continue de compter comme ton adresse ?",
+  "options": [
+   "Oui, si tu le gardes",
+   "Non, le compteur attend"
+  ],
+  "recommandation": "Oui, si tu le gardes",
+  "pourquoi": "Le loyer est déjà en pause pendant la ferme. Mais rien n'est écrit pour les 90 dates.",
+  "effet_sur_les_fins": "Chez soi, Le patron, fin boss",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-11-economie.md:115",
+   "categorie-10-visas.md:227",
+   "categorie-10-visas.md:375"
+  ],
+  "rang": 36
+ },
+ {
+  "id": "noir_compte",
+  "type": "choix",
+  "bloquant": false,
+  "question": "Sans papiers, tes journées au noir comptent pour ton rang et pour la confiance d'un patron ?",
+  "options": [
+   "Oui",
+   "Non"
+  ],
+  "recommandation": "Oui",
+  "pourquoi": "Sinon un débutant n'a presque que Priya pour s'en sortir.",
+  "effet_sur_les_fins": "Le sponsorisé, Le revenant",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-10-visas.md:466",
+   "categorie-10-visas.md:488"
+  ],
+  "rang": 37
+ },
+ {
+  "id": "retour_travail",
+  "type": "choix",
+  "bloquant": false,
+  "question": "Avec le visa de retour de Priya, on peut travailler partout ?",
+  "options": [
+   "Oui",
+   "Non, seulement là où on a perdu son poste"
+  ],
+  "recommandation": "Oui",
+  "pourquoi": "Sinon celui qui n'a pas perdu de poste paie 8 000 $ et ne peut pas travailler.",
+  "effet_sur_les_fins": "Le revenant, Le sponsorisé",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-10-visas.md:140",
+   "categorie-10-visas.md:144",
+   "categorie-10-visas.md:469"
+  ],
+  "rang": 38
+ },
+ {
+  "id": "dossier_et_pvt",
+  "type": "choix",
+  "bloquant": false,
+  "question": "Ta ferme est faite et ton dossier de visa attend encore. Tu peux prendre ton année vacances en attendant ?",
+  "options": [
+   "Oui, et le dossier continue",
+   "Non"
+  ],
+  "recommandation": "Oui, et le dossier continue",
+  "pourquoi": "Sinon huit heures de ferme sont perdues si le dossier est refusé.",
+  "effet_sur_les_fins": "Le vétéran, Le sponsorisé, Par amour",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-10-visas.md:146",
+   "categorie-10-visas.md:161",
+   "categorie-10-visas.md:254"
+  ],
+  "rang": 39
+ },
+ {
+  "id": "nouveau_courrier",
+  "type": "choix",
+  "bloquant": false,
+  "question": "Ton courrier de police est réglé. Une seule arrestation de plus relance tout de suite un autre courrier ?",
+  "options": [
+   "Non, il en faut trois nouvelles",
+   "Oui, et le jeu prévient"
+  ],
+  "recommandation": "Non, il en faut trois nouvelles",
+  "pourquoi": "Aujourd'hui les anciennes comptent encore, et personne ne prévient.",
+  "effet_sur_les_fins": "Grillé",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-09-ombre.md:145-147",
+   "categorie-09-ombre.md:159"
+  ],
+  "rang": 40
+ },
+ {
+  "id": "courrier_sans_papiers",
+  "type": "choix",
+  "bloquant": false,
+  "question": "Trois arrestations quand tu es sans papiers : il se passe quoi ?",
+  "options": [
+   "Casier taché, c'est tout",
+   "Elles comptent quand tu retrouves un visa"
+  ],
+  "recommandation": "Casier taché, c'est tout",
+  "pourquoi": "Sans papiers, le vrai danger est déjà le contrôle annoncé.",
+  "effet_sur_les_fins": "Grillé, Attrapé",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-09-ombre.md:144",
+   "categorie-10-visas.md:500"
+  ],
+  "rang": 41
+ },
+ {
+  "id": "priya_gratuite",
+  "type": "choix",
+  "bloquant": false,
+  "question": "Priya t'aide gratuitement à répondre au courrier de police ? Les 8 000 $ seraient seulement pour retrouver un visa.",
+  "options": [
+   "Oui",
+   "Non, c'est payant aussi"
+  ],
+  "recommandation": "Oui",
+  "pourquoi": "Une page parle de 8 000 $, une autre ne cite aucun prix.",
+  "effet_sur_les_fins": "Grillé, Le revenant",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-09-missions.md:167",
+   "categorie-09-ombre.md:149-155",
+   "categorie-09-ombre.md:251-252",
+   "personnages.md:76"
+  ],
+  "rang": 42
+ },
+ {
+  "id": "imprimeur_atelier",
+  "type": "choix",
+  "bloquant": false,
+  "question": "L'imprimeur déménage. Ton atelier déménage avec lui, sans rien perdre ?",
+  "options": [
+   "Oui",
+   "Non"
+  ],
+  "recommandation": "Oui",
+  "pourquoi": "L'atelier coûte jusqu'à 25 000 $. Le perdre sans prévenir serait injuste.",
+  "effet_sur_les_fins": "Aucune",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-09-imprimeur-suite.md:60-66",
+   "categorie-11-economie.md:184"
+  ],
+  "rang": 43
+ },
+ {
+  "id": "imprimeur_reessai",
+  "type": "choix",
+  "bloquant": false,
+  "question": "Mission ratée chez l'imprimeur : on réessaie une semaine plus tard, et le jeu le dit avant de payer ?",
+  "options": [
+   "Oui",
+   "On réessaie tout de suite"
+  ],
+  "recommandation": "Oui",
+  "pourquoi": "Sans délai écrit, le jeu ne peut pas dire si on finira à temps.",
+  "effet_sur_les_fins": "Le vétéran",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-09-imprimeur-suite.md:30",
+   "categorie-09-imprimeur-suite.md:43",
+   "categorie-09-imprimeur-suite.md:56",
+   "categorie-09-imprimeur-suite.md:72"
+  ],
+  "rang": 44
+ },
+ {
+  "id": "imprimeur_verification",
+  "type": "choix",
+  "bloquant": false,
+  "question": "Tu rencontres l'imprimeur seulement en deuxième année. La vérification de la police arrive au début de la troisième ?",
+  "options": [
+   "Oui",
+   "Non, jamais"
+  ],
+  "recommandation": "Oui",
+  "pourquoi": "Elle est prévue au début de la deuxième année, donc trop tard pour lui.",
+  "effet_sur_les_fins": "Grillé",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-09-ombre.md:144-145",
+   "categorie-10-visas.md:233-235"
+  ],
+  "rang": 45
+ },
+ {
+  "id": "imprimeur_pause",
+  "type": "choix",
+  "bloquant": false,
+  "question": "Tu n'as pas fini l'imprimeur la première année, mais tu restes avec la ferme. Tu reprends là où tu étais ?",
+  "options": [
+   "Oui",
+   "Non, l'argent est perdu"
+  ],
+  "recommandation": "Oui",
+  "pourquoi": "Une pause garde les étapes. Ce qui se passe l'année d'après n'est pas écrit.",
+  "effet_sur_les_fins": "Le vétéran",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-09-missions.md:82",
+   "categorie-09-imprimeur-suite.md:14"
+  ],
+  "rang": 46
+ },
+ {
+  "id": "quarante_pourcent",
+  "type": "choix",
+  "bloquant": false,
+  "question": "Il faut 40 % pour être en couple, mais deux rendez-vous donnent 30 %. Deux petites attentions donnent le reste ?",
+  "options": [
+   "Oui",
+   "Non, un troisième rendez-vous"
+  ],
+  "recommandation": "Oui",
+  "pourquoi": "Il manque 10 %, et rien ne dit comment les gagner avec Linh, Sienna et Alice.",
+  "effet_sur_les_fins": "Par amour, fin boss",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-08-relations.md:40-41",
+   "categorie-08-relations.md:61"
+  ],
+  "rang": 47
+ },
+ {
+  "id": "scenes_recruteur",
+  "type": "choix",
+  "bloquant": false,
+  "question": "Le Recruteur : pas au vernissage d'Alice avant 28 h, et une autre scène si tu l'as déjà vu en secret ?",
+  "options": [
+   "Oui aux deux",
+   "Non"
+  ],
+  "recommandation": "Oui aux deux",
+  "pourquoi": "Sinon il arrive trop tôt, et sa première scène se joue deux fois.",
+  "effet_sur_les_fins": "Aucune",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-04-fiches.md:289",
+   "categorie-04-fiches.md:740",
+   "categorie-08-scenes.md:160",
+   "categorie-05-missions.md:121-127"
+  ],
+  "rang": 48
+ },
+ {
+  "id": "phrase_alec",
+  "type": "choix",
+  "bloquant": false,
+  "question": "On change « tu m'as pris quand ? » en « tu m'as photographié quand ? » dans la scène d'Alice ou Alec ?",
+  "options": [
+   "Oui",
+   "Non"
+  ],
+  "recommandation": "Oui",
+  "pourquoi": "Avec une joueuse, la phrase a un double sens.",
+  "effet_sur_les_fins": "Aucune",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-08-scenes.md:174-176"
+  ],
+  "rang": 49
+ },
+ {
+  "id": "voiture_uber",
+  "type": "choix",
+  "bloquant": false,
+  "question": "Uber s'ouvre au niveau 4, mais une voiture coûte 12 000 $. On fait comment ?",
+  "options": [
+   "Location pas chère pour travailler",
+   "L'ouvrir plus tard"
+  ],
+  "recommandation": "Location pas chère pour travailler",
+  "pourquoi": "Aujourd'hui, louer à 150 $ laisse 90 $ au mieux, moins que la plonge.",
+  "effet_sur_les_fins": "Aucune",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-07-carrieres.md:41",
+   "categorie-11-economie.md:112",
+   "categorie-11-economie.md:344"
+  ],
+  "rang": 50
+ },
+ {
+  "id": "filons_jack",
+  "type": "choix",
+  "bloquant": false,
+  "question": "Les plans de Jack comptent comme ta journée de travail, pas comme un extra ?",
+  "options": [
+   "Oui",
+   "Non, un extra"
+  ],
+  "recommandation": "Oui",
+  "pourquoi": "Sinon on fait deux journées de chantier le même jour.",
+  "effet_sur_les_fins": "Aucune",
+  "a_qui": "les deux",
+  "sources": [
+   "prix-et-equilibrage.md:80",
+   "categorie-11-economie.md:161"
+  ],
+  "rang": 51
+ },
+ {
+  "id": "deuxieme_entreprise",
+  "type": "choix",
+  "bloquant": false,
+  "question": "La deuxième entreprise demande le niveau 25, où rien ne s'ouvre pour l'instant. On la garde ?",
+  "options": [
+   "Plus tard",
+   "Oui, au niveau 20"
+  ],
+  "recommandation": "Plus tard",
+  "pourquoi": "Aucune fin ne la demande.",
+  "effet_sur_les_fins": "Aucune",
+  "a_qui": "les deux",
+  "sources": [
+   "prix-et-equilibrage.md:182",
+   "categorie-03-niveaux.md:82"
+  ],
+  "rang": 52
+ },
+ {
+  "id": "zoe",
+  "type": "choix",
+  "bloquant": false,
+  "question": "Zoé travaille chez Fadi ou dans ton entreprise ?",
+  "options": [
+   "Chez Fadi, et elle peut te suivre plus tard",
+   "Chez Fadi seulement, tu embauches quelqu'un d'autre"
+  ],
+  "recommandation": "Chez Fadi, et elle peut te suivre plus tard",
+  "pourquoi": "Une page la met chez Fadi, une autre chez le joueur.",
+  "effet_sur_les_fins": "Le patron, fin boss",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-04-fiches.md:398",
+   "categorie-07-missions.md:71"
+  ],
+  "rang": 53
+ },
+ {
+  "id": "avance_reception",
+  "type": "choix",
+  "bloquant": false,
+  "question": "Au début, si tu as tout dépensé, la réception avance tout ce qui manque, et l'examen raté se repasse gratuitement ?",
+  "options": [
+   "Oui",
+   "Non"
+  ],
+  "recommandation": "Oui",
+  "pourquoi": "Sans ça, un joueur à 0 $ peut rester bloqué avant son premier travail.",
+  "effet_sur_les_fins": "Toutes",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-11-economie.md:292",
+   "categorie-03-niveaux.md:13-15"
+  ],
+  "rang": 54
+ },
+ {
+  "id": "revente",
+  "type": "choix",
+  "bloquant": false,
+  "question": "On revend un bien à 80 %, et seulement l'atelier et le four à moitié prix ?",
+  "options": [
+   "Oui",
+   "Tout à 80 %"
+  ],
+  "recommandation": "Oui",
+  "pourquoi": "Les deux chiffres existent déjà, sans dire lequel est l'exception.",
+  "effet_sur_les_fins": "Aucune",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-11-economie.md:265",
+   "categorie-11-economie.md:386",
+   "categorie-09-ombre.md:277"
+  ],
+  "rang": 55
+ },
+ {
+  "id": "essais_du_jeu",
+  "type": "choix",
+  "bloquant": false,
+  "question": "On teste dans cet ordre : deux premières heures, argent, Jack, une année courte, une fin, puis le reste ?",
+  "options": [
+   "Oui",
+   "Un autre ordre"
+  ],
+  "recommandation": "Oui",
+  "pourquoi": "Chaque étape doit marcher avant la suivante. Les aides pour joueurs seuls ou en retard se testent en même temps.",
+  "effet_sur_les_fins": "Aucune",
+  "a_qui": "les deux",
+  "sources": [
+   "categorie-12-simulation.md:229-234",
+   "categorie-12-simulation.md:261",
+   "categorie-12-simulation.md:283-292",
+   "questions-ouvertes.md:238-240"
+  ],
+  "rang": 56
+ },
+ {
+  "id": "ecrire_talal_nico",
+  "type": "a_ecrire",
+  "bloquant": false,
+  "question": "Vingt situations et quatre services pour Talal. Une mission, cinq services et un témoin pour Nico.",
+  "options": [],
+  "recommandation": "À écrire, puis à relire à deux",
+  "pourquoi": "Nico reste à 40 % sans ça, alors que Talal demande 60 % pour présenter le Grossiste.",
+  "effet_sur_les_fins": "Aucune directement",
+  "a_qui": "à écrire",
+  "sources": [
+   "categorie-06-missions.md:224-225",
+   "categorie-05-legendaires.md:187"
+  ],
+  "rang": 57
+ },
+ {
+  "id": "ecrire_legendaires",
+  "type": "a_ecrire",
+  "bloquant": false,
+  "question": "Les services et les témoins des quatre légendaires.",
+  "options": [],
+  "recommandation": "À écrire, puis à relire à deux",
+  "pourquoi": "Sans eux, trois d'entre eux s'arrêtent à 92 % et le grand cadeau n'arrive jamais.",
+  "effet_sur_les_fins": "Aucune",
+  "a_qui": "à écrire",
+  "sources": [
+   "categorie-06-missions.md:218",
+   "categorie-05-legendaires.md:47-52"
+  ],
+  "rang": 58
+ },
+ {
+  "id": "ecrire_grace",
+  "type": "a_ecrire",
+  "bloquant": false,
+  "question": "La fiche de Grace.",
+  "options": [],
+  "recommandation": "À écrire, puis à relire à deux",
+  "pourquoi": "Elle est le patron de secours, mais elle n'est pas dans les 42 fiches.",
+  "effet_sur_les_fins": "Le sponsorisé",
+  "a_qui": "à écrire",
+  "sources": [
+   "categorie-07-carrieres.md:124-126"
+  ],
+  "rang": 59
+ }
+]

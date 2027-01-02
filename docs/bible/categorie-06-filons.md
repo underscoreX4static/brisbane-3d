@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les missions](categorie-06-missions.md) · [Inventaire automobile](inventaire-automobile.md) · [Questions ouvertes](questions-ouvertes.md)
 
-**Dossier de travail, 1er janvier 2027. Prêt à relire à deux.** Les décisions déjà prises sont reprises telles quelles. Les huit questions F6-1 à F6-8 sont réglées par Gaspard, accord de son collègue à venir. Le reste, surtout les missions, est PROPOSÉ par Claude.
+**Dossier de travail, 1er janvier 2027. Prêt à relire à deux.** Les décisions déjà prises sont reprises telles quelles. Les huit questions F6-1 à F6-8 sont réglées par Gaspard, et Drice a laissé choisir ou répondu pareil. Le reste, surtout les missions, est PROPOSÉ par Claude.
 
 - **Cette page :** les règles, les 18 filons et ce qu'il reste à décider.
 - **[Les missions](categorie-06-missions.md) :** les variantes, les missions personnelles, le petit grossiste et les légendaires.
@@ -152,7 +152,7 @@ Les paies sont celles de la [grille](prix-et-equilibrage.md), encore à discuter
 
 ## Les huit réponses de Gaspard
 
-Accord de son collègue à venir.
+Drice a laissé choisir ou répondu pareil.
 
 - [x] **F6-1. Services et réputation.** Environ la moitié d'une mission, comme dans le tableau.
 - [x] **F6-2. Les contacts de l'ombre.** Ghost, Vince, Lenny et le petit grossiste.
