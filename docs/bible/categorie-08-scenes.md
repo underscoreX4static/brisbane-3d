@@ -177,6 +177,8 @@ Les scènes restent simples : un lieu, une phrase, un choix. **Le joueur n'a jam
 
 **Si ça s'arrête.** Elle lui donne le tirage raté. « Celui-là, il est à toi depuis le début. »
 
+**Nico, Rémi, Marcus et Enzo** ont leur [propre page](categorie-08-scenes-hommes.md).
+
 ## Le Partner Visa · la table de la cuisine
 
 **Conditions.** Toutes celles de la page des règles. La scène se joue chez eux, quelle que soit la partenaire.
@@ -222,7 +224,7 @@ Le joueur peut en parler, plaisanter ou rentrer. S'il en parle, sa prochaine ré
 
 ## À vérifier
 
-- [ ] Quatre couples complets, dont Sienna sans pari et Linh sans activité dans l'ombre.
+- [ ] Huit couples complets, dont Sienna et Enzo sans pari, et Linh sans activité dans l'ombre.
 - [ ] Une rencontre ratée en 2e année, puis un Partner Visa la même année.
 - [ ] 88 dates de ferme en couple, avec les appels et sans.
 - [ ] Séparation la veille d'une présentation de légendaire.

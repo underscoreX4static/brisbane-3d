@@ -82,6 +82,8 @@ Elle remplace « Le prix du double ».
 - **Une pause** garde l'étape atteinte. Renoncer demande une confirmation, et l'argent versé est perdu.
 - **Après la confirmation,** la voie reste ouverte au bilan, même si le joueur raccroche.
 
+**Pour ouvrir la 3e année,** il y a [trois autres missions](categorie-09-imprimeur-suite.md).
+
 **Ensuite,** en 2e année, l'atelier peut proposer quatre missions distinctes : *La cliente qui hésite*, *Le même prénom*, *La photo manquante* et *Fermer l'atelier*.
 
 ## Mickey et Mo

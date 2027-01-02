@@ -45,7 +45,7 @@ Le détail et les options sont dans [categorie-02-fins.md](categorie-02-fins.md)
 - [ ] Q4 : les conditions du Partner Visa. Réglées par Gaspard (C8-2), accord du collègue à venir.
 - [ ] Q6 : l'occasion importante refusée, pour « Le fantôme ».
 - [ ] Q8 : une nouvelle fin après le bilan.
-- [ ] Choisir une cinématique pour Le vétéran, Le sponsorisé, Le fantôme, Le revenant et Grillé.
+- [ ] Relire les [cinq scènes de fin](categorie-02-cinematiques.md) : Le vétéran, Le sponsorisé, Le fantôme, Le revenant et Grillé.
 
 ## Entre les catégories 3 et 4
 
@@ -185,7 +185,7 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 
 **Encore à faire :**
 
-- [ ] Écrire les trois missions inédites de l'imprimeur, pour la 3e année.
+- [ ] Relire à deux les [trois missions de l'imprimeur](categorie-09-imprimeur-suite.md), et leur rythme de sept dates.
 - [ ] Relire à deux le détail des [scènes](categorie-10-scenes.md).
 
 ## Catégorie 11 · L'économie
@@ -198,16 +198,18 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 
 ## Après les réponses du 2 janvier au soir
 
-- [ ] **La fin boss :** son nom, sa scène, et relire ses conditions.
+- [ ] **La fin boss :** relire [sa scène et ses conditions](categorie-02-cinematiques.md).
+- [ ] **Lenny dans la fin boss :** il s'arrête à 80 %. L'accepter quand même, seulement avec le petit grossiste à 100 % ?
+- [ ] **120 points pour le premier meilleur ami,** comme pour un premier couple ?
 - [x] **Les quatre partenaires hommes** sont gardés. (Les deux)
-- [ ] **Les écrire :** six moments à deux chacun, leurs attentions, leur acte 2 de « Ceux qui restent », et assez de missions pour que Nico dépasse 60 %.
+- [ ] **Nico, Rémi, Marcus et Enzo :** relire [leurs histoires](categorie-08-scenes-hommes.md) et les conditions pour présenter un légendaire.
 - [x] **Talal (L5) :** un témoin par légendaire. (Les deux)
 
 ## Catégorie 12 · La simulation finale
 
 Version 2, voir la [fiche](categorie-12-simulation.md). Les douze fins sont possibles sur papier.
 
-- [ ] **Refaire le calcul des niveaux** avant tout essai (C12-3).
+- [x] **Le calcul des niveaux** est [refait](categorie-03-calcul-niveaux.md), à confirmer dans le jeu (C12-3).
 - [ ] **L'ordre des essais** dans le jeu (C12-4).
 - [ ] **Quatre cas à corriger :** le joueur toujours seul, 85 dates de ferme la veille du bilan, la reprise en ligne, et celui qui ne fait que travailler.
 - [ ] **Le piège de 26 h :** il reste 33 minutes pour partir à la ferme quand l'imprimeur est révélé.

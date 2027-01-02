@@ -150,7 +150,7 @@ Départ à 2 200 $, moins 65 $ de SIM et de RSA. Le premier lit est compté avec
 | Chantier, deux journées sur trois, et 240 $ d'extras | 32 700 $ | 67 500 $ | 102 300 $ |
 | Chantier toutes les journées, extras au maximum | 62 900 $ | 132 700 $ | 202 500 $ |
 
-Celui qui ne fait presque que travailler devient chef d'équipe vers 34 h, pas vers 20 h : c'est le calcul de la [catégorie 3](categorie-03-niveaux.md). Les autres profils font aussi des rencontres et des missions.
+Celui qui ne fait presque que travailler devient chef d'équipe vers 34 h dans ce tableau. Avec les 60 points de C7-8, ce serait [vers 28 à 30 h](categorie-03-calcul-niveaux.md) : ces sommes seront alors un peu plus hautes. Les autres profils font aussi des rencontres et des missions.
 
 La ferme ne coûte que 800 $ à un joueur normal. Elle coûte surtout du temps.
 

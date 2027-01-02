@@ -30,20 +30,20 @@ Les conditions sont les réponses 1 à 12, DÉCIDÉ. Le moment vient des règles
 | Fin | Condition choisie | Moment | Cinématique |
 | --- | --- | --- | --- |
 | 1. Le retour | C. Seulement à la fin de ton PVT, quand tu n’as ouvert aucune autre voie. | Fin de l’année 1 ou 2 | Validée |
-| 2. Le vétéran | A. Finir trois années de PVT et rentrer, quel que soit le chemin des renouvellements. | Fin de la 3e année de PVT | À revoir |
-| 3. Le sponsorisé | C. Après une dernière mission à responsabilités, contrat toujours actif. | Dernière année | À revoir |
+| 2. Le vétéran | A. Finir trois années de PVT et rentrer, quel que soit le chemin des renouvellements. | Fin de la 3e année de PVT | [Rédigée](categorie-02-cinematiques.md), à relire |
+| 3. Le sponsorisé | C. Après une dernière mission à responsabilités, contrat toujours actif. | Dernière année | [Rédigée](categorie-02-cinematiques.md), à relire |
 | 4. Chez soi | B. Un logement stable et une promesse tenue envers ton quartier. **Et un visa en règle** (F10, les deux). | Dernière année | Validée |
 | 5. Par amour | B. Les deux partenaires ont obtenu le Partner Visa dans le jeu. | Dernière année | Validée |
 | 6. Le patron | C. Quand tu formes ta première recrue et que l’équipe finit un service sans toi. | Dernière année | Validée |
 | 7. La double vie | B. Pendant un mois, tu gardes ton emploi et tu tiens une promesse dans chaque milieu. | Dernière année | Validée |
 | 8. Le baron | A. Au moins 4 missions dans l’ombre et aucun travail classique sur les 6 dernières activités importantes. | Dernière année | Validée |
-| 9. Le fantôme | B. Après 1 année complète sans statut. Précision : et tu refuses une occasion importante. | Dès que c’est rempli | À revoir |
-| 10. Le revenant | C. Il faut aussi réussir une nouvelle chance dans un lieu où tu avais perdu un poste. | Dernière année | Sans avis |
-| 11. Grillé | B. Quand la décision devient définitive, y compris si un recours a été tenté puis refusé. | Dès que la décision est définitive, voir F1 | Sans avis |
+| 9. Le fantôme | B. Après 1 année complète sans statut. Précision : et tu refuses une occasion importante. | Dès que c’est rempli | [Rédigée](categorie-02-cinematiques.md), à relire |
+| 10. Le revenant | C. Il faut aussi réussir une nouvelle chance dans un lieu où tu avais perdu un poste. | Dernière année | [Rédigée](categorie-02-cinematiques.md), à relire |
+| 11. Grillé | B. Quand la décision devient définitive, y compris si un recours a été tenté puis refusé. | Dès que la décision est définitive, voir F1 | [Rédigée](categorie-02-cinematiques.md), à relire |
 | 12. Attrapé | A. Une alerte claire au téléphone et un délai visible avant le contrôle. | Tout de suite | Validée |
-| **13. La fin boss** | Presque toutes les fins en même temps : la résidence, une entreprise, quelqu’un dans ta vie et une ombre qui tourne fort. | À un bilan, avant toutes les autres fins | À écrire |
+| **13. La fin boss, « La ville a ton numéro »** | Presque toutes les fins en même temps : la résidence, une entreprise, quelqu’un dans ta vie et une ombre qui tourne fort. | À un bilan, avant toutes les autres fins | [Rédigée](categorie-02-cinematiques.md), à relire |
 
-**La fin boss est ajoutée, les deux, 2 janvier 2027.** L’idée vient de Drice. Ses conditions précises sont PROPOSÉES dans la page [Jouer une femme](jouer-une-femme.md). Comme elle demande la résidence, elle arrive au plus tôt au troisième bilan, vers 105 h. Son nom et sa scène restent à écrire.
+**La fin boss est ajoutée, les deux, 2 janvier 2027.** L’idée vient de Drice. Son nom, sa scène et ses conditions sont dans [les nouvelles scènes](categorie-02-cinematiques.md), à relire à deux. Comme elle demande la résidence, elle arrive au plus tôt au troisième bilan, vers 105 h.
 
 ### Les priorités
 
@@ -178,7 +178,7 @@ La réponse 15 permet déjà de poursuivre. Il reste seulement à dire si une no
 
 ## Cinématiques à relire
 
-Toutes les scènes ci-dessous sont PROPOSÉ. Les sept cinématiques validées ne sont pas touchées.
+**Un choix est proposé pour chacune** dans [les nouvelles scènes](categorie-02-cinematiques.md) : la photo, l'étiquette, la signature, la version de la catégorie 1 pour Le revenant, et l'agenda. Les versions ci-dessous sont gardées pour mémoire. Les sept cinématiques validées ne sont pas touchées.
 
 ### Le vétéran
 
@@ -306,7 +306,7 @@ La [catégorie 3](categorie-03-niveaux.md) traite des 30 niveaux.
 - [x] F8 : réponse de Gaspard. F12 : 60 dates au plus, les deux.
 - [ ] Répondre aux autres failles : F5 à F7, F9 à F11.
 - [ ] Répondre aux autres questions, de Q2 à Q8.
-- [ ] Choisir une version pour chacune des cinq cinématiques.
+- [ ] Relire les cinq cinématiques retenues et la fin boss.
 - [x] Ajouter la liste des 12 catégories au sommaire.
 - [ ] Répondre à D1 jusqu’à D5, de la catégorie 1.
 

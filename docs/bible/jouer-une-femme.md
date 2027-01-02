@@ -14,6 +14,8 @@
 
 ## Les huit partenaires
 
+> **Les histoires complètes de Nico, Rémi, Marcus et Enzo** sont [rédigées dans leur page](categorie-08-scenes-hommes.md), à relire. Elles remplacent les résumés ci-dessous.
+
 Chaque homme mène au même légendaire qu'une des femmes, à la même heure. Aucun choix n'est meilleur qu'un autre.
 
 | Légendaire | Femme | Homme | Dès |
@@ -120,6 +122,8 @@ L'autre idée, le maximum avec tous ses proches, n'est pas gardée : elle demand
 
 ## La fin boss
 
+> **Elle s'appelle « La ville a ton numéro ».** Sa scène est [rédigée](categorie-02-cinematiques.md), à relire.
+
 **Décidé par les deux :** presque toutes les fins **en même temps**. Un couple, une entreprise, la résidence permanente, et de l'illégal qui tourne fort.
 
 Conditions PROPOSÉES, toutes vraies au même bilan :
@@ -149,4 +153,4 @@ Conditions PROPOSÉES, toutes vraies au même bilan :
 | Catégorie 8 | « Elle » devient « elle ou il ». Les 120 points du meilleur ami. |
 | Catégorie 10 | Le sponsor après trois ans, avec autant de chances que le couple |
 
-**Encore à écrire :** les six moments à deux de chaque homme, leurs petites attentions et la vie qu'ils mènent sans le joueur. **Dans le jeu**, il faudra une vraie silhouette de femme. Ce sera pour après les 12 catégories.
+**Rédigé, à relire :** les six moments à deux de chaque homme et leurs petites attentions. **Dans le jeu**, il faudra une vraie silhouette de femme. Ce sera pour après les 12 catégories.

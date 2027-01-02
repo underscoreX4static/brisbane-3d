@@ -195,7 +195,7 @@ C'est un calcul, pas un essai dans le jeu.
 - **C7-5 — VALIDÉ PAR GASPARD :** nouvelle signature avant départ, sans garantie du Recruteur. Mission finale renouvelée au nouvel employeur.
 - **C7-6 — VALIDÉ PAR GASPARD :** trois paliers d'anglais, sans condition supplémentaire aux promotions du chantier.
 - **C7-7 — VALIDÉ PAR GASPARD :** trois absences non annoncées, avec avertissement et possibilité de réparation.
-- **C7-8 — EN ATTENTE DE TEST :** +60 XP sur première réussite unique. Comparer les parcours avec et sans bonus en catégorie 3.
+- **C7-8 — EN ATTENTE DE TEST :** +60 XP sur première réussite unique. [Le calcul](categorie-03-calcul-niveaux.md) conseille de les garder pour le premier essai. Comparer les parcours avec et sans bonus en catégorie 3.
 
 **Accord du collègue à venir.** Vérifier les conditions de Grace et le rattrapage tardif de Karen, puis intégrer les montants dans le calcul économique. La règle C10-14, qui remplace P2, est reportée dans la catégorie 3.
 

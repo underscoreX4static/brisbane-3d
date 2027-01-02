@@ -71,7 +71,7 @@ Celui qui travaille beaucoup rate donc le sponsor en 1re année, et doit passer 
 
 **2. Le niveau 12 est trop chargé, le 19 et le 20 sont vides.** Au 12 arrivent Dylan, chef d'équipe, trois filons, la promesse de Karen et l'entreprise. *Idée : au niveau 19, un nouveau te demande conseil et tu le présentes à Bruno ou à Jack. Au niveau 20, une soirée avec les amis que tu t'es faits.*
 
-**3. L'expérience est à recalculer.** Avec P11, 16 personnages donnent 60 points et 26 en donnent 20, soit 1 480 points en tout, au lieu de 2 520 si chacun en donnait 60. Le tableau des huit façons de jouer date d'avant. Les 16 comptent Karen, Fadi et Talal comme « patrons ».
+**3. L'expérience a été [recalculée](categorie-03-calcul-niveaux.md), à tester.** *Texte d'origine :* Avec P11, 16 personnages donnent 60 points et 26 en donnent 20, soit 1 480 points en tout, au lieu de 2 520 si chacun en donnait 60. Le tableau des huit façons de jouer date d'avant. Les 16 comptent Karen, Fadi et Talal comme « patrons ».
 
 **4. Deux détails de la grille.** Ils viennent des réponses P2 et P3 de Gaspard.
 

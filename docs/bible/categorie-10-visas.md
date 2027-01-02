@@ -86,7 +86,7 @@ Drice a aussi accepté les catégories 9 et 11. Il avait accepté les règles C7
 | **Talal** | Niveau 12 | Dix journées chez lui, 40 %, les services annoncés avant |
 | **Grace** | Niveau 12 | Rang 3 dans un métier, 80 % |
 
-**Ce que ça règle.** Celui qui travaille beaucoup arrive au niveau 12 vers 34 h, soit la date 355. Il peut maintenant déposer un dossier dix dates avant la fin de sa 1re année, hors construction. C'est serré, mais possible. Avant, il ne pouvait pas.
+**Ce que ça règle.** Sans les 60 points de C7-8, celui qui travaille beaucoup arrive au niveau 12 vers 34 h, soit la date 355. Avec, c'est [vers 28 h 24](categorie-03-calcul-niveaux.md). Même sans ces points, il peut maintenant déposer un dossier dix dates avant la fin de sa 1re année, hors construction. C'est serré, mais possible. Avant, il ne pouvait pas. Et s'il rate la 1re année, il peut trouver son sponsor plus tard, tant qu'il est en règle.
 
 **Apprendre un autre métier en étant sponsorisé.** Le joueur respecte les services promis au sponsor et les prérequis du métier, dont la White Card pour travailler sur un chantier. Une seule paie de base et une seule journée de métier par journée. Dix journées ne donnent pas automatiquement la confiance de Karen.
 
@@ -229,7 +229,7 @@ Un contrat court trouvé par Jack compte dans son année, et sa récolte compte 
 - *La version 4 disait « toujours moins chère » : c'était faux.*
 
 - **Ses quatre conditions restent acquises.** *Proposé par Claude :* il suffit d'avoir atteint les seuils une fois, même si la confiance d'un contact redescend ensuite.
-- **Trois missions inédites,** à écrire. Les quatre que l'atelier propose déjà en 2e année restent à part.
+- **[Trois missions inédites](categorie-09-imprimeur-suite.md),** rédigées, à relire. Les quatre que l'atelier propose déjà en 2e année restent à part.
 - **Celui qui le découvre en 2e année** fait la quête complète, avec ses quatre scènes et ses quatre conditions.
 - **Ouvert** à partir de la date 270 de la 2e année, comme la première fois.
 - **Pas de deuxième vérification :** elle n'arrive qu'une fois. (C9-3)
@@ -399,16 +399,17 @@ Deux compteurs avancent en même temps. Il faut remplir les deux.
 
 **Exemple pour « Le patron ».** L'entreprise peut déjà fonctionner avant la résidence. Conserver la formation réussie dans sa propre entreprise et le service que l'équipe y a terminé sans le joueur. S'il doit remplacer une recrue, il termine la formation de la remplaçante. Au bilan, vérifier les conditions de la fin et appliquer les priorités habituelles. L'appel de Théo à l'obtention de la résidence laisse la partie ouverte.
 
-**Le niveau 20 décide pour les autres.** Estimation à partir du tableau de la [catégorie 3](categorie-03-niveaux.md), qui est lui-même à refaire :
+**Le niveau 20 décide pour les autres.** Heures [recalculées](categorie-03-calcul-niveaux.md), à tester :
 
-| Façon de jouer | Niveau 20 vers |
-| --- | ---: |
-| Un peu de tout | 51 h |
-| L'ombre | 79 h |
-| Curieux | 82 h |
-| Surtout le travail, ou surtout les gens | 87 h |
-| Tranquille | Après la 3e année |
-| Que le travail | Bien après la 3e année |
+| Façon de jouer | Niveau 20, avec les 60 points | Sans |
+| --- | ---: | ---: |
+| Un peu de tout | 45 h 12 | 56 h 24 |
+| Avec deux fermes | 56 h 48 | 68 h 48 |
+| Curieux | 64 h 48 | 69 h 36 |
+| L'ombre | 66 h 48 | 69 h 36 |
+| Surtout le travail | 81 h 36 | 95 h 12 |
+| Surtout les gens | 85 h 36 | 92 h 48 |
+| Tranquille, ou que le travail | Après la 3e année | Après la 3e année |
 
 Le niveau 20 est un seuil distinct du temps demandé. Un joueur avec le temps requis doit encore satisfaire les autres conditions. Un joueur déjà au niveau 20 peut préparer les preuves et faire vivre son entreprise pendant que le temps s'accumule.
 
@@ -584,7 +585,7 @@ Une page **Visa**, avec quatre lignes : mon statut, ma date de fin, mes voies en
 
 ## Ce qui a été harmonisé
 
-**Fait le 2 janvier 2027,** après l'accord des deux. Les trois missions de l'imprimeur restent à écrire.
+**Fait le 2 janvier 2027,** après l'accord des deux. Les trois missions de l'imprimeur sont [rédigées](categorie-09-imprimeur-suite.md), à relire.
 
 | Catégorie | Ce qui a été corrigé |
 | --- | --- |
@@ -676,7 +677,7 @@ Les numéros 1 à 13 gardent leur sens. **Tout est validé à deux.** Le détail
 | P-1 | L'accident se vit sur le chantier à partir du niveau 13 | **Oui** | Oui |
 | P-2 à P-7 | Les précisions | **Oui** | Oui |
 
-**À écrire ailleurs :** les scènes des quatre partenaires hommes.
+**Rédigé ailleurs, à relire à deux :** [les quatre partenaires hommes](categorie-08-scenes-hommes.md), [l'imprimeur](categorie-09-imprimeur-suite.md) et [les fins](categorie-02-cinematiques.md).
 
 ## Relecture commune
 

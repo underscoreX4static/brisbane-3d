@@ -60,6 +60,7 @@ Choisies par Gaspard, à valider à deux.
 
 ### 03 · Rémi — Le collègue absent
 
+- **Ajusté, 2 janvier 2027 :** partenaire possible, pour un joueur comme pour une joueuse. Son histoire est [rédigée, à relire](categorie-08-scenes-hommes.md).
 - **Rencontre :** Après le service à 72 AUD
 - **Rôle de départ :** Le collègue remplacé doit une faveur au joueur. Son prénom est proposé.
 - **Personnalité proposée :** Reconnaissant, fier, maladroit quand il se sent redevable.
@@ -193,6 +194,7 @@ Choisies par Gaspard, à valider à deux.
 
 ### 10 · Marcus — La visite sans meubles
 
+- **Ajusté, 2 janvier 2027 :** partenaire possible, pour un joueur comme pour une joueuse. Son histoire est [rédigée, à relire](categorie-08-scenes-hommes.md).
 - **Rencontre :** N10 · Lina Rooftop, après Vince
 - **Rôle de départ :** Visite privée, chauffeur, objet de collection. Repères N10, 12, 15.
 - **Personnalité proposée :** Courtois, calculateur, fasciné par les gens francs.
@@ -255,6 +257,7 @@ Choisies par Gaspard, à valider à deux.
 
 ### 13 · Nico — Celui qui a recommandé Linh
 
+- **Ajusté, 2 janvier 2027 :** partenaire possible, pour un joueur comme pour une joueuse. Son histoire est [rédigée, à relire](categorie-08-scenes-hommes.md).
 - **Rencontre :** N8 · Livraison au food truck
 - **Rôle de départ :** Employé du fournisseur. Sa confiance personnelle intervient dans la présentation du Grossiste par Linh. Prénom proposé.
 - **Personnalité proposée :** Méthodique, réservé, incapable de supporter une accusation injuste.
@@ -498,6 +501,7 @@ Choisies par Gaspard, à valider à deux.
 
 ### 26 · Enzo — La veste de service
 
+- **Ajusté, 2 janvier 2027 :** partenaire possible, pour un joueur comme pour une joueuse. Son histoire est [rédigée, à relire](categorie-08-scenes-hommes.md).
 - **Rencontre :** The Star en journée · Valley la nuit
 - **Rôle de départ :** Départs de courses de rue dans le jeu.
 - **Personnalité proposée :** Flamboyant la nuit, discret au travail, sensible à son image.

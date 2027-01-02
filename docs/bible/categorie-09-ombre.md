@@ -203,7 +203,7 @@ L'alerte sur la ferme arrive vers 105 dates avant la fin, comme prévu. Elle ne 
 
 ### Le prix et le risque (D5)
 
-**6 300 $ en tout, en trois paiements de 2 100 $**, toujours payés par le joueur. Pour la troisième année, **6 300 $ aussi, et trois missions inédites**, à écrire. La ferme demande maintenant 88 dates, et plus 179. (C10-3, les deux, 2 janvier 2027)
+**6 300 $ en tout, en trois paiements de 2 100 $**, toujours payés par le joueur. Pour la troisième année, **6 300 $ aussi, et [trois missions inédites](categorie-09-imprimeur-suite.md)**, à relire. La ferme demande maintenant 88 dates, et plus 179. (C10-3, les deux, 2 janvier 2027)
 
 | Première année | Ouvrier qualifié, 390 $ | Chef d'équipe, 480 $ |
 | --- | ---: | ---: |
@@ -347,7 +347,7 @@ C'est une comparaison des textes et des calculs, pas un essai dans le jeu.
 
 - [x] L'attente d'un recours au bilan : 60 dates au plus (F12, les deux).
 - [x] La troisième année : 88 dates de ferme, ou 6 300 $ et trois missions (les deux).
-- [ ] Écrire les trois missions inédites de l'imprimeur.
+- [ ] Relire à deux les [trois missions de l'imprimeur](categorie-09-imprimeur-suite.md), pour la 3e année.
 
 ## Relecture commune
 

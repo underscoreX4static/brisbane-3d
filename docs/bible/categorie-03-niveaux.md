@@ -46,6 +46,8 @@ Quand il croise quelqu'un qu'il connaît, c'est varié : parfois un salut ou une
 
 ## Grille des niveaux 1 à 20
 
+> **À lire, 2 janvier 2027.** Les heures ont été [recalculées](categorie-03-calcul-niveaux.md) avec les nouveaux points, à tester. Un joueur qui fait de tout atteint le niveau 12 vers 17 h 36, et le niveau 20 vers 45 h. Les points de chaque niveau ne changent pas. Cette page reste celle de Drice : ses heures sont les anciennes.
+
 « Exp. » est le total depuis l'arrivée. « Vers » est le temps de jeu d'un joueur qui fait un peu de tout.
 
 **En italique :** ajouts des catégories 4 et 5 (P10, B3, B5), validés par Gaspard, accord du collègue à venir. Pour un couple, le niveau ne suffit jamais : les rendez-vous, la confiance et les autres conditions restent nécessaires.
@@ -152,7 +154,7 @@ Pour un joueur qui fait un peu de tout, l'expérience de la 1re année vient à 
 - **Changement de métier :** aucun niveau perdu, seulement l'avancée vers la promotion.
 - **Personne n'est bloqué :** même celui qui ne fait que travailler atteint chaque niveau de rencontre.
 
-**À recalculer :** les points des rencontres ont changé (P11), et ce tableau n'a pas été refait.
+**Recalculé le 2 janvier 2027,** dans une [page à part](categorie-03-calcul-niveaux.md). Le tableau ci-dessus est l'ancien.
 
 ## Encore à trancher
 

@@ -9,15 +9,15 @@ Toute l'histoire du jeu, réunie au même endroit le 1er janvier 2027. Gaspard e
 | Catégorie | État ou responsable | Fichier |
 | --- | --- | --- |
 | 1. Les fondamentaux | Original retrouvé · points ouverts | [categorie-01.md](categorie-01.md), [compte rendu](categorie-01-compte-rendu.md) |
-| 2. Les fins | Validée sous réserve | [categorie-02-fins.md](categorie-02-fins.md) |
-| 3. Les 30 niveaux | Collègue de Gaspard | [Fiche de travail](categorie-03-niveaux.md) |
+| 2. Les fins | Validée sous réserve · **six scènes à relire à deux** | [Les règles](categorie-02-fins.md), [les nouvelles scènes](categorie-02-cinematiques.md) |
+| 3. Les 30 niveaux | Drice · **heures recalculées, à tester** | [Fiche de travail](categorie-03-niveaux.md), [le calcul](categorie-03-calcul-niveaux.md) |
 | 4. Les personnages | Gaspard · à relire à deux | [Fiche de travail](categorie-04-personnages.md), [42 fiches](categorie-04-fiches.md), [liens et fins](categorie-04-liens-et-fins.md), [compte rendu](categorie-04-compte-rendu.md) |
 | 3 et 4 ensemble | **À lire à deux** | [Correspondance](categorie-03-04-correspondance.md) |
 | 5. Les 4 légendaires | Validée par Gaspard · à relire à deux | [Les légendaires](categorie-05-legendaires.md), [les douze missions](categorie-05-missions.md), [compte rendu](categorie-05-compte-rendu.md) |
 | 6. Les 18 filons | Règles validées par Gaspard · missions à trier, à relire à deux | [Les 18 filons](categorie-06-filons.md), [les missions](categorie-06-missions.md), [inventaire automobile](inventaire-automobile.md) |
 | 7. Les carrières | Corrections validées par Gaspard · accord du collègue et tests C7-2/C7-8 à venir | [Les carrières](categorie-07-carrieres.md), [les missions de métier](categorie-07-missions.md) |
-| 8. Les relations | Règles validées par Gaspard · scènes à trier, à relire à deux | [Les relations](categorie-08-relations.md), [les scènes](categorie-08-scenes.md), [la vie des personnages](categorie-08-vie-des-personnages.md) |
-| 9. Le monde de l’ombre | **Validée par les deux** | [Les règles](categorie-09-ombre.md), [les missions et les scènes](categorie-09-missions.md) |
+| 8. Les relations | Règles validées par Gaspard · scènes à trier, à relire à deux | [Les relations](categorie-08-relations.md), [les scènes des quatre femmes](categorie-08-scenes.md), [des quatre hommes](categorie-08-scenes-hommes.md), [la vie des personnages](categorie-08-vie-des-personnages.md) |
+| 9. Le monde de l’ombre | **Validée par les deux** · suite de l'imprimeur à relire | [Les règles](categorie-09-ombre.md), [les missions et les scènes](categorie-09-missions.md), [l'imprimeur, la suite](categorie-09-imprimeur-suite.md) |
 | 10. Les visas | **Validée par les deux** · scènes à relire | [Règles](categorie-10-visas.md) · [Scènes](categorie-10-scenes.md) · [Fiche de Drice](VALIDATION-DRICE-CATEGORIE-10.md) |
 | 11. L’économie | **Validée par les deux** · prix à tester | [Règles](categorie-11-economie.md) · [Scènes](categorie-11-scenes.md) |
 | 12. Simulation finale | Version 2 · douze parcours rejoués sur papier, tout est proposé | [Simulation](categorie-12-simulation.md) |

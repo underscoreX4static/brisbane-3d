@@ -29,13 +29,13 @@ Niveaux de la [catégorie 3](categorie-03-niveaux.md), argent de la [catégorie 
 
 | Joueur | Niveau 12 vers | Niveau, fin année 1 | Argent, fin année 1 |
 | --- | ---: | ---: | ---: |
-| **Un peu de tout** | 20 h | 17 | 14 600 $ |
-| Un peu de tout, avec la ferme | 24 h | 15 | 13 800 $ |
-| L'ombre | 26 h | 14 | 5 500 $, imprimeur payé |
-| Surtout le travail | 34 h | 12 | 23 500 $ |
-| Tranquille, une journée sur deux | 43 h | 10 | 6 600 $ |
+| **Un peu de tout** | 17 h 36 | 18 | 14 600 $ |
+| Un peu de tout, avec la ferme | 21 h 36 | 17 | 13 800 $ |
+| L'ombre | 24 h 24 | 15 | 5 500 $, imprimeur payé |
+| Surtout le travail | 28 h 24 | 14 | 23 500 $ |
+| Tranquille, une journée sur deux | 45 h 36 | 10 | 6 600 $ |
 
-Le calcul des niveaux date d'avant les nouveaux points des rencontres (P11), des légendaires (L9), du couple (C8-8) et du travail (C7-8). **Il est à refaire.**
+Niveaux [recalculés](categorie-03-calcul-niveaux.md) avec les 60 points, à tester. **L'argent vient encore de l'ancien calendrier** : il serait un peu plus haut pour ceux qui montent plus vite.
 
 ## Les douze fins, au plus tôt
 
@@ -56,7 +56,7 @@ Le calcul des niveaux date d'avant les nouveaux points des rencontres (P11), des
 | **Grillé** | Trois arrestations retenues, puis 60 dates | Quelques heures | 0 $ | Oui |
 | **Attrapé** | Être sans papiers, puis un contrôle annoncé | 35 h 23 | 0 $ | Oui |
 
-**La treizième : la fin boss.** Elle demande la résidence, une entreprise autonome, un couple ou trois meilleurs amis, et une ombre qui tourne fort. Au plus tôt **105 h**. Ses conditions précises sont proposées dans la page [Jouer une femme](jouer-une-femme.md), et son parcours reste à simuler.
+**La treizième : la fin boss, « La ville a ton numéro ».** Au plus tôt **105 h**. Sa scène, ses conditions et un [parcours complet](categorie-02-cinematiques.md) sont rédigés, à relire. Dans cet exemple, la résidence arrive vers 85 h, avec environ 200 dates de marge avant le bilan.
 
 ### La date qui compte pour « Le patron »
 
@@ -223,7 +223,7 @@ Le jeu suit cet ordre.
 | **L10** | Empire abandonné pendant 88 dates | Suspendu, sans dette | Bon |
 | **L11** | Sort de l'ombre à la dernière date | La quête de l'imprimeur reste acquise | Bon |
 | **L12** | Recharger ou se reconnecter pour éviter « Grillé » | La décision reste enregistrée. Aucun échange avec un autre joueur ne se répète | À tester |
-| **L13** | Ne fait que travailler | Même avec un dossier à 34 h, il n'a plus le temps de faire la mission finale | **À corriger** |
+| **L13** | Ne fait que travailler, sans parler à personne | Niveau 9 la 1re année. Il fait sa ferme, puis cherche un sponsor plus tard, tant qu'il est en règle | À tester |
 | **L14** | Deux PVT, un sponsor perdu, puis il part | « Le retour » (C10-13) | Réglé |
 
 ### Les corrections proposées
@@ -231,7 +231,7 @@ Le jeu suit cet ordre.
 - **L2.** Grace, les annonces et le quartier restent toujours ouverts à celui qui est seul. Celui qui refuse tout le monde jusqu'au bout perd ces voies, et c'est normal.
 - **L5.** Prévenir du **dernier départ utile**. Trois dates prennent 17 minutes, plus le trajet.
 - **L12.** Il n'y a plus de reprise après « Grillé » (F1). Il faut seulement empêcher de tricher en rechargeant.
-- **L13.** Lui montrer assez tôt ce qu'il faut pour renouveler son visa, et refaire le calcul des niveaux.
+- **L13.** Lui montrer assez tôt ce qu'il faut pour renouveler son visa.
 
 ### Les cas ajoutés par la résidence
 
@@ -251,7 +251,7 @@ Le jeu suit cet ordre.
 | N° | Le problème | Où on en est |
 | --- | --- | --- |
 | **1** | Un joueur sans fin | **Réglé :** « Le retour » par défaut (C10-13) |
-| **2** | Celui qui travaille beaucoup est puni | **Ouvert.** Il peut déposer à 34 h, mais pas finir à temps. Refaire les niveaux |
+| **2** | Celui qui travaille beaucoup est puni | **Recalculé, à tester.** Avec les 60 points, Fadi peut signer dès la 1re année. Sinon, c'est en 2e année, et ce n'est pas un blocage |
 | **3** | « Le patron » attend la résidence | **Réglé :** le PVT compte dans les 730 dates. La fin arrive à 105 h, même avec un sponsor en 2e année |
 | **4** | « La dernière année » | **Réglé :** terminer ou continuer à chaque bilan (C10-9) |
 | **5** | Les délais s'ajoutent | **Réglé :** aucune limite commune (C10-12) |
@@ -350,7 +350,7 @@ Jouer aussi **une vraie année entière**. Pour les longues durées, préparer d
 
 - **C12-1 · « Le retour » par défaut :** réglé à deux (C10-13).
 - **C12-2 · Une limite de 120 dates :** réglé à deux, il n'y en a pas (C10-12).
-- [ ] **C12-3 · Refaire le calcul des niveaux avant tout essai.** *Proposé : oui.*
+- [x] **C12-3 · Refaire le calcul des niveaux avant tout essai.** [Fait](categorie-03-calcul-niveaux.md), à confirmer dans le jeu.
 - [ ] **C12-4 · L'ordre des essais dans le jeu.** *Proposé : oui.*
 
 ## Relecture commune
