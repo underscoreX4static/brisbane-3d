@@ -131,7 +131,7 @@ Accord sur C9-1 à C9-9, les missions, les scènes et la mission de Priya qui ef
 
 ## Catégorie 10 · Les visas
 
-Le collègue a choisi un mélange : les grandes durées suivent la réalité, les attentes de courrier sont courtes. 88 dates de ferme pour la 2e et la 3e année, deux ans pour la résidence. Le 2 janvier à 20 h 08, il a validé les mêmes choix que Gaspard sur tous les points restants. Tout est dans la [catégorie 10](categorie-10-visas.md).
+Le collègue a choisi un mélange : les grandes durées suivent la réalité, les attentes de courrier sont courtes. 88 dates de ferme pour la 2e et la 3e année, deux ans pour la résidence, PVT compris, dont un an sous sponsor ou en couple (règle changée à deux le 2 janvier vers 21 h). Le 2 janvier à 20 h 08, il a validé les mêmes choix que Gaspard sur tous les points restants. Tout est dans la [catégorie 10](categorie-10-visas.md).
 
 ## Catégorie 11 · L'argent
 

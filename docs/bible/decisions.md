@@ -136,7 +136,7 @@ Validé par les deux le 2 janvier 2027. Voir les [règles](categorie-09-ombre.md
 - Changer de sponsor : 500 $ et 10 dates dans le même métier, 1 000 $ et 20 dates dans un nouveau.
 - Un deuxième Partner Visa est possible : 40 dates de vie commune, 2 500 $, 15 dates. *Remplace C8-10.*
 - Six missions à la deuxième ferme, prime de 1 200 $ au plus, à tester.
-- **Résidence permanente : 730 dates, soit deux années de jeu.** Niveau 20, et les autres preuves de C10-6. On compte à partir de l'accord. Les dates sous sponsor et sous visa de couple s'additionnent, et une pause n'efface rien.
+- **Résidence permanente : 730 dates en règle, PVT compris, dont au moins 365 sous sponsor ou visa de couple.** (Les deux, 2 janvier 2027 vers 21 h) Niveau 20, et les autres preuves de C10-6. Les 365 se comptent à partir de l'accord. Les dates sous sponsor et sous visa de couple s'additionnent, et une pause n'efface rien.
 - Sponsor perdu : 180 dates pour déposer un nouveau dossier. (Les deux)
 - Séparation pendant un visa de couple : 180 dates pour déposer un autre dossier.
 - Aucune limite commune de 120 dates par affaire. (Les deux)

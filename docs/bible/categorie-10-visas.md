@@ -27,7 +27,7 @@
 | Six missions à la deuxième ferme | Oui | Pareil | **LES DEUX** |
 | Conditions de la résidence, dont le niveau 20 | Oui | Pareil | **LES DEUX** |
 | « Ceux qui restent » et l'appel de Théo | Oui | Pareil | **LES DEUX** |
-| Temps avant la résidence (C10-6 bis) | 730 dates | 730 dates | **LES DEUX** |
+| Temps avant la résidence (C10-6 bis) | 730 dates en règle, PVT compris, dont 365 sous sponsor ou visa de couple | Pareil | **LES DEUX** |
 | Décompte (P-6 et C10-20) | Dès l'accord, cumul entre les deux voies | Pareil | **LES DEUX** |
 | Sponsor perdu | 180 dates | Pareil | **LES DEUX** |
 | Séparation pendant un visa de couple | 180 dates pour déposer un dossier | Pareil, il avait dit qu'on gardait le visa | **LES DEUX** |
@@ -138,7 +138,7 @@ Priya réagit seulement quand Sam lui a parlé.
 | **Partner Visa** | Les deux l'obtiennent ensemble | Sans limite. À revoir avec C10-18 | Oui | Non |
 | **En transition** | Perte du sponsor actif, ou rupture sous visa de couple si C10-18 est adopté | 180 dates pour déposer | Oui | Non |
 | **Visa de retour** | Après accord du dossier de Priya | 365 dates, une seule fois | Oui pour la reprise du poste dans l'essai du « Revenant » | Non |
-| **Résident** | 730 dates admissibles, autres conditions, mission et accord | Sans limite | Oui | Non |
+| **Résident** | 730 dates en règle dont 365 sous sponsor ou visa de couple, autres conditions, mission et accord | Sans limite | Oui | Non |
 | **Sans papiers** | Aucune voie prête, et le joueur choisit de rester | Jusqu'à une solution | Non. Au noir, 40 % de moins | Non |
 
 Le niveau, l'argent, les amis, les métiers et les promesses traversent tous les changements. Les droits du visa de retour et les précisions sur le cumul d'un statut et d'un dossier restent à tester. Un dépôt laisse courir le statut encore actif jusqu'à son terme ou son remplacement.
@@ -324,14 +324,14 @@ Si elle demande un mois de plus, le dépôt arrive à la date 135. Les 180 dates
 
 ## La résidence permanente (C10-6)
 
-**LES DEUX · C10-6 bis.** Le seuil est de **730 dates**, soit deux années de jeu. Les conditions, le décompte et la mission finale sont aussi acceptés par les deux.
+**LES DEUX · C10-6 bis.** Il faut **730 dates en règle, PVT compris, dont au moins 365 sous sponsor ou visa de couple**. *Règle changée à deux le 2 janvier 2027 vers 21 h : avant, les 730 dates devaient toutes se faire sous sponsor ou visa de couple.* Les conditions, le décompte et la mission finale sont aussi acceptés par les deux.
 
 ### Pour tout le monde
 
 | Condition | Détail |
 | --- | --- |
 | **Niveau** | 20 |
-| **Temps** | **730 dates**. Dans l'essai, on additionne le temps admissible sous sponsor et sous visa de couple (C10-20) |
+| **Temps** | **730 dates en règle** à Brisbane, PVT compris, **dont au moins 365** sous sponsor ou visa de couple. Ces deux-là s'additionnent (C10-20) |
 | **Logement** | 90 dates à la même adresse principale |
 | **Quartier** | Deux promesses tenues |
 | **Entourage** | Deux personnes différentes à 60 % |
@@ -351,15 +351,23 @@ Si elle demande un mois de plus, le dépôt arrive à la date 135. Les 180 dates
 
 ### Comment on compte les dates
 
-| Situation | La date compte ? |
-| --- | --- |
-| Sponsorisé, contrat actif | Oui |
-| Partner Visa, en couple | Oui |
-| Changement de patron sans coupure | Oui |
-| Transition, sans papiers, PVT, visa de retour | Non. Le compteur attend |
-| « En attente » d'un premier sponsor ou d'un premier Partner Visa | Non |
+Deux compteurs avancent en même temps. Il faut remplir les deux.
 
-Une date ne compte qu'une fois. **LES DEUX (P-6) :** on compte à partir de l'accord, pour les deux voies. Pendant un transfert, l'ancien contrat continue de compter s'il est maintenu.
+| Situation | Les 730 dates en règle | Les 365 dates sous sponsor ou en couple |
+| --- | --- | --- |
+| PVT, ferme comprise | Oui | Non |
+| Sponsorisé, contrat actif | Oui | Oui |
+| Partner Visa, en couple | Oui | Oui |
+| Changement de patron sans coupure | Oui | Oui |
+| « En attente », dossier déposé à temps | Oui | Non |
+| Transition de 180 dates | Oui | Non |
+| Visa de retour | Oui | Non |
+| **Sans papiers** | **Non** | **Non** |
+
+- Une date ne compte jamais deux fois dans le même compteur.
+- Rien n'est perdu pendant une pause ou un passage sans papiers : les compteurs attendent.
+- Les 365 dates commencent à l'accord, pas au dépôt, pour le sponsor comme pour le couple. (P-6)
+- *Précision de Claude :* « en règle » veut dire que le joueur a le droit d'être là. L'attente, la transition et le visa de retour comptent donc dans les 730.
 
 ### Les précisions. GASPARD.
 
@@ -371,16 +379,23 @@ Une date ne compte qu'une fois. **LES DEUX (P-6) :** on compte à partir de l'ac
 
 ### À quel moment le joueur peut-il devenir résident ?
 
-**Seuil décidé à deux, calendrier simulé.** Avec un premier dossier de 30 dates, 730 dates admissibles et une instruction finale de 30 dates, le délai minimal depuis le premier dépôt est de **790 dates**, soit **75 h 42 min 30 s**. Les exemples reprennent les heures de premier dépôt de la V5. Ajouter le temps de la mission, les interruptions et les éventuels retards de niveau, de confiance ou de logement.
+**Le sponsor peut arriver en 1re, en 2e ou en 3e année,** tant que le joueur est en règle.
 
-| Parcours | Premier dépôt | Résidence au plus tôt, à la minute près | Premier bilan envisageable pour « Le patron » |
-| --- | ---: | ---: | --- |
-| Couple | 13 h 48 | 89 h 31 | Troisième, vers 105 h |
-| Travail hors chantier | 20 h | 95 h 43 | Troisième, vers 105 h |
-| Chantier | 22 h | 97 h 43 | Troisième, vers 105 h |
-| Dépôt tardif | 34 h | 109 h 43 | Quatrième, vers 140 h si le joueur continue |
+| Premier dossier déposé | Résidence au plus tôt | Premier bilan possible pour « Le patron » |
+| --- | ---: | --- |
+| En couple, à 13 h 48 | 72 h 50 | Troisième, 105 h |
+| Au travail, à 20 h | 72 h 50 | Troisième, 105 h |
+| Sur un chantier, à 22 h | 72 h 50 | Troisième, 105 h |
+| Tard en 1re année, à 34 h | 74 h 44 | Troisième, 105 h |
+| 2e année, date 100 | 85 h 18 | Troisième, 105 h |
+| 2e année, date 305 | 104 h 56 | Troisième, sans aucune marge |
+| Plus tard | Après 105 h | Quatrième, 140 h |
 
-Les deux années admissibles décalent la résidence au-delà de l'ancienne cible de 60 à 85 h. Les bilans reviennent toutes les 365 dates. Seul le PVT est limité à trois années. Un joueur qui conserve un statut admissible peut continuer après le troisième bilan. En l'absence de pause, il faut déposer le premier dossier au plus tard à la date 305 pour obtenir la réponse de résidence avant ou au troisième bilan, hors temps de la mission. Ce repère ne limite pas le droit de déposer plus tard.
+- **Jusqu'à la date 335 de la 1re année, tout le monde arrive à égalité :** ce sont les 730 dates qui décident. Après, c'est l'année sous sponsor ou en couple.
+- L'objectif de 60 à 85 h est retrouvé pour un bon joueur.
+- Le couple et le travail vont maintenant aussi vite l'un que l'autre.
+- Ce sont des minimums : il faut ajouter le temps de la mission finale, et les retards de niveau ou de logement. Pour viser le troisième bilan, il faut donc déposer un peu avant la date 305 de la 2e année.
+- **Ce n'est pas la vraie règle australienne :** en vrai, le temps en PVT ne compte pas comme ça. C'est un choix de jeu, fait à deux.
 
 **Exemple pour « Le patron ».** L'entreprise peut déjà fonctionner avant la résidence. Conserver la formation réussie dans sa propre entreprise et le service que l'équipe y a terminé sans le joueur. S'il doit remplacer une recrue, il termine la formation de la remplaçante. Au bilan, vérifier les conditions de la fin et appliquer les priorités habituelles. L'appel de Théo à l'obtention de la résidence laisse la partie ouverte.
 
@@ -395,7 +410,7 @@ Les deux années admissibles décalent la résidence au-delà de l'ancienne cibl
 | Tranquille | Après la 3e année |
 | Que le travail | Bien après la 3e année |
 
-Le niveau 20 est un seuil distinct des 730 dates. Un joueur avec le temps requis doit encore satisfaire les autres conditions. Un joueur déjà au niveau 20 peut préparer les preuves et faire vivre son entreprise pendant que le temps s'accumule.
+Le niveau 20 est un seuil distinct du temps demandé. Un joueur avec le temps requis doit encore satisfaire les autres conditions. Un joueur déjà au niveau 20 peut préparer les preuves et faire vivre son entreprise pendant que le temps s'accumule.
 
 ### Aucun cercle fermé
 
@@ -412,7 +427,7 @@ Le niveau 20 est un seuil distinct des 730 dates. Un joueur avec le temps requis
 
 « Ceux qui restent », en trois actes, puis l'appel de Théo. Tout est dans [les scènes](categorie-10-scenes.md).
 
-1. Une fois les conditions et les 730 dates réunies, Priya ou la permanence (P-7) ouvre le dossier.
+1. Une fois les conditions et les deux compteurs réunis, Priya ou la permanence (P-7) ouvre le dossier.
 2. Il réussit la mission finale.
 3. Il paie les 5 000 $. La réponse arrive 30 dates plus tard.
 
@@ -531,11 +546,11 @@ Drice demande que celui qui ne fait pas le visa de couple ne rate rien.
 | Premier dossier | 2 000 $ | 5 000 $, mais la moitié du loyer en moins |
 | Si ça s'arrête | 180 dates | 180 dates |
 | Recommencer | 500 ou 1 000 $, 10 ou 20 dates | 2 500 $ et 15 dates |
-| Résidence | 730 dates admissibles | 730 dates admissibles |
+| Résidence | 730 dates en règle, dont 365 sous sponsor | 730 dates en règle, dont 365 en couple |
 | Ce qu'on prouve | Trois responsabilités | Trois engagements |
-| Au plus court, avec les dépôts simulés | 95 h 43 | 89 h 31 |
+| Au plus court | 72 h 50 | 72 h 50 |
 
-Le couple va un peu plus vite, le patron coûte moins cher et se remplace plus facilement. L'écart paraît acceptable, à tester.
+Les deux vont aussi vite. Le patron coûte moins cher et se remplace plus facilement, le couple partage le loyer.
 
 ## Quel statut pour quelle fin ?
 
@@ -598,10 +613,13 @@ La [catégorie 12](categorie-12-simulation.md) rejoue les douze parcours avec ce
 | Ferme finie, 0 $ au bilan | Deuxième année accordée, 650 $ à payer dans les 30 dates, en plusieurs fois s'il est ruiné |
 | Gérant chez Fadi au niveau 12, avant l'accident | Fadi peut signer. Karen ne peut pas |
 | Sponsorisé chez Fadi, vit l'accident et dit la vérité | Karen retire son offre. Il garde sa place chez Fadi |
-| 220 dates chez Fadi puis transfert de 20 dates, contrat maintenu | 240 acquises et **490 restantes**. Si le contrat s'arrête avant ces 20 dates, 220 acquises et **510 restantes** |
-| 220 dates sous sponsor, 50 en transition, 510 sous visa de couple | 730 dates acquises selon C10-20. Vérifier les autres preuves et la mission |
-| 729 dates ou 730 dates avec des preuves manquantes | Le dossier de résidence reste fermé. Montrer précisément ce qui manque |
-| Premier dépôt à 34 h, admissibilité maintenue au troisième bilan | Poursuite possible. Résidence vers 109 h 43 au plus tôt, puis prochain bilan vers 140 h |
+| 220 dates chez Fadi puis transfert de 20 dates, contrat maintenu | 240 acquises sous sponsor, **125 restantes** sur 365. Si le contrat s'arrête avant ces 20 dates, 220 acquises et **145 restantes** |
+| 220 dates sous sponsor, 50 en transition, 145 sous visa de couple | 365 dates acquises (C10-20), et 415 dates en règle. Avec une année de PVT avant, les 730 sont faites aussi |
+| 729 dates en règle, ou 364 sous sponsor, ou des preuves manquantes | Le dossier de résidence reste fermé. Montrer précisément ce qui manque |
+| Deux PVT complets, aucun sponsor ni couple | 730 dates en règle, mais 0 sur 365. Pas de résidence |
+| Une année sans papiers au milieu | Les deux compteurs attendent, sans reculer |
+| Premier dépôt à 34 h | Résidence vers 74 h 44 au plus tôt |
+| Premier dépôt en 2e année, date 100 | Résidence vers 85 h 18 au plus tôt |
 | Sponsorisé chez Fadi, puis dix journées de chantier au niveau 15 | Vérifier la scène vécue, son issue, le grade, la confiance et le casier. Transfert choisi vers Karen si l'offre tient, 1 000 $ et 20 dates |
 | Sponsor déposé 10 dates avant la fin | « En attente » pendant 20 dates, puis la réponse |
 | Le joueur quitte son patron pendant l'attente | Dossier refusé, 30 dates pour corriger |
@@ -637,7 +655,7 @@ Les numéros 1 à 13 gardent leur sens. **Tout est validé à deux.** Le détail
 | C10-4 | Premier sponsor : 2 000 $, réponse après 30 dates | **Oui** | Oui |
 | C10-5 | Le couple sans papiers peut déposer le dossier | **Oui** | Oui |
 | C10-6 | Résidence : les conditions | **Oui** | Oui |
-| C10-6 bis | Résidence, durée décidée à deux | **730 dates** | **730 dates** |
+| C10-6 bis | Résidence : 730 dates en règle, PVT compris, dont 365 sous sponsor ou en couple | **Oui** | Oui |
 | C10-7 | Un refus n'est jamais au hasard, 30 dates pour corriger | **Oui** | Oui |
 | C10-8 | Le visa de retour : 365 dates, une seule fois | **Oui** | Oui |
 | C10-9 | La dernière année : terminer ou continuer à chaque bilan | **Oui** | Oui |

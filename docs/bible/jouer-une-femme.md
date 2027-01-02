@@ -126,7 +126,7 @@ Conditions PROPOSÉES, toutes vraies au même bilan :
 
 | Il faut | Concrètement |
 | --- | --- |
-| **La résidence permanente** | Obtenue, avec les règles de la [catégorie 10](categorie-10-visas.md) : 730 dates et le niveau 20 |
+| **La résidence permanente** | Obtenue, avec les règles de la [catégorie 10](categorie-10-visas.md) : 730 dates en règle, dont 365 sous sponsor ou en couple, et le niveau 20 |
 | **Une entreprise qui tourne sans toi** | Une recrue autonome et un service fini sans le joueur, comme « Le patron » |
 | **Quelqu'un dans ta vie** | Un couple à 80 %, ou trois meilleurs amis |
 | **L'ombre qui tourne fort** | Au moins quatre missions illégales pendant l'année, et 100 % de confiance avec deux contacts de l'ombre |

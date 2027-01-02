@@ -218,4 +218,6 @@ Réponse : oui.
 
 ## Réglé ensuite, le même soir
 
+**La résidence a changé, vers 21 h :** 730 dates en règle, PVT compris, dont au moins 365 sous sponsor ou en couple. Accord de Drice transmis par Gaspard. Cela remplace les 730 dates des points C10-20 et C10-6.
+
 La durée réelle de la ferme (D2, 8 h 26), l'argent de départ (D4, 2 200 $), « Chez soi » avec un visa en règle (F10), et jouer un homme ou une femme (P9).

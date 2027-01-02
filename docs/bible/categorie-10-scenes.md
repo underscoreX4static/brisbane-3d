@@ -173,7 +173,7 @@ Si le joueur cumule dix récoltes effectives et atteint le niveau 12, il mène l
 
 ## Ceux qui restent · la mission finale
 
-**Quand** · Au terme des **730 dates** et une fois les autres conditions réunies, avant le paiement du dossier. Les détails de la mission attendent la validation commune. Utiliser uniquement des souvenirs réellement vécus.
+**Quand** · Au terme des **730 dates en règle, dont 365 sous sponsor ou visa de couple,** et une fois les autres conditions réunies, avant le paiement du dossier. Les détails de la mission attendent la validation commune. Utiliser uniquement des souvenirs réellement vécus.
 
 ### Acte 1 · Les preuves
 

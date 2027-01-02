@@ -281,7 +281,7 @@ Aucun filon ne bloque une fin, ce qui respecte R8. Le tableau montre vers quoi i
 
 - **« Le retour »** devient la fin par défaut de tout départ choisi, quelle que soit l'année. Cela règle F4 et élargit la réponse 1. Trois PVT complets donnent toujours « Le vétéran ».
 - **La dernière année (Q1) :** à chaque bilan, le joueur choisit de terminer ou de continuer.
-- **« Le patron »** demande la résidence, donc 730 dates sous sponsor ou visa de couple et le niveau 20. La fin arrive à 105 h au plus tôt. L'entreprise et la recrue formée avant restent acquises.
+- **« Le patron »** demande la résidence, donc 730 dates en règle, PVT compris, dont 365 sous sponsor ou visa de couple, et le niveau 20. La fin arrive à 105 h au plus tôt. L'entreprise et la recrue formée avant restent acquises.
 - **« Par amour » :** si Théo a déjà eu sa réponse avec la résidence, le couple répond plutôt à « avec qui ? ».
 - **Un résident** peut encore avoir « Par amour » ou « Le sponsorisé », si le couple ou le contrat tient toujours.
 

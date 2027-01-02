@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les visas](categorie-10-visas.md) · [Les fins](categorie-02-fins.md) · [Les niveaux](categorie-03-niveaux.md) · [L'économie](categorie-11-economie.md) · [Questions ouvertes](questions-ouvertes.md)
 
-**Version 2, 2 janvier 2027.** Les douze parcours sont rejoués avec la [catégorie 10](categorie-10-visas.md) et ses 730 dates. Simulation de ChatGPT, calculs vérifiés en grande partie et mise en page par Claude. **Tout est PROPOSÉ.** Cette page ne décide rien, et rien n'a été testé dans le jeu.
+**Version 2, 2 janvier 2027.** Les douze parcours sont rejoués avec la [catégorie 10](categorie-10-visas.md) et sa règle de résidence : 730 dates en règle, PVT compris, dont 365 sous sponsor ou en couple. Simulation de ChatGPT, calculs vérifiés en grande partie et mise en page par Claude. **Tout est PROPOSÉ.** Cette page ne décide rien, et rien n'a été testé dans le jeu.
 
 **Les règles utilisées sont validées par les deux** depuis le 2 janvier 2027 : les visas, 2 200 $ au départ et 8 h 26 par ferme. Les sommes ci-dessous sont recalculées avec 2 200 $.
 
@@ -48,7 +48,7 @@ Le calcul des niveaux date d'avant les nouveaux points des rencontres (P11), des
 | **Le sponsorisé** | Le dossier, puis la mission finale | 35 h | 2 000 $ | Oui |
 | **Chez soi** | 90 dates à la même adresse, et une promesse | 35 h | Le loyer | Oui |
 | **Par amour** | 140 dates après la rencontre | 35 h | 5 000 $ | Oui |
-| **Le patron** | La résidence, 790 dates après le premier dossier | **105 h** | 20 000 $ et les papiers | Oui, à 105 ou 140 h |
+| **Le patron** | La résidence, à 72 h 50 au mieux | **105 h** | 20 000 $ et les papiers | Oui, à 105 ou 140 h |
 | **La double vie** | Un emploi gardé 30 dates, deux promesses | 35 h | 0 $ | Oui |
 | **Le baron** | Quatre missions, puis six activités sans travail classique | 35 h | 0 $ | Oui |
 | **Le fantôme** | Une année complète sans statut | 70 h | 0 $ | Oui |
@@ -60,16 +60,17 @@ Le calcul des niveaux date d'avant les nouveaux points des rencontres (P11), des
 
 ### La date qui compte pour « Le patron »
 
-Il faut 30 dates pour le premier dossier, 730 dates admissibles, puis 30 dates pour la réponse : **790 dates, soit 75 h 42**, sans compter la mission finale.
+La résidence demande 730 dates en règle, PVT compris, dont 365 sous sponsor ou en couple, puis 30 dates pour la réponse. Le temps de la mission finale s'ajoute.
 
-| Premier dossier | Résidence | Bilan pour « Le patron » |
+| Premier dossier | Résidence au plus tôt | Bilan pour « Le patron » |
 | --- | ---: | ---: |
-| Couple, à 13 h 48 | 89 h 31 | 105 h |
-| Travail, à 20 h | 95 h 43 | 105 h |
-| Chantier, à 22 h | 97 h 43 | 105 h |
-| Tard, à 34 h | 109 h 43 | **140 h** |
+| 1re année, jusqu'à 32 h | 72 h 50 | 105 h |
+| 1re année, à 34 h | 74 h 44 | 105 h |
+| 2e année, date 100 | 85 h 18 | 105 h |
+| 2e année, date 305 | 104 h 56 | 105 h, sans marge |
+| Plus tard | Après 105 h | **140 h** |
 
-- **Le point sensible est la date 305 de la 1re année.** Après, la résidence n'arrive plus avant le troisième bilan. En vrai, il faut s'y prendre plus tôt, car la mission finale prend aussi du temps.
+- **Le point sensible est la date 305 de la 2e année.** En vrai, il faut s'y prendre un peu plus tôt, à cause de la mission.
 - **Ce n'est pas une limite.** On peut déposer plus tard et continuer : seuls les PVT sont limités à trois.
 
 ## Les douze parcours, rejoués
@@ -134,7 +135,7 @@ Dossier chez Fadi à 20 h, entreprise à **30 h 24**. Avec 2 200 $ au départ, i
 | **Après l'achat** | **7 $** |
 
 - **Le moment difficile.** Sa première recrue s'en va. Il en forme une autre, qui finit un service sans lui.
-- **La suite.** Résidence vers 96 h 07, puis la fin à 105 h. Avec un dossier déposé à 34 h, c'est 110 h, puis 140 h.
+- **La suite.** Résidence vers 73 h 15, puis la fin à 105 h. Avec un dossier déposé à 34 h, c'est environ 75 h, et toujours 105 h.
 - **Ce qu'on vérifie.** La recrue formée et le service réussi **avant** la résidence restent acquis.
 - **À savoir.** C'est un joueur très actif. 54 extras en 30 h, c'est beaucoup.
 
@@ -232,14 +233,15 @@ Le jeu suit cet ordre.
 - **L12.** Il n'y a plus de reprise après « Grillé » (F1). Il faut seulement empêcher de tricher en rechargeant.
 - **L13.** Lui montrer assez tôt ce qu'il faut pour renouveler son visa, et refaire le calcul des niveaux.
 
-### Les cas ajoutés par les 730 dates
+### Les cas ajoutés par la résidence
 
 | Situation | Résultat attendu |
 | --- | --- |
-| 220 dates chez Fadi, 20 dates de transfert, contrat maintenu | 240 acquises, 490 restantes |
-| Le contrat s'arrête avant ces 20 dates | 220 acquises, 510 restantes |
-| 220 dates sous sponsor, 50 en transition, 510 en visa de couple | 730 dates acquises |
-| 729 dates, puis 730 sans les preuves, puis 730 avec tout | Seul le dernier ouvre « Ceux qui restent » |
+| 220 dates chez Fadi, 20 dates de transfert, contrat maintenu | 240 acquises sous sponsor, 125 restantes |
+| Le contrat s'arrête avant ces 20 dates | 220 acquises, 145 restantes |
+| 220 dates sous sponsor, 50 en transition, 145 en visa de couple | 365 dates acquises |
+| 729 dates en règle, ou 364 sous sponsor, ou tout sans les preuves | « Ceux qui restent » reste fermée |
+| Deux PVT complets, sans sponsor ni couple | Pas de résidence : 0 sur 365 |
 | Dossier déposé à la dernière des 180 dates | Protégé jusqu'à la réponse. Une simple promesse ne protège pas |
 | Arrive sur un chantier au niveau 15, 56 % avec Karen | Il vit l'accident, mais dix journées ne suffisent pas pour les 60 % |
 | Résident, toujours en couple ou sous contrat | « Par amour » ou « Le sponsorisé » restent possibles. Une histoire finie ne gagne jamais |
@@ -250,7 +252,7 @@ Le jeu suit cet ordre.
 | --- | --- | --- |
 | **1** | Un joueur sans fin | **Réglé :** « Le retour » par défaut (C10-13) |
 | **2** | Celui qui travaille beaucoup est puni | **Ouvert.** Il peut déposer à 34 h, mais pas finir à temps. Refaire les niveaux |
-| **3** | « Le patron » attend la résidence | **Réglé pour la durée :** 730 dates. La fin arrive à 105 ou 140 h |
+| **3** | « Le patron » attend la résidence | **Réglé :** le PVT compte dans les 730 dates. La fin arrive à 105 h, même avec un sponsor en 2e année |
 | **4** | « La dernière année » | **Réglé :** terminer ou continuer à chaque bilan (C10-9) |
 | **5** | Les délais s'ajoutent | **Réglé :** aucune limite commune (C10-12) |
 | **6** | L'imprimeur est impossible pour qui découvre tard | **Plus serré que prévu.** Voir juste en dessous |
@@ -269,8 +271,8 @@ Notes prévues, de 0 à 3. Elles servent à préparer les essais, **personne n'a
 | **15 h** | 3 | 2 | 2 | 2 | Les filons se répètent. Faire revenir quelqu'un qu'il a aidé, ou laissé attendre |
 | **26 h** | 2 | **1** | 3 | 2 | Presque plus le temps de choisir la ferme. Prévenir dès D260 |
 | **35 h** | 2 | 3 | 3 | 2 | Un dossier en attente ressemble à une fin. Montrer ce qu'il peut encore faire |
-| **70 h** | 2 | 2 | 2 | 2 | Niveau 20 atteint, mais résidence encore loin. Montrer ce qu'il a construit |
-| **105 h** | 2 | 2 | 3 | **1** | Un dossier tardif demande presque une année de plus. Le dire clairement |
+| **70 h** | 2 | 2 | 2 | 2 | La résidence arrive bientôt pour certains, pas pour d'autres. Montrer ce qu'il a construit |
+| **105 h** | 2 | 2 | 3 | **1** | Celui qui n'a pas encore de résidence attend le bilan suivant. Le dire clairement |
 
 **Après 70 h, c'est le moment le plus fragile.** Trois rappels peuvent le faire vivre, sans rien ajouter aux conditions :
 
@@ -289,7 +291,7 @@ Quand la bible sera validée à deux. Chaque étape doit marcher avant la suivan
 5. **Une fin :** « Le retour », du premier jour au quai.
 6. **Les onze autres parcours.**
 
-Jouer aussi **une vraie année entière**. Pour les longues durées, préparer des sauvegardes à 729 et 730 dates, avec un dossier tardif, et avec deux fins à égalité.
+Jouer aussi **une vraie année entière**. Pour les longues durées, préparer des sauvegardes à 729 et 730 dates en règle, à 364 et 365 dates sous sponsor, avec un dossier tardif, et avec deux fins à égalité.
 
 ## À corriger dans les autres catégories
 
