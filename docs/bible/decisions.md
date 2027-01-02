@@ -25,6 +25,7 @@ Seulement ce que Gaspard a tranché. Les décisions sur les fins sont résumées
 - La ferme dure 8 h 26, sans saut dans le temps. (Les deux)
 - Trois versions choisies : l'étiquette pour Le sponsorisé, la signature pour Le fantôme, la porte du personnel pour Le revenant. (Gaspard, 2 janvier 2027, accord de Drice à venir)
 - Le nom des fins s'accorde pour une joueuse : La vétérane, La patronne, etc. (Gaspard, 2 janvier 2027, accord de Drice à venir)
+- Fin boss : Lenny compte à 80 %, seulement avec le petit grossiste à 100 %. (Gaspard, 2 janvier 2027, accord de Drice à venir)
 - Fin boss : « Aucune affaire en cours » remplace « Jamais attrapé ». (Gaspard, 2 janvier 2027, accord de Drice à venir)
 - Sept cinématiques gardées : Le retour, Chez soi, Par amour, Le patron, La double vie, Le baron, Attrapé.
 
@@ -77,6 +78,7 @@ Validé par Gaspard le 1er janvier 2027, accord du collègue à venir. Voir les 
 - Un service ou une bonne réputation rapporte environ la moitié d'une mission.
 - Pour l'ombre comptent le pari et la marchandise de Vince, et la mission privée de Dylan. Pas la livraison de Vince, ni la fausse carte.
 - Pour la camionnette, toutes les journées de chantier comptent, une fois Jack rencontré.
+- Le dernier filon peut se voir dès la 1re année, vers 29 h, pour un joueur qui fait de tout. (Gaspard, 2 janvier 2027, accord de Drice à venir)
 - Rater un filon coûte 4 points de confiance, l'abandonner 6, prévenir trop tard 2. Refuser ne coûte rien. (Les deux)
 - À 40 % : 20 % de remise dans les garages avec Vince, 25 % de plus à la revente avec Ghost.
 
@@ -109,6 +111,8 @@ Validé par Gaspard le 2 janvier 2027, après vérification de la cohérence. Ac
 - Dix amis possibles, quatre stades, trois meilleurs amis au plus.
 - Marcus : une semaine d'essai avant l'année 3 compte comme son grand tournant. Le vrai déménagement reste en année 3. (Gaspard, 2 janvier 2027, accord de Drice à venir)
 - Le couple donne 120 points d'expérience, une seule fois par partie.
+- Le premier meilleur ami donne ces 120 points à la place du couple, jamais en plus. (Gaspard, 2 janvier 2027, accord de Drice à venir)
+- Les conditions de Nico, Rémi, Marcus et Enzo pour présenter leur légendaire, dans la [catégorie 5](categorie-05-legendaires.md). (Gaspard, 2 janvier 2027, accord de Drice à venir)
 - Les personnages évoluent pendant les trois années, sans jamais fermer un filon ou une fin.
 
 ## Le monde de l'ombre (catégorie 9)

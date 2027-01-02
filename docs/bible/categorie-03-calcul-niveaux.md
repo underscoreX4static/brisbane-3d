@@ -186,5 +186,5 @@ Il faut aussi avoir eu l'accord d'un sponsor ou du visa de couple avant la fin d
 
 ## À décider à deux
 
-- [ ] **Les 120 points du premier meilleur ami,** comme pour un premier couple. Plusieurs calculs comptent dessus. Sans eux, la réponse de Fadi arrive encore à temps.
-- [ ] **Voir le dernier filon dès la 1re année.** Un joueur qui fait de tout atteint maintenant le niveau 17 vers 29 h.
+- [ ] **Les 120 points du premier meilleur ami,** comme pour un premier couple, une seule fois. **Oui de Gaspard, à cocher par Drice s'il est d'accord.** Plusieurs calculs comptent dessus. Sans eux, la réponse de Fadi arrive encore à temps.
+- [ ] **Voir le dernier filon dès la 1re année.** **Oui de Gaspard, à cocher par Drice s'il est d'accord.** Un joueur qui fait de tout atteint maintenant le niveau 17 vers 29 h.

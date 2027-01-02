@@ -34,7 +34,7 @@ Ce sont des **minimums**. Toutes les autres conditions doivent aussi être rempl
 | Le Fantôme de l'immobilier | 20 h | Maya, 36 h | 38 h | 40 h |
 | Amar | 10 h | Sienna, 25 h | 35 h | Impossible |
 
-**Les partenaires hommes. À RELIRE.** Même légendaire et même heure que la partenaire femme. Leurs conditions et leurs cinq missions sont dans [leur page](categorie-08-scenes-hommes.md).
+**Les partenaires hommes.** (Gaspard, 2 janvier 2027, accord de Drice à venir) Même légendaire et même heure que la partenaire femme. Leurs conditions et leurs cinq missions sont dans [leur page](categorie-08-scenes-hommes.md).
 
 | Légendaire | Homme | Dès | Niveau | Dates de couple | Confiance |
 | --- | --- | ---: | ---: | ---: | ---: |
