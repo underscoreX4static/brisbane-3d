@@ -300,7 +300,7 @@ Jouer aussi **une vraie année entière**. Pour les longues durées, préparer d
 | 1, 3, 4, 5, 7 | L'accident, la promesse de Karen, K1 à K5, le Recruteur | **Fait le 2 janvier** |
 | 2, 8 | La séparation et le deuxième visa | **Fait le 2 janvier** |
 | 2, 7, 11 | « Le patron » : ouvrir, former, laisser finir, la résidence, puis le bilan. Cinq étapes séparées | Après les conditions de la résidence |
-| 9, 11 | 88 dates et 6 300 $ | **Fait.** Les trois missions de l'imprimeur sont [rédigées](categorie-09-imprimeur-suite.md), à relire |
+| 9, 11 | 88 dates et 6 300 $ | **Fait.** Les trois missions de l'imprimeur sont [décidées à deux](categorie-09-imprimeur-suite.md) |
 | 3 à 8 | Refaire les huit profils avec P11, L9, C7-8 et C8-8 | [Fait sur papier](categorie-03-calcul-niveaux.md), à relire et à tester |
 
 **Un exemple pour les niveaux.** 290 points gagnés en chemin, pas au départ, et 87 journées à 25 points font 2 465 points : niveau 9. Avec cinq missions à 60 points, 2 765 : toujours niveau 9. Le niveau 12 en demande 3 990. Celui qui ne fait que travailler reste donc loin du sponsor.

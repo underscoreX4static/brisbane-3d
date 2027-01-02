@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les règles de l'ombre](categorie-09-ombre.md) · [Les missions et les scènes](categorie-09-missions.md) · [Les visas](categorie-10-visas.md)
 
-**Nouvelle histoire demandée par Gaspard, 2 janvier 2027, accord de Drice à venir.** Le prix de 6 300 $ et le principe de trois missions inédites sont décidés à deux (C10-3). **Les répliques, les reprises et le rythme de sept dates restent à relire à deux.**
+**Histoire décidée à deux, 2 janvier 2027.** Sont décidés : le prix de 6 300 $ (C10-3), les trois missions, une mission toutes les sept dates, et le droit de recommencer sans repayer. **Restent à relire :** les répliques et les détails techniques.
 
 **Les trois missions se jouent pendant la 2e année, pour ouvrir la 3e.** L'imprimeur fabrique de faux papiers. Le joueur en a besoin pour rester sans aller à la ferme. En échange, il paie et rend trois services.
 
@@ -75,4 +75,4 @@ Ces trois missions s’ajoutent au parcours de renouvellement. Les quatre activi
 
 ## À décider à deux
 
-- [ ] **Le rythme :** une mission toutes les sept dates, soit 21 dates en tout.
+- [x] **Le rythme :** une mission toutes les sept dates, soit 21 dates en tout. (Les deux)

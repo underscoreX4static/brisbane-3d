@@ -199,7 +199,7 @@ Répondre franchement ne coûte rien, même si la réponse est « les deux ». L
 
 ## Après le Partner Visa · les engagements tenus ensemble
 
-**Écrit par Claude, À RELIRE.** La résidence par le couple demande trois engagements importants, pris après le visa (C10-6). Ils ne remplacent ni les deux promesses du premier dossier, ni la mission finale « Ceux qui restent ».
+**Décidé à deux, 2 janvier 2027.** La résidence par le couple demande trois engagements importants, pris après le visa (C10-6). Ils ne remplacent ni les deux promesses du premier dossier, ni la mission finale « Ceux qui restent ».
 
 | | Premier engagement | Deuxième engagement | Troisième engagement |
 | --- | --- | --- | --- |

@@ -229,7 +229,7 @@ Un contrat court trouvé par Jack compte dans son année, et sa récolte compte 
 - *La version 4 disait « toujours moins chère » : c'était faux.*
 
 - **Ses quatre conditions restent acquises.** *Proposé par Claude :* il suffit d'avoir atteint les seuils une fois, même si la confiance d'un contact redescend ensuite.
-- **[Trois missions inédites](categorie-09-imprimeur-suite.md),** rédigées, à relire. Les quatre que l'atelier propose déjà en 2e année restent à part.
+- **[Trois missions inédites](categorie-09-imprimeur-suite.md),** décidées à deux. Les quatre que l'atelier propose déjà en 2e année restent à part.
 - **Celui qui le découvre en 2e année** fait la quête complète, avec ses quatre scènes et ses quatre conditions.
 - **Ouvert** à partir de la date 270 de la 2e année, comme la première fois.
 - **Pas de deuxième vérification :** elle n'arrive qu'une fois. (C9-3)
@@ -585,7 +585,7 @@ Une page **Visa**, avec quatre lignes : mon statut, ma date de fin, mes voies en
 
 ## Ce qui a été harmonisé
 
-**Fait le 2 janvier 2027,** après l'accord des deux. Les trois missions de l'imprimeur sont [rédigées](categorie-09-imprimeur-suite.md), à relire.
+**Fait le 2 janvier 2027,** après l'accord des deux. Les trois missions de l'imprimeur sont [décidées à deux](categorie-09-imprimeur-suite.md).
 
 | Catégorie | Ce qui a été corrigé |
 | --- | --- |
@@ -677,7 +677,7 @@ Les numéros 1 à 13 gardent leur sens. **Tout est validé à deux.** Le détail
 | P-1 | L'accident se vit sur le chantier à partir du niveau 13 | **Oui** | Oui |
 | P-2 à P-7 | Les précisions | **Oui** | Oui |
 
-**Rédigé ailleurs, à relire à deux :** [l'imprimeur](categorie-09-imprimeur-suite.md). Les [scènes de fin](categorie-02-cinematiques.md) sont validées à deux.
+**Rédigé ailleurs, et décidé à deux :** [l'imprimeur](categorie-09-imprimeur-suite.md) et les [scènes de fin](categorie-02-cinematiques.md).
 
 ## Relecture commune
 

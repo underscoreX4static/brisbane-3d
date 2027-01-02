@@ -185,8 +185,8 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 
 **Encore à faire :**
 
-- [ ] **Les [trois missions de l'imprimeur](categorie-09-imprimeur-suite.md) :** Le carton, Le client qui panique, On vide la boutique. **Demandé par Gaspard, à cocher par Drice s'il est d'accord.**
-- [ ] Relire leurs répliques, et le rythme de sept dates.
+- [x] **Les [trois missions de l'imprimeur](categorie-09-imprimeur-suite.md) :** Le carton, Le client qui panique, On vide la boutique. Une toutes les sept dates. (Les deux)
+- [ ] Relire leurs répliques, au moment d'écrire les dialogues.
 - [ ] Relire à deux le détail des [scènes](categorie-10-scenes.md).
 
 ## Catégorie 11 · L'économie
@@ -212,7 +212,7 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 
 ## Dossier « Cinq chantiers », relu le 2 janvier
 
-Le dossier est intégré. **Son contenu est à relire.** Huit points sont réglés à deux, ici et juste au-dessus. Les six scènes de fin sont validées. Le reste des textes et les calculs sont à relire. Le [calcul des niveaux](categorie-03-calcul-niveaux.md), les [scènes de fin](categorie-02-cinematiques.md), l'[imprimeur](categorie-09-imprimeur-suite.md) et les [tests](categorie-12-simulation.md).
+Le dossier est intégré, et **ses histoires sont décidées à deux** : les scènes de fin, la fin boss, l'imprimeur, les quatre partenaires et leurs promesses. **Restent à relire ou à tester :** le [calcul des niveaux](categorie-03-calcul-niveaux.md), les notes techniques et les [tests](categorie-12-simulation.md).
 
 **Ce qui avait changé depuis, et qu'on a gardé**
 
@@ -227,7 +227,7 @@ Le dossier est intégré. **Son contenu est à relire.** Huit points sont régl�
 
 **Ce qui manquait**
 
-- [ ] **Les trois engagements après le visa** pour Maya, Linh, Sienna et Alice : [écrits](categorie-08-scenes.md), à relire à deux.
+- [x] **Les trois engagements après le visa** pour Maya, Linh, Sienna et Alice. (Les deux) [La liste](categorie-08-scenes.md).
 - [x] **Le nom des fins pour une joueuse.** (Les deux) [La liste](categorie-02-cinematiques.md).
 
 ## Catégorie 12 · La simulation finale

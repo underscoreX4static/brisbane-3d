@@ -17,7 +17,7 @@ Toute l'histoire du jeu, réunie au même endroit le 1er janvier 2027. Gaspard e
 | 6. Les 18 filons | Règles validées par Gaspard · missions à trier, à relire à deux | [Les 18 filons](categorie-06-filons.md), [les missions](categorie-06-missions.md), [inventaire automobile](inventaire-automobile.md) |
 | 7. Les carrières | Corrections validées par Gaspard · accord du collègue et tests C7-2/C7-8 à venir | [Les carrières](categorie-07-carrieres.md), [les missions de métier](categorie-07-missions.md) |
 | 8. Les relations | Règles validées par Gaspard · scènes à trier, à relire à deux | [Les relations](categorie-08-relations.md), [les scènes des quatre femmes](categorie-08-scenes.md), [les histoires des quatre hommes, abandonnées](categorie-08-scenes-hommes.md), [la vie des personnages](categorie-08-vie-des-personnages.md) |
-| 9. Le monde de l’ombre | **Validée par les deux** · suite de l'imprimeur à relire | [Les règles](categorie-09-ombre.md), [les missions et les scènes](categorie-09-missions.md), [l'imprimeur, la suite](categorie-09-imprimeur-suite.md) |
+| 9. Le monde de l’ombre | **Validée par les deux** | [Les règles](categorie-09-ombre.md), [les missions et les scènes](categorie-09-missions.md), [l'imprimeur, la suite](categorie-09-imprimeur-suite.md) |
 | 10. Les visas | **Validée par les deux** · scènes à relire | [Règles](categorie-10-visas.md) · [Scènes](categorie-10-scenes.md) · [Fiche de Drice](VALIDATION-DRICE-CATEGORIE-10.md) |
 | 11. L’économie | **Validée par les deux** · prix à tester | [Règles](categorie-11-economie.md) · [Scènes](categorie-11-scenes.md) |
 | 12. Simulation finale | Version 2 · douze parcours rejoués sur papier, tout est proposé | [Simulation](categorie-12-simulation.md) |
