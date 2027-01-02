@@ -582,7 +582,7 @@ Une page **Visa**, avec quatre lignes : mon statut, ma date de fin, mes voies en
 | **9** | 6 300 $ au lieu de 12 600 $, les 88 dates « dans les 179 », F12, et trois missions à écrire pour l'imprimeur |
 | **11** | Prix de la 3e année, protection de Priya, 650 $, prime de ferme et preuves de C9-6. Conserver les deux années de la grille, préciser les voies qui les alimentent selon C10-20 |
 
-La catégorie 12 n'a pas été touchée.
+La [catégorie 12](categorie-12-simulation.md) rejoue les douze parcours avec ces règles.
 
 ### Les hypothèses utilisées ici
 

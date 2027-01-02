@@ -202,7 +202,12 @@ Version 6. **[Fiche de Drice](VALIDATION-DRICE-CATEGORIE-10.md)** et [règles d�
 
 ## Catégorie 12 · La simulation finale
 
-Version 1 écrite par Claude, à analyser par ChatGPT. Elle liste sept problèmes et les désaccords qui bloquent la simulation. Voir la [fiche](categorie-12-simulation.md).
+Version 2, voir la [fiche](categorie-12-simulation.md). Les douze fins sont possibles sur papier.
+
+- [ ] **Refaire le calcul des niveaux** avant tout essai (C12-3).
+- [ ] **L'ordre des essais** dans le jeu (C12-4).
+- [ ] **Quatre cas à corriger :** le joueur toujours seul, 85 dates de ferme la veille du bilan, la reprise en ligne, et celui qui ne fait que travailler.
+- [ ] **Le piège de 26 h :** il reste 33 minutes pour partir à la ferme quand l'imprimeur est révélé.
 
 ## Différences entre les documents
 
