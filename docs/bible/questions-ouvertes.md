@@ -199,7 +199,7 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 ## Après les réponses du 2 janvier au soir
 
 - [x] **La scène de la fin boss.** (Les deux)
-- [ ] **Les conditions précises de la fin boss :** [à relire](categorie-02-cinematiques.md).
+- [x] **Les sept conditions de la fin boss.** (Les deux) [La liste](categorie-02-cinematiques.md).
 - [x] **Lenny dans la fin boss.** (Les deux) Il compte à 80 %, seulement si le petit grossiste est à 100 %.
 - [x] **120 points pour le premier meilleur ami.** (Les deux) Une seule fois par partie, pour le premier couple ou le premier meilleur ami.
 - [x] **Les quatre partenaires hommes** sont gardés. (Les deux)

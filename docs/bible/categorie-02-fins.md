@@ -43,7 +43,7 @@ Les conditions sont les réponses 1 à 12, DÉCIDÉ. Le moment vient des règles
 | 12. Attrapé | A. Une alerte claire au téléphone et un délai visible avant le contrôle. | Tout de suite | Validée |
 | **13. La fin boss, « La ville a ton numéro »** | Presque toutes les fins en même temps : la résidence, une entreprise, quelqu’un dans ta vie et une ombre qui tourne fort. | À un bilan, avant toutes les autres fins | [Validée à deux](categorie-02-cinematiques.md) |
 
-**La fin boss est ajoutée, les deux, 2 janvier 2027.** L’idée vient de Drice. Son nom et sa scène sont validés à deux, dans [les nouvelles scènes](categorie-02-cinematiques.md). Ses conditions précises sont à relire. Comme elle demande la résidence, elle arrive au plus tôt au troisième bilan, vers 105 h.
+**La fin boss est ajoutée, les deux, 2 janvier 2027.** L’idée vient de Drice. Son nom, sa scène et ses sept conditions sont validés à deux, dans [les nouvelles scènes](categorie-02-cinematiques.md). Comme elle demande la résidence, elle arrive au plus tôt au troisième bilan, vers 105 h.
 
 ### Les priorités
 

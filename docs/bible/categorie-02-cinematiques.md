@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les règles des fins](categorie-02-fins.md) · [La simulation](categorie-12-simulation.md) · [Jouer une femme](jouer-une-femme.md)
 
-**Les six scènes sont VALIDÉES PAR LES DEUX,** 2 janvier 2027 : Le vétéran, Le sponsorisé, Le fantôme, Le revenant, Grillé et la fin boss. Textes du dossier « Cinq chantiers ». **Restent à relire :** les notes « Raccord » et « Variantes de production », les conditions précises de la fin boss et les calculs. Les sept scènes déjà validées ne changent pas. Les anciennes versions restent dans la [page des fins](categorie-02-fins.md).
+**Les six scènes sont VALIDÉES PAR LES DEUX,** 2 janvier 2027 : Le vétéran, Le sponsorisé, Le fantôme, Le revenant, Grillé et la fin boss. Textes du dossier « Cinq chantiers ». **Restent à relire :** les notes « Raccord » et « Variantes de production », les détails techniques de contrôle de la fin boss et les calculs. Les sept scènes déjà validées ne changent pas. Les anciennes versions restent dans la [page des fins](categorie-02-fins.md).
 
 **Pour une joueuse,** les répliques du Vétéran sont [écrites sous la scène](#si-on-joue-une-femme). Dans les quatre autres scènes et la fin boss, aucune réplique ne change : on y dit « tu » au joueur.
 
@@ -155,7 +155,15 @@ Tu n’as pas le temps de répondre. Ton reflet remplace le dernier rendez-vous.
 
 ## La fin boss · La ville a ton numéro
 
-**La fin est décidée à deux.** Son nom et sa scène sont validés à deux. Ses conditions précises sont à relire.
+**La fin est décidée à deux.** Son nom et sa scène sont validés à deux. Ses sept conditions aussi (les deux, 2 janvier 2027) :
+
+1. La résidence permanente obtenue.
+2. Une entreprise à soi, avec une recrue qui a fini un service sans le joueur.
+3. Un couple à 80 %, ou trois meilleurs amis.
+4. Quatre missions illégales réussies dans l'année du bilan.
+5. Deux contacts de l'ombre à 100 %, ou le petit grossiste à 100 % avec Lenny à 80 %.
+6. La même adresse depuis 90 dates, sans facture en retard.
+7. Aucune affaire en cours avec la police.
 
 Une seule personne a réussi à faire tenir ensemble sa vie à Brisbane, son entreprise, ses proches et l'ombre. On doit sentir son pouvoir avant même de lire le titre.
 

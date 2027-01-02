@@ -25,6 +25,7 @@ Seulement ce que Gaspard a tranché. Les décisions sur les fins sont résumées
 - La ferme dure 8 h 26, sans saut dans le temps. (Les deux)
 - Trois versions choisies : l'étiquette pour Le sponsorisé, la signature pour Le fantôme, la porte du personnel pour Le revenant. (les deux, 2 janvier 2027)
 - Le nom des fins s'accorde pour une joueuse : La vétérane, La patronne, etc. (les deux, 2 janvier 2027)
+- Fin boss : ses sept conditions, dans [les nouvelles scènes](categorie-02-cinematiques.md). (les deux, 2 janvier 2027)
 - Fin boss : Lenny compte à 80 %, seulement avec le petit grossiste à 100 %. (les deux, 2 janvier 2027)
 - Fin boss : « Aucune affaire en cours » remplace « Jamais attrapé ». (les deux, 2 janvier 2027)
 - Six autres scènes validées : Le vétéran, Le sponsorisé, Le fantôme, Le revenant, Grillé et la fin boss. (les deux, 2 janvier 2027)
