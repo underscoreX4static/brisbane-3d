@@ -21,7 +21,7 @@
 | R7 | Le joueur peut changer de parcours jusqu’au bilan final. | DÉCIDÉ |
 | R8 | Les 18 filons ouvrent des possibilités sans enfermer le joueur. | DÉCIDÉ |
 | R9 | Les priorités des réponses 13, 14 et 15 ne changent pas. | DÉCIDÉ |
-| R10 | Compatibilité de « Grillé » avec un départ imposé avant la dernière année. | EN ATTENTE |
+| R10 | « Grillé » arrive dès que la décision est définitive, même en 1re ou 2e année. Le joueur peut ensuite reprendre juste avant le courrier (F1). | VALIDÉ PAR GASPARD, accord du collègue à venir |
 
 ## Les 12 fins et leur moment
 
@@ -39,7 +39,7 @@ Les conditions sont les réponses 1 à 12, DÉCIDÉ. Le moment vient des règles
 | 8. Le baron | A. Au moins 4 missions dans l’ombre et aucun travail classique sur les 6 dernières activités importantes. | Dernière année | Validée |
 | 9. Le fantôme | B. Après 1 année complète sans statut. Précision : et tu refuses une occasion importante. | Dès que c’est rempli | À revoir |
 | 10. Le revenant | C. Il faut aussi réussir une nouvelle chance dans un lieu où tu avais perdu un poste. | Dernière année | Sans avis |
-| 11. Grillé | B. Quand la décision devient définitive, y compris si un recours a été tenté puis refusé. | EN ATTENTE, voir F1 | Sans avis |
+| 11. Grillé | B. Quand la décision devient définitive, y compris si un recours a été tenté puis refusé. | Dès que la décision est définitive, voir F1 | Sans avis |
 | 12. Attrapé | A. Une alerte claire au téléphone et un délai visible avant le contrôle. | Tout de suite | Validée |
 
 ### Les priorités
@@ -48,7 +48,7 @@ Réponses 13 à 15, DÉCIDÉ, inchangées.
 
 - **13. Le couple ou le contrat ?** C. La dernière décision importante du joueur départage les deux parcours. L’autre aura sa scène secondaire.
 - **14. Quand plusieurs fins se croisent.** B. Le parcours le plus présent dans les 6 dernières actions importantes. En cas d’égalité, la dernière action décisive l’emporte.
-- **15. Après la cinématique.** C. Montrer la scène et garder une sauvegarde au bilan. Le joueur peut poursuivre cette vie ou démarrer une autre partie. « Attrapé » reste définitive et un départ définitif reste un départ.
+- **15. Après la cinématique.** C. Montrer la scène et garder une sauvegarde au bilan. Le joueur peut poursuivre cette vie ou démarrer une autre partie. « Attrapé » reste définitive et un départ définitif reste un départ. *Exception ajoutée par Gaspard le 2 janvier 2027 : après « Grillé », on peut reprendre juste avant le courrier (F1).*
 
 **Déjà validé :**
 
@@ -65,6 +65,13 @@ Failles vérifiées avec les 15 réponses. Toutes les solutions sont PROPOSÉ.
 
 - A. En faire une 4e exception.
 - B. Un départ imposé et définitif transforme l’année en cours en dernière année. *Recommandé : R1 reste vraie.*
+
+**Réponse de Gaspard** (validé par Gaspard le 2 janvier 2027, accord de son collègue à venir). Il y a deux niveaux :
+
+1. **Presque grillé.** Le courrier est arrivé et le joueur peut encore se rattraper.
+2. **Vraiment grillé.** La décision est définitive : la scène se joue et cette vie s'arrête. Le joueur peut reprendre **juste avant l'arrivée du courrier** et faire d'autres choix. Ce qu'il a fait après est perdu.
+
+Son collègue a répondu que la partie s'arrête dès que le départ est définitif. Il n'a pas encore parlé de la reprise. La reprise quand on joue en ligne reste à définir.
 
 **F2. La dernière année n’est connue qu’après coup.** Tant que le joueur peut renouveler, le jeu ne sait pas si l’année en cours est la dernière. Voir Q1.
 
@@ -283,7 +290,7 @@ La [catégorie 3](categorie-03-niveaux.md) traite des 30 niveaux.
 
 - [x] Envoyer les 15 réponses de la catégorie 2.
 - [ ] Répondre à Q1, la dernière année : elle débloque F2 et F3.
-- [ ] Choisir A ou B pour « Grillé » (F1).
+- [x] « Grillé » (F1) : réponse de Gaspard, accord du collègue à venir sur la reprise.
 - [ ] Choisir la fin par défaut (F4), avec Q7.
 - [ ] Répondre aux autres failles, de F5 à F12.
 - [ ] Répondre aux autres questions, de Q2 à Q8.

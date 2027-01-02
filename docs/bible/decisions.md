@@ -18,7 +18,7 @@ Seulement ce que Gaspard a tranché. Les décisions sur les fins sont résumées
 - Une seule fin principale, et des scènes secondaires pour les autres choix vécus.
 - Couple ou contrat : la dernière décision importante départage.
 - Plusieurs fins possibles : le parcours le plus présent dans les 6 dernières actions importantes. En cas d'égalité, la dernière action décisive.
-- Après la cinématique, une sauvegarde reste au bilan. « Attrapé » et un départ définitif restent définitifs.
+- Après la cinématique, une sauvegarde reste au bilan. « Attrapé » et un départ définitif restent définitifs. Exception pour « Grillé » : on peut reprendre juste avant le courrier. (Validé par Gaspard le 2 janvier 2027, accord de son collègue à venir)
 - Les quatre légendaires sont facultatifs pour toutes les fins.
 - Sept cinématiques gardées : Le retour, Chez soi, Par amour, Le patron, La double vie, Le baron, Attrapé.
 

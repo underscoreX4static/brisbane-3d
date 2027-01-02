@@ -13,7 +13,7 @@ Les recommandations sont des propositions de Claude. Rien ici n'est décidé.
 | --- | --- | --- |
 | D1 | Combien dure un jour : 5 min 45 s (bible) ou 24 min (jeu) ? | **Réglé par Gaspard, accord du collègue à venir :** deux mesures. La date (5 min 45 s) et la journée (24 min) |
 | Q1 | Quelle est la dernière année ? | Le joueur l'annonce au bilan précédent, et la 3e année l'est d'office |
-| F1 | « Grillé » peut tomber avant la dernière année, ce que la règle interdit | Un départ imposé et définitif fait de l'année en cours la dernière |
+| F1 | « Grillé » peut tomber avant la dernière année, ce que la règle interdit | **Réponse de Gaspard, accord du collègue à venir :** la fin tombe tout de suite, puis on peut reprendre juste avant le courrier |
 | Q7 | « Le retour » demande « aucune autre voie ouverte », presque impossible | Ne compter que les voies encore actives au bilan |
 | F4 | Certains joueurs n'ont aucune fin | Une fin par défaut, ou un « Retour » plus souple (Q7) |
 | F6 | « Le vétéran » et « Le fantôme » perdent toujours contre les autres | Les donner seulement si aucun autre parcours n'est rempli |
