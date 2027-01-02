@@ -178,6 +178,10 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 
 - [ ] Les trois points encore ouverts à la fin de la [catégorie 9](categorie-09-ombre.md).
 
+## Catégorie 10 · Les visas
+
+Version 1 écrite par Claude, à analyser par ChatGPT. Les dix questions C10-1 à C10-10 sont à la fin de la [fiche](categorie-10-visas.md). Rien n'est validé.
+
 ## Différences entre les documents
 
 - **« L'ombre »** (sans papiers et trafic) est la 13e fin dans « Tes vies à Brisbane » et dans le tableau de prix. La catégorie 2 n'en a que 12. La retire-t-on pour de bon ? Un trafiquant sans papiers peut déjà être « Le baron ».
