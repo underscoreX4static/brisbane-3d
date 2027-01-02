@@ -180,15 +180,15 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 
 ## Catégorie 10 · Les visas
 
-Version 5 : la version 3 de Drice, plus les choix de Gaspard. **Drice répond dans [sa fiche](VALIDATION-DRICE-CATEGORIE-10.md).** Le tableau complet est à la fin des [règles](categorie-10-visas.md).
+Version 6. **[Fiche de Drice](VALIDATION-DRICE-CATEGORIE-10.md)** et [règles détaillées](categorie-10-visas.md).
 
 **À trancher à deux :**
 
-- [ ] **Le temps avant la résidence :** 548 dates pour Gaspard, 730 pour Drice.
-- [ ] **Une séparation pendant un visa de couple :** 180 dates pour Gaspard, visa gardé pour Drice.
-- [ ] **L'accident vécu sur le chantier (P-1) :** proposé.
+- [ ] **Décompte vers les 730 dates** (P-6 et C10-20). Début à l'accord pour les deux voies et cumul entre travail et couple, sans compter une date deux fois.
+- [ ] **Séparation pendant un visa de couple** (C10-18). Transition de 180 dates proposée côté Gaspard. Drice avait retenu le maintien du visa.
+- [ ] **Accident de Mary Street** (P-1 et C10-14). Côté Gaspard, scène vécue sur le chantier au niveau 13 ou plus tard. Tous les sponsors de construction l'attendent.
 
-**Réglé à deux :** 180 dates après la perte d'un sponsor, et aucune limite commune de 120 dates.
+**Réglé à deux** · résidence à **730 dates** (C10-6 bis), ferme de 88 nouvelles dates, recours au bilan de 60 dates au maximum, 180 dates après la perte du sponsor et aucune limite commune de 120 dates.
 
 **Changent une règle déjà validée, si Drice est d'accord :** P2 (sponsor et accident) et C8-10 (deuxième Partner Visa).
 

@@ -2,7 +2,7 @@
 
 [Sommaire](README.md) · [Les règles](categorie-10-visas.md) · [Les 42 fiches](categorie-04-fiches.md)
 
-**Version 5, 2 janvier 2027.** Gaspard a validé l'idée des six missions de ferme, de la mission finale et de l'appel de Théo. **Le détail des scènes est PROPOSÉ par Claude**, et l'accord de Drice manque. Un dossier n'est jamais intéressant en lui-même. Chaque scène parle donc de quelqu'un, avec un choix et une trace qui revient.
+**Version 6, 2 janvier 2027.** Gaspard a validé l'idée des six missions de ferme, de la mission finale et de l'appel de Théo. **Le détail des scènes est PROPOSÉ par Claude**, et l'accord de Drice manque. Un dossier n'est jamais intéressant en lui-même. Chaque scène parle donc de quelqu'un, avec un choix et une trace qui revient.
 
 Les scènes de fin sont en [catégorie 2](categorie-02-fins.md), et celle du Partner Visa en [catégorie 8](categorie-08-scenes.md). Elles ne sont pas refaites ici.
 
@@ -142,7 +142,7 @@ Chaque mission peut être ratée sans perdre une seule date signée.
 
 ### 4 · La tempête
 
-Le joueur a maintenant au moins dix récoltes. S'il est au niveau 12, il la joue comme chef de culture.
+Si le joueur cumule dix récoltes effectives et atteint le niveau 12, il mène la scène comme chef de culture. Sinon il seconde la personne qui dirige l'équipe.
 
 - **L'action.** Le ciel tourne. Répartir l'équipe entre la bâche, le matériel et les caisses déjà pleines.
 - **L'imprévu.** Quelqu'un manque à l'appel. Il est retourné chercher son carnet de dates.
@@ -173,11 +173,11 @@ Le joueur a maintenant au moins dix récoltes. S'il est au niveau 12, il la joue
 
 ## Ceux qui restent · la mission finale
 
-**Quand :** toutes les conditions de la résidence sont remplies, sauf la mission. **Règle absolue :** le jeu n'utilise que ce que le joueur a vraiment vécu. Jamais un souvenir inventé.
+**Quand** · Au terme des **730 dates** et une fois les autres conditions réunies, avant le paiement du dossier. Les détails de la mission attendent la validation commune. Utiliser uniquement des souvenirs réellement vécus.
 
 ### Acte 1 · Les preuves
 
-Priya pousse le dossier de côté.
+Priya pousse le dossier de côté. Si elle est absente ou refuse de le défendre, la personne de permanence prend le relais dans les trois actes et, si nécessaire, pour « La chaise vide » (P-7). Adapter les répliques et les témoignages en conséquence.
 
 > **Priya** — Ça, ça dit où vous avez dormi. Ça dit pas pourquoi vous êtes encore là.
 
@@ -186,11 +186,11 @@ Le joueur passe par trois endroits, dans l'ordre qu'il veut. Il apporte une chos
 | Lieu | Ce qu'il y trouve |
 | --- | --- |
 | **Son premier hostel** | Le registre du premier soir. Son nom, et la durée qu'il avait annoncée |
-| **Un ancien lieu de travail** | Une trace de lui : un planning, un tablier, un geste que quelqu'un fait encore à sa façon |
+| **Un lieu de travail connu** | Ancien ou actuel, y compris une activité indépendante. Un planning, un tablier ou un geste appris à quelqu'un. |
 | **Un endroit où il a changé la vie de quelqu'un** | La personne, ou ce qu'elle a laissé |
 
-- **L'imprévu.** À l'hostel, quelqu'un a gardé une carte pour lui depuis des mois. Elle vient de Jules.
-- **Le choix.** L'ouvrir devant la personne qui l'a gardée, ou l'emporter.
+- **L'imprévu.** Si le joueur a connu Jules et qu'une carte lui a été laissée, on la lui remet à l'hostel. Sinon, il retrouve son inscription du premier soir.
+- **Le choix.** Lire la carte ou sa réponse du premier soir devant la réception, ou la garder pour lui.
 - **Ce qui reste.** Le chemin rejoint l'album. S'il a dormi dehors, une ligne reste vide. Il choisit de l'écrire ou pas.
 
 **Le troisième lieu,** dans cet ordre, selon la partie : une recrue devenue autonome, une promesse tenue au quartier, un nouveau resté à la ferme, le moment où un ami avait besoin de lui. Les deux promesses au quartier sont obligatoires, donc il existe toujours au moins un lieu.
@@ -296,8 +296,8 @@ Une seule fois par personne, et seulement si elle connaît la date de fin.
 
 - [ ] Un joueur sans amis peut vivre les dix scènes : un voisin ou un collègue remplace le proche.
 - [ ] Aucune scène ne fait perdre un visa déjà gagné.
-- [ ] Une partie sans ami, sans couple et sans légendaire peut finir « Ceux qui restent ».
-- [ ] Le témoin ne raconte jamais un fait absent de la sauvegarde.
+- [ ] Une partie sans couple, sans légendaire et sans Priya peut finir « Ceux qui restent » avec un sponsor et deux autres personnes à 60 % ou au stade « ami » selon P-5.
+- [ ] Le témoin raconte un fait de la sauvegarde. Sans expérience du chantier, le témoignage de Sam sur l'accident reste absent.
 - [ ] Une première ferme faite en 2e année ne lance aucune des six missions.
 - [ ] Les six missions tiennent dans la durée de la ferme, une fois D2 tranchée.
 - [ ] Après le départ de Théo, le premier bilan n'a pas besoin de lui : il est encore là aux deux premiers.

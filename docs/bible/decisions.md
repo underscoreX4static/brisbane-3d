@@ -124,20 +124,20 @@ Validé par Gaspard le 2 janvier 2027, accord du collègue à venir. Voir les [r
 
 ## Les visas (catégorie 10)
 
-Validé par Gaspard le 2 janvier 2027. Accord du collègue à venir, sauf pour les 88 dates et F12, où ils sont d'accord. Voir les [règles](categorie-10-visas.md).
+**2 janvier 2027 · Version 6.** Les accords communs figurent dans les [règles](categorie-10-visas.md). Les deux auteurs ont retenu 730 dates. Le début du décompte et le passage du travail au couple restent à valider avec Drice.
 
 - Ferme de la 3e année : 88 dates, avec des missions et des responsabilités différentes. (Les deux)
 - Un recours au bilan : 60 dates au plus. (Les deux)
-- L'accident du niveau 13 bloque seulement la signature dans la construction. Ailleurs, un patron peut signer dès le niveau 12. *Change P2.*
+- **Choix retenu côté Gaspard, en attente de Drice** (P-1 et C10-14). À partir du niveau 13, le joueur vit l'accident pendant une vraie journée de chantier, même s'il débute plus tard. Tout sponsor en construction attend la scène. Les autres métiers peuvent signer dès le niveau 12 si leurs conditions sont remplies.
 - La vie commune se compte à l'adresse principale. Dormir ailleurs de temps en temps ne casse rien.
 - Changer de sponsor : 500 $ et 10 dates dans le même métier, 1 000 $ et 20 dates dans un nouveau.
 - Un deuxième Partner Visa devient possible : 40 dates de vie commune, 2 500 $, 15 dates. *Change C8-10, qui reste en vigueur jusqu'à la réponse de son collègue.*
 - Six missions à la deuxième ferme, prime de 1 200 $ au plus, à tester.
-- Résidence : niveau 20, 548 dates sous sponsor ou visa de couple, et une voie par le travail ou par le couple. *Drice dit 730 dates.*
+- **Résidence permanente · 730 dates, soit deux années de jeu** (C10-6 bis, accord des deux). Niveau 20 et autres preuves selon C10-6 côté Gaspard. Pour les essais, cumuler les dates admissibles à partir de l'accord du sponsor ou du visa de couple, sans double compte ni perte en cas de pause (P-6, C10-20).
 - Sponsor perdu : 180 dates pour déposer un nouveau dossier. (Les deux)
-- Séparation pendant un visa de couple : le même délai. *Drice dit que le joueur garde son visa.*
+- Séparation avant la résidence, si le séjour repose sur le couple (C10-18) · choix retenu côté Gaspard de 180 dates pour déposer un dossier recevable. Drice avait proposé de conserver le visa. C8-10 reste en vigueur dans l'attente de sa réponse.
 - Aucune limite commune de 120 dates par affaire. (Les deux)
-- « Le retour » est la fin par défaut de tout départ choisi. (Les deux)
+- « Le retour » couvre un départ choisi sans autre fin applicable. Après trois PVT complets, le départ donne « Le vétéran ». (Les deux)
 - Fausses fiches de la 3e année : 6 300 $ et trois missions inédites. (Les deux)
 - La mission finale « Ceux qui restent », et l'appel de Théo.
 

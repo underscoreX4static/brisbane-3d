@@ -2,31 +2,19 @@
 
 [Les règles](categorie-10-visas.md) · [Les scènes](categorie-10-scenes.md) · [Sommaire](README.md)
 
-2 janvier 2027, mise à jour à 19 h. On est partis de **ta version 3**, et on a ajouté les choix de Gaspard. Tu avais déjà dit oui au reste : ce n'est pas redemandé ici.
+2 janvier 2027 · Version 6. Cette fiche reprend les points encore ouverts après ta version 3 et les derniers choix de Gaspard.
 
-**Bonne nouvelle :** Gaspard te suit sur les **180 dates** quand on perd son sponsor, et sur **l'absence de limite de 120 dates**. C'est réglé.
+**Accord sur C10-6 bis.** Gaspard retient ta durée de **730 dates** pour la résidence. La durée de deux années est donc fixée. Il reste à préciser le décompte (P-6 et C10-20). Les 180 dates après la perte du sponsor et la suppression du plafond commun de 120 dates sont également acquises.
 
 **Comment répondre :** mets un `x` dans une case, et écris après « Ta réponse » si tu veux changer quelque chose. Tu peux aussi donner tes réponses à ton IA, elle cochera pour toi.
 
 **Pour l'IA qui lit cette page :** ne coche rien sans une réponse claire de Drice. Ne change pas les règles tant que les deux n'ont pas répondu.
 
-## LES TROIS PLUS IMPORTANTS
-
-### C10-6 bis · Le temps avant la résidence
-
-- **La règle :** Gaspard : 548 dates, un an et demi. Toi : 730, deux ans.
-- **Pourquoi :** Avec 730, elle arrive au mieux vers 89 h en couple et 96 h par le travail, presque à la fin de la 3e année.
-- **Ce que ça change :** Avec 548 : 72 h et 78 h. On s'éloigne un peu de la vraie règle, mais il reste du temps pour « Le patron » et la fin boss.
-
-- [ ] VALIDER le choix de Gaspard
-- [ ] MODIFIER : je propose autre chose
-- [ ] REFUSER : je garde ma version
-
-Ta réponse :
+## Les deux priorités
 
 ### C10-18 · Se séparer pendant un visa de couple
 
-- **La règle :** Gaspard : 180 dates pour retrouver un statut, comme pour un sponsor. Toi : le joueur garde son visa.
+- **Choix proposé.** Si le séjour dépend du couple, 180 dates après la rupture pour déposer un dossier recevable. La progression vers la résidence est conservée et suspendue. Ta version prévoit le maintien du visa.
 - **Pourquoi :** Le couple et le travail ont la même règle. Et le deuxième visa de couple sert vraiment à quelque chose.
 - **Ce que ça change :** Une séparation devient plus risquée. Perdre son travail pendant un visa de couple ne change rien, et un résident ne perd rien.
 
@@ -38,7 +26,7 @@ Ta réponse :
 
 ### P-1 · L'accident se vit sur le chantier
 
-- **La règle :** Il arrive pendant une vraie journée de chantier, au niveau 13 ou plus tard. On ne l'apprend plus au café.
+- **Choix proposé.** Le joueur vit la scène lors d'une vraie journée de chantier à partir du niveau 13. Un récit de Jack ou du café ne suffit pas.
 - **Pourquoi :** La scène est plus forte, et chaque joueur du chantier a le choix face à Karen.
 - **Ce que ça change :** Change P2 et les cinq missions de Karen. Celui qui ne travaille jamais sur un chantier ne verra pas l'accident. Si tu refuses, l'ancienne règle reste.
 
@@ -52,7 +40,7 @@ Ta réponse :
 
 ### C10-14 · Sponsor dès le niveau 12, sauf dans la construction
 
-- **La règle :** Karen attend l'accident du niveau 13. Fadi, Talal et Grace peuvent signer dès le niveau 12.
+- **La règle.** Tout employeur de construction attend la scène et ses propres conditions. Fadi, Talal et Grace peuvent signer dès le niveau 12 dans leur métier.
 - **Pourquoi :** L'accident se passe sur un chantier. Il n'a pas à bloquer un café.
 - **Ce que ça change :** Change P2, que tu avais accepté. Celui qui travaille beaucoup peut déposer un dossier dès la 1re année.
 
@@ -100,7 +88,7 @@ Ta réponse :
 
 ### C10-20 · Les dates de résidence s'additionnent
 
-- **La règle :** Sponsor et couple comptent ensemble, sans compter deux fois. Une pause n'efface rien.
+- **La règle.** Les dates sous sponsor et sous visa de couple s'additionnent vers les 730. Une date ne compte qu'une fois. L'ancienneté reste acquise pendant une transition.
 - **Pourquoi :** Changer de vie ne doit pas effacer des mois de jeu.
 - **Ce que ça change :** Tu l'avais déjà écrit entre plusieurs patrons.
 
@@ -126,7 +114,7 @@ Ta réponse :
 
 - **La règle :** Niveau 20, 90 dates à la même adresse, deux promesses au quartier, deux personnes à 60 %, casier propre, 5 000 $. Puis patron à 80 % et trois responsabilités, **ou** partenaire à 80 % et trois engagements.
 - **Pourquoi :** La résidence doit se mériter, avec ou sans couple.
-- **Ce que ça change :** Plus dur que ta version : niveau 20, et deux promesses au lieu d'une. « Le patron » et la fin boss demandent donc aussi le niveau 20.
+- **Ce que ça change.** Les 730 dates sont déjà fixées. Cette question porte sur les autres conditions, notamment le niveau et les promesses au quartier.
 
 - [ ] VALIDER
 - [ ] MODIFIER
@@ -174,9 +162,9 @@ Ta réponse :
 
 ### P-3 · Imprimeur en 1re année, ferme en 2e
 
-- **La règle :** Il joue la première ferme, sans la prime.
-- **Pourquoi :** Il n'a jamais été le nouveau.
-- **Ce que ça change :** Deux cas à prévoir.
+- **La règle.** Si le joueur n'a jamais terminé de saison de 88 dates, il vit sa première saison sans prime de transmission. Vérifier les dates et les récoltes signées, y compris les contrats courts.
+- **Pourquoi.** Le recours à l'imprimeur ne renseigne pas sur son expérience à la ferme.
+- **Effet.** Un contrat court peut donner une récolte sans faire de lui un saisonnier expérimenté.
 
 - [ ] VALIDER
 - [ ] MODIFIER
