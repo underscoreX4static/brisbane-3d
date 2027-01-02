@@ -148,9 +148,11 @@ Départ à 3 500 $, hostel jusqu'à la journée 22, puis une planque. 650 $ de p
 | Restauration, deux journées sur trois, 30 $ de pourboires | 12 800 $ | 22 700 $ | 32 700 $ |
 | **Chantier, deux journées sur trois** | **15 900 $** | **29 600 $** | **43 400 $** |
 | Le même, avec 88 dates de ferme | 15 000 $ | 28 800 $ | 42 600 $ |
-| Chantier, toutes les journées | 27 900 $ | 55 700 $ | 83 500 $ |
+| Chantier, toutes les journées, presque rien d'autre | 24 800 $ | 52 500 $ | 80 300 $ |
 | Chantier, deux journées sur trois, et 240 $ d'extras | 34 000 $ | 68 800 $ | 103 600 $ |
 | Chantier toutes les journées, extras au maximum | 64 200 $ | 133 900 $ | 203 700 $ |
+
+Celui qui ne fait presque que travailler devient chef d'équipe vers 34 h, pas vers 20 h : c'est le calcul de la [catégorie 3](categorie-03-niveaux.md). Les autres profils font aussi des rencontres et des missions.
 
 La ferme ne coûte que 800 $ à un joueur normal. Elle coûte surtout du temps.
 
@@ -184,7 +186,7 @@ Une journée de travail et deux extras rapportent donc 960 $ au plus, sans compt
 | Atelier, trois niveaux | 25 000 $ | 360 $ | 28 h | Grille |
 | Four | 8 000 $ | 346 $ | 9 h, avant les frais | **VALIDÉ** |
 
-La première entreprise s'ouvre au niveau 12 et au 11e mois, vers 29 h 10 (D3). Un joueur qui travaille tous les jours peut la payer. Un joueur normal l'ouvre en deuxième année.
+La première entreprise s'ouvre au niveau 12 et au 11e mois, vers 29 h 10 (D3). Il faut 20 000 $ **et** le niveau 12 : en première année, seul un joueur qui mélange travail, missions et extras y arrive. Les autres l'ouvrent en deuxième année.
 
 ### L'empire
 
