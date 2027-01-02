@@ -64,7 +64,7 @@ Gaspard a tout validé. **Cases à cocher par son collègue s'il est d'accord.**
 
 - [ ] **P7 · Amar.** Aucune rencontre classique. *Touche la catégorie 3.*
 - [x] **P8 · Présentations.** En couple seulement, ou par Talal. (Les deux) Les séries gardent votre règle à deux.
-- [x] **P9 · Personnage.** Un homme ou une femme, au choix. (Les deux) Huit partenaires, quatre femmes et quatre hommes. *Touche la catégorie 1.*
+- [x] **P9 · Personnage.** Un homme ou une femme, au choix. (Les deux) *Touche la catégorie 1.*
 - [ ] **P10 · Niveaux.** Rencontres : Linh 4, Sienna 5, Alice 6, Nico 8. Couples : Maya 5, Linh 6, Sienna 7, Alice 8. *Touche la catégorie 3.*
 - [ ] **P11 · Expérience.** 60 points ou 20 points, une fois par personnage. *Touche la catégorie 3.*
 - [ ] **P12 · Chemins de secours.** Sept chemins pour huit fins. *« Le patron » change une réponse de la catégorie 2.*
@@ -202,15 +202,16 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 - [x] **Les sept conditions de la fin boss.** (Les deux) [La liste](categorie-02-cinematiques.md).
 - [x] **Lenny dans la fin boss.** (Les deux) Il compte à 80 %, seulement si le petit grossiste est à 100 %.
 - [x] **120 points pour le premier meilleur ami.** (Les deux) Une seule fois par partie, pour le premier couple ou le premier meilleur ami.
-- [x] **Les quatre partenaires hommes** sont gardés. (Les deux)
-- [x] **Présenter un légendaire, pour Nico, Rémi, Marcus et Enzo.** (Les deux) [Leurs conditions](categorie-05-legendaires.md).
-- [ ] **Nico, Rémi, Marcus et Enzo :** relire [leurs histoires](categorie-08-scenes-hommes.md).
+- [ ] **Quatre partenaires au lieu de huit.** **Demandé par Gaspard, à cocher par Drice s'il est d'accord.** Si on joue une femme, Maya, Linh, Sienna et Alice deviennent des hommes. Nico, Rémi, Marcus et Enzo ne sont plus des partenaires.
+- [ ] **Les quatre prénoms d'hommes :** Milo, Minh, Sandro et Alec, [proposés par Claude](jouer-une-femme.md).
+- [x] **Présenter un légendaire, pour Nico, Rémi, Marcus et Enzo.** Ne sert plus : ils ne sont plus des partenaires.
+- [x] **Relire les histoires d'amour de Nico, Rémi, Marcus et Enzo.** Ne sert plus, elles sont [gardées pour mémoire](categorie-08-scenes-hommes.md).
 - [x] **Le dernier filon dès la 1re année.** (Les deux) Possible vers 29 h pour un joueur qui fait de tout.
 - [x] **Talal (L5) :** un témoin par légendaire. (Les deux)
 
 ## Dossier « Cinq chantiers », relu le 2 janvier
 
-Le dossier est intégré. **Son contenu est à relire.** Huit points sont réglés à deux, ici et juste au-dessus. Les six scènes de fin sont validées. Le reste des textes et les calculs sont à relire. Le [calcul des niveaux](categorie-03-calcul-niveaux.md), les [scènes de fin](categorie-02-cinematiques.md), les [quatre hommes](categorie-08-scenes-hommes.md), l'[imprimeur](categorie-09-imprimeur-suite.md) et les [tests](categorie-12-simulation.md).
+Le dossier est intégré. **Son contenu est à relire.** Huit points sont réglés à deux, ici et juste au-dessus. Les six scènes de fin sont validées. Le reste des textes et les calculs sont à relire. Le [calcul des niveaux](categorie-03-calcul-niveaux.md), les [scènes de fin](categorie-02-cinematiques.md), l'[imprimeur](categorie-09-imprimeur-suite.md) et les [tests](categorie-12-simulation.md).
 
 **Ce qui avait changé depuis, et qu'on a gardé**
 

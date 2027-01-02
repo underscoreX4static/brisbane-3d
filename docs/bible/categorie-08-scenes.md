@@ -177,7 +177,7 @@ Les scènes restent simples : un lieu, une phrase, un choix. **Le joueur n'a jam
 
 **Si ça s'arrête.** Elle lui donne le tirage raté. « Celui-là, il est à toi depuis le début. »
 
-**Nico, Rémi, Marcus et Enzo** ont leur [propre page](categorie-08-scenes-hommes.md).
+**Si on joue une femme,** ces quatre histoires se jouent avec un homme. Seuls le prénom et les accords changent. (Gaspard, 2 janvier 2027, accord de Drice à venir)
 
 ## Le Partner Visa · la table de la cuisine
 
@@ -199,7 +199,7 @@ Répondre franchement ne coûte rien, même si la réponse est « les deux ». L
 
 ## Après le Partner Visa · les engagements tenus ensemble
 
-**Écrit par Claude, À RELIRE.** La résidence par le couple demande trois engagements importants, pris après le visa (C10-6). Ceux de Nico, Rémi, Marcus et Enzo sont [dans leur page](categorie-08-scenes-hommes.md). Ils ne remplacent ni les deux promesses du premier dossier, ni la mission finale « Ceux qui restent ».
+**Écrit par Claude, À RELIRE.** La résidence par le couple demande trois engagements importants, pris après le visa (C10-6). Ils ne remplacent ni les deux promesses du premier dossier, ni la mission finale « Ceux qui restent ».
 
 | | Premier engagement | Deuxième engagement | Troisième engagement |
 | --- | --- | --- | --- |

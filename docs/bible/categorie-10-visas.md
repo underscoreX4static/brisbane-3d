@@ -677,7 +677,7 @@ Les numéros 1 à 13 gardent leur sens. **Tout est validé à deux.** Le détail
 | P-1 | L'accident se vit sur le chantier à partir du niveau 13 | **Oui** | Oui |
 | P-2 à P-7 | Les précisions | **Oui** | Oui |
 
-**Rédigé ailleurs, à relire à deux :** [les quatre partenaires hommes](categorie-08-scenes-hommes.md) et [l'imprimeur](categorie-09-imprimeur-suite.md). Les [scènes de fin](categorie-02-cinematiques.md) sont validées à deux.
+**Rédigé ailleurs, à relire à deux :** [l'imprimeur](categorie-09-imprimeur-suite.md). Les [scènes de fin](categorie-02-cinematiques.md) sont validées à deux.
 
 ## Relecture commune
 

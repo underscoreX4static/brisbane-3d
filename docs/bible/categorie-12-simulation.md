@@ -322,7 +322,7 @@ Jouer aussi **une vraie année entière**. Pour les longues durées, préparer d
 
 ## Tests demandés par la catégorie 8
 
-- [ ] Un couple complet avec chacune des quatre femmes et chacun des quatre hommes, jusqu'au visa, commencé en 2e année.
+- [ ] Un couple complet avec chacun des quatre partenaires, en jouant un homme puis une femme, jusqu'au visa, commencé en 2e année.
 - [ ] Une faute à −30 juste après le début du couple : avertissement, puis réparation possible.
 - [ ] Une trahison grave, une réconciliation, puis un retour à 80 %.
 - [ ] Se séparer pendant le visa de couple : 180 dates pour déposer, « Par amour » se ferme, puis se rouvre avec un deuxième visa.
@@ -361,7 +361,7 @@ Jouer aussi **une vraie année entière**. Pour les longues durées, préparer d
 - [ ] Un dossier encore ouvert au bilan : le jeu attend.
 - [ ] La fin boss est notée comme vue, et le joueur reprend les commandes.
 
-**Nico, Rémi, Marcus et Enzo**
+**Maya, Linh, Sienna et Alice, en femmes puis en hommes**
 
 - [ ] Pour chacun : sans couple, couple tardif, rupture avant la présentation, légendaire déjà rencontré.
 - [ ] Les séries de 4, 6 et 8, le maximum sans aucun échec, les horaires opposés et la ferme.

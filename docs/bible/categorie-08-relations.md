@@ -8,7 +8,8 @@
 
 | Règle | D'où ça vient |
 | --- | --- |
-| On joue un homme ou une femme. Huit partenaires : Maya, Linh, Sienna, Alice, et [Nico, Rémi, Marcus, Enzo](categorie-08-scenes-hommes.md). Partout dans cette page, « elle » veut dire « elle ou il » | Les deux, P9 |
+| On joue un homme ou une femme | Les deux, P9 |
+| Quatre partenaires, Maya, Linh, Sienna et Alice : des femmes si on joue un homme, des hommes si on joue une femme. Partout dans cette page, « elle » veut dire « elle ou il » | Gaspard, 2 janvier 2027, accord de Drice à venir |
 | Une seule relation à la fois. On peut changer avant le Partner Visa | Gaspard, catégorie 4 |
 | Couple possible : Maya niveau 5, Linh 6, Sienna 7, Alice 8. Le niveau ne suffit jamais | Gaspard, P10 |
 | Une partenaire présente son légendaire seulement en couple, toutes conditions remplies. Sinon, Talal. Un simple ami ne le fait jamais | Les deux, P8 |

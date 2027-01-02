@@ -12,7 +12,7 @@ Choisies par Gaspard, à valider à deux.
 
 - **Ce que savent les personnages.** Chacun a sa propre histoire et retient les choix importants. Pour agir contre le joueur, il doit avoir subi un tort ou appris la trahison d’un proche. On précise toujours le témoin et la conversation. Une rivalité ancienne ne suffit pas.
 - **Réparer.** Faute mineure : −10, réconciliation possible après 30 dates. Trahison importante : −30 et une mission de réparation. Trahison grave : confiance à zéro, réparation exceptionnelle, pertes permanentes possibles. Une occasion peut disparaître, jamais une des douze fins par ce seul mécanisme.
-- **Couple.** Huit partenaires adultes, quatre femmes et quatre hommes (les deux, 2 janvier 2027), une seule relation à la fois. On peut changer avant le Partner Visa.
+- **Couple.** Quatre partenaires adultes, femmes si on joue un homme, hommes si on joue une femme (Gaspard, 2 janvier 2027, accord de Drice à venir). Une seule relation à la fois. On peut changer avant le Partner Visa.
 - **Séparation.** Si le couple a créé le contact avec un légendaire, on lit la confiance de ce légendaire. De 0 à 39, il faut reprendre contact par une autre voie. De 40 à 59, les services sont suspendus jusqu’à une mission de loyauté. De 60 à 79, ils sont conservés. Dès 80, le lien ne dépend plus du couple. Une rupture simple ne coûte aucun point. Les biens, les entreprises et les contrats signés restent acquis.
 - **Les six rencontres.** Jack 2, Maya 3, Ghost 5, Vince 7, Marcus 10, Dylan 12. L’ordre tient même si le joueur arrive tard. Rencontrer n’oblige jamais à accepter. (Déjà dans la catégorie 1)
 - **Les légendaires.** Découvrir une identité ne donne aucun service. Aucun GPS secret, aucun compteur. Les douze fins restent possibles sans eux.
@@ -60,7 +60,7 @@ Choisies par Gaspard, à valider à deux.
 
 ### 03 · Rémi — Le collègue absent
 
-- **Ajusté, 2 janvier 2027 :** partenaire possible, pour un joueur comme pour une joueuse. Son histoire est [rédigée, à relire](categorie-08-scenes-hommes.md).
+- **Ajusté, 2 janvier 2027 :** il n'est pas un partenaire. (Gaspard, 2 janvier 2027, accord de Drice à venir)
 - **Rencontre :** Après le service à 72 AUD
 - **Rôle de départ :** Le collègue remplacé doit une faveur au joueur. Son prénom est proposé.
 - **Personnalité proposée :** Reconnaissant, fier, maladroit quand il se sent redevable.
@@ -194,7 +194,7 @@ Choisies par Gaspard, à valider à deux.
 
 ### 10 · Marcus — La visite sans meubles
 
-- **Ajusté, 2 janvier 2027 :** partenaire possible, pour un joueur comme pour une joueuse. Son histoire est [rédigée, à relire](categorie-08-scenes-hommes.md).
+- **Ajusté, 2 janvier 2027 :** il n'est pas un partenaire. (Gaspard, 2 janvier 2027, accord de Drice à venir)
 - **Rencontre :** N10 · Lina Rooftop, après Vince
 - **Rôle de départ :** Visite privée, chauffeur, objet de collection. Repères N10, 12, 15.
 - **Personnalité proposée :** Courtois, calculateur, fasciné par les gens francs.
@@ -257,7 +257,7 @@ Choisies par Gaspard, à valider à deux.
 
 ### 13 · Nico — Celui qui a recommandé Linh
 
-- **Ajusté, 2 janvier 2027 :** partenaire possible, pour un joueur comme pour une joueuse. Son histoire est [rédigée, à relire](categorie-08-scenes-hommes.md).
+- **Ajusté, 2 janvier 2027 :** il n'est pas un partenaire. (Gaspard, 2 janvier 2027, accord de Drice à venir)
 - **Rencontre :** N8 · Livraison au food truck
 - **Rôle de départ :** Employé du fournisseur. Sa confiance personnelle intervient dans la présentation du Grossiste par Linh. Prénom proposé.
 - **Personnalité proposée :** Méthodique, réservé, incapable de supporter une accusation injuste.
@@ -501,7 +501,7 @@ Choisies par Gaspard, à valider à deux.
 
 ### 26 · Enzo — La veste de service
 
-- **Ajusté, 2 janvier 2027 :** partenaire possible, pour un joueur comme pour une joueuse. Son histoire est [rédigée, à relire](categorie-08-scenes-hommes.md).
+- **Ajusté, 2 janvier 2027 :** il n'est pas un partenaire. (Gaspard, 2 janvier 2027, accord de Drice à venir)
 - **Rencontre :** The Star en journée · Valley la nuit
 - **Rôle de départ :** Départs de courses de rue dans le jeu.
 - **Personnalité proposée :** Flamboyant la nuit, discret au travail, sensible à son image.

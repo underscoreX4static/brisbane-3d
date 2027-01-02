@@ -2,6 +2,8 @@
 
 [Sommaire](README.md) · [Les règles des relations](categorie-08-relations.md) · [Maya, Linh, Sienna et Alice](categorie-08-scenes.md) · [Jouer une femme](jouer-une-femme.md) · [Les 42 fiches](categorie-04-fiches.md)
 
+> **CETTE PAGE NE SERT PLUS.** (Gaspard, 2 janvier 2027, accord de Drice à venir) Nico, Rémi, Marcus et Enzo ne sont plus des partenaires. Si on joue une femme, ce sont Maya, Linh, Sienna et Alice qui deviennent des hommes : voir [Jouer une femme](jouer-une-femme.md). Cette page est gardée pour mémoire.
+
 **2 janvier 2027. Rédigé, À RELIRE À DEUX.** Textes du dossier « Cinq chantiers ». Les huit partenaires et les règles de couple sont décidés à deux. **Les scènes et les dialogues sont PROPOSÉS.** Les conditions de présentation des légendaires : décidées à deux, 2 janvier 2027.
 
 Tout le monde peut sortir avec eux, un joueur comme une joueuse. On peut aussi rester célibataire. Chaque histoire doit rester intéressante même si personne ne présente jamais de légendaire.
@@ -310,4 +312,4 @@ Garder le premier et le troisième acte existants. Dans chaque variante, le joue
 ## À décider à deux
 
 - [x] **Les conditions de présentation** de chacun : niveau, confiance, dates de couple et série. (Les deux) Les heures sont celles déjà prévues.
-- [ ] **Nico au-delà de 60 %.** Son travail seul s'arrête à 60 %. C'est l'histoire d'amour qui permet de monter plus haut.
+- [x] **Nico au-delà de 60 %.** Plus de question : sans couple, il s'arrête à 60 %.

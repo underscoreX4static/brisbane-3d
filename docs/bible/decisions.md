@@ -38,7 +38,8 @@ Validé par Gaspard le 1er janvier 2027. **Il manque l'accord de son collègue.*
 
 - Amar : aucune rencontre classique. Par hasard au Pompette, par Sienna ou par Talal.
 - Une partenaire présente son légendaire seulement en couple. Talal peut présenter les quatre. Un simple ami, jamais. (Les deux)
-- Huit partenaires, pour un joueur comme pour une joueuse : Maya, Linh, Sienna, Alice, Nico, Rémi, Marcus et Enzo. (Les deux) On joue un homme ou une femme, au choix. (Les deux)
+- On joue un homme ou une femme, au choix. (Les deux)
+- Quatre partenaires, Maya, Linh, Sienna et Alice : des femmes si on joue un homme, des hommes si on joue une femme. (Gaspard, 2 janvier 2027, accord de Drice à venir) *Remplace les huit partenaires, décidés à deux plus tôt le même jour.*
 - Rencontres : Linh 4, Sienna 5, Alice 6, Nico 8. Couples : Maya 5, Linh 6, Sienna 7, Alice 8.
 - Une rencontre donne 60 points pour les personnages importants, 20 pour les autres, une seule fois.
 - Chaque fin a un chemin de secours, plus difficile que le chemin normal.
@@ -115,7 +116,7 @@ Validé par Gaspard le 2 janvier 2027, après vérification de la cohérence. Ac
 - Marcus : une semaine d'essai avant l'année 3 compte comme son grand tournant. Le vrai déménagement reste en année 3. (les deux, 2 janvier 2027)
 - Le couple donne 120 points d'expérience, une seule fois par partie.
 - Le premier meilleur ami donne ces 120 points à la place du couple, jamais en plus. (les deux, 2 janvier 2027)
-- Les conditions de Nico, Rémi, Marcus et Enzo pour présenter leur légendaire, dans la [catégorie 5](categorie-05-legendaires.md). (les deux, 2 janvier 2027)
+- Nico, Rémi, Marcus et Enzo ne sont plus des partenaires. Ils ne présentent donc plus de légendaire en couple. (Gaspard, 2 janvier 2027, accord de Drice à venir)
 - Les personnages évoluent pendant les trois années, sans jamais fermer un filon ou une fin.
 
 ## Le monde de l'ombre (catégorie 9)

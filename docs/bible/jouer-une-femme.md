@@ -2,99 +2,36 @@
 
 [Sommaire](README.md) · [Les réponses du collègue](reponses-collegue-cat-1-a-8.md) · [Les relations](categorie-08-relations.md)
 
-2 janvier 2027. Demandé par le collègue de Gaspard : une joueuse dès le début, aucune occasion perdue pour qui ne fait pas le Partner Visa, et une fin boss. **Gaspard a donné sa réponse le même soir.** Oui pour jouer un homme ou une femme, et oui pour la fin boss. **Non pour le pote de confiance :** seuls une partenaire ou Talal présentent un légendaire. Oui aussi pour les huit partenaires. Le détail de leurs histoires reste PROPOSÉ par Claude.
+2 janvier 2027. Demandé par le collègue de Gaspard : une joueuse dès le début, aucune occasion perdue pour qui ne fait pas le Partner Visa, et une fin boss. **Gaspard a donné sa réponse le même soir.** Oui pour jouer un homme ou une femme, et oui pour la fin boss. **Non pour le pote de confiance :** seuls une partenaire ou Talal présentent un légendaire. Pour les partenaires, Gaspard a changé d'avis ensuite : voir plus bas.
 
 ## Jouer une femme
 
 1. **À l'arrivée, on choisit** un homme ou une femme, puis son visage, ses cheveux et son prénom.
 2. **Tout le reste est pareil :** mêmes métiers, mêmes paies, mêmes niveaux, mêmes filons, mêmes dangers, mêmes fins. Personne ne la traite moins bien et aucune mission ne lui est fermée.
-3. **Huit partenaires possibles, quatre femmes et quatre hommes, pour tout le monde.** Le jeu ne demande pas qui attire le joueur : il le montre en choisissant avec qui il sort.
-4. **Les mêmes règles de couple pour les huit :** une seule relation à la fois, l'accord de l'autre, les étapes et la confiance de la [catégorie 8](categorie-08-relations.md).
+3. **Quatre partenaires.** Les mêmes personnages, femmes si on joue un homme, hommes si on joue une femme. (Gaspard, 2 janvier 2027, accord de Drice à venir)
+4. **Les mêmes règles de couple pour les quatre :** une seule relation à la fois, l'accord de l'autre, les étapes et la confiance de la [catégorie 8](categorie-08-relations.md).
 5. **Les dialogues s'adaptent.** La plupart marchent déjà, car on dit « tu » au joueur. Il reste les accords, comme « prêt » et « prête », et des phrases comme « celui qui rappelle ». La fin « Le vétéran » a [ses répliques pour une joueuse](categorie-02-cinematiques.md#si-on-joue-une-femme).
 6. **Le nom des fins s'accorde :** « La vétérane », « La patronne », et [les autres](categorie-02-cinematiques.md). (les deux, 2 janvier 2027)
 
-## Les huit partenaires
+## Quatre partenaires, et leur version homme
 
-> **Les histoires complètes de Nico, Rémi, Marcus et Enzo** sont [rédigées dans leur page](categorie-08-scenes-hommes.md), à relire. Elles remplacent les résumés ci-dessous.
+**Demandé par Gaspard, 2 janvier 2027, accord de Drice à venir.** Cette règle remplace les huit partenaires décidés plus tôt le même jour.
 
-Chaque homme mène au même légendaire qu'une des femmes, à la même heure. Aucun choix n'est meilleur qu'un autre.
+- **On joue un homme :** Maya, Linh, Sienna et Alice sont des femmes.
+- **On joue une femme :** les quatre mêmes personnages sont des hommes, pendant toute la partie.
+- **Rien d'autre ne change :** mêmes lieux, mêmes niveaux, même histoire, mêmes scènes, mêmes missions, même légendaire et mêmes heures. On change le prénom, l'apparence, la voix et les accords.
+- **Nico, Rémi, Marcus et Enzo ne sont pas des partenaires.** Ils gardent leur rôle dans le jeu. Nico, Rémi et Enzo restent des amis possibles, et Marcus garde ses missions.
 
-| Légendaire | Femme | Homme | Dès |
-| --- | --- | --- | ---: |
-| Le Grossiste | Linh, couple au niveau 6 | **Nico**, rencontre 8, couple 9 | 27 h |
-| Le Recruteur | Alice, couple au niveau 8 | **Rémi**, rencontre au début, couple 5 | 28 h |
-| Le Fantôme de l'immobilier | Maya, couple au niveau 5 | **Marcus**, rencontre 10, couple 11 | 36 h |
-| Amar | Sienna, couple au niveau 7 | **Enzo**, rencontre libre, couple 7 | 25 h |
+| Si on joue un homme | Si on joue une femme (prénom PROPOSÉ par Claude) | Légendaire | Rencontre | Couple | Présentation dès |
+| --- | --- | --- | ---: | ---: | ---: |
+| Maya | Milo | Le Fantôme de l'immobilier | 3 | 5 | 36 h |
+| Linh | Minh | Le Grossiste | 4 | 6 | 27 h |
+| Sienna | Sandro | Amar | 5 | 7 | 25 h |
+| Alice | Alec | Le Recruteur | 6 | 8 | 28 h |
 
-Les quatre hommes existent déjà dans les [42 fiches](categorie-04-fiches.md). Nico travaille pour le Grossiste, Rémi a postulé chez le Recruteur, Marcus connaît le Fantôme. **Un seul lien est nouveau : Enzo et Amar.** Amar a laissé un programme dessiné à la table qu'Enzo servait à The Star, et Enzo l'a gardé.
+Partout dans la bible, « Maya » veut dire « Maya ou Milo », et pareil pour les trois autres.
 
-Nico, Rémi et Enzo restent aussi des amis possibles. Marcus et Nico gardent une seule confiance, comme Maya.
-
-### Nico · Celui qui recompte tout
-
-- **Ce qu'on vit :** le calme. Avec lui, les choses promises arrivent.
-- **L'obstacle :** il garde une preuve de tout, même des disputes.
-- **Premiers rendez-vous :** recompter une commande et se tromper à deux. Puis un repas où il oublie, pour une fois, de garder le ticket.
-- **Le choix difficile :** il trouve une erreur de ta part dans un vieux bon. Il la montre, ou il te laisse la dire.
-- **Sa confidence :** il a payé pour la faute d'un autre, et personne ne s'est excusé.
-- **Son grand tournant :** la promotion qui l'éloigne. Partir, rester, ou se voir moins.
-- **Ses missions :** le carton en trop · le bon jamais signé · le client qui accuse · *après un échec :* la copie perdue · l'excuse en retard.
-
-> **Nico** — J'ai fait le compte de nos sorties. Il en manque une.
->
-> **Toi** — Laquelle ?
->
-> **Nico** — La prochaine.
-
-### Rémi · Celui qui a peur d'être en retard
-
-- **Ce qu'on vit :** la débrouille à deux, les derniers trains et les fous rires.
-- **L'obstacle :** il prend chaque service pour une dette.
-- **Premiers rendez-vous :** courir après le dernier train, et le rater. Puis un petit-déjeuner où il arrive une heure trop tôt.
-- **Le choix difficile :** le même poste vous intéresse tous les deux.
-- **Sa confidence :** son frère est parti, et il n'a pas eu le temps de lui dire au revoir.
-- **Son grand tournant :** il décroche un vrai poste, aux horaires opposés aux tiens.
-- **Ses missions :** les deux réveils · le service échangé · la recommandation · *après un échec :* le premier matin · la faveur rendue.
-
-> **Rémi** — Je te dois plus rien, là. J'ai vérifié.
->
-> **Toi** — Et donc ?
->
-> **Rémi** — Et donc je suis venu quand même.
-
-### Marcus · Celui qui écoute les murs
-
-- **Ce qu'on vit :** les beaux endroits vides, et la question de ce qui est vrai.
-- **L'obstacle :** il sait vendre, donc on ne sait pas toujours s'il est sincère.
-- **Premiers rendez-vous :** dîner par terre dans un appartement sans meubles. Puis l'immeuble où sa mère faisait le ménage.
-- **Le choix difficile :** il te demande de mentir à un client, une seule fois, pour une grosse vente.
-- **Sa confidence :** il n'a jamais habité un endroit qu'il aimait.
-- **Son grand tournant :** il revient vivre dans l'immeuble de son enfance, plus petit et plus bruyant.
-- **Ses missions :** le défaut avoué · les clés rendues · le locataire oublié · *après un échec :* la visite annulée · l'annonce honnête.
-- **À ne pas mélanger :** la voie classique de Marcus vers le Fantôme reste ouverte à tous, sans couple.
-
-> **Marcus** — Cet appart a un défaut.
->
-> **Toi** — L'ascenseur ?
->
-> **Marcus** — Non. Il est trop grand pour quelqu'un tout seul.
-
-### Enzo · Celui qui change de prénom la nuit
-
-- **Ce qu'on vit :** deux vies, le service le jour et la vitesse la nuit.
-- **L'obstacle :** il cache toujours une moitié de lui.
-- **Premiers rendez-vous :** regarder une course sans y participer. Puis manger avec ses collègues, qui ne savent rien.
-- **Le choix difficile :** quelqu'un publie une photo de lui. La faire retirer, ou l'aider à assumer.
-- **Sa confidence :** il repasse sa veste lui-même, parce que son père disait qu'il finirait mal habillé.
-- **Son grand tournant :** il veut organiser une soirée au grand jour, et y inviter ses deux mondes.
-- **Ses missions :** la veste prêtée · la photo retirée · le programme d'Amar · *après un échec :* le garage vidé · la soirée au grand jour.
-- **Pas besoin de parier ni de courir** pour être avec lui.
-
-> **Enzo** — La nuit, je m'appelle autrement.
->
-> **Toi** — Et là, t'es qui ?
->
-> **Enzo** — Avec toi ? Je me suis jamais posé la question.
+Les histoires d'amour écrites pour Nico, Rémi, Marcus et Enzo sont [gardées à part](categorie-08-scenes-hommes.md), pour mémoire.
 
 ## Sans Partner Visa, rien ne manque
 
@@ -148,10 +85,10 @@ Conditions PROPOSÉES, toutes vraies au même bilan :
 | Page | À changer |
 | --- | --- |
 | Catégories 1 et 4 (P9) | « Le personnage joué est un homme » et « pas d'autre partenaire » |
-| Catégorie 4 | Les fiches de Nico, Rémi, Marcus et Enzo. **Renvois faits.** Il reste le lien Enzo × Amar |
+| Catégorie 4 | La version homme de Maya, Linh, Sienna et Alice : prénom, apparence et accords |
 | Catégorie 2 | La fin boss, treizième fin. **Fait** |
-| Catégorie 5 | Le calendrier : les huit partenaires, et les séries des quatre hommes. **Ajouté, à relire** |
+| Catégorie 5 | Rien : mêmes séries et mêmes heures |
 | Catégorie 8 | « Elle » devient « elle ou il ». Les 120 points du meilleur ami. |
 | Catégorie 10 | Le sponsor après trois ans, avec autant de chances que le couple |
 
-**Rédigé, à relire :** les six moments à deux de chaque homme et leurs petites attentions. **Dans le jeu**, il faudra une vraie silhouette de femme. Ce sera pour après les 12 catégories.
+**Dans le jeu**, il faudra une vraie silhouette de femme pour le joueur, et une version homme des quatre partenaires. Ce sera pour après les 12 catégories.
