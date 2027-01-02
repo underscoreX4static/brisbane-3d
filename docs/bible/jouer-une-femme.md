@@ -10,7 +10,7 @@
 2. **Tout le reste est pareil :** mêmes métiers, mêmes paies, mêmes niveaux, mêmes filons, mêmes dangers, mêmes fins. Personne ne la traite moins bien et aucune mission ne lui est fermée.
 3. **Huit partenaires possibles, quatre femmes et quatre hommes, pour tout le monde.** Le jeu ne demande pas qui attire le joueur : il le montre en choisissant avec qui il sort.
 4. **Les mêmes règles de couple pour les huit :** une seule relation à la fois, l'accord de l'autre, les étapes et la confiance de la [catégorie 8](categorie-08-relations.md).
-5. **Les dialogues s'adaptent.** La plupart marchent déjà, car on dit « tu » au joueur. Il reste les accords, comme « prêt » et « prête », et des phrases comme « celui qui rappelle ». La fin « Le vétéran » a [ses répliques pour une joueuse](categorie-02-cinematiques.md#si-on-joue-une-femme), à relire.
+5. **Les dialogues s'adaptent.** La plupart marchent déjà, car on dit « tu » au joueur. Il reste les accords, comme « prêt » et « prête », et des phrases comme « celui qui rappelle ». La fin « Le vétéran » a [ses répliques pour une joueuse](categorie-02-cinematiques.md#si-on-joue-une-femme).
 6. **Le nom des fins s'accorde :** « La vétérane », « La patronne », et [les autres](categorie-02-cinematiques.md). (les deux, 2 janvier 2027)
 
 ## Les huit partenaires
@@ -123,7 +123,7 @@ L'autre idée, le maximum avec tous ses proches, n'est pas gardée : elle demand
 
 ## La fin boss
 
-> **Elle s'appelle « La ville a ton numéro ».** Sa scène est [rédigée](categorie-02-cinematiques.md), à relire.
+> **Elle s'appelle « La ville a ton numéro ».** Sa scène est [validée à deux](categorie-02-cinematiques.md).
 
 **Décidé par les deux :** presque toutes les fins **en même temps**. Un couple, une entreprise, la résidence permanente, et de l'illégal qui tourne fort.
 

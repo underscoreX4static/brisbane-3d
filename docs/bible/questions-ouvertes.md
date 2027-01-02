@@ -38,14 +38,14 @@ Le détail et les options sont dans [categorie-02-fins.md](categorie-02-fins.md)
 - [ ] F7 et Q5 : ce qu'est une action importante, et une action décisive.
 - [ ] F9 : « Le revenant » impossible pour qui n'a jamais perdu de poste.
 - [x] F10 : « Chez soi » demande un visa en règle. (Les deux)
-- [ ] F11 : partir, puis changer d'avis.
+- [x] F11 : partir, puis changer d'avis. Possible si un autre moyen de rester était prêt. (Les deux)
 - [x] F12 : le bilan attend un recours 60 dates au plus, et un dossier de couple 30. (Les deux)
 - [x] Le prix de la 3e année : 6 300 $ et trois missions inédites, pour 88 dates de ferme. (Les deux)
 - [ ] Q2 : un logement stable. Q3 : une promesse tenue.
 - [ ] Q4 : les conditions du Partner Visa. Réglées par Gaspard (C8-2), accord du collègue à venir.
 - [ ] Q6 : l'occasion importante refusée, pour « Le fantôme ».
 - [ ] Q8 : une nouvelle fin après le bilan.
-- [ ] Relire les [cinq scènes de fin](categorie-02-cinematiques.md) : Le vétéran, Le sponsorisé, Le fantôme, Le revenant et Grillé.
+- [x] Les [cinq scènes de fin](categorie-02-cinematiques.md) : Le vétéran, Le sponsorisé, Le fantôme, Le revenant et Grillé. (Les deux)
 
 ## Entre les catégories 3 et 4
 
@@ -198,7 +198,8 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 
 ## Après les réponses du 2 janvier au soir
 
-- [ ] **La fin boss :** relire [sa scène et ses conditions](categorie-02-cinematiques.md).
+- [x] **La scène de la fin boss.** (Les deux)
+- [ ] **Les conditions précises de la fin boss :** [à relire](categorie-02-cinematiques.md).
 - [x] **Lenny dans la fin boss.** (Les deux) Il compte à 80 %, seulement si le petit grossiste est à 100 %.
 - [x] **120 points pour le premier meilleur ami.** (Les deux) Une seule fois par partie, pour le premier couple ou le premier meilleur ami.
 - [x] **Les quatre partenaires hommes** sont gardés. (Les deux)
@@ -209,7 +210,7 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 
 ## Dossier « Cinq chantiers », relu le 2 janvier
 
-Le dossier est intégré. **Son contenu est à relire.** Huit points sont réglés à deux, ici et juste au-dessus. Les textes et les calculs restent à relire. Le [calcul des niveaux](categorie-03-calcul-niveaux.md), les [scènes de fin](categorie-02-cinematiques.md), les [quatre hommes](categorie-08-scenes-hommes.md), l'[imprimeur](categorie-09-imprimeur-suite.md) et les [tests](categorie-12-simulation.md).
+Le dossier est intégré. **Son contenu est à relire.** Huit points sont réglés à deux, ici et juste au-dessus. Les six scènes de fin sont validées. Le reste des textes et les calculs sont à relire. Le [calcul des niveaux](categorie-03-calcul-niveaux.md), les [scènes de fin](categorie-02-cinematiques.md), les [quatre hommes](categorie-08-scenes-hommes.md), l'[imprimeur](categorie-09-imprimeur-suite.md) et les [tests](categorie-12-simulation.md).
 
 **Ce qui avait changé depuis, et qu'on a gardé**
 

@@ -2,11 +2,11 @@
 
 [Sommaire](README.md) · [Les règles des fins](categorie-02-fins.md) · [La simulation](categorie-12-simulation.md) · [Jouer une femme](jouer-une-femme.md)
 
-**2 janvier 2027. Rédigé, À RELIRE À DEUX.** Textes du dossier « Cinq chantiers ». Les sept scènes déjà validées ne changent pas. Les anciennes versions restent dans la [page des fins](categorie-02-fins.md).
+**Les six scènes sont VALIDÉES PAR LES DEUX,** 2 janvier 2027 : Le vétéran, Le sponsorisé, Le fantôme, Le revenant, Grillé et la fin boss. Textes du dossier « Cinq chantiers ». **Restent à relire :** les notes « Raccord » et « Variantes de production », les conditions précises de la fin boss et les calculs. Les sept scènes déjà validées ne changent pas. Les anciennes versions restent dans la [page des fins](categorie-02-fins.md).
 
-**Pour une joueuse,** les répliques du Vétéran sont [écrites sous la scène](#si-on-joue-une-femme), à relire. Dans les quatre autres scènes et la fin boss, aucune réplique ne change : on y dit « tu » au joueur.
+**Pour une joueuse,** les répliques du Vétéran sont [écrites sous la scène](#si-on-joue-une-femme). Dans les quatre autres scènes et la fin boss, aucune réplique ne change : on y dit « tu » au joueur.
 
-> **Les versions choisies.** (les deux, 2 janvier 2027) Pour Le sponsorisé, l'étiquette. Pour Le fantôme, la signature. Pour Le revenant, la porte du personnel. Le 2 janvier, Claude en avait choisi trois autres [à la demande de Drice](reponses-collegue-cat-1-a-8.md) : « le vieux rappel », « la question de Théo » et « le trottoir ». Drice est d'accord avec ce changement. Le détail des textes reste à relire.
+> **Les versions choisies.** (les deux, 2 janvier 2027) Pour Le sponsorisé, l'étiquette. Pour Le fantôme, la signature. Pour Le revenant, la porte du personnel. Le 2 janvier, Claude en avait choisi trois autres [à la demande de Drice](reponses-collegue-cat-1-a-8.md) : « le vieux rappel », « la question de Théo » et « le trottoir ». Drice est d'accord avec ce changement.
 
 **Le nom des fins pour une joueuse.** (les deux, 2 janvier 2027)
 
@@ -21,6 +21,17 @@
 | Attrapé | Attrapée |
 
 Les autres noms ne changent pas : Le retour, Chez soi, Par amour, La double vie, Le fantôme et La ville a ton numéro.
+
+## Après la scène, on peut continuer
+
+**Validé à deux, 2 janvier 2027** (F11). Si la situation du joueur le permet, il reprend sa partie au bilan.
+
+| Fin | Après la scène |
+| --- | --- |
+| Le sponsorisé, Le revenant, la fin boss | On continue |
+| Le fantôme | On continue, toujours sans papiers |
+| Le vétéran | Seulement si un autre moyen de rester était prêt, comme un sponsor ou un couple |
+| Grillé, Attrapé | La partie est finie |
 
 ## Les cinq scènes retenues
 
@@ -50,7 +61,7 @@ Tu retires ton pouce. On te reconnaît enfin.
 
 #### Si on joue une femme
 
-**À RELIRE.** L'action ne change pas. Seules ces répliques changent.
+**Validé à deux** pour les deux répliques. Les trois cas du tableau sont à relire. L'action ne change pas.
 
 > **Le nouveau** — Et celle-là, tout au bord ?
 
@@ -96,7 +107,11 @@ Trois mains te désignent en même temps. Tu prends le stylo. Il fuit. Une goutt
 
 Tu le tends au voisin, qui signe sans poser de question. Tout le monde reprend sa conversation. Le voisin te rend ton café. Il a essuyé le bord du gobelet avec sa manche.
 
-Le livreur repart. Le plan reste sur la marque bleue, puis sur la ligne où un autre nom vient de sécher.
+Le plan reste sur la marque bleue, puis sur la ligne où un autre nom vient de sécher. Avant de repartir, le livreur se retourne vers toi.
+
+> **Le livreur** — Et vous, c’est quoi votre nom ?
+
+Tu ne réponds pas. Noir.
 
 **Raccord.** Hall d’immeuble, réception de l’hostel ou lieu collectif où le joueur est réellement connu. Si le joueur a peu de relations, une seule personne le désigne après ses indications. Le geste exprime son choix de s’effacer. La livraison ne crée ni contrôle ni règle administrative supplémentaire.
 
@@ -140,7 +155,7 @@ Tu n’as pas le temps de répondre. Ton reflet remplace le dernier rendez-vous.
 
 ## La fin boss · La ville a ton numéro
 
-**La fin est décidée à deux.** Son nom, sa scène et ses conditions précises sont à relire.
+**La fin est décidée à deux.** Son nom et sa scène sont validés à deux. Ses conditions précises sont à relire.
 
 Une seule personne a réussi à faire tenir ensemble sa vie à Brisbane, son entreprise, ses proches et l'ombre. On doit sentir son pouvoir avant même de lire le titre.
 

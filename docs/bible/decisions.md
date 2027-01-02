@@ -27,6 +27,8 @@ Seulement ce que Gaspard a tranché. Les décisions sur les fins sont résumées
 - Le nom des fins s'accorde pour une joueuse : La vétérane, La patronne, etc. (les deux, 2 janvier 2027)
 - Fin boss : Lenny compte à 80 %, seulement avec le petit grossiste à 100 %. (les deux, 2 janvier 2027)
 - Fin boss : « Aucune affaire en cours » remplace « Jamais attrapé ». (les deux, 2 janvier 2027)
+- Six autres scènes validées : Le vétéran, Le sponsorisé, Le fantôme, Le revenant, Grillé et la fin boss. (les deux, 2 janvier 2027)
+- Après une fin, on continue si la situation le permet. Après un départ, seulement si un autre moyen de rester était prêt. (les deux, 2 janvier 2027)
 - Sept cinématiques gardées : Le retour, Chez soi, Par amour, Le patron, La double vie, Le baron, Attrapé.
 
 ## Les personnages

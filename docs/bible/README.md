@@ -9,7 +9,7 @@ Toute l'histoire du jeu, réunie au même endroit le 1er janvier 2027. Gaspard e
 | Catégorie | État ou responsable | Fichier |
 | --- | --- | --- |
 | 1. Les fondamentaux | Original retrouvé · points ouverts | [categorie-01.md](categorie-01.md), [compte rendu](categorie-01-compte-rendu.md) |
-| 2. Les fins | Validée sous réserve · **six scènes à relire à deux** | [Les règles](categorie-02-fins.md), [les nouvelles scènes](categorie-02-cinematiques.md) |
+| 2. Les fins | Validée sous réserve · **les treize scènes validées par les deux** | [Les règles](categorie-02-fins.md), [les nouvelles scènes](categorie-02-cinematiques.md) |
 | 3. Les 30 niveaux | Drice · **heures recalculées, à tester** | [Fiche de travail](categorie-03-niveaux.md), [le calcul](categorie-03-calcul-niveaux.md) |
 | 4. Les personnages | Gaspard · à relire à deux | [Fiche de travail](categorie-04-personnages.md), [42 fiches](categorie-04-fiches.md), [liens et fins](categorie-04-liens-et-fins.md), [compte rendu](categorie-04-compte-rendu.md) |
 | 3 et 4 ensemble | **À lire à deux** | [Correspondance](categorie-03-04-correspondance.md) |
