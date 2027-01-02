@@ -182,6 +182,10 @@ Corrections et cinq missions distinctes de Karen validées par Gaspard. Accord d
 
 Version 1 écrite par Claude, à analyser par ChatGPT. Les dix questions C10-1 à C10-10 sont à la fin de la [fiche](categorie-10-visas.md). Rien n'est validé.
 
+## Catégorie 11 · L'économie
+
+Version 1 écrite par Claude, à analyser par ChatGPT. Les dix questions C11-1 à C11-10 sont à la fin de la [fiche](categorie-11-economie.md). L'argent de départ (D4) est à choisir à deux.
+
 ## Différences entre les documents
 
 - **« L'ombre »** (sans papiers et trafic) est la 13e fin dans « Tes vies à Brisbane » et dans le tableau de prix. La catégorie 2 n'en a que 12. La retire-t-on pour de bon ? Un trafiquant sans papiers peut déjà être « Le baron ».

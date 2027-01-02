@@ -2,7 +2,9 @@
 
 [Sommaire](README.md) · [Les scènes](categorie-10-scenes.md) · [Les fins](categorie-02-fins.md) · [Les carrières](categorie-07-carrieres.md) · [Les relations](categorie-08-relations.md) · [L'ombre](categorie-09-ombre.md)
 
-**Version 1, 2 janvier 2027.** Écrite par Claude, à analyser par ChatGPT, puis à valider par Gaspard et son collègue. **Seule la partie « Déjà fixé » est décidée. Tout le reste est PROPOSÉ.** Rien n'a été testé dans le jeu.
+**Le collègue de Gaspard s'occupe de cette catégorie.** Ce texte est une base de départ : il peut le garder, le changer ou le remplacer.
+
+**Version 1, 2 janvier 2027.** Écrite par Claude. **Seule la partie « Déjà fixé » est décidée. Tout le reste est PROPOSÉ.** Rien n'a été testé dans le jeu.
 
 ## L'idée
 
